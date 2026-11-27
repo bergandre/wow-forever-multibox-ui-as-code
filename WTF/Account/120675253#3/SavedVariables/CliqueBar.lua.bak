@@ -2,16 +2,25 @@
 CliqueBarDB = {
 ["profileKeys"] = {
 ["Invited Friend"] = "Invited Friend",
-["Mining Altchar"] = "Mining Altchar",
+["Cooking Altchar"] = "Cooking Altchar",
 ["Tailoring Altchar"] = "Tailoring Altchar",
+["Skinning Altchar"] = "Skinning Altchar",
+["Mining Altchar"] = "Mining Altchar",
+["Herbalism Altchair"] = "Herbalism Altchair",
 ["Invited Undead"] = "Invited Undead",
 },
 ["profiles"] = {
 ["Invited Friend"] = {
 },
-["Mining Altchar"] = {
+["Cooking Altchar"] = {
 },
 ["Tailoring Altchar"] = {
+},
+["Skinning Altchar"] = {
+},
+["Mining Altchar"] = {
+},
+["Herbalism Altchair"] = {
 },
 ["Invited Undead"] = {
 },

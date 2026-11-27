@@ -1140,3 +1140,121 @@ data["ScourgeInvasionForever"] = {
 	},
 }
 
+
+data["TarnishedUndermineRealForever"] = {
+	name = AL["Tarnished Undermine Real"],
+	ContentType = WORLD_EVENT_CONTENT,
+	LoadDifficulty = NORMAL_DIFF,
+	TableType = NORMAL_ITTYPE,
+	gameVersion = AtlasLoot.FOREVER_VERSION_NUM,
+	items = {
+		{ -- TURGear
+			name = AL["Gear"],
+			[NORMAL_DIFF] = {
+				{ 1, "INV_Box_01", nil, AL["Trinkets"] },
+				{ 2, 272440, [PRICE_EXTRA_ITTYPE] = "TUF:125" }, -- Defender's Grip Stabilizer
+				{ 3, 272439, [PRICE_EXTRA_ITTYPE] = "TUF:125" }, -- Serenity Field
+				{ 4, 272438, [PRICE_EXTRA_ITTYPE] = "TUF:125" }, -- Weakness Analyzer
+				{ 5, 272437, [PRICE_EXTRA_ITTYPE] = "TUF:125" }, -- Adaptive Combat Assistant
+				{ 6, "INV_Box_01", nil, AL["Rings"] },
+				{ 7, 272409, [PRICE_EXTRA_ITTYPE] = "TUF:75" }, -- Ring of Awareness
+				{ 8, 272408, [PRICE_EXTRA_ITTYPE] = "TUF:75" }, -- Cutthroat's Signet
+				{ 9, 272407, [PRICE_EXTRA_ITTYPE] = "TUF:75" }, -- Blessed Band of Light
+				{ 10, 272406, [PRICE_EXTRA_ITTYPE] = "272407:1" }, -- Channeler's Ring (upgrade of Blessed Band of Light)
+				{ 11, "INV_Box_01", nil, AL["Cloaks"] },
+				{ 12, 272415, [PRICE_EXTRA_ITTYPE] = "TUF:75" }, -- Stalwart Cloak
+				{ 13, 272414, [PRICE_EXTRA_ITTYPE] = "TUF:75" }, -- Howler's Furs
+				{ 14, 272413, [PRICE_EXTRA_ITTYPE] = "TUF:75" }, -- Drape of Recovery
+				{ 15, 272411, [PRICE_EXTRA_ITTYPE] = "TUF:75" }, -- Arcanoweave Cloak
+			},
+		},
+		{ -- TURBelts
+			name = AL["Belts"],
+			[NORMAL_DIFF] = {
+				{ 1, 272405, [PRICE_EXTRA_ITTYPE] = "TUF:100" }, -- Redeemer's Waistcord (Paladin)
+				{ 2, 272404, [PRICE_EXTRA_ITTYPE] = "TUF:100" }, -- Vindicator's Belt (Paladin)
+				{ 3, 272403, [PRICE_EXTRA_ITTYPE] = "TUF:100" }, -- Valiant's Waistguard (Warrior)
+				{ 4, 272402, [PRICE_EXTRA_ITTYPE] = "TUF:100" }, -- Prophet's Waistcord (Shaman)
+				{ 5, 272401, [PRICE_EXTRA_ITTYPE] = "TUF:100" }, -- Elunite Cord (Druid)
+				{ 6, 272399, [PRICE_EXTRA_ITTYPE] = "TUF:100" }, -- Stormseeker's Girdle (Shaman)
+				{ 7, 272398, [PRICE_EXTRA_ITTYPE] = "TUF:100" }, -- Caretaker's Cord (Druid)
+				{ 8, 272397, [PRICE_EXTRA_ITTYPE] = "TUF:100" }, -- Ranger's Belt (Hunter)
+				{ 9, 272396, [PRICE_EXTRA_ITTYPE] = "TUF:100" }, -- Shifter's Belt (Druid)
+				{ 10, 272395, [PRICE_EXTRA_ITTYPE] = "TUF:100" }, -- Assassin's Waistguard (Rogue)
+				{ 11, 272394, [PRICE_EXTRA_ITTYPE] = "TUF:100" }, -- Penitent's Cinch (Priest)
+				{ 12, 272393, [PRICE_EXTRA_ITTYPE] = "TUF:100" }, -- Magician's Cord (Mage)
+				{ 13, 272410, [PRICE_EXTRA_ITTYPE] = "TUF:100" }, -- Windseeker's Belt (Shaman)
+			},
+		},
+		{ -- TURRelics
+			name = AL["Relics"],
+			[NORMAL_DIFF] = {
+				{ 1, "INV_Box_01", nil, AL["Librams"] },
+				{ 2, 272436, [PRICE_EXTRA_ITTYPE] = "TUF:50" }, -- Libram of Economy
+				{ 3, 272435, [PRICE_EXTRA_ITTYPE] = "TUF:50" }, -- Libram of Law
+				{ 4, 272434, [PRICE_EXTRA_ITTYPE] = "TUF:50" }, -- Sentinel's Libram
+				{ 5, 228175, [PRICE_EXTRA_ITTYPE] = "TUF:15" }, -- Libram of Holy Alacrity
+				{ 6, "INV_Box_01", nil, AL["Totems"] },
+				{ 7, 272433, [PRICE_EXTRA_ITTYPE] = "TUF:50" }, -- Burning Totem
+				{ 8, 272432, [PRICE_EXTRA_ITTYPE] = "TUF:50" }, -- Totem of the Storm
+				{ 9, 272431, [PRICE_EXTRA_ITTYPE] = "TUF:50" }, -- Tidal Totem
+				{ 10, 228176, [PRICE_EXTRA_ITTYPE] = "TUF:15" }, -- Totem of Thunder
+				{ 11, "INV_Box_01", nil, AL["Idols"] },
+				{ 12, 272430, [PRICE_EXTRA_ITTYPE] = "TUF:50" }, -- Swarming Idol
+				{ 13, 272429, [PRICE_EXTRA_ITTYPE] = "TUF:50" }, -- Idol of Synthesis
+				{ 14, 272428, [PRICE_EXTRA_ITTYPE] = "TUF:50" }, -- Enraged Idol
+				{ 15, 272427, [PRICE_EXTRA_ITTYPE] = "TUF:50" }, -- Howling Idol
+			},
+		},
+		{ -- TURMisc
+			name = AL["Miscellaneous"],
+			[NORMAL_DIFF] = {
+				{ 1, "INV_Box_01", nil, AL["Supply Crate"] },
+				{ 2, 226405, [PRICE_EXTRA_ITTYPE] = "TUF:5" }, -- Damaged Undermine Supply Crate
+				{ 3, 272151, [PRICE_EXTRA_ITTYPE] = "TUF:5" }, -- Damaged Undermine Supply Crate
+				{ 4, 236414, [PRICE_EXTRA_ITTYPE] = "TUF:10" }, -- Damaged Undermine Supply Crate
+				{ 5, "INV_Box_01", nil, AL["Emblems"] },
+				{ 6, 232457, [PRICE_EXTRA_ITTYPE] = "TUF:5" }, -- Emblem of the Worldcore
+				{ 7, 232456, [PRICE_EXTRA_ITTYPE] = "TUF:5" }, -- Emblem of the Violet Eye
+				{ 8, 232455, [PRICE_EXTRA_ITTYPE] = "TUF:5" }, -- Emblem of Dishonor
+				{ 9, 232454, [PRICE_EXTRA_ITTYPE] = "TUF:5" }, -- Emblem of the Wild Gods
+				{ 10, "INV_Box_01", nil, AL["Misc"] },
+				{ 11, 228189, [PRICE_EXTRA_ITTYPE] = "TUF:25" }, -- Gift of Gob
+				{ 16, "INV_Box_01", nil, AL["Materials"] },
+				{ 17, 17012, [PRICE_EXTRA_ITTYPE] = "TUF:10" }, -- Core Leather
+				{ 18, 17011, [PRICE_EXTRA_ITTYPE] = "TUF:15" }, -- Lava Core
+				{ 19, 17010, [PRICE_EXTRA_ITTYPE] = "TUF:15" }, -- Fiery Core
+				{ 21, "INV_Box_01", nil, AL["Recipe"] },
+				{ 22, 13522, [PRICE_EXTRA_ITTYPE] = "TUF:50" }, -- Recipe: Flask of Chromatic Resistance
+				{ 23, 13521, [PRICE_EXTRA_ITTYPE] = "TUF:50" }, -- Recipe: Flask of Supreme Power
+				{ 24, 13520, [PRICE_EXTRA_ITTYPE] = "TUF:50" }, -- Recipe: Flask of Distilled Wisdom
+				{ 25, 13519, [PRICE_EXTRA_ITTYPE] = "TUF:50" }, -- Recipe: Flask of the Titans
+				{ 26, 13518, [PRICE_EXTRA_ITTYPE] = "TUF:50" }, -- Recipe: Flask of Petrification
+			},
+		},
+		{ -- TURCrateContents
+			name = AL["Supply Crate Contents"],
+			[NORMAL_DIFF] = {
+				{ 1, 272151 }, -- Damaged Undermine Supply Crate
+				{ 2, 10620 }, -- Thorium Ore
+				{ 3, 13466 }, -- Plaguebloom
+				{ 4, 13467 }, -- Icecap
+				{ 5, 13465 }, -- Mountain Silversage
+				{ 6, 15417 }, -- Devilsaur Leather
+				{ 7, 14344 }, -- Large Brilliant Shard
+				{ 8, 13755 }, -- Raw Winter Squid
+				{ 9, 13422 }, -- Stonescale Eel
+				{ 10, 13463 }, -- Dreamfoil
+				{ 11, 8846 }, -- Gromsblood
+				{ 12, 16203 }, -- Greater Eternal Essence
+				{ 13, 13468 }, -- Black Lotus
+				{ 14, 7080 }, -- Essence of Water
+				{ 15, 12820 }, -- Winterfall Firewater
+				{ 16, 12811 }, -- Righteous Orb
+				{ 17, 12363 }, -- Arcane Crystal
+				{ 18, 7082 }, -- Essence of Air
+				{ 19, 7078 }, -- Essence of Fire
+			},
+		},
+	},
+}

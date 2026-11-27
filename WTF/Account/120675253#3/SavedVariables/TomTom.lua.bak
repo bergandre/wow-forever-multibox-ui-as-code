@@ -1,0 +1,65 @@
+
+TomTomDB = {
+["profileKeys"] = {
+["Cooking Altchar"] = "Default",
+["Skinning Altchar"] = "Default",
+["Tailoring Altchar"] = "Default",
+["Mining Altchar"] = "Default",
+["Herbalism Altchair"] = "Default",
+["Invited Undead"] = "Default",
+},
+["profiles"] = {
+["Default"] = {
+["arrow"] = {
+["position"] = {
+"CENTER",
+nil,
+"CENTER",
+0,
+0,
+},
+},
+["block"] = {
+["position"] = {
+"CENTER",
+nil,
+"CENTER",
+0,
+-100,
+},
+},
+["paste"] = {
+["button"] = {
+["showInCompartment"] = true,
+},
+},
+},
+},
+}
+TomTomWaypointsM = {
+["profileKeys"] = {
+["Cooking Altchar"] = "Cooking Altchar",
+["Skinning Altchar"] = "Skinning Altchar",
+["Tailoring Altchar"] = "Tailoring Altchar",
+["Mining Altchar"] = "Mining Altchar",
+["Herbalism Altchair"] = "Herbalism Altchair",
+["Invited Undead"] = "Invited Undead",
+},
+["global"] = {
+["pinFlagsLive"] = true,
+},
+["profiles"] = {
+["Cooking Altchar"] = {
+},
+["Skinning Altchar"] = {
+},
+["Tailoring Altchar"] = {
+},
+["Mining Altchar"] = {
+},
+["Herbalism Altchair"] = {
+},
+["Invited Undead"] = {
+},
+},
+}

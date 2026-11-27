@@ -13,6 +13,7 @@ local L = LibStub("AceLocale-3.0"):GetLocale(TITAN_ID, true)
 -- Declare the major sections within Titan_G here although they may be set elsewhere.
 Titan_G = {}      -- the journey to a smaller _G footprint
 Titan_G.constants = {} -- reserved for constants used across Titan
+Titan_G.player = "" -- reserved for current <player name>@<server> ONLY
 Titan_G.players = {} -- reserved for player info across Titan
 Titan_G.switch = {} -- reserved for flags needed because feature / function changed over WoW versions
 -- As much as possible, use something in the API to determine feature, not API version.

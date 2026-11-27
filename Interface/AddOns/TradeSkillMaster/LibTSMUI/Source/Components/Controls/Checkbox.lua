@@ -25,7 +25,7 @@ local CHECKBOX_SPACING = 4
 
 local Checkbox = ComponentRegistry.Define("Checkbox", "Text")
 Checkbox._STATE_SCHEMA = Checkbox._STATE_SCHEMA:Extend("CheckboxState")
-	:UpdateFieldDefault("font", "BODY_SMALL")
+	:UpdateFieldDefault("font", "body/regular/small")
 	:AddStringField("theme", "CHECK", private.ValidateTheme)
 	:AddBooleanField("checked", false)
 	:AddBooleanField("disabled", false)

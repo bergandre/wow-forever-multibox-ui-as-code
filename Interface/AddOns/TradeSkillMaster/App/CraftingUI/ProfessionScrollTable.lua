@@ -39,39 +39,39 @@ local COL_INFO = {
 	name = {
 		title = L["Recipe Name"],
 		justifyH = "LEFT",
-		font = "ITEM_XSMALL",
+		font = "display/regular/x-small",
 		disableHiding = true,
 		disableReordering = true,
 	},
 	qty = {
 		title = L["Craft"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 	craftingCost = {
 		title = L["Crafting Cost"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 	itemValue = {
 		title = L["Item Value"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 	profit = {
 		title = L["Profit"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 	profitPct = {
 		title = "%",
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 	saleRate = {
 		titleIcon = "iconPack.18x18/SaleRate",
 		justifyH = "CENTER",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 }
 

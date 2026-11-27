@@ -63,13 +63,6 @@ local COLOR_KEYS = {
 	BLIZZARD_YELLOW = true,
 	BLIZZARD_GM = true,
 }
-local FONT_KEYS = {
-	BODY_BODY1 = true,
-	BODY_BODY1_MEDIUM = true,
-	BODY_BODY3_MEDIUM = true,
-	ITEM_BODY1 = true,
-	ITEM_BODY2 = true,
-}
 local ELEMENT_STYLE_KEYS = {
 	"_texture",
 	"_backgroundColor",
@@ -365,10 +358,9 @@ function private.GetStyleValueStr(value)
 			return "ThemeColor<"..key..">"
 		end
 	end
-	for key in pairs(FONT_KEYS) do
-		if value == Theme.GetFont(key) then
-			return "ThemeFont<"..key..">"
-		end
+	local fontKey = Theme.GetFontKey(value)
+	if fontKey then
+		return "ThemeFont<"..fontKey..">"
 	end
 	if type(value) == "string" then
 		return "\""..value.."\""

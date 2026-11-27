@@ -249,7 +249,7 @@ function CraftingQueueList.__protected:_HandleRowAcquired(row)
 	local name = row:AddText("name")
 	name:SetHeight(self.ROW_HEIGHT)
 	name:SetJustifyH("LEFT")
-	name:TSMSetFont("ITEM_XSMALL")
+	name:TSMSetFont("display/regular/x-small")
 	row:AddTooltipRegion("nameTooltip", name, self:__closure("_GetNameTooltip"))
 
 	-- Edit icon
@@ -261,7 +261,7 @@ function CraftingQueueList.__protected:_HandleRowAcquired(row)
 	local qty = row:AddText("qty")
 	qty:SetHeight(self.ROW_HEIGHT)
 	qty:SetJustifyH("RIGHT")
-	qty:TSMSetFont("TABLE_XSMALL")
+	qty:TSMSetFont("numeric/regular/x-small")
 
 	-- Layout the row
 	local colSpacing = Theme.GetColSpacing()

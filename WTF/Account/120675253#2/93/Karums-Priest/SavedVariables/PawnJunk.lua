@@ -1,0 +1,4 @@
+
+PawnJunkDB = {
+["auto"] = true,
+}

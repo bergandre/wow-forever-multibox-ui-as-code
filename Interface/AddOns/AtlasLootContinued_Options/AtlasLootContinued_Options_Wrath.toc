@@ -1,6 +1,6 @@
 ﻿## Interface: 30404
 ## Author: Okrah, Lag
-## Version: 12958
+## Version: 12987
 ## Dependencies: AtlasLootContinued
 ## LoadOnDemand: 1
 
@@ -30,6 +30,7 @@ Locales\constants.ru.lua
 Locales\constants.tw.lua
 
 Core.lua
+SettingsNav.lua
 Main.lua
 Windows.lua
 MiniMapButton.lua

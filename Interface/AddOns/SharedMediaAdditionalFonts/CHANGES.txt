@@ -1,10 +1,16 @@
-lightweight tag fefe4f61fdbcc0755b7fd6e0d8c3c462f6bf69a7 20261015
+lightweight tag 4d74b2947d33daeae255bf117198559adbb056d0 20261119
 Author:	All-in-one Mighty <mighty@allinonemighty.com>
-Date:	Thu Oct 15 11:31:02 2026 -0700
+Date:	Thu Nov 19 12:23:49 2026 -0800
 
-commit fefe4f61fdbcc0755b7fd6e0d8c3c462f6bf69a7
+commit 4d74b2947d33daeae255bf117198559adbb056d0
 Author: All-in-one Mighty <mighty@allinonemighty.com>
-Date:   Thu Oct 15 11:31:02 2026 -0700
+Date:   Thu Nov 19 12:23:49 2026 -0800
 
-    Updating TOC
+    Ignoring standard MacOS files.
+
+commit f06ce2fd46f84690e05ff4b07f441724dde868ff
+Author: All-in-one Mighty <mighty@allinonemighty.com>
+Date:   Thu Nov 19 12:23:39 2026 -0800
+
+    Adding Big Noodle Titling.
 

@@ -6,7 +6,6 @@
 
 local LibTSMService = select(2, ...).LibTSMService
 local Craft = LibTSMService:InitInternal("Crafting.Craft")
-local CraftInfoDB = LibTSMService:Include("Crafting.CraftInfoDB")
 local CraftInfoDBUtil = LibTSMService:Include("Crafting.CraftInfoDBUtil")
 local BagTracking = LibTSMService:Include("Inventory.BagTracking")
 local WarbankTracking = LibTSMService:Include("Inventory.WarbankTracking")
@@ -150,7 +149,7 @@ function Craft.Execute(recipeString, quantity, useVellum, salvageSlotId, callbac
 		return 0
 	end
 	local isEnchant = Profession.IsEnchant(craftString)
-	local vellumable = isEnchant and (not LibTSMService.IsVanillaClassic() and not LibTSMService.IsBCClassic())
+	local vellumable = isEnchant and (not LibTSMService.IsVanillaClassic() and not LibTSMService.IsBCClassic() and not LibTSMService.IsForever())
 	if (not LibTSMService.IsRetail() and not LibTSMService.IsForever()) and (isEnchant or TradeSkill.IsClassicCrafting()) then
 		quantity = 1
 	elseif spellId ~= private.preparedSpellId or private.preparedFrame == ClientInfo.GetFrameNumber() then
@@ -169,7 +168,7 @@ function Craft.Execute(recipeString, quantity, useVellum, salvageSlotId, callbac
 	private.recipeString = recipeString
 	private.craftQuantity = quantity
 	private.craftSpellId = spellId
-	local craftItemString = CraftInfoDB.GetItemString(craftString) --[[@as string?]]
+	local craftItemString = Profession.GetItemStringByCraftString(craftString)
 	private.craftBaseString = craftItemString and ItemString.GetBaseFast(craftItemString) or ""
 	private.craftCallback = callback
 	if LibTSMService.IsRetail() or LibTSMService.IsForever() then

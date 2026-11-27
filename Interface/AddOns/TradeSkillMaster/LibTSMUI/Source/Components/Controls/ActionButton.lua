@@ -73,11 +73,11 @@ local STYLE_INFO = { ---@type table<ActionButton.Style,ActionButton.StateStyleIn
 }
 local SIZE_INFO = { ---@type table<ActionButton.Size,ActionButton.SizeInfo>
 	MEDIUM = {
-		font = "BODY_BODY1_MEDIUM",
+		font = "body/medium/p",
 		height = 28,
 	},
 	SMALL = {
-		font = "BODY_SMALL_MEDIUM",
+		font = "body/medium/small",
 		height = 24,
 	},
 }
@@ -187,7 +187,7 @@ function ActionButton:__init(name, isSecure, style, size)
 	self._borderOverlay:SubscribeColor(styleInfoPublisher:Map("borderOverlayColor"):IgnoreDuplicates())
 
 	-- Need to set an initial font here since there's no publisher that's setting it
-	self._text:TSMSetFont("BODY_SMALL_MEDIUM")
+	self._text:TSMSetFont("body/medium/small")
 	self._text:TSMSubscribeTextColor(styleInfoPublisher:Map("textColor"):IgnoreDuplicates())
 
 	styleInfoPublisher:EndShare()

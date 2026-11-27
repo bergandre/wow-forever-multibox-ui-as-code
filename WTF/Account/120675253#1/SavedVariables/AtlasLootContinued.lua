@@ -1,7 +1,12 @@
 
 AtlasLootDB = {
 ["global"] = {
-["__addonrevision"] = 12958,
+["themeChoiceShown"] = true,
+["legacyHintShown"] = true,
+["__addonrevision"] = 12987,
+["Changelog"] = {
+["lastSeen"] = 5,
+},
 },
 ["profileKeys"] = {
 ["Karums Warrior"] = "Karums Warrior",
@@ -21,10 +26,11 @@ nil,
 0,
 0,
 },
+["style"] = "legacy",
 ["selected"] = {
 nil,
-"RazorfenKraulForever",
-4,
+"UldamanForever",
+nil,
 1,
 0,
 },

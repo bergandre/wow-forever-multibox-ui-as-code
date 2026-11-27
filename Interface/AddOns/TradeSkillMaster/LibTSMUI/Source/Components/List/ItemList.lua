@@ -30,6 +30,7 @@ local MOVE_FRAME_PADDING = 8
 local EXPANDER_TEXTURE_EXPANDED = "iconPack.12x12/Caret/Down"
 local EXPANDER_TEXTURE_COLLAPSED = "iconPack.12x12/Caret/Right"
 local CHECK_TEXTURE = "iconPack.14x14/Checkmark/Default"
+local MAX_REMOVE_MULTI_NUM = 7900
 
 
 
@@ -74,7 +75,7 @@ function ItemList:Acquire()
 		:SetBorderColor("accent/main")
 		:SetContext(self)
 		:AddChild(UIElements.New("Text", "text")
-			:SetFont("BODY_XSMALL")
+			:SetFont("body/regular/x-small")
 			:SetJustifyH("CENTER")
 			:BindElement(self._state, "moveText")
 		)
@@ -189,6 +190,7 @@ end
 
 ---@param query DatabaseQuery
 function ItemList:_HandleQueryUpdate(query)
+	local numResults = query:Count()
 	query:SetUpdatesPaused(true)
 	local oldUUIDs, dataStartOffset, dataLen, rowStartOffset = nil, nil, nil, nil
 	local isCollapsed = false
@@ -230,7 +232,7 @@ function ItemList:_HandleQueryUpdate(query)
 					self._sectionNumRows[sectionIndex] = self._sectionNumRows[sectionIndex] - #uuids
 				end
 				if #uuids > 0 then
-					table.removemulti(self._data, startIndex, #uuids)
+					private.RemoveMulti(self._data, startIndex, #uuids)
 				end
 				for _, uuid in ipairs(uuids) do
 					local itemString = self._itemString[uuid]
@@ -301,10 +303,10 @@ function ItemList:_HandleQueryUpdate(query)
 				end
 			end
 			if dataLen > 0 then
-				table.removemulti(self._data, dataStartOffset + 1, dataLen)
+				private.RemoveMulti(self._data, dataStartOffset + 1, dataLen)
 			end
 		end
-		dataLen = query:Count()
+		dataLen = numResults
 		if dataLen > 0 then
 			Table.InsertFill(self._data, dataStartOffset + 1, dataLen, 0)
 		end
@@ -356,7 +358,7 @@ function ItemList.__protected:_HandleRowAcquired(row)
 
 	-- Add the text
 	local text = row:AddText("text")
-	text:TSMSetFont("ITEM_XSMALL")
+	text:TSMSetFont("display/regular/x-small")
 	text:SetJustifyH("LEFT")
 
 	-- Add the expander texture and its button
@@ -602,6 +604,14 @@ end
 
 function private.GetItemText(itemString)
 	return UIUtils.GetDisplayItemName(itemString) or Theme.GetColor("error/main"):ColorText("?")
+end
+
+function private.RemoveMulti(tbl, startIndex, num)
+	if num > MAX_REMOVE_MULTI_NUM then
+		Table.RemoveRange(tbl, startIndex, startIndex + num - 1)
+	else
+		table.removemulti(tbl, startIndex, num)
+	end
 end
 
 function private.MoveFrameOnUpdate(frame)

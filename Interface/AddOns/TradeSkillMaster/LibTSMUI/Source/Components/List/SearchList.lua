@@ -100,7 +100,7 @@ function SearchList.__protected:_HandleRowAcquired(row)
 	-- Name text
 	local text = row:AddText("name")
 	text:SetHeight(self.ROW_HEIGHT)
-	text:TSMSetFont("BODY_SMALL")
+	text:TSMSetFont("body/regular/small")
 	text:SetJustifyH("LEFT")
 
 	-- Favorite icon

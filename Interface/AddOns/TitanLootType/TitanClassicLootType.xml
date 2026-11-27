@@ -9,6 +9,9 @@
 						TitanPanelLootTypeButton_OnLoad(self);
 						Titan_G.plugins.OnLoad(self);
 					</OnLoad>
+					<OnShow>
+						TitanPanelLootTypeButton_OnShow(self);
+					</OnShow>
 					<OnEvent>
 						TitanPanelLootTypeButton_OnEvent(self, event, ...);
 					</OnEvent>

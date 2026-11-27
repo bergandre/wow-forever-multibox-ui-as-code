@@ -136,7 +136,7 @@ function MenuDialogList.__protected:_HandleRowAcquired(row)
 
 	local text = row:AddText("text")
 	text:SetHeight(self.ROW_HEIGHT)
-	text:TSMSetFont("BODY_XSMALL")
+	text:TSMSetFont("body/regular/x-small")
 	text:SetJustifyH("LEFT")
 	text:SetPoint("LEFT", colSpacing / 2, 0)
 	text:SetPoint("RIGHT", -colSpacing, 0)

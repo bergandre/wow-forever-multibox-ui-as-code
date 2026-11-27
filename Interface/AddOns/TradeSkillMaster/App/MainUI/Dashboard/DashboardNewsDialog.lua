@@ -17,7 +17,7 @@ local private = {}
 -- Element Definition
 -- ============================================================================
 
-local DashboardNewsDialog = UIElements.Define("DashboardNewsDialog", "BaseFrame")
+local DashboardNewsDialog = UIElements.Define("DashboardNewsDialog", "DialogFrame")
 DashboardNewsDialog._STATE_SCHEMA = DashboardNewsDialog._STATE_SCHEMA:Extend("DashboardNewsDialogState")
 	:AddStringField("title", "")
 	:AddStringField("content", "")
@@ -30,23 +30,13 @@ DashboardNewsDialog._STATE_SCHEMA = DashboardNewsDialog._STATE_SCHEMA:Extend("Da
 -- Public Class Methods
 -- ============================================================================
 
-function DashboardNewsDialog:__init()
-	self.__super:__init()
-	self._childManager = self:_CreateUIManager(self:__closure("_ActionHandler"))
-end
-
 function DashboardNewsDialog:Acquire()
 	self.__super:Acquire()
-	self
-		:SetLayout("VERTICAL")
-		:SetPadding(16)
-		:SetBackgroundColor("container/low")
-		:SetBorderColor("outline/variant")
 	for _ in self._state:WithAutoStorePaused() do
 		self:AddChild(UIElements.New("Text", "title")
 			:SetHeight(44)
 			:SetMargin(0, 0, 0, 8)
-			:SetFont("BODY_BODY1_EXTRABOLD")
+			:SetFont("body/bold/p")
 			:SetJustifyH("CENTER")
 			:SetText(self._state:Publisher("title"))
 		)
@@ -58,13 +48,14 @@ function DashboardNewsDialog:Acquire()
 		)
 		self:AddChild(UIElements.New("Text", "content")
 			:SetMargin(0, 0, 0, 16)
-			:SetFont("BODY_XSMALL")
+			:SetFont("body/regular/x-small")
 			:SetJustifyV("TOP")
 			:SetText(self._state:Publisher("content"))
 		)
 		self:AddChild(UIElements.New("BaseFrame", "buttons")
 			:SetLayout("HORIZONTAL")
 			:SetHeight(28)
+			:SetSpacing(8)
 			:SetManager(self._childManager)
 			:AddChild(UIElements.New("Spacer", "spacer"))
 			:AddChild(UIElements.New("MediumPrimaryActionButton", "closeBtn")
@@ -98,11 +89,11 @@ end
 ---@param state DashboardNewsDialogState
 ---@param action DashboardNewsDialogAction
 ---@param ... params<DashboardNewsDialogAction>
-function DashboardNewsDialog.__private:_ActionHandler(manager, state, action, ...)
+function DashboardNewsDialog.__protected:_ActionHandler(manager, state, action, ...)
 	if action == "ACTION_CLOSE" then
 		self:GetBaseElement():HideDialog()
 	else
-		error("Unknown action: "..tostring(action))
+		return self.__super:_ActionHandler(manager, state, action, ...)
 	end
 end
 

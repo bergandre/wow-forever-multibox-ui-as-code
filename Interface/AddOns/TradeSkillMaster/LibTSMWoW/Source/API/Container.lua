@@ -399,6 +399,9 @@ function private.ItemUnlockedHandler(_, bag, slot)
 end
 
 function private.BankFrameShowHook()
+	if not BankFrame:IsShown() then
+		return
+	end
 	private.bankFrameCallbacks:CallAll(true)
 end
 

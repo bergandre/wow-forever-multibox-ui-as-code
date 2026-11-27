@@ -22,12 +22,12 @@ Bagnonium_Sets = {
 ["point"] = "BOTTOMRIGHT",
 ["color"] = {
 },
-["width"] = 399.9993286132813,
+["width"] = 399.9987182617188,
 ["y"] = 0,
 ["x"] = 1.629982466511137e-05,
 ["borderColor"] = {
 },
-["height"] = 499.9993286132813,
+["height"] = 499.9987487792969,
 ["activeRules"] = {
 ["tabs"] = "all",
 ["sidebar"] = "all",
@@ -81,7 +81,7 @@ Bagnonium_Sets = {
 ["tabs"] = "all",
 ["sidebar"] = "tradegoods",
 },
-["width"] = 926.9998779296875,
+["width"] = 926.9996337890625,
 },
 },
 ["customRules"] = {
@@ -95,15 +95,15 @@ Bagnonium_Sets = {
 },
 ["soul"] = {
 },
-["leather"] = {
+["inscribe"] = {
 },
 ["mine"] = {
 },
 ["gem"] = {
 },
-["inscribe"] = {
+["leather"] = {
 },
-["reagent"] = {
+["fridge"] = {
 },
 ["engineer"] = {
 },
@@ -111,7 +111,7 @@ Bagnonium_Sets = {
 },
 ["tackle"] = {
 },
-["fridge"] = {
+["reagent"] = {
 },
 ["enchant"] = {
 },

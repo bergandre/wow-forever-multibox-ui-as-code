@@ -85,7 +85,7 @@ BaseInput._STATE_SCHEMA = BaseInput._STATE_SCHEMA:Extend("BaseInputState")
 	:AddStringField("justifyV", "MIDDLE", private.ValidateJustifyV)
 	:AddBooleanField("mouseOver", false)
 	:AddBooleanField("disabled", false)
-	:AddStringField("font", "BODY_SMALL", Theme.IsValidFont)
+	:AddStringField("font", "body/regular/small", Theme.IsValidFont)
 	:AddBooleanField("isValid", true)
 	:AddBooleanField("hasFocus", false)
 	:AddStringField("displayValue", "")
@@ -479,8 +479,10 @@ function BaseInput.__protected:_OnChar(_, c)
 	if not self._pasteMode then
 		return
 	end
+	if #self._pasteChars == 0 then
+		self._editBox:TSMSetOnUpdate(self:__closure("_PasteOnUpdate"))
+	end
 	tinsert(self._pasteChars, c)
-	self._editBox:TSMSetOnUpdate(self:__closure("_PasteOnUpdate"))
 end
 
 function BaseInput.__protected:_SetTextInsets(left, right, top, bottom)

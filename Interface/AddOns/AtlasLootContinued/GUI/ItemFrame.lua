@@ -159,7 +159,8 @@ function ItemFrame:Refresh(skipProtect)
 	ItemFrame:ClearItems()
 	AtlasLoot.db.GUI.selected[5] = AtlasLoot.db.GUI.selected[5] or 0
 	ItemFrame.nextPage = nil
-	local page = AtlasLoot.db.GUI.selected[5] * 100 -- Page number for first items on a page are <1, 101, 201, 301, 401, ...>
+	ItemFrame.pageCount = 1 -- how many pages the shown table has (Atlas Nav shows its own page arrows)
+	local page =AtlasLoot.db.GUI.selected[5] * 100 -- Page number for first items on a page are <1, 101, 201, 301, 401, ...>
 	local bossData = AtlasLoot.ItemDB:GetBossTable(AtlasLoot.db.GUI.selected[1], AtlasLoot.db.GUI.selected[2], AtlasLoot.db.GUI.selected[3])
 	local items, tableType, diffData = ItemDB:GetItemTable(AtlasLoot.db.GUI.selected[1], AtlasLoot.db.GUI.selected[2], AtlasLoot.db.GUI.selected[3], AtlasLoot.db.GUI.selected[4])
 	if items then
@@ -168,6 +169,7 @@ function ItemFrame:Refresh(skipProtect)
 		ItemFrame.CurTier = diffData.tierID or 1
 		-- refresh title with diff and add pagenumber if there
 		if #items and items[#items] and items[#items][1] > 100 then
+			ItemFrame.pageCount = floor(items[#items][1] / 100) + 1
 			if not diffData.textIsHidden then
 				GUI.frame.contentFrame.title:SetText(format(PAGE_NAME_DIFF_PAGE, GUI.frame.contentFrame.title.txt, diffData.name, AtlasLoot.db.GUI.selected[5] + 1, floor(items[#items][1] / 100) + 1))
 			else
@@ -195,8 +197,10 @@ function ItemFrame:Refresh(skipProtect)
 			local originalTableType = tableType[1]
 			item = items[i]
 
-			-- In case we want to override the default behavior
-			if item[3] then
+			-- In case we want to override the default behavior: a button type name as the third value (e.g. "Profession").
+			-- A number there is the second item of the row (a cost, an alternative) and must not replace the table type,
+			-- or that item would become the main item and the first one would be dropped.
+			if type(item[3]) == "string" then
 				--print ('Converting item to ' .. item[3])
 				tableType[1] = item[3]
 			end

@@ -36,14 +36,14 @@ function SettingsCollapsibleContainer:Acquire()
 	for _ in self._state:WithAutoStorePaused() do
 		self.__super:AddChild(UIElements.New("Text", "heading")
 			:SetHeight(20)
-			:SetFont("BODY_SMALL_SEMIBOLD")
+			:SetFont("body/medium/small")
 			:SetText(self._state:Publisher("headingText"))
 			:BindElement(self._state, "headingLabel")
 		)
 		self.__super:AddChild(UIElements.New("Text", "description")
 			:SetHeight(self._state:Publisher("descriptionHeight"))
 			:SetMargin(0, 0, 2, 0)
-			:SetFont("BODY_XSMALL")
+			:SetFont("body/regular/x-small")
 			:SetTextColor("on/surface/low")
 			:SetText(self._state:Publisher("description"))
 			:SetShown(self._state:Publisher("description"):ToBooleanNotEquals(""))
@@ -72,10 +72,10 @@ end
 function SettingsCollapsibleContainer:SetLargeHeading()
 	self._state.headingLabel
 		:SetHeight(24)
-		:SetFont("BODY_BODY1_EXTRABOLD")
+		:SetFont("body/bold/p")
 	self._state.descriptionLabel
 		:SetMargin(0, 0, 4, 0)
-		:SetFont("BODY_SMALL_SEMIBOLD")
+		:SetFont("body/medium/small")
 	return self
 end
 

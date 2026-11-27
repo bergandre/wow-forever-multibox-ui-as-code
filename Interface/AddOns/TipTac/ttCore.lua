@@ -14,6 +14,16 @@ local LibDataBroker = LibStub:GetLibrary("LibDataBroker-1.1");
 local LibDBIcon = LibStub:GetLibrary("LibDBIcon-1.0");
 local LibFroznFunctions = LibStub:GetLibrary("LibFroznFunctions-1.0");
 
+-- WoW: Forever (interface 16001) has neither challenge mode (Mythic+) nor skyriding, so don't offer or apply the tip hiding and anchor overrides for them.
+do
+	local buildInterface = select(4, GetBuildInfo()) or 0;
+	
+	if (buildInterface >= 16000) and (buildInterface < 20000) then
+		LibFroznFunctions.hasWoWFlavor.challengeMode = false;
+		LibFroznFunctions.hasWoWFlavor.skyriding = false;
+	end
+end
+
 ----------------------------------------------------------------------------------------------------
 --                                             Config                                             --
 ----------------------------------------------------------------------------------------------------
@@ -194,6 +204,8 @@ local TT_DefaultConfig = {
 	healthBar = true,
 	healthBarText = "full",
 	healthBarColor = { 0.3, 0.9, 0.3, 1 },
+	enableHealthBarColorLowHP = false,
+	healthBarColorLowHP = { 0.9, 0.3, 0.3, 1 },
 	healthBarClassColor = true,
 	hideDefaultBar = true,
 	manaBar = false,
@@ -347,6 +359,7 @@ local TT_DefaultConfig = {
 	anchorExcludeBaganator = false, -- don't anchor tooltips shown by addon "Baganator"
 	anchorExcludeCustom = "", -- don't anchor tooltips shown by frames whose name contains one of these words (separated by comma, ignoring case)
 	keepAnchorWhenMovedByOtherAddons = false, -- re-anchor the GameTooltip after another addon (e.g. "EllesmereUI") moved it
+	manageComparisonTooltips = true, -- let TipTac re-anchor the comparison tooltips (ShoppingTooltip1/2) after it anchored a tip. turn off to let the game position them
 	
 	mouseOffsetX = 0,
 	mouseOffsetY = 0,
@@ -3727,6 +3740,16 @@ end
 
 -- HOOK: GameTooltip's SetPoint()/ClearAllPoints() to re-anchor the tip if another addon (e.g. "EllesmereUI" with its tooltip growth direction or movable tooltip position) has moved it after TipTac anchored it.
 -- only active if option "keepAnchorWhenMovedByOtherAddons" is set. if the other addon moves the tip again right away, the other addon wins and nothing is repeated.
+-- refresh anchoring of the comparison tooltips (ShoppingTooltip1/2) after TipTac anchored a tip.
+-- skipped if the option is off, or if TipTac's anchoring is off in general (then the game's own anchoring of the comparison tooltips is untouched and is left alone).
+function tt:RefreshAnchorShoppingTooltips(tip)
+	if (not cfg.manageComparisonTooltips) or (not cfg.enableAnchor) then
+		return;
+	end
+	
+	LibFroznFunctions:RefreshAnchorShoppingTooltips(tip);
+end
+
 function tt:OnGameTooltipPointChanged(tip)
 	-- ignore anchoring done by TipTac itself and if option isn't set
 	if (TT_IsSettingAnchor) or (not cfg.keepAnchorWhenMovedByOtherAddons) then
@@ -3844,7 +3867,7 @@ function tt:SetAnchorToTipInternal(tip)
 	end
 	
 	-- refresh anchoring of shopping tooltips after re-anchoring of tip to prevent overlapping tooltips
-	LibFroznFunctions:RefreshAnchorShoppingTooltips(tip);
+	tt:RefreshAnchorShoppingTooltips(tip);
 end
 
 -- throttle refreshing of anchoring of shopping tooltips when called every frame from OnUpdate.
@@ -3950,7 +3973,7 @@ function tt:AnchorTipToMouse(tip, calledFromOnUpdate)
 		return;
 	end
 	
-	LibFroznFunctions:RefreshAnchorShoppingTooltips(tip);
+	tt:RefreshAnchorShoppingTooltips(tip);
 end
 
 -- get anchor position
@@ -4278,14 +4301,14 @@ LibFroznFunctions:RegisterForGroupEvents(MOD_NAME, {
 		-- refreshing anchoring of shopping tooltips after re-anchoring of tip to prevent overlapping tooltips,
 		-- because after GameTooltip_ShowCompareItem() (see hook for TooltipComparisonManager:AnchorShoppingTooltips() or GameTooltip_AnchorComparisonTooltips() below) has been called within TooltipDataRules.FinalizeItemTooltip(), the tooltip isn't finished yet, e.g. if hovering over monthly activities reward button.
 		-- so the tooltip may change in size after finishing the remaining TooltipDataHandler calls/callbacks and TipTac's own OnTipSetStyling to finalize the tooltip.
-		LibFroznFunctions:RefreshAnchorShoppingTooltips(tip);
+		tt:RefreshAnchorShoppingTooltips(tip);
 	end,
 	OnTipRescaled = function(self, TT_CacheForFrames, tip, currentDisplayParams)
 		-- reapply anchor tip to mouse position
 		tt:AnchorTipToMouse(tip);
 		
 		-- refresh anchoring of shopping tooltips after re-anchoring of tip to prevent overlapping tooltips
-		LibFroznFunctions:RefreshAnchorShoppingTooltips(tip);
+		tt:RefreshAnchorShoppingTooltips(tip);
 	end,
 	OnApplyTipAppearanceAndHooking = function(self, TT_CacheForFrames, configDb, cfg, TT_ExtendedConfig)
 		-- HOOK: GameTooltip_SetDefaultAnchor() for re-anchoring
@@ -4300,14 +4323,14 @@ LibFroznFunctions:RegisterForGroupEvents(MOD_NAME, {
 				shoppingTooltip1:SetCompareItem(shoppingTooltip2, self);
 				
 				-- refresh anchoring of shopping tooltips after re-anchoring of tip to prevent overlapping tooltips
-				LibFroznFunctions:RefreshAnchorShoppingTooltips(self);
+				tt:RefreshAnchorShoppingTooltips(self);
 			end);
 		else -- since df 10.0.2
 			hooksecurefunc(TooltipComparisonManager, "AnchorShoppingTooltips", function(self, primaryShown, secondaryShown)
 				-- refresh anchoring of shopping tooltips after re-anchoring of tip to prevent overlapping tooltips
 				local tip = self.tooltip;
 				
-				LibFroznFunctions:RefreshAnchorShoppingTooltips(tip);
+				tt:RefreshAnchorShoppingTooltips(tip);
 			end);
 		end
 	end,

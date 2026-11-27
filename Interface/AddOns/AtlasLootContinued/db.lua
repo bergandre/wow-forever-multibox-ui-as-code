@@ -34,6 +34,16 @@ AtlasLoot.AtlasLootDBDefaults = {
 			classFilter = false,
 			autoselect = true,
 			ExpansionIcon = true,
+			style = "nav", -- "nav" (Atlas Nav, GUI\Nav.lua, the default) or "legacy" (the classic window)
+			nav = {
+				accent = { r = 0.357, g = 0.553, b = 0.937 },
+				-- the look of the Atlas Nav windows, see NavTheme.lua: Forever Bronze on Forever, Atlas Nav elsewhere
+				theme = AtlasLoot.IS_FOREVER and "foreverbronze" or "nav",
+				-- how Atlas Nav lists the dungeons of Dungeons and Raids: "name" or "level"
+				dungeonSort = "name",
+				-- the height of the loot rows of the Forever Bronze layout: "compact" (one line) or "normal" (two lines)
+				rowSize = "compact",
+			},
 			mainFrame = {
 				bgColor = { r = 0.45, g = 0.45, b = 0.45, a = 1 },
 				scale = 1,
@@ -89,6 +99,9 @@ AtlasLoot.AtlasLootDBDefaults = {
 	},
 	global = {
 		Addons = {},
-		VendorPrice = {}
+		VendorPrice = {},
+		Changelog = { -- Core\Changelog.lua; lastSeen is the id of the newest changelog entry the player has been shown
+			autoShow = true,
+		},
 	}
 }

@@ -23,7 +23,7 @@ local COL_INFO = {
 	items = {
 		title = L["Items"],
 		justifyH = "LEFT",
-		font = "ITEM_XSMALL",
+		font = "display/regular/x-small",
 		hasTooltip = true,
 		disableTooltipLinking = true,
 		disableHiding = true,
@@ -35,12 +35,12 @@ local COL_INFO = {
 	expires = {
 		title = L["Expires"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 	money = {
 		title = L["Gold"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 }
 
@@ -171,7 +171,7 @@ end
 
 function MailsScrollTable.__protected:_CreateHeaderCell(info)
 	local cell = self.__super:_CreateHeaderCell(info)
-	cell.titleText:TSMSetFont("BODY_XSMALL")
+	cell.titleText:TSMSetFont("body/regular/x-small")
 	cell.titleText:SetJustifyH(info.justifyH)
 	return cell
 end

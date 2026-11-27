@@ -36,7 +36,7 @@ local _G = getfenv(0);
 local L = LibStub("AceLocale-3.0"):GetLocale(TITAN_ID, true)
 local AceHook = LibStub("AceHook-3.0")
 
---[[
+--[[ Routines for menu open timer
 This set of routines controls the menu timer.
 It keeps the menu open as long as the mouse is over an open menu or sub menu.
 
@@ -48,7 +48,7 @@ The OnUpdate must do the 'over menu' check.
 local function IsMouseOverMenu()
 	for idx = 1, UIDROPDOWNMENU_MAXLEVELS do --
 		if _G["DropDownList" .. idx]:IsMouseOver() then
-			return true --
+			return true                   --
 		else
 			-- not over, keep checking
 		end
@@ -253,6 +253,7 @@ function Titan_G.plugins.Get(id)
 		return nil;
 	end
 end
+
 TitanUtils_GetPlugin = Titan_G.plugins.Get ---API
 
 ---Return the bar the plugin is shown on.
@@ -279,7 +280,9 @@ function Titan_G.plugins.GetWhichBar(id)
 		return internal, locale, frame_str
 	end
 end
-TitanUtils_GetWhichBar = Titan_G.plugins.GetWhichBar ---Titan contact author before using this as a Titan API. This is a Titan internal function and may change without notice.
+
+TitanUtils_GetWhichBar = Titan_G.plugins
+.GetWhichBar                                         ---Titan contact author before using this as a Titan API. This is a Titan internal function and may change without notice.
 
 ---Return the first bar that is shown.
 ---@return string? Bar
@@ -524,7 +527,7 @@ function TitanUtils_GetControlFrame(id)
 		if plugin and plugin.controlCustom then
 			res = plugin.controlCustom -- NEW 2026 Sep
 		else
-			res =  _G["TitanPanel" .. id .. "ControlFrame"];
+			res = _G["TitanPanel" .. id .. "ControlFrame"];
 		end
 	else
 		res = nil;
@@ -1045,7 +1048,9 @@ function Titan_G.plugins.AddOnBar(bar, id)
 	TitanPanelSettings.Location[i] = (bar or "Bar")
 	Titan_G.bars.ShowPlugins("_AddpButtonOnBar");
 end
-TitanUtils_AddButtonOnBar = Titan_G.plugins.AddOnBar ---Titan contact author before using this as a Titan API. This is a Titan internal function and may change without notice.
+
+TitanUtils_AddButtonOnBar = Titan_G.plugins
+.AddOnBar                                            ---Titan contact author before using this as a Titan API. This is a Titan internal function and may change without notice.
 
 ---Find the first button that is on the given bar and is on the given side.
 --- buttons on Left are placed L to R; buttons on Right are placed R to L. Next and prev depend on which side we need to check.
@@ -1094,6 +1099,7 @@ function Titan_G.plugins.ShiftLeft(name)
 		end
 	end
 end
+
 TitanUtils_ShiftButtonOnBarLeft = Titan_G.plugins.ShiftLeft ---API
 
 --Find the button that is on the bar and is on the side and right of the given button
@@ -1123,6 +1129,7 @@ function Titan_G.plugins.ShiftRight(name)
 		end
 	end
 end
+
 TitanUtils_ShiftButtonOnBarRight = Titan_G.plugins.ShiftRight ---API
 
 ---Swap the button on the bar from current side to the other side
@@ -1134,6 +1141,7 @@ function Titan_G.plugins.SwapButtonSide(name)
 	Titan_G.plugins.AddOnBar(bar, name);
 	Titan_G.plugins.UpdateButton(name)
 end
+
 TitanUtils_SwapButtonSide = Titan_G.plugins.SwapButtonSide ---API
 
 --------------------------------------------------------------
@@ -1212,7 +1220,7 @@ function Titan_G.control.GetOffscreen(frame)
 	local uip_top = UIParent:GetTop()
 	local uip_left = UIParent:GetLeft()
 	local uip_right = UIParent:GetRight()
-	local uip_bot= UIParent:GetBottom()
+	local uip_bot = UIParent:GetBottom()
 
 	if (frame and fr_left
 			and fr_left * fr_scale < uip_left * ui_scale) then
@@ -1578,6 +1586,7 @@ function Titan_G.plugins.IsRegistered(id)
 		return false;
 	end
 end
+
 TitanUtils_IsPluginRegistered = Titan_G.plugins.IsRegistered ---API
 
 --====== Titan utility routines
@@ -1612,22 +1621,24 @@ function Titan_G.utils.CreateName(player, realm)
 	return p1 .. Titan_G.constants.AT_SYM .. p2
 end
 
----Create the character name / toon being played and return the parts.
----@return string toon name or "<>"
----@return string player_name or ""
----@return string server_name or ""
-function Titan_G.utils.GetPlayer()
+---Set the player name to be used.
+function Titan_G.utils.SetPlayer()
 	local ug = UnitGUID("player")
-	--[[ 2026 Oct
+	--[[ 2026 Oct new routine
+
 	WoW Forever introduced first and surname; and, of course, rewrote
 	UnitName to return different values...
-	So switch to using GUID as first step.
-	Use GetPlayerInfoByGUID to get the name and realm in a non WoW version way.
+	So we are switching to using GUID as first step.
+	Use GetPlayerInfoByGUID to get the name and realm across WoW versions.
 	Then find GetPlayerInfoByGUID returns realm only for Midnight and Forever...
 	Why Blizz!?!?!?!?
+
+	This should be called at beginning of PEW to set Titan_G.player
+	GetPlayerInfoByGUID is a server call which can be nil causing errors
+	if Titan uses too early in load / entering or during logout
 	--]]
-	local localizedClass, englishClass, localizedRace, englishRace, 
-		sex, name, realmName = GetPlayerInfoByGUID(ug)
+	local localizedClass, englishClass, localizedRace, englishRace,
+	sex, name, realmName = GetPlayerInfoByGUID(ug)
 	local playerName = name
 	local serverName = GetRealmName()
 	local toon = "<>"
@@ -1635,6 +1646,35 @@ function Titan_G.utils.GetPlayer()
 	if (playerName == nil
 			or serverName == nil
 			or playerName == UKNOWNBEING) then
+		-- Do nothing if player name is not available
+		playerName = ""
+		serverName = ""
+	else
+		toon = playerName .. Titan_G.constants.AT_SYM .. serverName
+	end
+
+	Titan_G.player = toon
+end
+
+---Create the character name / toon being played and return the parts.
+---@return string toon name or "<>"
+---@return string player_name or ""
+---@return string server_name or ""
+function Titan_G.utils.GetPlayer()
+	local toon = "<>"
+	local custom = false
+	--[[ 2026 Oct
+	Change to use Titan_G.player to avoid server calls
+	--]]
+	local playerName = ""
+	local serverName = ""
+	toon = Titan_G.player
+	playerName, serverName, custom = Titan_G.utils.ParseName(toon)
+
+	if (playerName == nil
+			or serverName == nil
+			or playerName == UKNOWNBEING
+			or custom) then
 		-- Do nothing if player name is not available
 		playerName = ""
 		serverName = ""
@@ -1655,11 +1695,11 @@ function Titan_G.utils.GetPlayerInfo(toon)
 	if is_custom then
 		-- there is no Info table... cannnot log into a custom profile
 	elseif TitanSettings.Players[toon]
-	and TitanSettings.Players[toon].Info
+		and TitanSettings.Players[toon].Info
 	then
 		p_info = TitanSettings.Players[toon].Info
 	else
-		-- May not have logged into this toon in ages :) 
+		-- May not have logged into this toon in ages :)
 		-- tell caller no Info exists
 	end
 
@@ -1681,7 +1721,7 @@ function Titan_G.utils.GetProfileInfo(profile, attrib, create)
 	-- and Titan manages where the data table resides.
 	--
 	-- Base : TitanSettings.Players[profile] - Titan managed
-	-- 
+	--
 	-- [attrib] assigned by plugin by create = true - plugin managed
 	-- - Info- toon data for profiles; Alts, poss Config
 	-- - Gold- Gold plugin
@@ -1690,8 +1730,8 @@ function Titan_G.utils.GetProfileInfo(profile, attrib, create)
 	--
 	-- returns :
 	-- custom - true if the profile is custom else false
-	-- 
-	-- data - 
+	--
+	-- data -
 	-- if custom always return nil
 	-- if create = false : a plugin wants to know if data exists - return table or nil
 	-- if create = true  : a plugin needs to create to store - return table or {} (empty table)
@@ -1703,12 +1743,12 @@ function Titan_G.utils.GetProfileInfo(profile, attrib, create)
 		-- NEVER create...
 		action = "is_custom"
 	elseif TitanSettings.Players[profile]
-	and TitanSettings.Players[profile][attrib]
+		and TitanSettings.Players[profile][attrib]
 	then
 		p_info = TitanSettings.Players[profile][attrib] -- return the pointer
 		action = "found"
 	else
-		-- New or may not have logged into this toon in ages :) 
+		-- New or may not have logged into this toon in ages :)
 		if create then
 			TitanSettings.Players[profile][attrib] = {} -- create for caller
 			p_info = TitanSettings.Players[profile][attrib] -- return the pointer
@@ -1726,28 +1766,28 @@ end
 --- Usage : for player, data in Titan_G.utils.PlayerIter() end
 ---@return function
 function Titan_G.utils.PlayerIter()
-   local t = TitanSettings.Players
-   -- Create a list of keys that match the filter pattern
-   local keys = {}
-   for k, v in pairs(t) do
-         table.insert(keys, k)
-   end
+	local t = TitanSettings.Players
+	-- Create a list of keys that match the filter pattern
+	local keys = {}
+	for k, v in pairs(t) do
+		table.insert(keys, k)
+	end
 
-   -- Define the iterator function that steps through the 'keys' list
-   local index = 0
-   local function iterator()
-      index = index + 1
-      local key = keys[index]
-      if key then
-         return key, t[key] -- Return key and value from original table
-      end
-      return nil -- End of iteration
-   end
+	-- Define the iterator function that steps through the 'keys' list
+	local index = 0
+	local function iterator()
+		index = index + 1
+		local key = keys[index]
+		if key then
+			return key, t[key] -- Return key and value from original table
+		end
+		return nil          -- End of iteration
+	end
 
-   -- Return the triplet: iterator, state (nil here, as state is internal), initial (0 handled in closure)
-   -- Note: We return the iterator function and the 'keys' table as state if we wanted to expose state,
-   -- but a closure over 'keys' is sufficient for hiding the original table.
-   return iterator
+	-- Return the triplet: iterator, state (nil here, as state is internal), initial (0 handled in closure)
+	-- Note: We return the iterator function and the 'keys' table as state if we wanted to expose state,
+	-- but a closure over 'keys' is sufficient for hiding the original table.
+	return iterator
 end
 
 ---Return the screen size after scaling
@@ -1913,14 +1953,14 @@ if ChatFrameUtil.DisplayTimePlayed then
 
 	ChatFrameUtil.DisplayTimePlayed = function(...)
 		ChatPlayedHelper(...)
-		end
+	end
 else
 	-- Old Classic
 	orig_ChatFrame_DisplayTimePlayed = ChatFrame_DisplayTimePlayed
 
 	ChatFrame_DisplayTimePlayed = function(...)
 		ChatPlayedHelper(...)
-		end
+	end
 end
 
 ---Get time played in a general way to not spam Chat
@@ -1936,7 +1976,7 @@ end
 local ConnectedRealms
 ---@diagnostic disable-next-line: undefined-global
 if C_AutoComplete and C_AutoComplete.GetAutoCompleteRealms then
----@diagnostic disable-next-line: undefined-global
+	---@diagnostic disable-next-line: undefined-global
 	ConnectedRealms = C_AutoComplete.GetAutoCompleteRealms
 else
 	ConnectedRealms = GetAutoCompleteRealms
@@ -1947,13 +1987,11 @@ function Titan_G.utils.GetMergedRealms()
 	local realm_names = ConnectedRealms()
 	--[[
 	This returns normalized server names...
-	Per wiki : Certain characters are removed from realm names, most notably Space and - 
+	Per wiki : Certain characters are removed from realm names, most notably Space and -
 	while others remain, such as ' and variants of Latin letters (e.g. umlauts and accented letters)
 	--]]
 	return realm_names
 end
-
-
 
 --------------------------------------------------------------
 -- Various debug routines
@@ -2178,16 +2216,16 @@ function TitanFindIndex(tb, val)
 end
 
 local function GetTooltipLines(tooltip)
-  local textLines = {}
-  local regions = {tooltip:GetRegions()}
-  local cnt = 1
-  for _, r in ipairs(regions) do
-    if r:IsObjectType("FontString") then
-      print(cnt..": "..tostring(r:GetText()))
-	  cnt = cnt + 1
-    end
-  end
-  return textLines
+	local textLines = {}
+	local regions = { tooltip:GetRegions() }
+	local cnt = 1
+	for _, r in ipairs(regions) do
+		if r:IsObjectType("FontString") then
+			print(cnt .. ": " .. tostring(r:GetText()))
+			cnt = cnt + 1
+		end
+	end
+	return textLines
 end
 
 --[===[ Deprecated routines

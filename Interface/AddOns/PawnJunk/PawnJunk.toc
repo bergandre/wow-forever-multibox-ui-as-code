@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: PawnJunk
+## Notes: Sells green gear Pawn rates as no upgrade (BoE only when the AH is not worth it, via TSM), and outgrown plain (no-buff) food.
+## Author: Karums
+## Version: 0.1
+## Dependencies: Pawn
+## OptionalDeps: TradeSkillMaster
+## SavedVariablesPerCharacter: PawnJunkDB
+
+PawnJunk.lua

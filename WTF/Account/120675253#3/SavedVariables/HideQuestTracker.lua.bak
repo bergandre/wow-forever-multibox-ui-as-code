@@ -1,0 +1,4 @@
+
+HideQuestTrackerDB = {
+["enabled"] = true,
+}

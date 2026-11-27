@@ -215,7 +215,7 @@ function private.UpdateDB()
 				local cacheKey = character..CACHE_SEP..factionrealm
 				OrderedTable.InsertIfNotSet(private.characterFactionrealmCache, cacheKey, true)
 				for levelItemString, quantity in pairs(data) do
-					if quantity <= 0 then
+					if type(levelItemString) ~= "string" or type(quantity) ~= "number" or quantity <= 0 then
 						data[levelItemString] = nil
 					else
 						if key == "auctionQuantity" then

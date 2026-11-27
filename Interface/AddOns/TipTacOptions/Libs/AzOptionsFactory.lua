@@ -70,7 +70,20 @@
 --]]
 
 -- create new library
-local REVISION = 35; -- bump on changes
+-- fonts for the options window (WoW Forever like text color #A8A47A instead of the default yellow)
+if (not _G["TipTacOptionsFontSmall"]) then
+	local fontSmall = CreateFont("TipTacOptionsFontSmall");
+	fontSmall:SetFontObject(GameFontNormalSmall);
+	do local path, size = GameFontNormalSmall:GetFont(); fontSmall:SetFont(path, size, "OUTLINE"); end -- outline makes the text look a bit bolder
+	fontSmall:SetTextColor(0.659, 0.643, 0.478);
+	
+	local fontNormal = CreateFont("TipTacOptionsFontNormal");
+	fontNormal:SetFontObject(GameFontNormal);
+	do local path, size = GameFontNormal:GetFont(); fontNormal:SetFont(path, size, "OUTLINE"); end
+	fontNormal:SetTextColor(0.659, 0.643, 0.478);
+end
+
+local REVISION = 36; -- bump on changes
 if (type(AzOptionsFactory) == "table") and (AzOptionsFactory.vers >= REVISION) then
 	return;
 end
@@ -286,7 +299,7 @@ local function SliderEdit_OnLeave(self)
 	if (not enabled) then
 		return;
 	end
-	self.text:SetTextColor(1,0.82,0);
+	self.text:SetTextColor(0.659, 0.643, 0.478);
 	GameTooltip:Hide();
 end
 
@@ -326,7 +339,7 @@ azof.objects.Slider = {
 		self.slider:SetEnabled(enabled);
 		if (enabled) then
 			self.edit:SetTextColor(1, 1, 1);
-			self.text:SetTextColor(1, 0.82, 0);
+			self.text:SetTextColor(0.659, 0.643, 0.478);
 			self.low:SetTextColor(1, 1, 1);
 			self.high:SetTextColor(1, 1, 1);
 		else
@@ -383,7 +396,7 @@ azof.objects.Slider = {
 		end);
 
 		f.text = _G[sliderName.."Text"];
-		f.text:SetTextColor(1.0,0.82,0);
+		f.text:SetTextColor(0.659, 0.643, 0.478);
 		f.text:SetJustifyH("LEFT");
 		f.low = _G[sliderName.."Low"];
 		f.low:ClearAllPoints();
@@ -423,7 +436,7 @@ local function Header_OnLeave(self)
 	if (not enabled) then
 		return;
 	end
-	self.text:SetTextColor(1, 0.82, 0);
+	self.text:SetTextColor(0.659, 0.643, 0.478);
 	GameTooltip:Hide();
 end
 
@@ -436,7 +449,7 @@ azof.objects.Header = {
 	Init = function(self, option, cfgValue)
 		local enabled = (not option.enabled) or (not not option.enabled(self.factory, self, option, cfgValue));
 		if (enabled) then
-			self.text:SetTextColor(1, 0.82, 0);
+			self.text:SetTextColor(0.659, 0.643, 0.478);
 		else
 			self.text:SetTextColor(0.5, 0.5, 0.5);
 		end
@@ -445,7 +458,7 @@ azof.objects.Header = {
 		local f = CreateFrame("Frame", nil, self.owner);
 		f:SetSize(301, 18);
 		
-		f.text = f:CreateFontString("ARTWORK", nil, "GameFontNormalSmall");
+		f.text = f:CreateFontString("ARTWORK", nil, "TipTacOptionsFontSmall");
 		f.text:SetPoint("TOP"); -- vertically centered to Header (without text shadow and near to bottom in case of odd number of pixels)
 		f.text:SetPoint("BOTTOM");
 		f.text:SetJustifyH("CENTER");
@@ -486,7 +499,7 @@ local function CheckButton_OnEnter(self)
 end
 
 local function CheckButton_OnLeave(self)
-	self.text:SetTextColor(1,0.82,0);
+	self.text:SetTextColor(0.659, 0.643, 0.478);
 	GameTooltip:Hide();
 end
 
@@ -506,7 +519,7 @@ azof.objects.Check = {
 		local enabled = (not option.enabled) or (not not option.enabled(self.factory, self, option, cfgValue));
 		self:SetEnabled(enabled);
 		if (enabled) then
-			self.text:SetTextColor(1, 0.82, 0);
+			self.text:SetTextColor(0.659, 0.643, 0.478);
 		else
 			self.text:SetTextColor(0.5, 0.5, 0.5);
 		end
@@ -523,8 +536,10 @@ azof.objects.Check = {
 	 	f:SetHighlightTexture("Interface\\Buttons\\UI-CheckBox-Highlight");
 		f:SetDisabledCheckedTexture("Interface\\Buttons\\UI-CheckBox-Check-Disabled");
 		f:SetCheckedTexture("Interface\\Buttons\\UI-CheckBox-Check");
+		f:GetCheckedTexture():SetDesaturated(true); -- checkmark in the same color as the text (#A8A47A)
+		f:GetCheckedTexture():SetVertexColor(0.659, 0.643, 0.478);
 
-		f.text = f:CreateFontString("ARTWORK",nil,"GameFontNormalSmall");
+		f.text = f:CreateFontString("ARTWORK",nil,"TipTacOptionsFontSmall");
 		f.text:SetPoint("LEFT",f,"RIGHT",0,1); -- vertically centered to CheckButton (without text shadow and near to bottom in case of odd number of pixels) and 5px final visible padding to CheckButton - 4px visible padding right for text = 1px
 		f.text:SetJustifyH("LEFT");
 
@@ -628,7 +643,7 @@ end
 
 -- OnLeave
 local function ColorButton_OnLeave(self)
-	self.text:SetTextColor(1,0.82,0);
+	self.text:SetTextColor(0.659, 0.643, 0.478);
 	self.border:SetVertexColor(1,1,1);
 	GameTooltip:Hide();
 end
@@ -661,7 +676,7 @@ azof.objects.Color = {
 		self:SetEnabled(enabled);
 		if (enabled) then
 			self.texture:SetVertexColor(self.color:GetRGBA());
-			self.text:SetTextColor(1, 0.82, 0);
+			self.text:SetTextColor(0.659, 0.643, 0.478);
 		else
 			local r, g, b = self.color:GetRGB();
 			local grayscale = r * 0.3 + g * 0.6 + b * 0.1;
@@ -687,7 +702,7 @@ azof.objects.Color = {
 		f.border:SetPoint("BOTTOMRIGHT");
 		f.border:SetColorTexture(1,1,1,1);
 
-		f.text = f:CreateFontString(nil,"ARTWORK","GameFontNormalSmall");
+		f.text = f:CreateFontString(nil,"ARTWORK","TipTacOptionsFontSmall");
 		f.text:SetPoint("LEFT",f,"RIGHT",5,0); -- vertically centered to ColorButton (without text shadow and near to bottom in case of odd number of pixels) and 5px final visible padding to ColorButton - 0px visible padding right for text = 5px
 		f.text:SetJustifyH("LEFT");
 		
@@ -732,7 +747,7 @@ local function DropDown_OnLeave(self)
 	if (not enabled) then
 		return;
 	end
-	self.text:SetTextColor(1,0.82,0);
+	self.text:SetTextColor(0.659, 0.643, 0.478);
 	GameTooltip:Hide();
 end
 
@@ -878,7 +893,7 @@ azof.objects.DropDown = {
 			else
 				self.label:SetTextColor(1, 1, 1);
 			end
-			self.text:SetTextColor(1, 0.82, 0);
+			self.text:SetTextColor(0.659, 0.643, 0.478);
 		else
 			self.label:SetTextColor(0.5, 0.5, 0.5);
 			self.text:SetTextColor(0.5, 0.5, 0.5);
@@ -886,7 +901,7 @@ azof.objects.DropDown = {
 	end,
 	CreateNew = function(self)
 		local f = AzDropDown:CreateDropDown(self.owner,180,nil,nil,true);
-		f.text = f:CreateFontString(nil,"ARTWORK","GameFontNormalSmall");
+		f.text = f:CreateFontString(nil,"ARTWORK","TipTacOptionsFontSmall");
 		f.text:SetPoint("LEFT",-301 + f:GetWidth(),0); -- vertically centered to DropDown (without text shadow and near to bottom in case of odd number of pixels)
 		f.text:SetJustifyH("LEFT");
 		
@@ -931,7 +946,7 @@ local function TextEdit_OnLeave(self)
 	if (not enabled) then
 		return;
 	end
-	self.text:SetTextColor(1,0.82,0);
+	self.text:SetTextColor(0.659, 0.643, 0.478);
 	GameTooltip:Hide();
 end
 
@@ -981,7 +996,7 @@ azof.objects.Text = {
 		self:SetEnabled(enabled);
 		if (enabled) then
 			self:SetTextColor(1, 1, 1);
-			self.text:SetTextColor(1, 0.82, 0);
+			self.text:SetTextColor(0.659, 0.643, 0.478);
 		else
 			self:SetTextColor(0.5, 0.5, 0.5);
 			self.text:SetTextColor(0.5, 0.5, 0.5);
@@ -1019,7 +1034,7 @@ azof.objects.Text = {
 		f.button:SetScript("OnClick", TextEdit_Button_OnClick);
 		f.button:Hide();
 
-		f.text = f:CreateFontString(nil,"ARTWORK","GameFontNormalSmall");
+		f.text = f:CreateFontString(nil,"ARTWORK","TipTacOptionsFontSmall");
 		f.text:SetPoint("LEFT",-121,0); -- vertically centered to TextEdit (without text shadow and near to bottom in case of odd number of pixels)
 		f.text:SetJustifyH("LEFT");
 		
@@ -1053,7 +1068,7 @@ local function TextOnly_OnLeave(self)
 	if (not enabled) then
 		return;
 	end
-	self.text:SetTextColor(1,0.82,0);
+	self.text:SetTextColor(0.659, 0.643, 0.478);
 	GameTooltip:Hide();
 end
 
@@ -1069,7 +1084,7 @@ azof.objects.TextOnly = {
 		end
 		local enabled = (not option.enabled) or (not not option.enabled(self.factory, self, option, cfgValue));
 		if (enabled) then
-			self.text:SetTextColor(1, 0.82, 0);
+			self.text:SetTextColor(0.659, 0.643, 0.478);
 		else
 			self.text:SetTextColor(0.5, 0.5, 0.5);
 		end
@@ -1080,7 +1095,7 @@ azof.objects.TextOnly = {
 		f:SetScript("OnEnter", TextOnly_OnEnter);
 		f:SetScript("OnLeave", TextOnly_OnLeave);
 
-		f.text = f:CreateFontString("ARTWORK", nil, "GameFontNormalSmall");
+		f.text = f:CreateFontString("ARTWORK", nil, "TipTacOptionsFontSmall");
 		f.text:SetPoint("LEFT"); -- vertically centered to TextOnly (without text shadow and near to bottom in case of odd number of pixels)
 		f.text:SetPoint("RIGHT");
 		f.text:SetJustifyH("LEFT");

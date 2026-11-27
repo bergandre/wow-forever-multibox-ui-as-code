@@ -84,12 +84,14 @@ function Conversion.AddCraft(targetItemString, sourceItemString, rate)
 	private.Add(targetItemString, sourceItemString, Conversion.METHOD.CRAFT, rate)
 end
 
+---@return fun(): string @Iterator with fields: `itemString`
+---@return table
 function Conversion.TargetItemIterator()
 	return private.TargetItemIteratorHelper, private.data
 end
 
 ---@return fun(): string, number, number?, number?, number?, number?, number?, number?, EnumValue @Iterator with fields: `sourceItemString`, `rate`, `amount`, `minAmount`, `maxAmount`, `targetQuality`, `sourceQuality`, `skillRequired`, `method`
----@return table context
+---@return table
 function Conversion.TargetItemsByMethodIterator(sourceItemString, method)
 	local context = TempTable.Acquire()
 	context.sourceItemString = sourceItemString
@@ -127,6 +129,8 @@ function Conversion.GetRate(sourceItemString, targetItemString)
 	return info and info.rate or nil
 end
 
+---@return fun(): string @Iterator with fields: `itemString`
+---@return table
 function Conversion.DisenchantTargetItemIterator()
 	return private.TargetItemIteratorHelper, private.disenchantData
 end

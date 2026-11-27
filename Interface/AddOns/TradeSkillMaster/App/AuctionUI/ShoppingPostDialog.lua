@@ -25,7 +25,7 @@ local UIElements = App:From("LibTSMUI"):Include("UIElements")
 -- Element Definition
 -- ============================================================================
 
-local ShoppingPostDialog = UIElements.Define("ShoppingPostDialog", "BaseFrame")
+local ShoppingPostDialog = UIElements.Define("ShoppingPostDialog", "DialogFrame")
 ShoppingPostDialog._STATE_SCHEMA = ShoppingPostDialog._STATE_SCHEMA:Extend("ShoppingPostDialogState")
 	:AddDeferredUIElementField("view", "ViewContainer")
 	:AddOptionalUIElementField("postingFrame", "ShoppingPostDialogPriceView")
@@ -40,7 +40,6 @@ ShoppingPostDialog:_AddActionScripts("OnPostClicked")
 
 function ShoppingPostDialog:__init()
 	self.__super:__init()
-	self._childManager = self:_CreateUIManager(self:__closure("_ActionHandler"))
 	self._auction = { ---@type ShoppingPostDialogAuction
 		itemString = nil,
 		bid = nil,
@@ -54,11 +53,6 @@ end
 function ShoppingPostDialog:Acquire()
 	self.__super:Acquire()
 	self
-		:SetLayout("VERTICAL")
-		:SetPadding(12)
-		:SetRoundedBackgroundColor("container/low")
-		:SetBorderColor("outline/variant")
-		:SetMouseEnabled(true)
 		:AddChild(UIElements.New("ViewContainer", "view")
 			:SetManager(self._childManager)
 			:SetNavCallback(self:__closure("_GetViewContentFrame"))
@@ -101,6 +95,7 @@ end
 
 function ShoppingPostDialog.__private:_GetViewContentFrame(_, path)
 	if path == "posting" then
+		self:SetTitle(L["Post from Shopping Scan"])
 		local frame = UIElements.New("ShoppingPostDialogPriceView", "posting")
 			:SetAction("OnItemEditClicked", "ACTION_ITEM_EDIT_CLICKED")
 			:SetAction("OnPostClicked", "ACTION_POST_CLICKED")
@@ -111,26 +106,9 @@ function ShoppingPostDialog.__private:_GetViewContentFrame(_, path)
 		return frame
 	elseif path == "selection" then
 		assert(self._auction.itemString)
+		self:SetTitle(L["Item Selection"])
 		return UIElements.New("BaseFrame", "selection")
 			:SetLayout("VERTICAL")
-			:AddChild(UIElements.New("BaseFrame", "header")
-				:SetLayout("HORIZONTAL")
-				:SetHeight(24)
-				:SetMargin(0, 0, -4, 10)
-				:AddChild(UIElements.New("Spacer", "spacer")
-					:SetWidth(20)
-				)
-				:AddChild(UIElements.New("Text", "title")
-					:SetFont("BODY_BODY1_EXTRABOLD")
-					:SetJustifyH("CENTER")
-					:SetText(L["Item Selection"])
-				)
-				:AddChild(UIElements.New("BaseButton", "closeBtn")
-					:SetMargin(0, -4, 0, 0)
-					:SetBackgroundAndSize("iconPack.24x24/Close/Default")
-					:SetAction("OnClick", "ACTION_CLOSE_DIALOG")
-				)
-			)
 			:AddChild(UIElements.New("SimpleItemList", "items")
 				:SetQuery(BagTracking.CreateQueryBagsItemAuctionable(ItemString.GetBaseFast(self._auction.itemString)))
 				:SetAction("OnItemClick", "ACTION_ITEM_CLICKED")
@@ -147,10 +125,8 @@ end
 
 ---@param manager UIManager<ShoppingPostDialogState>
 ---@param state ShoppingPostDialogState
-function ShoppingPostDialog.__private:_ActionHandler(manager, state, action, ...)
-	if action == "ACTION_CLOSE_DIALOG" then
-		self:GetBaseElement():HideDialog()
-	elseif action == "ACTION_ITEM_EDIT_CLICKED" then
+function ShoppingPostDialog.__protected:_ActionHandler(manager, state, action, ...)
+	if action == "ACTION_ITEM_EDIT_CLICKED" then
 		state.view:SetPath("selection", true)
 	elseif action == "ACTION_POST_CLICKED" then
 		self:_SendActionScript("OnPostClicked", ...)
@@ -161,6 +137,6 @@ function ShoppingPostDialog.__private:_ActionHandler(manager, state, action, ...
 	elseif action == "ACTION_ITEM_BACK" then
 		state.view:SetPath("posting", true)
 	else
-		error("Unknown action: "..tostring(action))
+		return self.__super:_ActionHandler(manager, state, action, ...)
 	end
 end

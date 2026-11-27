@@ -12,6 +12,8 @@
     <Script file="Source\Config\ItemInfoConfig.lua" />
     <Script file="Source\Config\TexturePacks.lua" />
     <Script file="Source\Config\ThreadingConfig.lua" />
+    <Script file="Source\Config\InfoPopupDialog.lua" />
+    <Script file="Source\Config\AppGroupImportPopupDialog.lua" />
     <Script file="Source\Config\AppHelperConfig.lua" />
     <Script file="Source\Config\AuctionDBConfig.lua" />
     <Script file="Source\Config\UIConfig.lua" />
@@ -30,6 +32,7 @@
     <Script file="Source\Price\Item.lua" />
     <Script file="Source\Price\Operations.lua" />
 
+    <Script file="Source\UI\WhatsNewDialog.lua" />
     <Script file="Source\UI\WhatsNew.lua" />
 
     <Script file="Source\Auctioning\Internal\Log.lua" />
@@ -52,6 +55,7 @@
     <Script file="Source\Crafting\Internal\Restock.lua" />
     <Script file="Source\Crafting\Crafting.lua" />
 
+    <Script file="Source\Accounting\RecordTradeDialog.lua" />
     <Script file="Source\Accounting\Accounting.lua" />
 
     <Script file="Source\Destroying\Internal\Ignore.lua" />

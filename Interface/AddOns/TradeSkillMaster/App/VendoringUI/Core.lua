@@ -128,7 +128,7 @@ function private.CreateMainFrame(state)
 end
 
 function private.CreateSwitchButton()
-	local xOffset = (App.IsRetail() or App.IsForever()) and -27 or -26
+	local xOffset = App.IsForever() and -30 or (App.IsRetail() and -27 or -26)
 	for _, shift in pairs(private.defaultUIButtonShifts) do
 		xOffset = xOffset + shift
 	end

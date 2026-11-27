@@ -274,6 +274,9 @@ function ItemDB:GetItemTable(addonName, contentName, boss, dif)
 	end
 
 	--assert(dif and ItemDB.Storage[addonName][contentName].items[boss][dif], dif.." (dif) not found!")
+	-- a live table (the Upgrades module) fills itself when it is asked for
+	local live = ItemDB.Storage[addonName][contentName].items[boss][dif]
+	if type(live) == "table" and live.OnRequest then live:OnRequest() end
 	return ItemDB.Storage[addonName][contentName].items[boss][dif], getItemTableType(addonName, contentName, boss, dif), ItemDB.Storage[addonName]:GetDifficultyData(dif)
 end
 

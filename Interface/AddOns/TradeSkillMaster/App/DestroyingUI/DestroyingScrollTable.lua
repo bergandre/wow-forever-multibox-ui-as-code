@@ -14,14 +14,14 @@ local COL_INFO = {
 	item = {
 		title = L["Item"],
 		justifyH = "LEFT",
-		font = "ITEM_XSMALL",
+		font = "display/regular/x-small",
 		hasTooltip = true,
 		disableHiding = true,
 	},
 	num = {
 		title = L["Qty"],
 		justifyH = "CENTER",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 }
 

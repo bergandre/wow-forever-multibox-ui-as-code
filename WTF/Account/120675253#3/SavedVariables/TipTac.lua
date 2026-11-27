@@ -1,14 +1,17 @@
 
 TipTac_Config = {
 ["profileKeys"] = {
-["Invited Friend"] = "Default",
-["Karums - PvP"] = "Default",
 ["Herbalism Altchair"] = "Default",
-["Tailoring Altchar"] = "Default",
 ["Karums Warrior"] = "Default",
 ["Mining Altchar"] = "Default",
-["Opikol - PvP"] = "Default",
+["Scarcemats Altchar"] = "Default",
 ["Invited Undead"] = "Default",
+["Invited Friend"] = "Default",
+["Karums - PvP"] = "Default",
+["Tailoring Altchar"] = "Default",
+["Skinning Altchar"] = "Default",
+["Opikol - PvP"] = "Default",
+["Cooking Altchar"] = "Default",
 },
 ["profiles"] = {
 ["Default"] = {
@@ -16,12 +19,12 @@ TipTac_Config = {
 ["top"] = 108.9999847412109,
 ["optionsLeft"] = 1132.781982421875,
 ["alwaysCompareItems"] = true,
-["optionsBottom"] = 391.7692565917969,
 ["anchorFrameTipType"] = "mouse",
 ["showPlayerGender"] = true,
-["version_TipTac_Config"] = "25.08.13",
 ["anchorFrameUnitType"] = "mouse",
 ["anchorWorldTipType"] = "mouse",
+["optionsBottom"] = 391.7692565917969,
+["version_TipTac_Config"] = "25.08.13",
 ["anchorWorldUnitType"] = "mouse",
 },
 },

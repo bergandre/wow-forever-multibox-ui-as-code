@@ -17,7 +17,7 @@ local COL_INFO = {
 	name = {
 		title = NAME,
 		justifyH = "LEFT",
-		font = "ITEM_XSMALL",
+		font = "display/regular/x-small",
 		hasTooltip = true,
 		disableHiding = true,
 		sortField = "name",
@@ -25,7 +25,7 @@ local COL_INFO = {
 	price = {
 		title = L["Material Cost"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 		sortField = "matCost",
 	},
 	professions = {
@@ -36,7 +36,7 @@ local COL_INFO = {
 	num = {
 		title = L["Number Owned"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 		sortField = "totalQuantity",
 	},
 }

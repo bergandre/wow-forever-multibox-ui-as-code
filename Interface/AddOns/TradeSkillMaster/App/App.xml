@@ -29,8 +29,23 @@
     <Script file="MailingUI\Other.lua" />
     <Script file="MailingUI\Core.lua" />
 
+    <Script file="TaskListUI\TaskListCategory.lua" />
+    <Script file="TaskListUI\TaskListTask.lua" />
+    <Script file="TaskListUI\TaskListSecureMacroTask.lua" />
+    <Script file="TaskListUI\TaskListSecureSpellTask.lua" />
+    <Script file="TaskListUI\TaskListHideableSubTask.lua" />
     <Script file="TaskListUI\Core.lua" />
 
+    <Script file="AuctionUI\AuctionDurationToggleCheckbox.lua" />
+    <Script file="AuctionUI\AuctionDurationToggle.lua" />
+    <Script file="AuctionUI\AuctioningLogScrollTable.lua" />
+    <Script file="AuctionUI\AuctionScrollTable.lua" />
+    <Script file="AuctionUI\ExistingAuctionsList.lua" />
+    <Script file="AuctionUI\PostingPriceFields.lua" />
+    <Script file="AuctionUI\AuctioningEditDialog.lua" />
+    <Script file="AuctionUI\AuctioningCancelDetails.lua" />
+    <Script file="AuctionUI\AuctioningPostDetails.lua" />
+    <Script file="AuctionUI\ExitScanButton.lua" />
     <Script file="AuctionUI\ScanPauseResumeButton.lua" />
     <Script file="AuctionUI\CommodityList.lua" />
     <Script file="AuctionUI\AuctionCommodityBuyConfirmationDialog.lua" />
@@ -106,11 +121,39 @@
     <Script file="MainUI\Ledger\LedgerSecondaryNavButton.lua" />
     <Script file="MainUI\Ledger\Core.lua" />
 
+    <Script file="MainUI\Groups\ManagementGroupTree.lua" />
+    <Script file="MainUI\Groups\OperationsList.lua" />
+    <Script file="MainUI\Groups\GroupExportDialog.lua" />
+    <Script file="MainUI\Groups\AppGroupImportRow.lua" />
+    <Script file="MainUI\Groups\GroupImportDialog.lua" />
+    <Script file="MainUI\Groups\GroupOperationRow.lua" />
+    <Script file="MainUI\Groups\GroupAddOperationDialog.lua" />
+    <Script file="MainUI\Groups\GroupOperationsCollapsibleContainer.lua" />
     <Script file="MainUI\Groups\Items.lua" />
     <Script file="MainUI\Groups\Operations.lua" />
     <Script file="MainUI\Groups\BaseGroup.lua" />
     <Script file="MainUI\Groups\Core.lua" />
 
+    <Script file="MainUI\Operations\OperationTree.lua" />
+    <Script file="MainUI\Operations\OperationSummaryScrollTable.lua" />
+    <Script file="MainUI\Operations\OperationLinkDialog.lua" />
+    <Script file="MainUI\Operations\OperationLinkButton.lua" />
+    <Script file="MainUI\Operations\OperationLinkedSettingLine.lua" />
+    <Script file="MainUI\Operations\OperationGroupLine.lua" />
+    <Script file="MainUI\Operations\OperationGroupManagementFrame.lua" />
+    <Script file="MainUI\Operations\OperationIgnoreSettingsFrame.lua" />
+    <Script file="MainUI\Operations\OperationManagementSettingsFrame.lua" />
+    <Script file="MainUI\Operations\OperationLinkedCustomStringInputLine.lua" />
+    <Script file="MainUI\Operations\OperationLinkedNumberInputLine.lua" />
+    <Script file="MainUI\Operations\OperationLinkedToggleYesNoLine.lua" />
+    <Script file="MainUI\Operations\OperationLinkedListDropdownLine.lua" />
+    <Script file="MainUI\Operations\OperationLinkedSelectionDropdownLine.lua" />
+    <Script file="MainUI\Operations\OperationLinkedMultiselectionDropdownLine.lua" />
+    <Script file="MainUI\Operations\OperationLinkedAuctioningBidPercentInput.lua" />
+    <Script file="MainUI\Operations\OperationLinkedAuctioningIgnoreDuration.lua" />
+    <Script file="MainUI\Operations\OperationLinkedCraftingPrice.lua" />
+    <Script file="MainUI\Operations\MailContactsDialog.lua" />
+    <Script file="MainUI\Operations\OperationLinkedMailingTargetInput.lua" />
     <Script file="MainUI\Operations\Util.lua" />
     <Script file="MainUI\Operations\Auctioning.lua" />
     <Script file="MainUI\Operations\Shopping.lua" />
@@ -121,21 +164,32 @@
     <Script file="MainUI\Operations\Warehousing.lua" />
     <Script file="MainUI\Operations\Core.lua" />
 
+    <Script file="MainUI\Settings\SettingsCustomStringInputWithResetLine.lua" />
+    <Script file="MainUI\Settings\SoundDropdown.lua" />
+    <Script file="MainUI\Settings\ProfilesList.lua" />
+    <Script file="MainUI\Settings\AccountSyncsList.lua" />
     <Script file="MainUI\Settings\General.lua" />
+    <Script file="MainUI\Settings\TooltipLineCheckbox.lua" />
     <Script file="MainUI\Settings\Tooltip.lua" />
     <Script file="MainUI\Settings\Accounting.lua" />
     <Script file="MainUI\Settings\RampColorPicker.lua" />
     <Script file="MainUI\Settings\EditableRampColor.lua" />
-    <Script file="MainUI\Settings\EditableThemeColor.lua" />
+    <Script file="MainUI\Settings\ThemeButton.lua" />
+    <Script file="MainUI\Settings\ThemeImportDialog.lua" />
+    <Script file="MainUI\Settings\ThemeExportDialog.lua" />
     <Script file="MainUI\Settings\Appearance.lua" />
     <Script file="MainUI\Settings\Auctioning.lua" />
     <Script file="MainUI\Settings\Destroying.lua" />
     <Script file="MainUI\Settings\Mailing.lua" />
+    <Script file="MainUI\Settings\CustomSourcesList.lua" />
+    <Script file="MainUI\Settings\CustomSourceEditDialog.lua" />
     <Script file="MainUI\Settings\CustomSources.lua" />
+    <Script file="MainUI\Settings\IgnoredCooldownList.lua" />
     <Script file="MainUI\Settings\Crafting.lua" />
     <Script file="MainUI\Settings\Macros.lua" />
     <Script file="MainUI\Settings\BrowseSniper.lua" />
     <Script file="MainUI\Settings\Vendoring.lua" />
+    <Script file="MainUI\Settings\SettingsNavButton.lua" />
     <Script file="MainUI\Settings\Core.lua" />
 
     <Script file="MainUI\Core.lua" />

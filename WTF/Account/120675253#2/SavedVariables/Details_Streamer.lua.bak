@@ -4,6 +4,7 @@ Details_StreamerDB = {
 ["Karums - CAMWOW EU4 Realm 4 PvP"] = "Karums - CAMWOW EU4 Realm 4 PvP",
 ["Gniloe - CAMWOW EU4 Realm 4 PvP"] = "Karums - CAMWOW EU4 Realm 4 PvP",
 ["Hypr - CAMWOW EU4 Realm 4 PvP"] = "Karums - CAMWOW EU4 Realm 4 PvP",
+["Karums - "] = "Karums - CAMWOW EU4 Realm 4 PvP",
 },
 ["profiles"] = {
 ["Karums - CAMWOW EU4 Realm 4 PvP"] = {

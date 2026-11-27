@@ -46,7 +46,6 @@ function ComboBox:__init()
 	self._menuCategoryContexts = {} ---@type table<number, any>
 	self._menuEntries = {}
 	self._menuEntryValues = {}
-	self._closedStrata = nil
 
 	self._state:Publisher("menu")
 		:ToBooleanNotEquals(nil)
@@ -55,7 +54,6 @@ function ComboBox:__init()
 end
 
 function ComboBox:Release()
-	self._closedStrata = nil
 	wipe(self._menuCategoryLabels)
 	wipe(self._menuCategoryFuncs)
 	wipe(self._menuCategoryContexts)
@@ -149,13 +147,8 @@ end
 
 function ComboBox.__private:_HandleMenuShownChanged(shown)
 	self._state.backgroundShown = not shown
-	if shown then
-		self._closedStrata = self._frame:GetFrameStrata()
-		self._frame:SetFrameStrata("DIALOG")
-	elseif self._closedStrata then
-		self._frame:SetFrameStrata(self._closedStrata)
+	if not shown and self:GetParentElement() then
 		self._frame:SetFrameLevel(self._frame:GetParent():GetFrameLevel() + (self._state.relativeLevel or 1))
-		self._closedStrata = nil
 	end
 end
 
@@ -204,4 +197,5 @@ function ComboBox.__private:_DrawMenu()
 	menuList:SetEntries(self._menuEntries)
 	menu:SetHeight(self:_GetDimension("HEIGHT") + numVisibleRows * MENU_ROW_HEIGHT + MENU_PADDING_BOTTOM)
 	menu:Draw()
+	self._frame:SetFrameLevel(menu:_GetBaseFrame():GetFrameLevel() + 1)
 end

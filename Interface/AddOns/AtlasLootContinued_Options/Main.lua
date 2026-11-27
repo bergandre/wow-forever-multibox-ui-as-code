@@ -23,6 +23,43 @@ Options.config.args.atlasloot = {
 	get = function(info) return AtlasLoot.db[info[#info]] end,
     set = function(info, value) AtlasLoot.db[info[#info]] = value end,
 	args = {
+		theme = {
+			order = 1,
+			type = "select",
+			width = "full",
+			name = AL["Theme"],
+			desc = AL["The look of the AtlasLoot windows: the Atlas Nav themes, or the classic window of before. The change applies after the interface is reloaded. /al themes shows what each looks like."],
+			values = function()
+				local values = {}
+				local list = AtlasLoot.GUI.NavTheme.Looks()
+				for i = 1, #list do values[list[i].key] = list[i].name end
+				return values
+			end,
+			get = function() return AtlasLoot.GUI.Nav.GetLook() end,
+			set = function(_, value) AtlasLoot.GUI.Nav.SetLook(value) end,
+		},
+		dungeonSort = {
+			order = 2,
+			type = "select",
+			width = "full",
+			name = AL["Sort dungeons"],
+			desc = AL["How Atlas Nav lists the dungeons in Dungeons and Raids: by name, or by level (the lowest level of their level range first)."],
+			values = function() return { name = AL["By name"], level = AL["By level"] } end,
+			get = function() return AtlasLoot.GUI.Nav.GetDungeonSort() end,
+			set = function(_, value) AtlasLoot.GUI.Nav.SetDungeonSort(value) end,
+			disabled = function() return AtlasLoot.GUI.Nav.GetStyle() ~= "nav" end,
+		},
+		rowSize = {
+			order = 3,
+			type = "select",
+			width = "full",
+			name = AL["Loot row size"],
+			desc = AL["The height of the rows of the loot list in the Forever Bronze look: compact rows of one line, or normal rows of two lines. The change applies after the interface is reloaded."],
+			values = function() return { compact = AL["Compact"], normal = AL["Normal"] } end,
+			get = function() return AtlasLoot.GUI.Nav.GetRowSize() end,
+			set = function(_, value) AtlasLoot.GUI.Nav.SetRowSize(value) end,
+			disabled = function() return not AtlasLoot.GUI.Nav.RowSizeApplies() end,
+		},
 		showDropRate = {
 			order = 4,
 			type = "toggle",

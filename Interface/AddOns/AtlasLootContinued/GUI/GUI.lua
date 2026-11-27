@@ -591,6 +591,12 @@ local function NextPrevButtonOnClick(self)
 	end
 end
 
+-- Shows page `page` (0 based) of the open loot table. The same as the page arrows of the classic window, for Atlas Nav.
+function GUI:SetItemPage(page)
+	AtlasLoot.db.GUI.selected[5] = page
+	UpdateFrames()
+end
+
 local function SearchBoxOnEnter(self)
 	self:ClearFocus()
 	if GUI.frame.contentFrame.shownFrame and GUI.frame.contentFrame.shownFrame.OnSearch then
@@ -1510,6 +1516,12 @@ function GUI:Create()
 	--self.SoundFrame:Create()
 
 	GUI.RefreshVersionUpdate()
+
+	-- The classic window above is always built: it holds all the logic and state. The Atlas Nav style (GUI/Nav.lua)
+	-- is a layer on top of it. If it fails to build, the classic window simply stays as it is.
+	if (db.style or "nav") == "nav" and GUI.Nav then
+		GUI.Nav:Apply(frame)
+	end
 end
 
 local RightSelectionLastDiffEntrys = true
@@ -1607,6 +1619,7 @@ end
 -- Option functions
 -- ################################
 function GUI.RefreshContentBackGround()
+	if GUI.Nav and GUI.Nav.active then return GUI.Nav:RefreshContent() end
 	if not GUI.frame or not GUI.curBgInfo then return end
 	local frame = GUI.frame.contentFrame
 
@@ -1644,9 +1657,14 @@ function GUI.RefreshMainFrame()
 	if not GUI.frame then return end
 
 	local frame = GUI.frame
-	frame:SetBackdropColor(db.mainFrame.bgColor.r, db.mainFrame.bgColor.g, db.mainFrame.bgColor.b, db.mainFrame.bgColor.a)
-	frame.titleFrame:SetBackdropColor(db.mainFrame.title.bgColor.r, db.mainFrame.title.bgColor.g, db.mainFrame.title.bgColor.b, db.mainFrame.title.bgColor.a)
-	GUI.RefreshFonts("title")
+	if GUI.Nav and GUI.Nav.active then
+		-- the Atlas Nav style has its own colours
+		GUI.Nav:RefreshStyle()
+	else
+		frame:SetBackdropColor(db.mainFrame.bgColor.r, db.mainFrame.bgColor.g, db.mainFrame.bgColor.b, db.mainFrame.bgColor.a)
+		frame.titleFrame:SetBackdropColor(db.mainFrame.title.bgColor.r, db.mainFrame.title.bgColor.g, db.mainFrame.title.bgColor.b, db.mainFrame.title.bgColor.a)
+		GUI.RefreshFonts("title")
+	end
 	GameVersionSelect_UpdateVersionTexture()
 
 	frame:SetScale(db.mainFrame.scale)
@@ -1661,7 +1679,7 @@ function GUI.RefreshFonts(obj)
 		frame.titleFrame:SetFont(LibSharedMedia:Fetch("font", db.mainFrame.title.font), db.mainFrame.title.size)
 		frame.titleFrame.text:SetTextColor(db.mainFrame.title.textColor.r, db.mainFrame.title.textColor.g, db.mainFrame.title.textColor.b, db.mainFrame.title.textColor.a)
 	end
-	if not obj or obj == "contentFrame" then
+	if (not obj or obj == "contentFrame") and not (GUI.Nav and GUI.Nav.active) then
 		frame.contentFrame.title:SetFont(LibSharedMedia:Fetch("font", db.contentTopBar.font.font), db.contentTopBar.font.size)
 		frame.contentFrame.title:SetTextColor(db.contentTopBar.font.color.r, db.contentTopBar.font.color.g, db.contentTopBar.font.color.b, db.contentTopBar.font.color.a)
 	end

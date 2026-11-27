@@ -1,6 +1,6 @@
 # Titan Panel [Reputation]
 
-## [v1.63](https://github.com/Eliote/TitanReputation/tree/v1.63) (2026-09-26)
-[Full Changelog](https://github.com/Eliote/TitanReputation/compare/v1.62...v1.63) [Previous Releases](https://github.com/Eliote/TitanReputation/releases)
+## [v1.64](https://github.com/Eliote/TitanReputation/tree/v1.64) (2026-11-20)
+[Full Changelog](https://github.com/Eliote/TitanReputation/compare/v1.63...v1.64) [Previous Releases](https://github.com/Eliote/TitanReputation/releases)
 
-- Add wow forever version  
+- Fix "Display on Right Side" option  

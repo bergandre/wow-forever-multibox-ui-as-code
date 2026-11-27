@@ -6,3 +6,9 @@ __pycache__/
 
 # Prat per-character SavedVariables hold the chat scrollback (party/guild/whispers)
 WTF/Account/*/*/*/SavedVariables/Prat-3.0.lua*
+
+# backups written by tsm-mail-mats.py
+*.mailmats.bak
+
+# backups written by autolooter-skip-food.py
+*.skipfood.bak

@@ -18,6 +18,7 @@ local private = {
 	items = nil,
 	itemsTemp = {},
 	newPathsTemp = {},
+	relGroupPathTemp = {},
 }
 
 
@@ -321,6 +322,7 @@ end
 ---@param resultGroups table<GroupPathValue,boolean> Table to store result groups in
 ---@param resultItems table<string,GroupPathValue> Table to store result items in
 function Group.Export(exportGroupPath, includedSubGroups, resultGroups, resultItems)
+	assert(not next(private.relGroupPathTemp))
 	for groupPath in pairs(private.groupPaths) do
 		local relGroupPath = nil
 		if Group.IsChild(groupPath, exportGroupPath) then
@@ -333,11 +335,16 @@ function Group.Export(exportGroupPath, includedSubGroups, resultGroups, resultIt
 		end
 		if relGroupPath then
 			resultGroups[relGroupPath] = true
-			for _, itemString in Group.ItemIterator(groupPath) do
-				resultItems[itemString] = relGroupPath
-			end
+			private.relGroupPathTemp[groupPath] = relGroupPath
 		end
 	end
+	for itemString, groupPath in pairs(private.items) do
+		local relGroupPath = private.relGroupPathTemp[groupPath]
+		if relGroupPath then
+			resultItems[itemString] = relGroupPath
+		end
+	end
+	Table.WipeAndDeallocate(private.relGroupPathTemp)
 end
 
 

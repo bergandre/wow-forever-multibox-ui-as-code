@@ -83,7 +83,7 @@ function OptionalMatsRow:Acquire()
 
 		-- Add optional mats
 		content:AddChild(UIElements.New("Text", "optionalLabel")
-			:SetFont("BODY_SMALL_SEMIBOLD")
+			:SetFont("body/medium/small")
 			:BindElement(self._state, "optionalLabel")
 			:SetText(L["Optional"]..":")
 			:SetShown(numOptionalMatsPublisher:ToBooleanNotEquals(0))
@@ -108,7 +108,7 @@ function OptionalMatsRow:Acquire()
 
 		-- Add finishing mats
 		content:AddChild(UIElements.New("Text", "finishingLabel")
-			:SetFont("BODY_SMALL_SEMIBOLD")
+			:SetFont("body/medium/small")
 			:BindElement(self._state, "finishingLabel")
 			:SetText(L["Finishing"]..":")
 			:SetShown(numFinishingMatsPublisher:ToBooleanNotEquals(0))

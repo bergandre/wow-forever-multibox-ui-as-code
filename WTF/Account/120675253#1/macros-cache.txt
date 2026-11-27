@@ -5,29 +5,40 @@ VER 3 0000000000000003 "charge + rend" "134400"
 /cast [nocombat,stance:1] Charge
 /cast [combat] Rend
 END
-VER 3 0000000000000007 "Decursive" "INV_MISC_QUESTIONMARK"
-/script DecursiveRootTable.Dcr:Println('No spell available')
+VER 3 000000000000000F "focus KP" "133569"
+/focus
 END
-VER 3 000000000000000F "focus KP" "134400"
-/focus Karums Priest
+VER 3 0000000000000013 "Mortal Strike" "134400"
+#showtooltip Mortal Strike
+/cancelaura Bladestorm
+/cast [stance:3] Battle Stance
+/cast Mortal Strike
 END
 VER 3 0000000000000008 "plater toggle th" "134400"
 /run Plater.ToggleThreatColorMode()
 END
-VER 3 0000000000000004 "RXP ITEM" "134400"
+VER 3 0000000000000014 "Pummel Macro" "134400"
+#showtooltip Pummel
+/cast [nostance:3] Berserker Stance
+/cast [stance:3] Pummel
+END
+VER 3 0000000000000004 "RXP ITEM" "3615911"
 #showtooltip
 /click RXPItemFrameButton1 LeftButton 1
 /click RXPItemFrameButton1 LeftButton
 END
-VER 3 0000000000000005 "RXPFollow" "Inv_boots_02"
+VER 3 0000000000000010 "RXPFollow" "Inv_boots_02"
 //Party Leader
 END
 VER 3 0000000000000001 "RXPTargeting" "Ability_eyeoftheowl"
-/targetexact Thicket Matriarch
-/targetexact Thicket Hunter
-/targetexact Thicket Lurker
+/targetexact Gordunni Brute
+/targetexact Gordunni Ogre Mage
+/targetexact Gordunni Ogre
 /tm !7
 /targetlasttarget [dead]
+END
+VER 3 0000000000000006 "scrap mark as ju" "134400"
+/run local t,id=GetCursorInfo() if t~="item" then local _,l=GameTooltip:GetItem() id=l and tonumber(l:match("item:(%d+)")) end if id then Scrap:ToggleJunk(id) ClearCursor() end
 END
 VER 3 000000000000000D "skull" "134400"
 /run if GetRaidTargetIndex("target")~=8 then SetRaidTarget("target",8) end
@@ -50,6 +61,9 @@ VER 3 000000000000000B "T;def stance" "134400"
 /cast [nostance:2] Defensive Stance
 /equip Corpsemaker
 END
+VER 3 0000000000000011 "target someone" "134400"
+/target Snargl
+END
 VER 3 000000000000000E "taunt from pries" "134400"
 #showtooltip Taunt
 /assist focus
@@ -60,7 +74,4 @@ END
 VER 3 0000000000000009 "taunt macro" "134400"
 #showtooltip
 /cast [@mouseover,harm][] Taunt
-END
-VER 3 0000000000000006 "testes" "134400"
-/run local t,id=GetCursorInfo() if t~="item" then local _,l=GameTooltip:GetItem() id=l and tonumber(l:match("item:(%d+)")) end if id then Scrap:ToggleJunk(id) ClearCursor() end
 END

@@ -53,7 +53,7 @@ function SyntaxInput:__init()
 	self._backgroundTexture:SetCornerRadius(CORNER_RADIUS)
 	self._backgroundTexture:SubscribeColor(self:_GetOneShotPublisher("container/lowest"))
 
-	self._editBox:TSMSetFont("BODY_SMALL")
+	self._editBox:TSMSetFont("body/regular/small")
 	self._editBox:TSMSubscribeTextColor(self:_GetOneShotPublisher("on/surface"))
 	-- TODO: Better highlight color
 	self._editBox:SetHighlightColor(0.2, 0.2, 0.2, 1)

@@ -15,7 +15,7 @@ local UIElements = App:From("LibTSMUI"):Include("UIElements")
 
 local LedgerSecondaryNavButton = UIElements.Define("LedgerSecondaryNavButton", "BaseButton")
 LedgerSecondaryNavButton._STATE_SCHEMA = LedgerSecondaryNavButton._STATE_SCHEMA:Extend("LedgerSecondaryNavButtonState")
-	:UpdateFieldDefault("font", "BODY_SMALL")
+	:UpdateFieldDefault("font", "body/regular/small")
 	:UpdateFieldDefault("justifyH", "LEFT")
 	:AddStringField("label", "")
 	:AddOptionalStringField("path")

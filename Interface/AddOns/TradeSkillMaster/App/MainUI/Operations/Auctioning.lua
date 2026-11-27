@@ -55,6 +55,7 @@ local SETTING_TOOLTIPS = {
 	normalPrice = L["The price you want to post your auctions for when there's no competition on the AH."],
 	cancelUndercut = L["Cancel auctions which have been undercut when running a Cancel Scan."],
 	cancelRepost = L["Cancel auctions which can be reposted higher when running a Cancel Scan."],
+	cancelBelowMin = L["Cancel auctions when the lowest auction on the AH is below your minimum price when running a Cancel Scan."],
 	cancelRepostThreshold = L["Only cancel auctions which can be posted at least this much higher."],
 }
 local STATE_SCHEMA = Reactive.CreateStateSchema("AuctioningOperationsUIState")
@@ -215,7 +216,7 @@ function private.GetPostingSettings(state)
 				:SetBadSources(BAD_PRICE_SOURCES)
 				:SetOperationSetting(OPERATION_TYPE_NAME, state.operationName, "minPrice")
 			)
-			:AddChild(UIElements.New("OperationSelectionDropdownLine", "priceReset")
+			:AddChild(UIElements.New("OperationLinkedSelectionDropdownLine", "priceReset")
 				:SetMargin(0, 0, 0, 12)
 				:ConfigureText(L["When below minimum:"], L["Select setting"], SETTING_TOOLTIPS.priceReset)
 				:SetItems(BELOW_MIN_ITEMS, BELOW_MIN_KEYS)
@@ -227,7 +228,7 @@ function private.GetPostingSettings(state)
 				:SetBadSources(BAD_PRICE_SOURCES)
 				:SetOperationSetting(OPERATION_TYPE_NAME, state.operationName, "maxPrice")
 			)
-			:AddChild(UIElements.New("OperationSelectionDropdownLine", "aboveMax")
+			:AddChild(UIElements.New("OperationLinkedSelectionDropdownLine", "aboveMax")
 				:SetMargin(0, 0, 0, 12)
 				:ConfigureText(L["When above maximum:"], L["Select setting"], SETTING_TOOLTIPS.aboveMax)
 				:SetItems(ABOVE_MAX_ITEMS, ABOVE_MAX_KEYS)
@@ -273,6 +274,7 @@ function private.GetCancelingSettings(state)
 				:ConfigureText(L["Cancel undercut auctions"], SETTING_TOOLTIPS.cancelUndercut)
 				:SetOperationSetting(OPERATION_TYPE_NAME, state.operationName, "cancelUndercut")
 			)
+			:AddChildrenWithFunction(private.AddCancelBelowMinSetting, state)
 			:AddChild(UIElements.New("OperationLinkedToggleYesNoLine", "cancelRepost")
 				:SetMargin(0, 0, 0, 12)
 				:ConfigureText(L["Cancel to repost higher"], SETTING_TOOLTIPS.cancelRepost)
@@ -283,6 +285,18 @@ function private.GetCancelingSettings(state)
 				:SetOperationSetting(OPERATION_TYPE_NAME, state.operationName, "cancelRepostThreshold")
 			)
 		)
+end
+
+---@param state AuctioningOperationsUIState
+function private.AddCancelBelowMinSetting(frame, state)
+	if not App.IsRetail() then
+		return
+	end
+	frame:AddChild(UIElements.New("OperationLinkedToggleYesNoLine", "cancelBelowMin")
+		:SetMargin(0, 0, 0, 12)
+		:ConfigureText(L["Cancel when below minimum"], SETTING_TOOLTIPS.cancelBelowMin)
+		:SetOperationSetting(OPERATION_TYPE_NAME, state.operationName, "cancelBelowMin")
+	)
 end
 
 

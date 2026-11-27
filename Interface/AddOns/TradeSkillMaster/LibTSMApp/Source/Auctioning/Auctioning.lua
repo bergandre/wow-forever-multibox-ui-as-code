@@ -21,6 +21,12 @@ local private = {
 	filtersTemp = {},
 }
 
+---@class ExistingAuctionsList.Entry
+---@field unitPrice number The unit price in copper
+---@field quantity number The quantity
+---@field isIgnored boolean Whether the auction is ignored by the operation
+---@field isPosting boolean Whether this is the pending post
+
 
 
 -- ============================================================================

@@ -26,7 +26,7 @@ mailbox.expiry_text = ""
 mailbox.expiry_num = 0
 mailbox.ignore_next_pending = false
 
-local player = Titan_G.utils.GetPlayer()
+local player = ""
 local debug = false;
 local SECONDS_PER_DAY = 24 * 60 * 60
 local SECONDS_PER_HOUR = 60 * 60
@@ -568,6 +568,8 @@ end
 ---@param self Button
 local function OnShow(self)
 	Titan_Debug.Out('post', 'flow', "OnShow ")
+
+	player = Titan_G.utils.GetPlayer()
 
 	InitVars()
 

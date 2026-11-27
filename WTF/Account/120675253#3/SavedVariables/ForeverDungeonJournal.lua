@@ -1,50 +1,47 @@
 
 ForeverDungeonJournalDB = {
 ["rpgAccount"] = {
-["rpgMaps"] = {
+["rpgQuests"] = {
 },
 ["rpgBosses"] = {
 },
 ["rpgKills"] = {
 },
-["rpgQuests"] = {
+["rpgMaps"] = {
 },
 },
 ["questFaction"] = "Horde",
-["portraitCacheVersion"] = 2,
+["foreverOnlyReset"] = 1,
 ["lastMode"] = "bosses",
 ["minimap"] = {
 ["minimapPos"] = 225,
 ["hide"] = false,
 },
 ["displayIDs"] = {
-[260801] = 11315,
-[255070] = 612,
-[247003] = 130224,
-[260802] = 1339,
-[260810] = 7114,
-[246992] = 130218,
-[250034] = 2424,
-[260799] = 949,
-[260803] = 1088,
-[246888] = 130208,
-[16059] = 15981,
-[255068] = 9786,
-[246993] = 130220,
-[255069] = 200,
-[260796] = 1035,
-[260800] = 1337,
-[260804] = 545,
-[274715] = 807,
-[246600] = 14272,
-[246990] = 130218,
-[247001] = 130223,
-[7023] = 5285,
-[261974] = 143035,
-[262297] = 143122,
 },
 ["trackerHintShown"] = true,
+["portraitCacheVersion"] = 4,
 ["bossHintShown"] = true,
+["lootFilter"] = {
+["enabled"] = false,
+["classOnly"] = false,
+["recipes"] = false,
+["schools"] = {
+},
+["matchAll"] = true,
+["resists"] = {
+},
+["weaponTypes"] = {
+},
+["stats"] = {
+},
+["armorTypes"] = {
+},
+},
+["portraitTexturesByNpcID"] = {
+},
+["learnedQuestIDs"] = {
+},
 ["learnedItemIDs"] = {
 ["grips of control"] = {
 ["id"] = 276733,
@@ -101,26 +98,6 @@ ForeverDungeonJournalDB = {
 ["behemoth bones"] = {
 ["id"] = 280065,
 ["name"] = "Behemoth Bones",
-},
-},
-["portraitTexturesByNpcID"] = {
-},
-["learnedQuestIDs"] = {
-},
-["lootFilter"] = {
-["enabled"] = false,
-["classOnly"] = false,
-["recipes"] = false,
-["schools"] = {
-},
-["matchAll"] = true,
-["resists"] = {
-},
-["armorTypes"] = {
-},
-["stats"] = {
-},
-["weaponTypes"] = {
 },
 },
 }

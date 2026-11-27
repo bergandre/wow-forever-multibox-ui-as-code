@@ -55,6 +55,7 @@ BaseFrame._STATE_SCHEMA = BaseFrame._STATE_SCHEMA:Extend("BaseFrameState")
 	:AddBooleanField("roundedCorners", false)
 	:AddStringField("roundedCornerSet", "ALL")
 	:AddNumberField("cornerRadius", ROUNDED_CORNER_RADIUS)
+	:AddNumberField("spacing", 0)
 	:AddOptionalStringField("strata")
 	:Commit()
 
@@ -233,6 +234,14 @@ function BaseFrame:SetLayout(layout)
 	return self
 end
 
+---Sets the spacing between the visible children of a horizontal or vertical layout.
+---@param spacing number The spacing
+---@return self
+function BaseFrame:SetSpacing(spacing)
+	self._state.spacing = spacing
+	return self
+end
+
 ---Sets whether mouse interaction is enabled.
 ---@param enabled boolean Whether mouse interaction is enabled
 ---@return self
@@ -299,6 +308,7 @@ end
 function BaseFrame:Draw()
 	assert(not self._state.borderColor or self._state.backgroundColor)
 	local layout = self._layout
+	assert(self._state.spacing == 0 or LAYOUT_CONTEXT[layout])
 	self.__super.__super:Draw()
 	local frame = self._frame
 
@@ -352,11 +362,14 @@ function BaseFrame:Draw()
 		local primary = self:_GetDimension(context.primaryDimension) - self:_GetPadding(context.sides.primary[1]) - self:_GetPadding(context.sides.primary[2])
 		local secondary = self:_GetDimension(context.secondaryDimension) - self:_GetPadding(context.sides.secondary[1]) - self:_GetPadding(context.sides.secondary[2])
 
+		local spacing = self._state.spacing
 		local layoutTemp = private.layoutTemp
 		for _, tbl in pairs(layoutTemp) do
 			assert(not next(tbl))
 		end
+		local numChildren = 0
 		for _, child in self:LayoutChildrenIterator() do
+			numChildren = numChildren + 1
 			child:_GetBaseFrame():ClearAllPoints()
 			local childPrimary, childPrimaryCanExpand = child:_GetMinimumDimension(context.primaryDimension)
 			if childPrimaryCanExpand then
@@ -378,6 +391,7 @@ function BaseFrame:Draw()
 			end
 			child:_SetDimension(context.secondaryDimension, childSecondary - child:_GetMargin(context.sides.secondary[1]) - child:_GetMargin(context.sides.secondary[2]))
 		end
+		primary = primary - spacing * max(numChildren - 1, 0)
 		for child, preferredPrimary in pairs(layoutTemp.preferredChildren) do
 			local childPrimary = min(primary, preferredPrimary)
 			child:_SetDimension(context.primaryDimension, childPrimary)
@@ -400,7 +414,7 @@ function BaseFrame:Draw()
 				xOffset = xOffset + child:_GetMargin("LEFT")
 				local childYOffset = (child:_GetMargin("BOTTOM") - child:_GetMargin("TOP")) / 2
 				childFrame:SetPoint("LEFT", xOffset, childYOffset + yOffset)
-				xOffset = xOffset + childFrame:GetWidth() + child:_GetMargin("RIGHT")
+				xOffset = xOffset + childFrame:GetWidth() + child:_GetMargin("RIGHT") + spacing
 			end
 		elseif layout == "VERTICAL" then
 			local yOffset = -self:_GetPadding("TOP")
@@ -411,7 +425,7 @@ function BaseFrame:Draw()
 				yOffset = yOffset - child:_GetMargin("TOP")
 				local childXOffset = (child:_GetMargin("LEFT") - child:_GetMargin("RIGHT")) / 2
 				childFrame:SetPoint("TOP", childXOffset + xOffset, yOffset)
-				yOffset = yOffset - childFrame:GetHeight() - child:_GetMargin("BOTTOM")
+				yOffset = yOffset - childFrame:GetHeight() - child:_GetMargin("BOTTOM") - spacing
 			end
 		else
 			error("Invalid layout: "..tostring(layout))
@@ -516,7 +530,9 @@ function BaseFrame:_GetMinimumDimension(dimension)
 		local sides = (dimension == context.primaryDimension) and context.sides.primary or context.sides.secondary
 		local result = 0
 		local canExpand = false
+		local numChildren = 0
 		for _, child in self:LayoutChildrenIterator() do
+			numChildren = numChildren + 1
 			local childMin, childCanExpand = child:_GetMinimumDimension(dimension)
 			childMin = childMin + child:_GetMargin(sides[1]) + child:_GetMargin(sides[2])
 			canExpand = canExpand or childCanExpand
@@ -525,6 +541,9 @@ function BaseFrame:_GetMinimumDimension(dimension)
 			else
 				result = max(result, childMin)
 			end
+		end
+		if dimension == context.primaryDimension then
+			result = result + self._state.spacing * max(numChildren - 1, 0)
 		end
 		result = result + self:_GetPadding(sides[1]) + self:_GetPadding(sides[2])
 		return result, self._expandWidth or canExpand

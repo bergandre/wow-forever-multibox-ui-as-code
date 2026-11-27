@@ -17,7 +17,7 @@ local private = {
 	names = {},
 	colorSets = {},
 	currentColorSetKey = nil,
-	currentFontSet = nil,
+	fontCache = {}, ---@type table<string,FontObject>
 	streams = {}, ---@type table<string,ReactiveStream>
 	streamInitialValueFunc = {},
 }
@@ -205,21 +205,48 @@ local CONSTANTS = {
 	SCROLLBAR_WIDTH = 4,
 	MOUSE_WHEEL_SCROLL_AMOUNT = 60,
 }
-local OVERRIDE_FONT_PATHS = {
-	[FontObject.ALPHABET.ROMAN] = {
-		[FontObject.TYPE.BODY_REGULAR] = "Interface\\Addons\\TradeSkillMaster\\Media\\Montserrat-Regular.ttf",
-		[FontObject.TYPE.BODY_MEDIUM] = "Interface\\Addons\\TradeSkillMaster\\Media\\Montserrat-Medium.ttf",
-		[FontObject.TYPE.BODY_SEMIBOLD] = "Interface\\Addons\\TradeSkillMaster\\Media\\Montserrat-SemiBold.ttf",
-		[FontObject.TYPE.BODY_EXTRABOLD] = "Interface\\Addons\\TradeSkillMaster\\Media\\Montserrat-ExtraBold.ttf",
-		[FontObject.TYPE.TABLE] = "Interface\\Addons\\TradeSkillMaster\\Media\\Roboto-Medium.ttf",
+local FONT_MEDIA_PATH = "Interface\\Addons\\TradeSkillMaster\\Media\\Fonts\\"
+local FONT_FAMILY_KEYS = {
+	display = FontObject.FAMILY.DISPLAY,
+	body = FontObject.FAMILY.BODY,
+	numeric = FontObject.FAMILY.NUMERIC,
+}
+local FONT_WEIGHT_KEYS = {
+	[FontObject.FAMILY.DISPLAY] = {
+		regular = FontObject.WEIGHT.REGULAR,
 	},
-	[FontObject.ALPHABET.CYRILLIC] = {
-		[FontObject.TYPE.BODY_REGULAR] = "Interface\\Addons\\TradeSkillMaster\\Media\\Montserrat-Regular.ttf",
-		[FontObject.TYPE.BODY_MEDIUM] = "Interface\\Addons\\TradeSkillMaster\\Media\\Montserrat-Medium.ttf",
-		[FontObject.TYPE.BODY_SEMIBOLD] = "Interface\\Addons\\TradeSkillMaster\\Media\\Montserrat-SemiBold.ttf",
-		[FontObject.TYPE.BODY_EXTRABOLD] = "Interface\\Addons\\TradeSkillMaster\\Media\\Montserrat-ExtraBold.ttf",
-		[FontObject.TYPE.TABLE] = "Interface\\Addons\\TradeSkillMaster\\Media\\Roboto-Medium.ttf",
+	[FontObject.FAMILY.BODY] = {
+		regular = FontObject.WEIGHT.REGULAR,
+		medium = FontObject.WEIGHT.MEDIUM,
+		bold = FontObject.WEIGHT.BOLD,
 	},
+	[FontObject.FAMILY.NUMERIC] = {
+		regular = FontObject.WEIGHT.REGULAR,
+	},
+}
+local FONT_PATHS = {
+	[FontObject.FAMILY.BODY] = {
+		[FontObject.WEIGHT.REGULAR] = FONT_MEDIA_PATH.."Montserrat\\Montserrat-Medium.ttf",
+		[FontObject.WEIGHT.MEDIUM] = FONT_MEDIA_PATH.."Montserrat\\Montserrat-SemiBold.ttf",
+		[FontObject.WEIGHT.BOLD] = FONT_MEDIA_PATH.."Montserrat\\Montserrat-ExtraBold.ttf",
+	},
+	[FontObject.FAMILY.NUMERIC] = {
+		[FontObject.WEIGHT.REGULAR] = FONT_MEDIA_PATH.."Roboto\\Roboto-Medium.ttf",
+	},
+}
+local TEXT_SIZES = {
+	h1 = { 48, 72 },
+	h2 = { 40, 60 },
+	h3 = { 33, 48 },
+	h4 = { 28, 42 },
+	h5 = { 23, 34 },
+	h6 = { 19, 28 },
+	p = { 16, 24 },
+	small = { 13, 20 },
+	["x-small"] = { 11, 16 },
+}
+local TEXT_STYLE_VARIANT_FLAGS = {
+	outline = "OUTLINE",
 }
 
 
@@ -235,24 +262,7 @@ Theme:OnModuleLoad(function()
 	Table.SetReadOnly(TSM_ITEM_QUALITY_COLORS)
 	Table.SetReadOnly(CONSTANTS)
 
-	-- Load fonts
-	-- TODO: eventually allow for different font sets?
-	FontObject.LoadPaths(OVERRIDE_FONT_PATHS)
-	private.currentFontSet = {
-		BODY_BODY1 = FontObject.New(FontObject.TYPE.BODY_REGULAR, 16, 24),
-		BODY_BODY1_MEDIUM = FontObject.New(FontObject.TYPE.BODY_MEDIUM, 16, 24),
-		BODY_BODY1_EXTRABOLD = FontObject.New(FontObject.TYPE.BODY_EXTRABOLD, 16, 24),
-		BODY_SMALL = FontObject.New(FontObject.TYPE.BODY_REGULAR, 13, 20),
-		BODY_SMALL_MEDIUM = FontObject.New(FontObject.TYPE.BODY_MEDIUM, 13, 20),
-		BODY_SMALL_SEMIBOLD = FontObject.New(FontObject.TYPE.BODY_SEMIBOLD, 13, 20),
-		BODY_BODY3_MEDIUM = FontObject.New(FontObject.TYPE.BODY_MEDIUM, 12, 20),
-		BODY_XSMALL = FontObject.New(FontObject.TYPE.BODY_REGULAR, 11, 16),
-		ITEM_BODY1 = FontObject.New(FontObject.TYPE.ITEM, 16, 24),
-		ITEM_BODY2 = FontObject.New(FontObject.TYPE.ITEM, 14, 20),
-		ITEM_XSMALL = FontObject.New(FontObject.TYPE.ITEM, 11, 16),
-		TABLE_TABLE1_OUTLINE = FontObject.New(FontObject.TYPE.TABLE, 12, 20, "OUTLINE"),
-		TABLE_XSMALL = FontObject.New(FontObject.TYPE.TABLE, 11, 16),
-	}
+	FontObject.LoadPaths(FONT_PATHS)
 end)
 
 
@@ -428,18 +438,41 @@ function Theme.GetCraftedQualityColorKey(quality, useMidnightIcon)
 	return key
 end
 
----Gets the font object from the current active font set.
----@param key string The key of the font to get
+---Checks whether or not a key is a valid text style (i.e. "body/medium/small" or "numeric/regular/small/outline").
+---@param key string The text style key
+---@return boolean
 function Theme.IsValidFont(key)
-	return private.currentFontSet[key] and true or false
+	if private.fontCache[key] then
+		return true
+	end
+	return private.ParseTextStyle(key) and true or false
 end
 
----Gets the font object from the current active font set.
----@param key string The key of the font to get
+---Gets the font object for a text style.
+---@param key string The text style key (i.e. "body/medium/small")
 ---@return FontObject
 function Theme.GetFont(key)
-	assert(Theme.IsValidFont(key))
-	return private.currentFontSet[key]
+	local font = private.fontCache[key]
+	if not font then
+		local family, weight, sizeInfo, flags = private.ParseTextStyle(key)
+		assert(family and weight and sizeInfo)
+		local size, lineHeight = unpack(sizeInfo)
+		font = FontObject.New(family, weight, size, lineHeight, flags)
+		private.fontCache[key] = font
+	end
+	return font
+end
+
+---Gets the text style key of a font object returned by `Theme.GetFont()`.
+---@param font FontObject The font object
+---@return string?
+function Theme.GetFontKey(font)
+	for key, cachedFont in pairs(private.fontCache) do
+		if cachedFont == font then
+			return key
+		end
+	end
+	return nil
 end
 
 ---Gets the column spacing constant value.
@@ -513,4 +546,29 @@ function private.HandleNoStreamPublishers(stream)
 	assert(key)
 	private.streams[key]:Release()
 	private.streams[key] = nil
+end
+
+---@param key any
+---@return EnumValue? family
+---@return EnumValue? weight
+---@return number[]? sizeInfo
+---@return string? flags
+function private.ParseTextStyle(key)
+	if type(key) ~= "string" then
+		return nil, nil, nil, nil
+	end
+	local style, variant = strmatch(key, "^([^/]+/[^/]+/[^/]+)/([^/]+)$")
+	style = style or key
+	local familyKey, weightKey, sizeKey = strmatch(style, "^([^/]+)/([^/]+)/([^/]+)$")
+	if not familyKey or not weightKey or not sizeKey then
+		return nil, nil, nil, nil
+	end
+	local family = FONT_FAMILY_KEYS[familyKey]
+	local weight = family and FONT_WEIGHT_KEYS[family][weightKey]
+	local sizeInfo = TEXT_SIZES[sizeKey]
+	local flags = variant and TEXT_STYLE_VARIANT_FLAGS[variant] or nil
+	if not family or not weight or not sizeInfo or (variant and not flags) then
+		return nil, nil, nil, nil
+	end
+	return family, weight, sizeInfo, flags
 end

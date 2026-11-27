@@ -20,7 +20,7 @@ local private = {}
 -- Element Definition
 -- ============================================================================
 
-local VendorQuantityDialog = UIElements.Define("VendorQuantityDialog", "BaseFrame")
+local VendorQuantityDialog = UIElements.Define("VendorQuantityDialog", "DialogFrame")
 VendorQuantityDialog._STATE_SCHEMA = VendorQuantityDialog._STATE_SCHEMA:Extend("VendorQuantityDialogState")
 	:AddDeferredUIElementField("quantityInput", "NumberInput")
 	:AddDeferredUIElementField("costFrame", "BaseFrame")
@@ -39,44 +39,16 @@ VendorQuantityDialog._STATE_SCHEMA = VendorQuantityDialog._STATE_SCHEMA:Extend("
 -- Public Class Methods
 -- ============================================================================
 
-function VendorQuantityDialog:__init()
-	self.__super:__init()
-	self._childManager = self:_CreateUIManager(self:__closure("_ActionHandler"))
-end
-
 function VendorQuantityDialog:Acquire()
 	self.__super:Acquire()
 	self
-		:SetLayout("VERTICAL")
 		:SetSize(328, 204)
-		:SetPadding(12)
 		:AddAnchor("CENTER")
-		:SetMouseEnabled(true)
-		:SetRoundedBackgroundColor("container/low")
-		:SetBorderColor("outline/variant")
+		:SetTitle(L["Purchase Item"])
 	for _ in self._state:WithAutoStorePaused() do
 		local itemStringPublisher = self._state:Publisher("itemString")
 			:Share()
 		self
-			:AddChild(UIElements.New("BaseFrame", "header")
-				:SetLayout("HORIZONTAL")
-				:SetHeight(24)
-				:SetMargin(0, 0, -4, 10)
-				:SetManager(self._childManager)
-				:AddChild(UIElements.New("Spacer", "spacer")
-					:SetWidth(20)
-				)
-				:AddChild(UIElements.New("Text", "title")
-					:SetJustifyH("CENTER")
-					:SetFont("BODY_BODY1_EXTRABOLD")
-					:SetText(L["Purchase Item"])
-				)
-				:AddChild(UIElements.New("BaseButton", "closeBtn")
-					:SetMargin(0, -4, 0, 0)
-					:SetBackgroundAndSize("iconPack.24x24/Close/Default")
-					:SetAction("OnClick", "ACTION_CLOSE_DIALOG")
-				)
-			)
 			:AddChild(UIElements.New("BaseFrame", "content")
 				:SetLayout("VERTICAL")
 				:SetMargin(0, 0, 0, 8)
@@ -94,7 +66,7 @@ function VendorQuantityDialog:Acquire()
 					)
 					:AddChild(UIElements.New("Text", "name")
 						:SetHeight(36)
-						:SetFont("ITEM_BODY1")
+						:SetFont("display/regular/p")
 						:SetText(itemStringPublisher:MapNonNil(UIUtils.GetDisplayItemName):CoalesceNil("?"))
 					)
 				)
@@ -105,7 +77,7 @@ function VendorQuantityDialog:Acquire()
 					:SetManager(self._childManager)
 					:AddChild(UIElements.New("Text", "text")
 						:SetWidth("AUTO")
-						:SetFont("BODY_SMALL_SEMIBOLD")
+						:SetFont("body/medium/small")
 						:SetText(L["Quantity"]..":")
 					)
 					:AddChild(UIElements.New("NumberInput", "input")
@@ -131,14 +103,14 @@ function VendorQuantityDialog:Acquire()
 					:BindElement(self._state, "costFrame")
 					:AddChild(UIElements.New("Text", "label")
 						:SetWidth("AUTO")
-						:SetFont("BODY_SMALL_SEMIBOLD")
+						:SetFont("body/medium/small")
 						:SetText(L["Current Price"]..":")
 					)
 					:AddChild(UIElements.New("Spacer", "spacer"))
 					:AddChild(UIElements.New("BaseButton", "text")
 						:SetWidth("AUTO")
 						:SetJustifyH("RIGHT")
-						:SetFont("BODY_SMALL")
+						:SetFont("body/regular/small")
 						:SetText(self._state:PublisherForFunctionWithKeys(private.StateToCostText, "index", "quantity"))
 						:SetTooltip(self._state:Publisher("firstCostItem"))
 					)
@@ -189,10 +161,8 @@ end
 
 ---@param manager UIManager<VendorQuantityDialogState>
 ---@param state VendorQuantityDialogState
-function VendorQuantityDialog.__private:_ActionHandler(manager, state, action, ...)
-	if action == "ACTION_CLOSE_DIALOG" then
-		self:GetBaseElement():HideDialog()
-	elseif action == "ACTION_UPDATE_QUANTITY" then
+function VendorQuantityDialog.__protected:_ActionHandler(manager, state, action, ...)
+	if action == "ACTION_UPDATE_QUANTITY" then
 		state.quantity = state.quantityInput:GetValue()
 		state.costFrame:Draw()
 	elseif action == "ACTION_CLICK_PURCHASE" then
@@ -208,7 +178,7 @@ function VendorQuantityDialog.__private:_ActionHandler(manager, state, action, .
 		Vendor.BuyIndex(state.index, state.quantity)
 		return manager:ProcessAction("ACTION_CLOSE_DIALOG")
 	else
-		error("Unknown action: "..tostring(action))
+		return self.__super:_ActionHandler(manager, state, action, ...)
 	end
 end
 

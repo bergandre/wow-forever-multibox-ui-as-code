@@ -72,7 +72,7 @@ TitanWeaponSkills: enabled
 TradeSkillMaster: enabled
 TradeSkillMaster_AppHelper: enabled
 WhatsTraining: enabled
-ZygorGuidesViewerForever: enabled
+ZygorGuidesViewerForever: disabled
 NodeRadar: enabled
 !Swatter: disabled
 !ImprovedErrorFrame: disabled

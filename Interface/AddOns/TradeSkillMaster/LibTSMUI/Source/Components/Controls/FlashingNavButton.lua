@@ -23,7 +23,7 @@ local STATE_COLOR_LOOKUP = {
 
 local FlashingNavButton = ComponentRegistry.Define("FlashingNavButton", "BaseButton")
 FlashingNavButton._STATE_SCHEMA = FlashingNavButton._STATE_SCHEMA:Extend("FlashingNavButtonState")
-	:UpdateFieldDefault("font", "BODY_BODY1_EXTRABOLD")
+	:UpdateFieldDefault("font", "body/bold/p")
 	:AddBooleanField("isSelected", false)
 	:AddBooleanField("isMouseOver", false)
 	:Commit()

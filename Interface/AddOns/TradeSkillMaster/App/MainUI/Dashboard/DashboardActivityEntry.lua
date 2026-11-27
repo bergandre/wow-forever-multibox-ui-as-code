@@ -12,7 +12,8 @@ local Activity = App:From("LibTSMService"):Include("Ledger.Activity")
 local Theme = App:From("LibTSMService"):Include("UI.Theme")
 local UIElements = App:From("LibTSMUI"):Include("UIElements")
 local private = {}
-local LINE_INDENT = 16
+local LINE_INDENT = 8
+local QUANTITY_DIGIT_WIDTH = 8
 local LINE_NAMES = {
 	[Activity.LINE.EXPIRED] = L["Expired"],
 	[Activity.LINE.CANCELLED] = L["Cancelled"],
@@ -45,7 +46,7 @@ function DashboardActivityEntry:Acquire()
 	self
 		:SetLayout("VERTICAL")
 		:SetPadding(8, 8, 4, 8)
-		:SetRoundedBackgroundColor("container/high")
+		:SetRoundedBackgroundColor("container/medium")
 	for _ in self._state:WithAutoStorePaused() do
 		self
 			:AddChild(UIElements.New("BaseFrame", "header")
@@ -56,13 +57,13 @@ function DashboardActivityEntry:Acquire()
 					:SetTextureAndSize("iconPack.14x14/Mailing#on/surface")
 				)
 				:AddChild(UIElements.New("Text", "player")
-					:SetFont("BODY_XSMALL")
+					:SetFont("body/regular/small")
 					:SetText(self._state:Publisher("player"))
 				)
 				:AddChild(UIElements.New("Text", "time")
 					:SetWidth("AUTO")
 					:SetMargin(8, 0, 0, 0)
-					:SetFont("BODY_XSMALL")
+					:SetFont("body/regular/x-small")
 					:SetJustifyH("RIGHT")
 					:SetText(self._state:PublisherForFunctionWithKeys(TimeFormat.Time, "time"))
 				)
@@ -75,7 +76,7 @@ function DashboardActivityEntry:Acquire()
 			:AddChild(UIElements.New("Text", "net")
 				:SetHeight(16)
 				:SetMargin(LINE_INDENT, 0, 8, 0)
-				:SetFont("TABLE_XSMALL")
+				:SetFont("numeric/regular/x-small")
 				:SetJustifyH("RIGHT")
 				:SetShown(self._state:Publisher("net"):ToBooleanNotEquals(0))
 				:SetText(self._state:PublisherForFunctionWithKeys(private.FormatNet, "net"))
@@ -95,8 +96,13 @@ function DashboardActivityEntry:Configure(id, player, timestamp, net)
 	self._state.net = net
 	local query = Activity.CreateLineQuery()
 		:BindParams(id)
+	local maxQuantity = 0
+	for _, quantity in query:Iterator("quantity") do
+		maxQuantity = max(maxQuantity, quantity)
+	end
+	local quantityWidth = #tostring(maxQuantity) * QUANTITY_DIGIT_WIDTH
 	for _, kind, order, quantity, amount in query:Iterator("kind", "order", "quantity", "amount") do
-		self:_AddLine(order, kind, quantity, amount)
+		self:_AddLine(order, kind, quantity, amount, quantityWidth)
 	end
 	query:Release()
 	return self
@@ -108,26 +114,26 @@ end
 -- Private Class Methods
 -- ============================================================================
 
-function DashboardActivityEntry.__private:_AddLine(order, kind, quantity, amount)
+function DashboardActivityEntry.__private:_AddLine(order, kind, quantity, amount, quantityWidth)
 	self._state.linesFrame:AddChild(UIElements.New("BaseFrame", "line"..order)
 		:SetLayout("HORIZONTAL")
 		:SetHeight(20)
 		:AddChild(UIElements.New("Text", "quantity")
-			:SetWidth(26)
-			:SetFont("TABLE_XSMALL")
+			:SetWidth(quantityWidth)
+			:SetFont("numeric/regular/small")
 			:SetJustifyH("RIGHT")
 			:SetText(quantity)
 		)
 		:AddChild(UIElements.New("Text", "label")
 			:SetMargin(8, 0, 0, 0)
-			:SetFont("BODY_XSMALL")
+			:SetFont("body/regular/small")
 			:SetTextColor("on/surface/low")
 			:SetText(LINE_NAMES[kind])
 		)
 		:AddChild(UIElements.New("Text", "amount")
 			:SetWidth("AUTO")
 			:SetMargin(8, 0, 0, 0)
-			:SetFont("TABLE_XSMALL")
+			:SetFont("numeric/regular/small")
 			:SetJustifyH("RIGHT")
 			:SetText(amount ~= 0 and Money.ToStringForUI(abs(amount)) or "")
 		)

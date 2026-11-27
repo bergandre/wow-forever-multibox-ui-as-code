@@ -62,7 +62,7 @@ local STYLE_INFO = { ---@type table<BaseDropdown.State,BaseDropdown.StyleInfo>
 
 local BaseDropdown = ComponentRegistry.Define("BaseDropdown", "Text", "ABSTRACT")
 BaseDropdown._STATE_SCHEMA = BaseDropdown._STATE_SCHEMA:Extend("BaseDropdownState")
-	:UpdateFieldDefault("font", "BODY_SMALL")
+	:UpdateFieldDefault("font", "body/regular/small")
 	:AddDeferredUIElementField("dialogFrame", "DropdownDialog")
 	:AddBooleanField("disabled", false)
 	:AddStringField("hintText", "")

@@ -538,6 +538,7 @@ local total_gold = 0
 local function GenMoney(self, row, col, action, tt_info, toon_info)
 	local next = nil
 	local str = ""
+	local tt = ""
 	if action == 'header' then
 		row, next = self.qtooltip:SetCell(row, col, tt_info.title, headerFont, header_justify)
 		self.qtooltip:SetCellScript(row, col, "OnMouseDown", Sort_Click, tt_info.tt_key)
@@ -550,8 +551,12 @@ local function GenMoney(self, row, col, action, tt_info, toon_info)
 		else
 			str = TitanUtils_CashToString(cell, ",", ".", true, false, true, true)
 			total_gold = total_gold + cell
+			tt = TitanUtils_CashToString(cell, ",", ".", false, false, true, true)
 		end
 		row, next = self.qtooltip:SetCell(row, col, str, "RIGHT")
+		-- Set tool tip to show amount since it takes a while to get to to a gold in some versions :)
+		self.qtooltip:SetCellScript(row, col, "OnEnter", Cell_tt_show, tt )
+		self.qtooltip:SetCellScript(row, col, "OnLeave", Cell_tt_hide)
 	elseif action == 'total' then
 		str = TitanUtils_CashToString(total_gold, ",", ".", true, false, true, true)
 		row, next = self.qtooltip:SetCell(row, col, str)
@@ -945,7 +950,6 @@ local function OnLeave(self, force)
 end
 
 -- Create the .registry for Titan so it can register and place the plugin
-
 local function OnLoad(self)
 	local notes = ""
 		.. "Relevant info on toon and alts.\n"

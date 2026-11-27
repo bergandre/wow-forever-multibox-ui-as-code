@@ -1,10 +1,14 @@
 
 Details_StreamerDB = {
 ["characters"] = {
-["Tailoring - CAMWOW EU4 Realm 8 PvP"] = "Invited - CAMWOW EU4 Realm 8 PvP",
-["Herbalism - CAMWOW EU4 Realm 8 PvP"] = "Invited - CAMWOW EU4 Realm 8 PvP",
 ["Invited - CAMWOW EU4 Realm 8 PvP"] = "Invited - CAMWOW EU4 Realm 8 PvP",
+["Scarcemats - "] = "Invited - CAMWOW EU4 Realm 8 PvP",
+["Skinning - CAMWOW EU4 Realm 8 PvP"] = "Invited - CAMWOW EU4 Realm 8 PvP",
 ["Mining - CAMWOW EU4 Realm 8 PvP"] = "Invited - CAMWOW EU4 Realm 8 PvP",
+["Tailoring - "] = "Invited - CAMWOW EU4 Realm 8 PvP",
+["Herbalism - CAMWOW EU4 Realm 8 PvP"] = "Invited - CAMWOW EU4 Realm 8 PvP",
+["Tailoring - CAMWOW EU4 Realm 8 PvP"] = "Invited - CAMWOW EU4 Realm 8 PvP",
+["Cooking - CAMWOW EU4 Realm 8 PvP"] = "Invited - CAMWOW EU4 Realm 8 PvP",
 },
 ["profiles"] = {
 ["Invited - CAMWOW EU4 Realm 8 PvP"] = {

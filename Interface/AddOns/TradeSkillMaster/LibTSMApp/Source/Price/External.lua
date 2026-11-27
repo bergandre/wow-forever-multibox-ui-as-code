@@ -8,11 +8,13 @@ local LibTSMApp = select(2, ...).LibTSMApp
 local L = LibTSMApp.Locale.GetTable()
 local External = LibTSMApp:Init("Price.External")
 local CustomString = LibTSMApp:From("LibTSMTypes"):Include("CustomString")
+local ItemString = LibTSMApp:From("LibTSMTypes"):Include("Item.ItemString")
 local Addon = LibTSMApp:From("LibTSMWoW"):Include("API.Addon")
 local Hook = LibTSMApp:From("LibTSMWoW"):Include("Util.Hook")
 local ItemInfo = LibTSMApp:From("LibTSMService"):Include("Item.ItemInfo")
 local private = {
 	registeredAuctioneerSources = {},
+	registeredAHDBSources = {},
 	oribosExchangeTemp = {}
 }
 
@@ -150,10 +152,59 @@ function private.RegisterAHDB()
 		return
 	end
 	local AHDB = _G.AuctionDB ---@diagnostic disable-line: undefined-field
-	if not AHDB or not AHDB.AHendOfScanCB or not AHDB.AHGetAuctionInfoByLink then
+	if not AHDB then
 		return
 	end
+	if AHDB.Listen and AHDB.LastPrice and AHDB.PlayerHouse then
+		private.RegisterAHDBHistory(AHDB)
+	elseif AHDB.AHendOfScanCB and AHDB.AHGetAuctionInfoByLink then
+		private.RegisterAHDBLegacy(AHDB)
+	end
+end
 
+function private.RegisterAHDBHistory(AHDB)
+	AHDB:Listen("SCAN_DATA", private.HandleAHDBHistoryUpdate)
+	AHDB:Listen("SCAN_LINKS", private.HandleAHDBHistoryUpdate)
+	AHDB:Listen("HISTORY_MERGED", private.HandleAHDBHistoryUpdate)
+
+	local function LastPriceFuncHelper(itemString, index)
+		if not ItemString.IsItem(itemString) then
+			return nil
+		end
+		local house = AHDB:PlayerHouse()
+		local price = nil
+		if AHDB.SuffixKey and itemString ~= ItemString.GetBase(itemString) then
+			local suffixKey = AHDB:SuffixKey(ItemInfo.GetLink(itemString))
+			price = suffixKey and AHDB:LastPrice(suffixKey, house)
+		end
+		price = price or AHDB:LastPrice(ItemString.ToId(itemString), house)
+		local value = price and price[index]
+		return value and value > 0 and value or nil
+	end
+
+	local function MinBuyoutPriceFunc(itemString)
+		return LastPriceFuncHelper(itemString, 2)
+	end
+	private.RegisterAHDBSource("AHDBMinBuyout", L["AHDB Minimum Buyout"], MinBuyoutPriceFunc)
+
+	local function MedianBuyoutPriceFunc(itemString)
+		return LastPriceFuncHelper(itemString, 3)
+	end
+	private.RegisterAHDBSource("AHDBMedianBuyout", L["AHDB Median Buyout"], MedianBuyoutPriceFunc)
+end
+
+function private.RegisterAHDBSource(key, label, func)
+	CustomString.RegisterSource("External", key, label, func, CustomString.SOURCE_TYPE.PRICE_DB)
+	tinsert(private.registeredAHDBSources, key)
+end
+
+function private.HandleAHDBHistoryUpdate()
+	for _, source in ipairs(private.registeredAHDBSources) do
+		CustomString.InvalidateCache(source)
+	end
+end
+
+function private.RegisterAHDBLegacy(AHDB)
 	Hook.SecurePost(AHDB, "AHendOfScanCB", function()
 		CustomString.InvalidateCache("AHDBMinBuyout")
 		CustomString.InvalidateCache("AHDBMinBid")

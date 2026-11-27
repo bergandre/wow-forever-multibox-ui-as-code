@@ -74,6 +74,12 @@ local ATLASLOOT_MODULE_LIST = {
 		tt_title = nil, -- ToolTip title
 		tt_text = nil, -- ToolTip text
 	},
+	{
+		addonName = "AtlasLootContinued_Upgrades",
+		name = AL["Upgrades"],
+		tt_title = nil, -- ToolTip title
+		tt_text = AL["Finds the items of the loot tables that beat what you wear, for every equipment slot."],
+	},
 }
 local ATLASLOOT_MODULE_LIST_NAMES = {}
 for i = 1, #ATLASLOOT_MODULE_LIST do

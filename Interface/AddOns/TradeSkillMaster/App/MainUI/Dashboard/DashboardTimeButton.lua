@@ -56,7 +56,7 @@ end
 function DashboardTimeButton:Acquire()
 	self.__super:Acquire()
 	self
-		:SetFont("BODY_XSMALL")
+		:SetFont("body/regular/x-small")
 		:SetSize(SIZE, SIZE)
 	for _ in self._state:WithAutoStorePaused() do
 		self

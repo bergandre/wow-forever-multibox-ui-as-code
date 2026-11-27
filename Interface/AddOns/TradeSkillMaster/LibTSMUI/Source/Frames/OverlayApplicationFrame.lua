@@ -7,6 +7,7 @@
 local LibTSMUI = select(2, ...).LibTSMUI
 local ComponentRegistry = LibTSMUI:Include("ComponentRegistry")
 local UIElements = LibTSMUI:Include("UIElements")
+local UISettings = LibTSMUI:Include("Util.UISettings")
 local Theme = LibTSMUI:From("LibTSMService"):Include("UI.Theme")
 local TITLE_HEIGHT = 40
 local CONTENT_PADDING_BOTTOM = 16
@@ -31,6 +32,7 @@ OverlayApplicationFrame._STATE_SCHEMA = OverlayApplicationFrame._STATE_SCHEMA:Ex
 	:AddBooleanField("mouseOver", false)
 	:Commit()
 OverlayApplicationFrame:_AddActionScripts("OnClose")
+UISettings.RegisterKeys("lockWindows")
 
 
 
@@ -42,6 +44,7 @@ function OverlayApplicationFrame:__init()
 	self.__super:__init()
 	self._contextTable = nil ---@type OverlayApplicationFrameContextTable!
 	self._defaultContextTable = nil ---@type OverlayApplicationFrameContextTable!
+	self._uiSettings = UISettings.Get() --[[@as ApplicationFrameSettings]]
 	Theme.RegisterChangeCallback(function()
 		if self:IsVisible() then
 			self:Draw()
@@ -81,7 +84,7 @@ function OverlayApplicationFrame:Acquire()
 		)
 		self:AddChildNoLayout(UIElements.New("Text", "title")
 			:SetHeight(24)
-			:SetFont("BODY_BODY1_EXTRABOLD")
+			:SetFont("body/bold/p")
 			:AddAnchor("TOPLEFT", 8, -8)
 			:AddAnchor("TOPRIGHT", -52, -8)
 			:SetText(self._state:Publisher("title"))
@@ -197,6 +200,9 @@ function OverlayApplicationFrame.__private:_SavePosition()
 end
 
 function OverlayApplicationFrame.__private:_HandleDragStart()
+	if self._uiSettings.lockWindows then
+		return
+	end
 	self._frame:StartMoving()
 end
 

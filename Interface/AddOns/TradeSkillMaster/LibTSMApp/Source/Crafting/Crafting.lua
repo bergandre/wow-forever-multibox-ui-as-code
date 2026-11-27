@@ -49,13 +49,6 @@ AddonSettings.RegisterOnLoad(Crafting, function(db)
 	-- Initialize the player professions code
 	Profession.LoadPlayerProfessions(private.settings --[[@as PlayerProfessionsSettings]])
 
-	-- Make sure the default craft price method is valid
-	local isValid, err = CustomPrice.Validate(private.settings.defaultCraftPriceMethod, BAD_CRAFTING_PRICE_SOURCES)
-	if not isValid then
-		ChatMessage.PrintfUser(L["Your default craft value method was invalid so it has been returned to the default. Details: %s"], err)
-		private.settings.defaultCraftPriceMethod = private.settings:GetDefaultReadOnly("defaultCraftPriceMethod")
-	end
-
 	-- Initialize the crafting service
 	local function GetCraftPriceMethod(itemString)
 		return CraftingOperation.GetCraftPriceMethod(itemString) or private.settings.defaultCraftPriceMethod
@@ -74,6 +67,13 @@ AddonSettings.RegisterOnLoad(Crafting, function(db)
 	CustomString.RegisterSource("Crafting", "Destroy", L["Destroy Value"], GetDestroyValue, CustomString.SOURCE_TYPE.NORMAL)
 	CustomString.RegisterSource("Crafting", "Crafting", L["Crafting Cost"], CraftingService.GetLowestCostByItem, CustomString.SOURCE_TYPE.VOLATILE)
 	CustomString.RegisterSource("Crafting", "MatPrice", L["Crafting Material Cost"], CraftingService.GetMatCost, CustomString.SOURCE_TYPE.VOLATILE)
+
+	-- Make sure the default craft price method is valid
+	local isValid, err = CustomPrice.Validate(private.settings.defaultCraftPriceMethod, BAD_CRAFTING_PRICE_SOURCES)
+	if not isValid then
+		ChatMessage.PrintfUser(L["Your default craft value method was invalid so it has been returned to the default. Details: %s"], err)
+		private.settings.defaultCraftPriceMethod = private.settings:GetDefaultReadOnly("defaultCraftPriceMethod")
+	end
 
 	-- Register debug command
 	SlashCommands.RegisterDebug("clearcraftdb", private.ClearCraftDB)

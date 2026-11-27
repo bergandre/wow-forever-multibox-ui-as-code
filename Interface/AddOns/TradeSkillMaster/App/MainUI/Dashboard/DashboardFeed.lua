@@ -30,7 +30,6 @@ function DashboardFeed:__init()
 	self.__super:__init()
 	self._query = nil ---@type DatabaseQuery!
 	self._news = {} ---@type AppInfoNewsEntry[]
-	self._nextNewsIndex = 1
 	self._lastDayStart = nil ---@type number?
 	self._numEntries = 0
 end
@@ -39,7 +38,6 @@ function DashboardFeed:Release()
 	local query = self._query
 	self._query = nil
 	wipe(self._news)
-	self._nextNewsIndex = 1
 	self._lastDayStart = nil
 	self._numEntries = 0
 	self.__super:Release()
@@ -54,12 +52,11 @@ end
 -- Public Class Methods
 -- ============================================================================
 
----Sets the news entries to show in the feed.
+---Populates the feed with news entries.
 ---@param news? AppInfoNewsEntry[] The news entries
 ---@return self
 function DashboardFeed:SetNews(news)
-	assert(not self._query)
-	wipe(self._news)
+	assert(not self._query and self._numEntries == 0)
 	if news then
 		local minTime = App.GetTime() - MAX_NEWS_AGE
 		for _, entry in ipairs(news) do
@@ -69,14 +66,22 @@ function DashboardFeed:SetNews(news)
 		end
 		sort(self._news, private.NewsSortComparator)
 	end
+	for i, entry in ipairs(self._news) do
+		self:_AddEntry(TimeUtil.Floor(entry.timestamp, "DAY"), UIElements.New("DashboardNewsEntry", "news"..i)
+			:Configure(entry)
+		)
+	end
+	if self._numEntries == 0 then
+		self:_AddEmptyText(L["No recent addon updates"])
+	end
 	return self
 end
 
----Sets the activity query used to populate the feed.
+---Populates the feed with the results of an activity query.
 ---@param query DatabaseQuery The query object
 ---@return self
 function DashboardFeed:SetQuery(query)
-	assert(not self._query)
+	assert(not self._query and #self._news == 0)
 	self._query = query
 	self:_AddQueryUpdatePublisher(query, self:__closure("_HandleQueryUpdate"))
 	return self
@@ -90,38 +95,27 @@ end
 
 function DashboardFeed.__private:_HandleQueryUpdate()
 	self:ReleaseAllChildren()
-	self._nextNewsIndex = 1
 	self._lastDayStart = nil
 	self._numEntries = 0
 	for _, id, player, timestamp, dayStart, net in self._query:Iterator("id", "player", "time", "dayStart", "net") do
-		self:_AddNewsEntries(timestamp)
 		self:_AddEntry(dayStart, UIElements.New("DashboardActivityEntry", "activity"..id)
 			:Configure(id, player, timestamp, net)
 		)
 	end
-	self:_AddNewsEntries()
 	if self._numEntries == 0 then
-		self:AddChild(UIElements.New("Text", "empty")
-			:SetHeight(20)
-			:SetFont("BODY_XSMALL")
-			:SetTextColor("on/surface/low")
-			:SetJustifyH("CENTER")
-			:SetText(L["No recent activity"])
-		)
+		self:_AddEmptyText(L["No recent activity"])
 	end
 	self:Draw()
 end
 
----@param minTime? number The minimum timestamp of news entries to add
-function DashboardFeed.__private:_AddNewsEntries(minTime)
-	local entry = self._news[self._nextNewsIndex]
-	while entry and (not minTime or entry.timestamp >= minTime) do
-		self:_AddEntry(TimeUtil.Floor(entry.timestamp, "DAY"), UIElements.New("DashboardNewsEntry", "news"..self._nextNewsIndex)
-			:Configure(entry)
-		)
-		self._nextNewsIndex = self._nextNewsIndex + 1
-		entry = self._news[self._nextNewsIndex]
-	end
+function DashboardFeed.__private:_AddEmptyText(text)
+	self:AddChild(UIElements.New("Text", "empty")
+		:SetHeight(20)
+		:SetFont("body/regular/x-small")
+		:SetTextColor("on/surface/low")
+		:SetJustifyH("CENTER")
+		:SetText(text)
+	)
 end
 
 function DashboardFeed.__private:_AddEntry(dayStart, entry)
@@ -132,7 +126,7 @@ function DashboardFeed.__private:_AddEntry(dayStart, entry)
 		self:AddChild(UIElements.New("Text", "day"..self._numEntries)
 			:SetHeight(20)
 			:SetMargin(0, 0, self._lastDayStart and 16 or 0, 4)
-			:SetFont("BODY_SMALL")
+			:SetFont("body/regular/small")
 			:SetText(private.GetDayText(dayStart))
 		)
 		self._lastDayStart = dayStart

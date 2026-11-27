@@ -26,7 +26,7 @@ local COL_INFO = {
 	item = {
 		title = L["Item"],
 		justifyH = "LEFT",
-		font = "ITEM_XSMALL",
+		font = "display/regular/x-small",
 		hasTooltip = true,
 		disableHiding = true,
 		disableReordering = true,
@@ -34,57 +34,57 @@ local COL_INFO = {
 	ilvl = {
 		title = L["ilvl"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 	qty = not AH_HAS_STACKS and {
 		title = L["Qty"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	} or nil,
 	posts = AH_HAS_STACKS and {
 		title = L["Posts"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	} or nil,
 	stack = AH_HAS_STACKS and {
 		title = L["Stack"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	} or nil,
 	seller = {
 		title = L["Seller"],
 		justifyH = "LEFT",
-		font = "ITEM_XSMALL",
+		font = "display/regular/x-small",
 	},
 	itemBid = {
 		title = L["Bid (item)"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 	bid = {
 		title = AH_HAS_STACKS and L["Bid (total)"] or L["Bid (stack)"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 	itemBuyout = {
 		title = L["Buyout (item)"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 	buyout = {
 		title = AH_HAS_STACKS and L["Buyout (total)"] or L["Buyout (stack)"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 	bidPct = {
 		title = BID.." %",
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 	pct = {
 		title = "%",
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 	},
 }
 
@@ -108,10 +108,12 @@ function SniperScrollTable:__init()
 	-- Store data for the timeLeft even though we don't have this column to reuse AuctionScrollTable code
 	self._data.timeLeft = {}
 	self._highestBrowseId = 0
+	self._dataHighestBrowseId = nil ---@type number?
 end
 
 function SniperScrollTable:Release()
 	self._highestBrowseId = 0
+	self._dataHighestBrowseId = nil
 	self.__super:Release()
 end
 
@@ -121,14 +123,16 @@ end
 -- Protected/Private Class Methods
 -- ============================================================================
 
-function SniperScrollTable.__protected:_UpdateData(updatedScan, updatedQuery, updatedRow)
+function SniperScrollTable.__protected:_UpdateData(updatedScan, updatedQuery, updatedRow, changedBaseItemStrings)
 	self._highestBrowseId = 0
-	if updatedRow then
+	if updatedRow and (self._rowByItem[updatedRow:GetBaseItemString()] or updatedRow:GetNumSubRows() == 0) then
 		for _, subRow in updatedRow:SubRowIterator() do
 			local _, _, browseId = subRow:GetListingInfo()
 			self._highestBrowseId = max(self._highestBrowseId, browseId or 0)
 		end
-	elseif self._auctionScan then
+		return self.__super:_UpdateData(updatedScan, updatedQuery, updatedRow)
+	end
+	if self._auctionScan then
 		for _, query in self._auctionScan:QueryIterator() do
 			for _, row in query:BrowseResultsIterator() do
 				for _, subRow in row:SubRowIterator() do
@@ -138,10 +142,17 @@ function SniperScrollTable.__protected:_UpdateData(updatedScan, updatedQuery, up
 			end
 		end
 	end
-	self.__super:_UpdateData(updatedScan, updatedQuery, updatedRow)
+	if self._highestBrowseId ~= self._dataHighestBrowseId then
+		self._dataHighestBrowseId = self._highestBrowseId
+		return self.__super:_UpdateData(updatedScan, updatedQuery)
+	end
+	self.__super:_UpdateData(updatedScan, updatedQuery, updatedRow, changedBaseItemStrings)
 end
 
 function SniperScrollTable.__protected:_SetDataForRow(index, row)
+	if self._highestBrowseId ~= self._dataHighestBrowseId then
+		self._dataHighestBrowseId = nil
+	end
 	self.__super:_SetDataForRow(index, row)
 	local isRecent = true
 	if row:IsSubRow() then

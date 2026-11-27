@@ -493,6 +493,12 @@ function ListRow:SetSelected(selected)
 	self._state.isSelected = selected
 end
 
+---Gets the selected state of the row.
+---@return boolean
+function ListRow:IsSelected()
+	return self._state.isSelected
+end
+
 ---Gets whether or not the mouse is hovering over the row.
 ---@return boolean
 function ListRow:IsHovering()

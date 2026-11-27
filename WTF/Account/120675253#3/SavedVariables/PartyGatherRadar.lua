@@ -1,5 +1,10 @@
 
 PartyGatherRadarDB = {
+["proximityCVars"] = {
+["SoftTargetInteract"] = "1",
+["SoftTargetInteractArc"] = "0",
+["SoftTargetInteractRange"] = "10.000000",
+},
 ["settings"] = {
 ["showLive"] = true,
 ["showMinimap"] = true,
@@ -8,48 +13,48 @@ PartyGatherRadarDB = {
 ["showHistory"] = true,
 ["receiveEnabled"] = true,
 ["showOres"] = true,
-["liveTTL"] = 60,
+["hideNotFound"] = true,
 ["iconSize"] = 14,
 ["showWorldMap"] = false,
 ["showTooltipReporter"] = true,
 ["shareEnabled"] = true,
 ["enabled"] = true,
-["iconAlpha"] = 0.9,
+["proximityDetect"] = true,
 ["debug"] = false,
 ["allowInstanceChat"] = false,
+["autoDetect"] = true,
+["showTooltipAge"] = true,
+["testTTL"] = 120,
+["showSpawns"] = true,
+["showTooltipName"] = true,
+["showHerbs"] = true,
 ["showMinimapButton"] = true,
-["uncertainTTL"] = 240,
 ["colors"] = {
 ["live"] = {
-["b"] = 0.2,
-["g"] = 0.95,
 ["r"] = 0.2,
+["g"] = 0.95,
+["b"] = 0.2,
 },
 ["history"] = {
-["b"] = 0.4,
-["g"] = 0.75,
 ["r"] = 0.85,
+["g"] = 0.75,
+["b"] = 0.4,
 },
 ["test"] = {
-["b"] = 1,
-["g"] = 0.6,
 ["r"] = 0.3,
+["g"] = 0.6,
+["b"] = 1,
 },
 ["uncertain"] = {
-["b"] = 0.6,
-["g"] = 0.6,
 ["r"] = 0.6,
+["g"] = 0.6,
+["b"] = 0.6,
 },
 },
-["showHerbs"] = true,
-["showTooltipName"] = true,
-["showSpawns"] = false,
-["testTTL"] = 120,
-["showTooltipAge"] = true,
-["autoDetect"] = true,
+["uncertainTTL"] = 240,
 ["showOwnDetections"] = false,
-["proximityDetect"] = false,
-["hideNotFound"] = true,
+["iconAlpha"] = 0.9,
+["liveTTL"] = 60,
 },
 ["diagnostics"] = {
 ["log"] = {
@@ -63,7 +68,7 @@ PartyGatherRadarDB = {
 },
 ["probe"] = {
 },
-["schema"] = 1,
+["schema"] = 2,
 ["knownSpots"] = {
 },
 }

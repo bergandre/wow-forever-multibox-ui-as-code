@@ -8,11 +8,10 @@ PawnCommon = {
 ["ShowValuesForUpgradesOnly"] = true,
 ["ShowItemLevelUpgrades"] = false,
 ["Debug"] = false,
+["ShowCompatErrors"] = true,
 ["ColorTooltipBorder"] = true,
 ["ShowUpgradesOnTooltips"] = true,
 ["ShowTooltipIcons"] = true,
-["LastVersion"] = 2.1403,
-["ShowSocketingAdvisor"] = true,
 ["Scales"] = {
 ["\"Classic\":WARRIOR2"] = {
 ["Color"] = "c69b6d",
@@ -402,10 +401,12 @@ PawnCommon = {
 ["UnenchantedColor"] = "bfbfbf",
 },
 },
+["ShowSocketingAdvisor"] = true,
+["ShowSpecIcons"] = true,
 ["IgnoreGemsWhileLeveling"] = true,
 ["ButtonPosition"] = 2,
 ["Digits"] = 1,
 ["ShowQuestUpgradeAdvisor"] = true,
-["ShowSpecIcons"] = true,
+["LastVersion"] = 2.1408,
 ["ShownGettingStarted"] = true,
 }

@@ -674,14 +674,18 @@ end
 ---Monitor system chat for player rolls; add the roll when one is found
 ---@param arg1 string
 function Track.Event_CHAT_MSG_SYSTEM(arg1)
-	local str = "Event_CHAT_MSG_SYSTEM"
-		.. " m'" .. tostring(arg1) .. "'"
-	LootDebug(str, "events")
+	if InCombatLockdown() then
+		-- Secret values cause this to fail in combat
+	else
+		local str = "Event_CHAT_MSG_SYSTEM"
+			.. " m'" .. tostring(arg1) .. "'"
+		LootDebug(str, "events")
 
-	if Track.DB.RollInProcess then
-		for name, roll, low, high in string.gmatch(arg1, Track.PatternRoll) do
-			--print(".."..name.." "..roll.." "..low.." "..high)		
-			Track.AddRoll(name, roll, low, high)
+		if Track.DB.RollInProcess then
+			for name, roll, low, high in string.gmatch(arg1, Track.PatternRoll) do
+				--print(".."..name.." "..roll.." "..low.." "..high)		
+				Track.AddRoll(name, roll, low, high)
+			end
 		end
 	end
 end
@@ -696,39 +700,43 @@ function Track.Event_Generic_CHAT_MSG(msg, name)
 - Roll start
 - Roll end
 --]]
-	local str = "Event_Generic_CHAT_MSG"
-		.. " '" .. tostring(name) .. "'"
-		.. " m'" .. tostring(msg) .. "'"
-	LootDebug(str, "events")
+	if InCombatLockdown() then
+		-- Secret values cause this to fail in combat
+	else
+		local str = "Event_Generic_CHAT_MSG"
+			.. " '" .. tostring(name) .. "'"
+			.. " m'" .. tostring(msg) .. "'"
+		LootDebug(str, "events")
 
-	-- prevent 'random' rolls from popping windows
-	if Track.DB.RollInProcess then
-		if msg == L["TITAN_LOOTTYPE_TRACKER_TEXTPASS"] or msg == "pass" then
-			name = Tool.Split(name, "-")[1]
-			Track.AddRoll(name, "0", "1", "100")
+		-- prevent 'random' rolls from popping windows
+		if Track.DB.RollInProcess then
+			if msg == L["TITAN_LOOTTYPE_TRACKER_TEXTPASS"] or msg == "pass" then
+				name = Tool.Split(name, "-")[1]
+				Track.AddRoll(name, "0", "1", "100")
+			end
 		end
-	end
 
-	-- Assume a 'leader' requested a roll so pop the window
-	if string.sub(msg, 1, string.len(Track.MSGPREFIX_START)) == Track.MSGPREFIX_START then
-		Track.DB.RollInProcess = true
-		if Track.DB.ClearOnStart then
-			Track.ClearRolls()
+		-- Assume a 'leader' requested a roll so pop the window
+		if string.sub(msg, 1, string.len(Track.MSGPREFIX_START)) == Track.MSGPREFIX_START then
+			Track.DB.RollInProcess = true
+			if Track.DB.ClearOnStart then
+				Track.ClearRolls()
+			end
+			if Track.DB.OpenOnStart then
+				Track.ShowWindow()
+			end
 		end
-		if Track.DB.OpenOnStart then
-			Track.ShowWindow()
+		-- Check for the 'end' of the roll
+		if string.sub(msg, 1, string.len(Track.MSGPREFIX_END)) == Track.MSGPREFIX_END then
+			Track.DB.RollInProcess = false
+			if Track.DB.ClearOnStart then
+				Track.ClearRolls()
+			end
 		end
-	end
-	-- Check for the 'end' of the roll
-	if string.sub(msg, 1, string.len(Track.MSGPREFIX_END)) == Track.MSGPREFIX_END then
-		Track.DB.RollInProcess = false
-		if Track.DB.ClearOnStart then
-			Track.ClearRolls()
+		-- Check for the 'close' of the roll
+		if string.sub(msg, 1, string.len(Track.MSGPREFIX_CLOSE)) == Track.MSGPREFIX_CLOSE then
+			Track.Close()
 		end
-	end
-	-- Check for the 'close' of the roll
-	if string.sub(msg, 1, string.len(Track.MSGPREFIX_CLOSE)) == Track.MSGPREFIX_CLOSE then
-		Track.Close()
 	end
 end
 
@@ -1158,6 +1166,10 @@ function TitanPanelLootTypeButton_OnLoad(self)
 			--			DungeonDiffType = "AUTO",
 		}
 	};
+
+end
+
+function TitanPanelLootTypeButton_OnShow(self)
 
 	self:RegisterEvent("PLAYER_ENTERING_WORLD", TitanPanelLootTypeButton_OnEvent)
 	self:RegisterEvent("GROUP_ROSTER_UPDATE");

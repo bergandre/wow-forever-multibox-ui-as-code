@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: Titan Panel [|cffeda55fVertical|r]
+## Notes: Stacks the Titan Top bar's plugins in a column on the left screen edge.
+## Author: Karums
+## Version: 0.1
+## Dependencies: Titan
+
+TitanVertical.lua

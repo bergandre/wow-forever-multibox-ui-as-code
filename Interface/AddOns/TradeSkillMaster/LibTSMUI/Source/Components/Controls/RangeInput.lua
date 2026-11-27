@@ -23,7 +23,7 @@ local CORNER_RADIUS = 4
 local RangeInput = ComponentRegistry.Define("RangeInput", "Element")
 RangeInput._STATE_SCHEMA = RangeInput._STATE_SCHEMA:Extend("RangeInputState")
 	:AddDeferredStringField("value")
-	:AddStringField("font", "BODY_SMALL")
+	:AddStringField("font", "body/regular/small")
 	:AddStringField("textColor", "on/surface")
 	:Commit()
 RangeInput:_AddActionScripts("OnValueChanged")

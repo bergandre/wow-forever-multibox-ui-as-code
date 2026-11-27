@@ -32,7 +32,7 @@ function SettingsField:Acquire()
 		self:AddChild(UIElements.New("Text", "label")
 			:SetHeight(20)
 			:SetMargin(0, 0, 0, 2)
-			:SetFont("BODY_SMALL_SEMIBOLD")
+			:SetFont("body/medium/small")
 			:SetText(self._state:Publisher("label"))
 		)
 	end

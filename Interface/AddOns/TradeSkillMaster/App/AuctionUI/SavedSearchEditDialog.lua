@@ -14,7 +14,7 @@ local UIElements = App:From("LibTSMUI"):Include("UIElements")
 -- Element Definition
 -- ============================================================================
 
-local SavedSearchEditDialog = UIElements.Define("SavedSearchEditDialog", "BaseFrame")
+local SavedSearchEditDialog = UIElements.Define("SavedSearchEditDialog", "DialogFrame")
 SavedSearchEditDialog._STATE_SCHEMA = SavedSearchEditDialog._STATE_SCHEMA:Extend("SavedSearchEditDialogState")
 	:AddDeferredUIElementField("nameInput", "Input")
 	:AddStringField("name", "")
@@ -30,21 +30,15 @@ SavedSearchEditDialog:_AddActionScripts("OnNameChanged")
 
 function SavedSearchEditDialog:__init()
 	self.__super:__init()
-	self._childManager = self:_CreateUIManager(self:__closure("_ActionHandler"))
 	self._index = nil
 end
 
 function SavedSearchEditDialog:Acquire()
 	self.__super:Acquire()
-	self
-		:SetLayout("VERTICAL")
-		:SetPadding(8)
-		:SetRoundedBackgroundColor("container/low")
-		:SetBorderColor("outline/variant")
 	for _ in self._state:WithAutoStorePaused() do
 		self:AddChild(UIElements.New("Text", "title")
 			:SetHeight(30)
-			:SetFont("BODY_BODY1_EXTRABOLD")
+			:SetFont("body/bold/p")
 			:SetJustifyH("CENTER")
 			:SetText(L["Rename Search"])
 		)
@@ -60,6 +54,7 @@ function SavedSearchEditDialog:Acquire()
 		self:AddChild(UIElements.New("BaseFrame", "buttons")
 			:SetLayout("HORIZONTAL")
 			:SetHeight(28)
+			:SetSpacing(8)
 			:SetManager(self._childManager)
 			:AddChild(UIElements.New("Spacer", "spacer"))
 			:AddChild(UIElements.New("MediumPrimaryActionButton", "closeBtn")
@@ -101,7 +96,7 @@ end
 -- ============================================================================
 
 ---@param state SavedSearchEditDialogState
-function SavedSearchEditDialog.__private:_ActionHandler(_, state, action, ...)
+function SavedSearchEditDialog.__protected:_ActionHandler(manager, state, action, ...)
 	if action == "ACTION_ENTER_PRESSED" then
 		if state.name == "" then
 			return
@@ -111,6 +106,6 @@ function SavedSearchEditDialog.__private:_ActionHandler(_, state, action, ...)
 	elseif action == "ACTION_CLOSE" then
 		self:GetBaseElement():HideDialog()
 	else
-		error("Unknown action: "..tostring(action))
+		return self.__super:_ActionHandler(manager, state, action, ...)
 	end
 end

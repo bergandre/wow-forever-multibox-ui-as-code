@@ -3,7 +3,7 @@ Scrap_CharSets = {
 ["auto"] = {
 },
 ["list"] = {
-[4471] = true,
+[4471] = false,
 [730] = true,
 [1475] = true,
 [5465] = true,

@@ -37,14 +37,21 @@ RealmInfo:OnModuleLoad(function()
 	end
 	local currentRealmName = gsub(SessionInfo.GetRealmName(), "\226", "'")
 	local currentRealmId = SessionInfo.GetRealmId()
+	local currentConnectedRealmId = nil
 	for _, entry in ipairs(packedRealmData) do
-		local name, id, region, extra = strsplit(",", entry)
+		local _, connectedRealmId, region, id, extra = strsplit(",", entry)
 		id = tonumber(id)
-		assert(id and not extra)
+		assert(id and tonumber(connectedRealmId) and not extra)
 		if id == currentRealmId then
-			assert(not private.region or private.region == region)
+			assert(not private.region)
 			private.region = region
-			if name ~= currentRealmName then
+			currentConnectedRealmId = connectedRealmId
+		end
+	end
+	if currentConnectedRealmId then
+		for _, entry in ipairs(packedRealmData) do
+			local name, connectedRealmId = strsplit(",", entry)
+			if connectedRealmId == currentConnectedRealmId and name ~= currentRealmName then
 				tinsert(private.connectedRealms, name)
 			end
 		end

@@ -12,7 +12,7 @@ local private = {
 	view = nil,
 }
 
----@class UISettingsView: PlayerGoldTextSettings, MailContactsDialogSettings
+---@class UISettingsView: PlayerGoldTextSettings, ApplicationFrameSettings
 
 
 

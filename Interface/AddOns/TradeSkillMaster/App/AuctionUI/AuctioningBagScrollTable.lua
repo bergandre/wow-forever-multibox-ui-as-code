@@ -20,13 +20,13 @@ local COL_INFO = {
 	selected = {
 		titleIcon = "iconPack.14x14/Checkmark/Default",
 		justifyH = "CENTER",
-		font = "ITEM_XSMALL",
+		font = "display/regular/x-small",
 		disableHiding = true,
 	},
 	item = {
 		title = L["Item"],
 		justifyH = "LEFT",
-		font = "ITEM_XSMALL",
+		font = "display/regular/x-small",
 		hasTooltip = true,
 		disableHiding = true,
 		sortField = "name",

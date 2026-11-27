@@ -22,7 +22,7 @@ local COL_INFO = {
 	item = {
 		title = L["Item Name"],
 		justifyH = "LEFT",
-		font = "ITEM_XSMALL",
+		font = "display/regular/x-small",
 		hasTooltip = true,
 		disableHiding = true,
 		sortField = "itemName",
@@ -30,7 +30,7 @@ local COL_INFO = {
 	stackSize = {
 		title = L["Qty"],
 		justifyH = "CENTER",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 		sortField = "stackSize",
 	},
 	timeLeft = {
@@ -50,13 +50,13 @@ local COL_INFO = {
 	currentBid = {
 		title = BID,
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 		sortField = "currentBid",
 	},
 	buyout = {
 		title = BUYOUT,
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 		sortField = "buyout",
 	},
 }

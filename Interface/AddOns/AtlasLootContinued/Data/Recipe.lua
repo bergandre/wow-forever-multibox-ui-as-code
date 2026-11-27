@@ -3177,20 +3177,28 @@ if AtlasLoot:GameVersion_EQ(AtlasLoot.FOREVER_VERSION_NUM) then
 		[273086] = { 2, 140, 1263041 }, -- Blueprint: Anvil
 		[273087] = { 6, 90, 1283400 }, -- Blueprint: Journeyman Campfire
 		[273092] = { 9, 140, 1263034 }, -- Blueprint: Repair Bot
-		[273096] = { 3, 140, 1263031 }, -- Blueprint: Tanning Rack
+		[273096] = { 3, 125, 1263031 }, -- Blueprint: Tanning Rack
+		[273097] = { 7, 140, 1262975 }, -- Blueprint: Rock Garden
+		[273098] = { 12, 140, 1262985 }, -- Blueprint: Field Guide
 		[273099] = { 8, 140, 1263032 }, -- Blueprint: Spinning Wheel
 		[273101] = { 6, 200, 1291341 }, -- Blueprint: Expert Campfire
 		[273102] = { 6, 140, 1262978 }, -- Blueprint: Cookie's Feast
 		[273103] = { 10, 140, 1263056 }, -- Blueprint: Arcane Salvager
 		[273105] = { 1, 140, 1262996 }, -- Blueprint: Toxin Study
+		[273106] = { 5, 140, 1262980 }, -- Blueprint: Greenhouse
+		[273109] = { 12, 300, 1262982 }, -- Blueprint: Trapper's Workbench
 		[273112] = { 4, 300, 1263078 }, -- Blueprint: Alchemy Laboratory
 		[273113] = { 2, 300, 1263073 }, -- Blueprint: Master Forge
 		[273115] = { 6, 300, 1263067 }, -- Blueprint: Iron Oven
 		[273116] = { 10, 300, 1263082 }, -- Blueprint: Arcane Forge
 		[273117] = { 9, 300, 1263083 }, -- Blueprint: Anarchist's Workbench
 		[273118] = { 1, 300, 1263001 }, -- Blueprint: Plague Doctor's Laboratory
+		[273119] = { 11, 300, 1262998 }, -- Blueprint: Fishing Hut
+		[273120] = { 5, 300, 1263070 }, -- Blueprint: Seed Hybridizer
 		[273121] = { 3, 300, 1263079 }, -- Blueprint: Sewing Machine
+		[273122] = { 7, 300, 1263071 }, -- Blueprint: Molten Foundry
 		[273124] = { 8, 300, 1263080 }, -- Blueprint: Loom
+		[273141] = { 11, 140, 1262990 }, -- Blueprint: Fishing Rack
 		[273952] = { 3, 300, 1292920 }, -- Pattern: Grovekeeper Trousers
 		[273953] = { 3, 300, 1292921 }, -- Pattern: Grovekeeper Grips
 		[273954] = { 3, 300, 1292923 }, -- Pattern: Grovekeeper Shoulderpads
@@ -3259,6 +3267,7 @@ if AtlasLoot:GameVersion_EQ(AtlasLoot.FOREVER_VERSION_NUM) then
 		[274017] = { 2, 300, 1292986 }, -- Plans: Handguards of Glory
 		[274018] = { 2, 300, 1292987 }, -- Plans: Pauldrons of Glory
 		[274019] = { 2, 300, 1292988 }, -- Plans: Sabatons of Glory
+		[274049] = { 9, 125, 1293088 }, -- Schematic: 9-60 Battery Pack
 		[274277] = { 4, 300, 1293559 }, -- Recipe: Flask of Natural Accuracy
 		[274278] = { 4, 300, 1293560 }, -- Recipe: Flask of Natural Aggression
 		[274279] = { 4, 300, 1293561 }, -- Recipe: Flask of Natural Precision
@@ -3431,6 +3440,7 @@ if AtlasLoot:GameVersion_EQ(AtlasLoot.FOREVER_VERSION_NUM) then
 		[286086] = { 9, 275, 1319164 }, -- Schematic: Large White Rocket Cluster
 		[286087] = { 9, 275, 1319165 }, -- Schematic: Large Yellow Rocket Cluster
 		[286153] = { 6, 225, 1319313 }, -- Recipe: Plated Armorfish
+		[288206] = { 4, 180, 11447 }, -- Recipe: Draught of Water Walking
 		[289560] = { 10, 280, 1328948 }, -- Formula: Enchant Boots - Speed
 	}
 end

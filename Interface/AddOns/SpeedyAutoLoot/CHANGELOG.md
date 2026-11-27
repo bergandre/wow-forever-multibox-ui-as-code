@@ -1,5 +1,8 @@
 # Changelog
 
+## 126
+- Version update
+
 ## 125
 - Swap to ProjectID detection due changes on 12.1.7 PTR that break Game/Family parsing from the toc.
 - Cleanup/update some functionality

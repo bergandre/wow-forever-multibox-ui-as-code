@@ -34,13 +34,14 @@ function SegmentedTabGroup:Acquire()
 end
 
 ---Sets the horizontal margin of the tab bar without affecting the content.
----@param margin number The margin on the left and right of the tab bar
+---@param left number The margin on the left of the tab bar
+---@param right? number The margin on the right of the tab bar (defaults to the left margin)
 ---@return self
-function SegmentedTabGroup:SetBarMargin(margin)
+function SegmentedTabGroup:SetBarMargin(left, right)
 	self._state.contentFrame
 		:WipeAnchors()
-		:AddAnchor("TOPLEFT", margin, 0)
-		:AddAnchor("TOPRIGHT", -margin, 0)
+		:AddAnchor("TOPLEFT", left, 0)
+		:AddAnchor("TOPRIGHT", -(right or left), 0)
 	return self
 end
 
@@ -59,7 +60,7 @@ function SegmentedTabGroup.__protected:_CreateTab(path, button)
 			:SetMargin(BAR_PADDING, BAR_PADDING, 0, 0)
 			:SetRoundedBackgroundColor(self._state:Publisher("path"):ToBooleanEquals(path):ReplaceBooleanWith("container/high", nil))
 			:AddChild(button
-				:SetFont("BODY_SMALL_SEMIBOLD")
+				:SetFont("body/medium/small")
 				:SetJustifyH("CENTER")
 			)
 	end

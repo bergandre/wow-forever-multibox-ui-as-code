@@ -1,9 +1,9 @@
 
 NodeRadarCharDB = {
 ["track"] = {
-["ignored"] = {
-},
 ["last"] = {
+},
+["ignored"] = {
 },
 },
 }

@@ -18,7 +18,7 @@ local private = {
 -- Element Definition
 -- ============================================================================
 
-local CraftingRestockDialog = UIElements.Define("CraftingRestockDialog", "BaseFrame")
+local CraftingRestockDialog = UIElements.Define("CraftingRestockDialog", "DialogFrame")
 CraftingRestockDialog:_AddActionScripts("OnRestockClick", "OnGroupSelectionChanged")
 CraftingRestockDialog._STATE_SCHEMA = CraftingRestockDialog._STATE_SCHEMA:Extend("CraftingRestockDialogState")
 	:AddDeferredUIElementField("groupTree", "ApplicationGroupTreeWithControls")
@@ -37,36 +37,14 @@ CraftingRestockDialog._STATE_SCHEMA = CraftingRestockDialog._STATE_SCHEMA:Extend
 function CraftingRestockDialog:__init()
 	self.__super:__init()
 	self._filterText = ""
-	self._childManager = self:_CreateUIManager(self:__closure("_ActionHandler"))
-		:SuppressActionLog("ACTION_GROUP_SELECTION_CHANGED")
+	self._childManager:SuppressActionLog("ACTION_GROUP_SELECTION_CHANGED")
 end
 
 function CraftingRestockDialog:Acquire()
 	self.__super:Acquire()
-	self
-		:SetLayout("VERTICAL")
-		:SetPadding(8)
-		:SetRoundedBackgroundColor("container/low")
-		:SetBorderColor("outline/variant")
-		:SetMouseEnabled(true)
+	self:SetTitle(L["Restock TSM Groups"])
 	for _ in self._state:WithAutoStorePaused() do
 		self
-			:AddChild(UIElements.New("BaseFrame", "header")
-				:SetLayout("HORIZONTAL")
-				:SetHeight(24)
-				:SetMargin(0, 0, 0, 8)
-				:AddChild(UIElements.New("Text", "title")
-					:SetMargin(32, 8, 0, 0)
-					:SetFont("BODY_BODY1_EXTRABOLD")
-					:SetJustifyH("CENTER")
-					:SetText(L["Restock TSM Groups"])
-				)
-				:AddChild(UIElements.New("BaseButton", "closeBtn")
-					:SetBackgroundAndSize("iconPack.24x24/Close/Default")
-					:SetManager(self._childManager)
-					:SetAction("OnClick", "ACTION_CLOSE_DIALOG")
-				)
-			)
 			:AddChild(UIElements.New("BaseFrame", "content")
 				:SetLayout("VERTICAL")
 				:SetBackgroundColor("container/low")
@@ -84,14 +62,14 @@ function CraftingRestockDialog:Acquire()
 					:BindElement(self._state, "footerFrame")
 					:AddChild(UIElements.New("Spacer", "spacer"))
 					:AddChild(UIElements.New("Text", "groupsText")
-						:SetFont("BODY_SMALL_SEMIBOLD")
+						:SetFont("body/medium/small")
 						:SetJustifyH("RIGHT")
 						:SetText(self._state:Publisher("numGroups"):ToStringFormat(L["%d Groups Selected"]))
 					)
 					:AddChild(UIElements.New("Text", "itemsText")
 						:SetWidth("AUTO")
 						:SetMargin(16, 8, 0, 0)
-						:SetFont("BODY_SMALL_SEMIBOLD")
+						:SetFont("body/medium/small")
 						:SetJustifyH("RIGHT")
 						:SetText(self._state:Publisher("numItems"):ToStringFormat(L["Total Items"]..": %d"))
 					)
@@ -130,10 +108,8 @@ end
 
 ---@param manager UIManager<CraftingRestockDialogState>
 ---@param state CraftingRestockDialogState
-function CraftingRestockDialog.__private:_ActionHandler(manager, state, action, ...)
-	if action == "ACTION_CLOSE_DIALOG" then
-		self:GetBaseElement():HideDialog()
-	elseif action == "ACTION_GROUP_SELECTION_CHANGED" then
+function CraftingRestockDialog.__protected:_ActionHandler(manager, state, action, ...)
+	if action == "ACTION_GROUP_SELECTION_CHANGED" then
 		state.selectionCleared = state.groupTree:IsSelectionCleared()
 		local numGroups, numItems = 0, 0
 		for _, groupPath in state.groupTree:SelectedGroupsIterator() do
@@ -154,6 +130,6 @@ function CraftingRestockDialog.__private:_ActionHandler(manager, state, action, 
 		wipe(private.groupsTemp)
 		return manager:ProcessAction("ACTION_CLOSE_DIALOG")
 	else
-		error("Unknown action: "..tostring(action))
+		return self.__super:_ActionHandler(manager, state, action, ...)
 	end
 end

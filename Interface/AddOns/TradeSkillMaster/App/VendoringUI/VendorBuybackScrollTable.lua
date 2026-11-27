@@ -15,13 +15,13 @@ local COL_INFO = {
 	qty = {
 		title = L["Qty"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 		sortField = "quantity",
 	},
 	item = {
 		title = L["Item"],
 		justifyH = "LEFT",
-		font = "ITEM_XSMALL",
+		font = "display/regular/x-small",
 		hasTooltip = true,
 		disableTooltipLinking = true,
 		disableHiding = true,
@@ -30,7 +30,7 @@ local COL_INFO = {
 	cost = {
 		title = L["Cost"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 		sortField = "price",
 	},
 }

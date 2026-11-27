@@ -6,6 +6,16 @@ local f = CreateFrame("Frame",MOD_NAME,UIParent,BackdropTemplateMixin and "Backd
 -- get libs
 local LibFroznFunctions = LibStub:GetLibrary("LibFroznFunctions-1.0");
 
+-- WoW: Forever (interface 16001) has neither challenge mode (Mythic+) nor skyriding, so don't offer or apply the tip hiding and anchor overrides for them.
+do
+	local buildInterface = select(4, GetBuildInfo()) or 0;
+	
+	if (buildInterface >= 16000) and (buildInterface < 20000) then
+		LibFroznFunctions.hasWoWFlavor.challengeMode = false;
+		LibFroznFunctions.hasWoWFlavor.skyriding = false;
+	end
+end
+
 -- set config
 local configDb, cfg = LibFroznFunctions:CreateDbWithLibAceDB("TipTac_Config");
 
@@ -375,6 +385,10 @@ tinsert(ttOptionsAnchors, { type = "Header", label = "Other Addons Moving The To
 
 tinsert(ttOptionsAnchors, { type = "Check", var = "keepAnchorWhenMovedByOtherAddons", label = "Keep " .. PARENT_MOD_NAME .. "'s Position (e.g. EllesmereUI)", tip = "If another addon (for example EllesmereUI with its tooltip growth direction or movable tooltip position) moves the tooltip after " .. PARENT_MOD_NAME .. " has positioned it, " .. PARENT_MOD_NAME .. " moves it back to the position set here. Only applies to Normal and Parent anchors. Leave this off if you want the other addon to decide the position.", enabled = function(factory) return factory:GetConfigValue("enableAnchor") end });
 
+tinsert(ttOptionsAnchors, { type = "Header", label = "Comparison Tooltips", enabled = function(factory) return factory:GetConfigValue("enableAnchor") end });
+
+tinsert(ttOptionsAnchors, { type = "Check", var = "manageComparisonTooltips", label = "Let " .. PARENT_MOD_NAME .. " Position Comparison Tooltips", tip = "When you compare an item with your equipped item, " .. PARENT_MOD_NAME .. " moves the comparison tooltips next to the item tooltip after it has positioned it, so they don't overlap.\nUncheck this if the comparison tooltips jump around (for example with other tooltip addons that add lines like auction prices), so the game positions them instead.", enabled = function(factory) return factory:GetConfigValue("enableAnchor") end });
+
 tinsert(ttOptionsAnchors, { type = "Header", label = "Mouse Settings", enabled = function(factory) return factory:GetConfigValue("enableAnchor") end });
 
 tinsert(ttOptionsAnchors, { type = "Slider", var = "mouseOffsetX", label = "Mouse Anchor X Offset", min = -200, max = 200, step = 1, enabled = function(factory) return factory:GetConfigValue("enableAnchor") end });
@@ -649,6 +663,8 @@ local options = {
 			{ type = "DropDown", var = "healthBarText", label = "Health Bar Text", list = DROPDOWN_BARTEXTFORMAT, enabled = function(factory) return factory:GetConfigValue("enableBars") and factory:GetConfigValue("healthBar") end },
 			{ type = "Color", var = "healthBarColor", label = "Health Bar Color", tip = "The color of the health bar. Has no effect for players with the option above enabled", enabled = function(factory) return factory:GetConfigValue("enableBars") and factory:GetConfigValue("healthBar") end },
 			{ type = "Check", var = "healthBarClassColor", label = "Class Colored Health Bar", tip = "This options colors the health bar in the same color as the player class", enabled = function(factory) return factory:GetConfigValue("enableBars") and factory:GetConfigValue("healthBar") end, y = 2, x = 130, belongsTo = "healthBarColor" },
+			{ type = "Check", var = "enableHealthBarColorLowHP", label = "Enable Health Bar\nColor for Low HP", tip = "Check this to fade the health bar color towards the low HP color the less health the unit has.\nNeeds the curve functions of the game, otherwise the normal color is used.", enabled = function(factory) return factory:GetConfigValue("enableBars") and factory:GetConfigValue("healthBar") end },
+			{ type = "Color", var = "healthBarColorLowHP", label = "Health Bar Color for Low HP", tip = "The color of the health bar for low HP.", enabled = function(factory) return factory:GetConfigValue("enableBars") and factory:GetConfigValue("healthBar") and factory:GetConfigValue("enableHealthBarColorLowHP") end, x = 130, belongsTo = "enableHealthBarColorLowHP" },
 			{ type = "Check", var = "hideDefaultBar", label = "Hide the Default Health Bar", tip = "Check this to hide the default health bar" .. (LibFroznFunctions.hasWoWFlavor.unitCanBeSecretValue and ".\nNOTE: Fallback to the default health bar, if the unit is a secret value and showing a health bar is enabled." or ""), enabled = function(factory) return factory:GetConfigValue("enableBars") end },
 			
 			{ type = "Header", label = "Unit Tip Bars: Mana Bar", enabled = function(factory) return factory:GetConfigValue("enableBars") end },
@@ -937,7 +953,7 @@ f.options = options;
 
 f:SetSize(440 + TT_OPTIONS_CATEGORY_LIST_WIDTH,398);
 f:SetBackdrop({ bgFile = "Interface\\ChatFrame\\ChatFrameBackground", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", tile = 1, tileSize = 16, edgeSize = 16, insets = { left = 3, right = 3, top = 3, bottom = 3 } });
-f:SetBackdropColor(0.1,0.22,0.35,1);
+f:SetBackdropColor(0, 0.137, 0.208, 1); -- #002335 (darker than #002F45 for better text contrast)
 f:SetBackdropBorderColor(0.1,0.1,0.1,1);
 f:EnableMouse(true);
 f:SetMovable(true);
@@ -955,7 +971,7 @@ f:Hide();
 
 f.outline = CreateFrame("Frame",nil,f,BackdropTemplateMixin and "BackdropTemplate");	-- 9.0.1: Using BackdropTemplate
 f.outline:SetBackdrop({ bgFile = "Interface\\Tooltips\\UI-Tooltip-Background", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", tile = 1, tileSize = 16, edgeSize = 16, insets = { left = 4, right = 4, top = 4, bottom = 4 } });
-f.outline:SetBackdropColor(0.1,0.1,0.2,1);
+f.outline:SetBackdropColor(0, 0.082, 0.122, 1); -- #00151F
 f.outline:SetBackdropBorderColor(0.8,0.8,0.9,0.4);
 f.outline:SetPoint("TOPLEFT",12,-12);
 f.outline:SetPoint("BOTTOMLEFT",12,12);
@@ -973,14 +989,14 @@ end
 f.header = f:CreateFontString(nil,"ARTWORK","GameFontHighlight");
 f.header:SetFont(GameFontNormal:GetFont(),22,"THICKOUTLINE");
 f.header:SetPoint("TOPLEFT",f.outline,"TOPRIGHT",9,-4);
-f.header:SetText(CreateTextureMarkup("Interface\\AddOns\\" .. PARENT_MOD_NAME .. "\\media\\tiptac_logo", 256, 256, nil, nil, 0, 1, 0, 1) .. " " .. PARENT_MOD_NAME.." Options");
+f.header:SetText(CreateTextureMarkup("Interface\\AddOns\\" .. PARENT_MOD_NAME .. "\\media\\tiptac_logo", 256, 256, nil, nil, 0, 1, 0, 1) .. " " .. PARENT_MOD_NAME.." Forever Options");
 
-f.vers = f:CreateFontString(nil,"ARTWORK","GameFontNormalSmall");
+f.vers = f:CreateFontString(nil,"ARTWORK","TipTacOptionsFontSmall");
 f.vers:SetPoint("TOPRIGHT",-15,-15);
 local versionTipTac = C_AddOns.GetAddOnMetadata(PARENT_MOD_NAME, "Version");
 local versionWoW, build = GetBuildInfo();
 f.vers:SetText(PARENT_MOD_NAME .. ": " .. versionTipTac .. "\nWoW: " .. versionWoW);
-f.vers:SetTextColor(1,1,0.5);
+f.vers:SetTextColor(0.659, 0.643, 0.478);
 
 local function SearchBox_OnEnter(self)
 	GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
@@ -1526,7 +1542,7 @@ local function CategoryButton_OnClick(self,button)
 	f.searchBox:SetText("");
 	f.searchBox:ClearFocus();
 	if (not listButtons[activePage].check.option) or (GetConfigValue(f.factory, listButtons[activePage].check.option.var)) then
-		listButtons[activePage].text:SetTextColor(1, 0.82, 0);
+		listButtons[activePage].text:SetTextColor(0.659, 0.643, 0.478);
 	else
 		listButtons[activePage].text:SetTextColor(0.5, 0.5, 0.5);
 	end
@@ -1581,7 +1597,7 @@ local function CreateCategoryButtonEntry(parent)
 	b:SetScript("OnClick",CategoryButton_OnClick);
 	b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestLogTitleHighlight");
 	b:GetHighlightTexture():SetAlpha(0.3);
-	b.text = b:CreateFontString(nil,"ARTWORK","GameFontNormal");
+	b.text = b:CreateFontString(nil,"ARTWORK","TipTacOptionsFontNormal");
 	b.text:SetPoint("LEFT",3,0);
 	b.check = CreateFrame("CheckButton", nil, b);
 	b.check:SetPoint("TOPLEFT", buttonWidth - 22, 2);
@@ -1594,6 +1610,8 @@ local function CreateCategoryButtonEntry(parent)
 	b.check:SetHighlightTexture("Interface\\Buttons\\UI-CheckBox-Highlight");
 	b.check:SetDisabledCheckedTexture("Interface\\Buttons\\UI-CheckBox-Check-Disabled");
 	b.check:SetCheckedTexture("Interface\\Buttons\\UI-CheckBox-Check");
+	b.check:GetCheckedTexture():SetDesaturated(true); -- checkmark in the same color as the text (#A8A47A)
+	b.check:GetCheckedTexture():SetVertexColor(0.659, 0.643, 0.478);
 	b.check:Hide();
 	tinsert(listButtons, b);
 	return b;
@@ -1604,7 +1622,7 @@ function f:BuildCategoryList()
 	for index, table in ipairs(f.options) do
 		local button = listButtons[index] or CreateCategoryButtonEntry(f.outline);
 		button.text:SetText(table.category);
-		button.text:SetTextColor(1,0.82,0);
+		button.text:SetTextColor(0.659, 0.643, 0.478);
 		if (table.enabled) then
 			local option = table.enabled;
 			local cfgValue = GetConfigValue(f.factory, option.var);

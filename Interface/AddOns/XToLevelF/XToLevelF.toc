@@ -1,0 +1,82 @@
+## Interface: 16001
+## Title: |ce5cc80ffXToLevel Forever
+## Author: Creis based on Atli Þór (R4d1o4ct1v3_) work
+## Version: Forever 1.16
+## Notes: Shows mobs, quests, dungeons, and battles needed until you or your pet reach the next level. Also tracks leveling session progress and warns about dangerous spots.
+## Category: Quest
+## X-Category: Quest
+## X-Curse-Project-ID: 1720664
+## Category-enUS: Quests
+## Category-deDE: Quests
+## Category-esES: Misiones
+## Category-esMX: Misiones
+## Category-frFR: Quêtes
+## Category-itIT: Missioni
+## Category-koKR: 퀘스트
+## Category-ptBR: Missões
+## Category-ruRU: Задания
+## Category-zhCN: 任务
+## Category-zhTW: 任務
+## DefaultState: Enabled
+## LoadOnDemand: 0
+## SavedVariables: XToLevelFDB
+## SavedVariablesPerCharacter: sConfig, sData
+## IconTexture: Interface\AddOns\XToLevelF\textures\xf.tga
+
+# 3rd party libraries
+libs\LibStub\LibStub.lua
+libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+libs\AceEvent-3.0\AceEvent-3.0.xml
+libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+libs\AceTimer-3.0\AceTimer-3.0.xml
+libs\AceDB-3.0\AceDB-3.0.xml
+libs\AceGUI-3.0\AceGUI-3.0.xml
+libs\AceConfig-3.0\AceConfig-3.0.xml
+libs\AceSerializer-3.0\AceSerializer-3.0.xml
+libs\LibDeflate\lib.xml
+libs\LibGraph-2.0\LibGraph-2.0\LibGraph-2.0.lua
+libs\HereBeDragons\HereBeDragons-2.0.lua
+libs\HereBeDragons\HereBeDragons-Pins-2.0.lua
+
+
+# Localization
+Locale.lua
+locale\enUS.lua
+locale\frFR.lua
+locale\deDE.lua
+locale\esES.lua
+locale\dkDK.lua
+locale\esMX.lua
+locale\koKR.lua
+locale\ptBR.lua
+locale\ruRU.lua
+locale\zhCN.lua
+locale\zhTW.lua
+
+# Main script
+Main.lua
+
+# Own libraries
+Tables.lua
+Libs.lua
+
+# Configuration
+Config.lua
+
+# Control objects
+objects\Messages.lua
+objects\LDB.lua
+objects\Tooltip.lua
+objects\Average.lua
+objects\Player.lua
+objects\Pet.lua
+objects\Visualizer.lua
+objects\GhostRace.lua
+objects\DeathMarks.lua
+objects\BuffReminder.lua
+objects\ImportExport.lua
+
+# Frames
+frames\GlobalTemplates.xml
+frames\AverageFrame_Classic.xml
+frames\AverageFrame_Blocky.xml

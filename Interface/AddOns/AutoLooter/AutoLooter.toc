@@ -1,6 +1,6 @@
 ## Interface: 120100, 50504, 38002, 20506, 16001, 11509
 ## Title: AutoLooter
-## Version: v3.32
+## Version: v3.33
 ## Author: Eliote
 ## Notes: Auto Loot Money and Specific Items
 ## SavedVariables: AutoLooterDB

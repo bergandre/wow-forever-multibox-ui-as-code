@@ -135,7 +135,7 @@ function SendItemsList.__private:_CreateHeaderCell(title, justifyH)
 	local text = self:_CreateFontString(cell)
 	cell.titleText = text ---@diagnostic disable-line: inject-field
 	text:SetAllPoints(cell)
-	text:TSMSetFont("BODY_XSMALL")
+	text:TSMSetFont("body/regular/x-small")
 	text:SetJustifyH(justifyH)
 	text:SetText(title)
 
@@ -146,13 +146,13 @@ end
 function SendItemsList.__protected:_HandleRowAcquired(row)
 	local item = row:AddText("item")
 	item:SetHeight(self.ROW_HEIGHT)
-	item:TSMSetFont("ITEM_XSMALL")
+	item:TSMSetFont("display/regular/x-small")
 	item:SetJustifyH("LEFT")
 	row:AddTooltipRegion("itemTooltip", item, self:__closure("_GetRowTooltip"))
 
 	local quantity = row:AddText("quantity")
 	quantity:SetHeight(self.ROW_HEIGHT)
-	quantity:TSMSetFont("BODY_XSMALL")
+	quantity:TSMSetFont("body/regular/x-small")
 	quantity:SetJustifyH("RIGHT")
 
 	local colSpacing = Theme.GetColSpacing()

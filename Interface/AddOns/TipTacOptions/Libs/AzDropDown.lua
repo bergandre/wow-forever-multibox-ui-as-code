@@ -316,7 +316,7 @@ local function UpdateScroll(self)
 
 		item.index = index;
 		item.text:SetText(entry.text);
-		item.text:SetTextColor(disabled and 0.5 or 1,entry.header and 0.82 or disabled and 0.5 or 1,entry.header and 0 or disabled and 0.5 or 1);
+		if (entry.header) then item.text:SetTextColor(0.659, 0.643, 0.478); else item.text:SetTextColor(disabled and 0.5 or 1, disabled and 0.5 or 1, disabled and 0.5 or 1); end
 
 		((entry.header or disabled) and item.Disable or item.Enable)(item);
 

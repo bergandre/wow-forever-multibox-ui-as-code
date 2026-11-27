@@ -31,7 +31,7 @@ local private = {
 local PlayerGoldText = ComponentRegistry.Define("PlayerGoldText", "BaseButton")
 PlayerGoldText._STATE_SCHEMA = PlayerGoldText._STATE_SCHEMA:Extend("PlayerGoldTextState")
 	:UpdateFieldDefault("justifyH", "RIGHT")
-	:UpdateFieldDefault("font", "TABLE_XSMALL")
+	:UpdateFieldDefault("font", "numeric/regular/x-small")
 	:Commit()
 UISettings.RegisterKeys("money", "showTotalMoney", "regionWide", "warbankMoney")
 

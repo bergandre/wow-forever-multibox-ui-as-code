@@ -37,7 +37,7 @@ local PRICE_SOURCE_ID_PREFIX = "_priceSource_"
 local CUSTOM_SOURCE_ID_PREFIX = "_customSource_"
 local EXTRA_SOURCE_TEXT_INFO = {
 	justifyH = "RIGHT",
-	font = "TABLE_XSMALL",
+	font = "numeric/regular/x-small",
 }
 local EXTRA_SOURCE_DEFAULT_WIDTH = 100
 
@@ -396,7 +396,7 @@ function ScrollTable.__protected:_CreateHeaderCell(info)
 		cell.titleText = text ---@diagnostic disable-line: inject-field
 		text:SetPoint("TOPLEFT", cell, colSpacing / 2, 0)
 		text:SetPoint("BOTTOMRIGHT", cell, -colSpacing / 2, 0)
-		text:TSMSetFont("BODY_XSMALL")
+		text:TSMSetFont("body/regular/x-small")
 		text:SetJustifyH("LEFT")
 		text:SetText(info.title)
 	else
@@ -536,7 +536,7 @@ function ScrollTable.__protected:_HandleRowAcquired(row)
 		local info = self._customSourceItemStringDataCol and self:_GetCustomStringSourceKey(id) and EXTRA_SOURCE_TEXT_INFO or self._colInfo[id]
 		local text = row:AddText(id)
 		text:SetHeight(self.ROW_HEIGHT)
-		text:TSMSetFont(info.font or "BODY_XSMALL")
+		text:TSMSetFont(info.font or "body/regular/x-small")
 		text:SetJustifyH(info.justifyH)
 		if info.hasTooltip then
 			row:AddMouseRegion(id.."_tooltip", text, self:__closure("_GetRowData"), not info.disableTooltipLinking and self:__closure("_LinkRowTooltip") or nil)

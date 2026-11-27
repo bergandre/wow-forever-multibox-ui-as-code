@@ -1,5 +1,5 @@
 --[======[ File
-Starts the Titan developer documention.
+Documention for a Titan Panel developer .
 
 2026 Aug : 
 - Removed Var API.

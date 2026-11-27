@@ -43,6 +43,13 @@ function OperationType.__static.CommonSettingKeyIterator()
 	return Table.KeyIterator(COMMON_SETTING_KEYS)
 end
 
+---Returns whether or not a setting key is a common setting key.
+---@param key string The setting key
+---@return boolean
+function OperationType.__static.IsCommonSettingKey(key)
+	return COMMON_SETTING_KEYS[key] or false
+end
+
 
 
 -- ============================================================================

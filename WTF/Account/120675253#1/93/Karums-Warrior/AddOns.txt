@@ -82,3 +82,4 @@ Quartz: disabled
 ForeverAurasCompanion: enabled
 ForeverAurasArchive: enabled
 InstanceAtlas: disabled
+ForeverProgressBars: disabled

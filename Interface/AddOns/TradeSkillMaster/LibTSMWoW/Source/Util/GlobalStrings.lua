@@ -23,10 +23,12 @@ local KEYS = { ---@type GlobalStringKey[]
 	"DONE",
 	"GUILD",
 	"LOGOUT",
+	"NO",
 	"OKAY",
 	"OPENING",
 	"REMOVE",
 	"SEARCH",
+	"YES",
 }
 
 ---@alias GlobalStringKey
@@ -42,10 +44,12 @@ local KEYS = { ---@type GlobalStringKey[]
 ---|"DONE"
 ---|"GUILD"
 ---|"LOGOUT"
+---|"NO"
 ---|"OKAY"
 ---|"OPENING"
 ---|"REMOVE"
 ---|"SEARCH"
+---|"YES"
 
 
 

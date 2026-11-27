@@ -73,7 +73,7 @@ AddonSettings.RegisterOnLoad(GroupOperationConfig, function(db)
 	private.settings.createdDefaultOperations = true
 
 	OperationUtil.SetFrameTimeFunc(ClientInfo.GetFrameNumber)
-	AuctioningOperation.Load(L["Auctioning"], (not LibTSMApp.IsVanillaClassic() and not LibTSMApp.IsBCClassic()), (LibTSMApp.IsVanillaClassic() or LibTSMApp.IsBCClassic()) and ItemInfo.GetMaxStack or nil)
+	AuctioningOperation.Load(L["Auctioning"], (not LibTSMApp.IsVanillaClassic() and not LibTSMApp.IsBCClassic()), (LibTSMApp.IsVanillaClassic() or LibTSMApp.IsBCClassic()) and ItemInfo.GetMaxStack or nil, LibTSMApp.IsRetail())
 	CraftingOperation.Load(L["Crafting"], private.ValidateCraftingCraftPriceMethod)
 	MailingOperation.Load(L["Mailing"], private.GetMailingTargetQuantity, PlayerInfo.IsPlayer, private.GetMailingBagQuantity)
 	ShoppingOperation.Load(L["Shopping"], private.GetShoppingInventoryNum)

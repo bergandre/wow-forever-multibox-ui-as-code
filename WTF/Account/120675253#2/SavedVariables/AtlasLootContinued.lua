@@ -8,7 +8,12 @@ AtlasLootDB = {
 ["Karums - CAMWOW EU4 Realm 4 PvP"] = "Karums - CAMWOW EU4 Realm 4 PvP",
 },
 ["global"] = {
-["__addonrevision"] = 12958,
+["themeChoiceShown"] = true,
+["legacyHintShown"] = true,
+["__addonrevision"] = 12987,
+["Changelog"] = {
+["lastSeen"] = 5,
+},
 },
 ["profiles"] = {
 ["Gniloe - CAMWOW EU4 Realm 4 PvP"] = {
@@ -18,6 +23,23 @@ AtlasLootDB = {
 ["Karums Priest"] = {
 ["minimap"] = {
 ["minimapPos"] = 197.1880540290187,
+},
+["GUI"] = {
+["point"] = {
+nil,
+nil,
+"CENTER",
+0,
+0,
+},
+["style"] = "legacy",
+["selected"] = {
+nil,
+"UldamanForever",
+10,
+1,
+0,
+},
 },
 },
 ["Hypr Land"] = {

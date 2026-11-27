@@ -191,13 +191,40 @@ end
 
 ---Imports a collection of operations.
 ---@param operations table<string,table<string,OperationSettings>> The operations to import
+---@param relationships table<string,table<string,OperationRelationships>> The relationships of the imported operations
 ---@param replaceExisting boolean Whether or not to replace existing operations with the same name
-function Operation.Import(operations, replaceExisting)
+function Operation.Import(operations, relationships, replaceExisting)
 	for typeName, moduleOperations in pairs(operations) do
 		local typeSettings = private.settings[typeName]
 		for operationName, settings in pairs(moduleOperations) do
-			assert(replaceExisting or not typeSettings[operationName])
+			local existingSettings = typeSettings[operationName]
+			assert(replaceExisting or not existingSettings)
+			if existingSettings then
+				settings.ignorePlayer = existingSettings.ignorePlayer
+				settings.ignoreFactionrealm = existingSettings.ignoreFactionrealm
+			end
+			settings.relationships = {}
 			typeSettings[operationName] = settings
+		end
+	end
+	for typeName, moduleRelationships in pairs(relationships) do
+		local moduleOperations = operations[typeName]
+		for operationName, operationRelationships in pairs(moduleRelationships) do
+			local settings = moduleOperations and moduleOperations[operationName]
+			if settings then
+				for key, targetOperationName in pairs(operationRelationships) do
+					if private.CanImportRelationship(typeName, operationName, key, targetOperationName) then
+						settings.relationships[key] = targetOperationName
+					else
+						Log.Warn("Ignoring relationship (%s, %s, %s, %s)", typeName, operationName, tostring(key), tostring(targetOperationName))
+					end
+				end
+			end
+		end
+	end
+	for typeName in pairs(operations) do
+		for operationName in pairs(private.settings[typeName]) do
+			Operation.UpdateFromRelationships(typeName, operationName)
 		end
 	end
 	private.RebuildDB()
@@ -331,15 +358,7 @@ end
 function Operation.UpdateFromRelationships(typeName, operationName)
 	local operationSettings = private.settings[typeName][operationName]
 	for key in pairs(operationSettings.relationships) do
-		local sourceSettings = operationSettings
-		while operationSettings.relationships[key] do
-			local newSettings = private.settings[typeName][sourceSettings.relationships[key]]
-			if not newSettings then
-				break
-			end
-			sourceSettings = newSettings
-		end
-		operationSettings[key] = sourceSettings[key]
+		private.UpdateFromRelationship(typeName, operationSettings, key)
 	end
 end
 
@@ -361,7 +380,14 @@ end
 ---@param noRelationshipCheck? boolean
 ---@return boolean
 function Operation.SanitizeSettings(typeName, operationName, operationSettings, silentMissingCommonKeys, noRelationshipCheck)
-	local didReset = private.types[typeName]:SanitizeOperation(operationName, operationSettings, silentMissingCommonKeys)
+	local operationType = private.types[typeName]
+	local didReset = operationType:SanitizeOperation(operationName, operationSettings, silentMissingCommonKeys)
+	for key in pairs(operationSettings.relationships) do
+		if not operationType:HasSetting(key) or OperationType.IsCommonSettingKey(key) then
+			Log.Err("Removing relationship for invalid setting (%s, %s, %s)", typeName, operationName, tostring(key))
+			operationSettings.relationships[key] = nil
+		end
+	end
 	for key in pairs(operationSettings) do
 		if not noRelationshipCheck and Operation.IsCircularRelationship(typeName, operationName, key) then
 			Log.Err("Removing circular relationship (%s, %s, %s)", typeName, operationName, key)
@@ -436,15 +462,7 @@ function Operation.SetRelationship(typeName, operationName, key, targetOperation
 	assert(private.types[typeName]:HasSetting(key))
 	local operationSettings = Operation.GetSettings(typeName, operationName)
 	operationSettings.relationships[key] = targetOperationName
-	local sourceSettings = operationSettings
-	while operationSettings.relationships[key] do
-		local newSettings = private.settings[typeName][sourceSettings.relationships[key]]
-		if not newSettings then
-			break
-		end
-		sourceSettings = newSettings
-	end
-	operationSettings[key] = sourceSettings[key]
+	private.UpdateFromRelationship(typeName, operationSettings, key)
 end
 
 ---Get the existing relationship (or nil if none is set).
@@ -508,6 +526,24 @@ function private.DeleteOperation(typeName, operationName)
 		:GetValueAndRelease()
 	assert(uuid)
 	return uuid
+end
+
+function private.UpdateFromRelationship(typeName, operationSettings, key)
+	local typeSettings = private.settings[typeName]
+	local sourceSettings = operationSettings
+	while sourceSettings.relationships[key] and typeSettings[sourceSettings.relationships[key]] do
+		sourceSettings = typeSettings[sourceSettings.relationships[key]]
+	end
+	operationSettings[key] = sourceSettings[key]
+end
+
+function private.CanImportRelationship(typeName, operationName, key, targetOperationName)
+	if not private.types[typeName]:HasSetting(key) or OperationType.IsCommonSettingKey(key) then
+		return false
+	elseif type(targetOperationName) ~= "string" or not private.settings[typeName][targetOperationName] then
+		return false
+	end
+	return Operation.CanAddRelationship(typeName, operationName, targetOperationName, key)
 end
 
 function private.RemoveDeadRelationships(typeName)

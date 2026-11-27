@@ -17,11 +17,26 @@ local AceConfigRegistry = LibStub("AceConfigRegistry-3.0")
 
 Options.orderNumber = 0
 
-function Options:Show()
+-- The AceConfigDialog window (the classic style). The Atlas Nav style has its own window, SettingsNav.lua.
+function Options.ShowClassic()
 	AceConfigDialog:Open("AtlasLoot")
 end
 
+local warnedMissingNav
+
+function Options:Show()
+	local nav = Options.Nav
+	if nav and nav:IsEnabled() and nav:Show() then return end
+	if not nav and not warnedMissingNav and AtlasLoot.GUI.Nav and AtlasLoot.GUI.Nav.GetStyle() == "nav" then
+		-- SettingsNav.lua is listed in the TOC, but the game only reads the file list of a TOC when it starts
+		warnedMissingNav = true
+		AtlasLoot:Print("The Atlas Nav settings window is not loaded yet, restart the game once (a UI reload is not enough). Opening the classic settings window.")
+	end
+	Options.ShowClassic()
+end
+
 function Options:Close()
+	if Options.Nav then Options.Nav:Hide() end
 	AceConfigDialog:Close("AtlasLoot")
 end
 
@@ -30,6 +45,8 @@ function Options:NotifyChange()
 end
 
 function Options:ShowAddon(addonName)
+	local nav = Options.Nav
+	if nav and nav:IsEnabled() and nav:Show({ "addons", addonName }) then return end
 	AceConfigDialog:Open("AtlasLoot", nil, "addons", addonName)
 end
 

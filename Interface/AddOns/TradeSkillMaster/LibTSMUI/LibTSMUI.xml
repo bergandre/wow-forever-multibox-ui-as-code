@@ -27,7 +27,6 @@
     <Script file="Source\Components\Display\Text.lua" />
     <Script file="Source\Components\Display\BaseTexture.lua" />
     <Script file="Source\Components\Display\HorizontalLine.lua" />
-    <Script file="Source\Components\Display\VerticalLine.lua" />
     <Script file="Source\Components\Display\Graph.lua" />
     <Script file="Source\Components\Display\ProgressBar.lua" />
 
@@ -55,7 +54,6 @@
     <Script file="Source\Components\Containers\ViewContainer.lua" />
     <Script file="Source\Components\Containers\BaseFrame.lua" />
     <Script file="Source\Components\Containers\BaseTabGroup.lua" />
-    <Script file="Source\Components\Containers\SimpleTabGroup.lua" />
     <Script file="Source\Components\Containers\SegmentedTabGroup.lua" />
     <Script file="Source\Components\Containers\BaseScrollFrame.lua" />
     <Script file="Source\Components\Containers\CollapsibleContainer.lua" />
@@ -75,6 +73,7 @@
 
     <Script file="Source\Components\Controls\ComboBox.lua" />
 
+    <Script file="Source\Components\Dialog\DialogFrame.lua" />
     <Script file="Source\Components\Dialog\CustomStringDialog.lua" />
     <Script file="Source\Components\Dialog\MenuDialogList.lua" />
     <Script file="Source\Components\Dialog\MenuDialog.lua" />
@@ -83,18 +82,8 @@
     <Script file="Source\Group\GroupTree.lua" />
     <Script file="Source\Group\SelectionGroupTree.lua" />
     <Script file="Source\Group\ApplicationGroupTree.lua" />
-    <Script file="Source\Group\ManagementGroupTree.lua" />
     <Script file="Source\Group\GroupSelector.lua" />
-    <Script file="Source\Group\OperationTree.lua" />
-    <Script file="Source\Group\OperationSummaryScrollTable.lua" />
-    <Script file="Source\Group\OperationsList.lua" />
     <Script file="Source\Group\ApplicationGroupTreeWithControls.lua" />
-    <Script file="Source\Group\GroupExportDialog.lua" />
-    <Script file="Source\Group\AppGroupImportRow.lua" />
-    <Script file="Source\Group\GroupImportDialog.lua" />
-    <Script file="Source\Group\GroupOperationRow.lua" />
-    <Script file="Source\Group\GroupAddOperationDialog.lua" />
-    <Script file="Source\Group\GroupOperationsCollapsibleContainer.lua" />
 
     <Script file="Source\Display\AppStatusIcon.lua" />
     <Script file="Source\Display\PlayerGoldText.lua" />
@@ -104,7 +93,6 @@
     <Script file="Source\Frames\LargeApplicationFrame.lua" />
     <Script file="Source\Frames\OverlayApplicationFrame.lua" />
     <Script file="Source\Frames\PopupDialog.lua" />
-    <Script file="Source\Frames\InfoPopupDialog.lua" />
     <Script file="Source\Frames\ReloadPopupDialog.lua" />
 
     <Script file="Source\Components\Dropdown\DropdownList.lua" />
@@ -116,74 +104,17 @@
     <Script file="Source\Components\Dropdown\MultiselectionDropdown.lua" />
 
     <Script file="Source\AuctionHouse\AuctionHouseUIUtils.lua" />
-    <Script file="Source\AuctionHouse\AuctionDurationToggleCheckbox.lua" />
-    <Script file="Source\AuctionHouse\AuctionDurationToggle.lua" />
-    <Script file="Source\AuctionHouse\AuctioningLogScrollTable.lua" />
-    <Script file="Source\AuctionHouse\AuctionScrollTable.lua" />
-    <Script file="Source\AuctionHouse\ExistingAuctionsList.lua" />
-    <Script file="Source\AuctionHouse\PostingPriceFields.lua" />
-    <Script file="Source\AuctionHouse\AuctioningEditDialog.lua" />
-    <Script file="Source\AuctionHouse\AuctioningCancelDetails.lua" />
-    <Script file="Source\AuctionHouse\AuctioningPostDetails.lua" />
-    <Script file="Source\AuctionHouse\ExitScanButton.lua" />
 
     <Script file="Source\Crafting\CraftingUIUtils.lua" />
     <Script file="Source\Crafting\ItemSelectorButton.lua" />
     <Script file="Source\Crafting\ItemSelector.lua" />
     <Script file="Source\Crafting\CraftTierButton.lua" />
-    <Script file="Source\Crafting\IgnoredCooldownList.lua" />
 
-    <Script file="Source\Debug\DatabaseNavButton.lua" />
-    <Script file="Source\Debug\DatabaseBrowseScrollTable.lua" />
-    <Script file="Source\Debug\DatabaseStructureScrollTable.lua" />
     <Script file="Source\Debug\ErrorFrame.lua" />
-
-    <Script file="Source\Group\AppGroupImportPopupDialog.lua" />
-
-    <Script file="Source\Ledger\RecordTradeDialog.lua" />
 
     <Script file="Source\Settings\SettingsCollapsibleContainer.lua" />
 
-    <Script file="Source\Operations\OperationLinkDialog.lua" />
-    <Script file="Source\Operations\OperationLinkButton.lua" />
-    <Script file="Source\Operations\OperationLinkedSettingLine.lua" />
-    <Script file="Source\Operations\OperationGroupLine.lua" />
-    <Script file="Source\Operations\OperationGroupManagementFrame.lua" />
-    <Script file="Source\Operations\OperationIgnoreSettingsFrame.lua" />
-    <Script file="Source\Operations\OperationLinkedCustomStringInputLine.lua" />
-    <Script file="Source\Operations\OperationLinkedNumberInputLine.lua" />
-    <Script file="Source\Operations\OperationManagementSettingsFrame.lua" />
-    <Script file="Source\Operations\OperationLinkedToggleYesNoLine.lua" />
-    <Script file="Source\Operations\OperationLinkedListDropdownLine.lua" />
-    <Script file="Source\Operations\OperationLinkedSelectionDropdownLine.lua" />
-    <Script file="Source\Operations\OperationLinkedMultiselectionDropdownLine.lua" />
-    <Script file="Source\Operations\OperationLinkedAuctioningBidPercentInput.lua" />
-    <Script file="Source\Operations\OperationLinkedAuctioningIgnoreDuration.lua" />
-    <Script file="Source\Operations\OperationLinkedCraftingPrice.lua" />
-    <Script file="Source\Operations\OperationLinkedMailingTargetInput.lua" />
-
-    <Script file="Source\Mail\MailContactsDialog.lua" />
-
-    <Script file="Source\TaskList\TaskListCategory.lua" />
-    <Script file="Source\TaskList\TaskListTask.lua" />
-    <Script file="Source\TaskList\TaskListSecureMacroTask.lua" />
-    <Script file="Source\TaskList\TaskListSecureSpellTask.lua" />
-    <Script file="Source\TaskList\TaskListHideableSubTask.lua" />
-
-    <Script file="Source\Settings\SoundDropdown.lua" />
-    <Script file="Source\Settings\AccountSyncsList.lua" />
-    <Script file="Source\Settings\ProfilesList.lua" />
-    <Script file="Source\Settings\SettingsCustomStringInputWithResetLine.lua" />
     <Script file="Source\Settings\SettingsField.lua" />
-    <Script file="Source\Settings\ThemeExportDialog.lua" />
-    <Script file="Source\Settings\ThemeImportDialog.lua" />
-    <Script file="Source\Settings\ThemeButton.lua" />
-    <Script file="Source\Settings\CustomSourcesList.lua" />
-    <Script file="Source\Settings\CustomSourceEditDialog.lua" />
-    <Script file="Source\Settings\TooltipLineCheckbox.lua" />
-    <Script file="Source\Settings\SettingsNavButton.lua" />
 
     <Script file="Source\Minimap\MinimapIcon.lua" />
-
-    <Script file="Source\Info\WhatsNewDialog.lua" />
 </Ui>

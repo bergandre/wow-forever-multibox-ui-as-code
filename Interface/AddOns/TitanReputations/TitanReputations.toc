@@ -2,7 +2,7 @@
 ## Title: Titan Panel [|cffeda55fReputation|r]
 ## Notes: Titan Panel plugin that shows your Reputations.
 ## Author: Eliote
-## Version: v1.63
+## Version: v1.64
 ## Dependencies: Titan
 ## IconTexture: Interface\Icons\INV_MISC_NOTE_02
 

@@ -30,19 +30,19 @@ local COL_INFO = {
 	qty = {
 		title = L["Qty"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 		sortField = "quantity",
 	},
 	perItem = {
 		title = L["Per Item"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 		sortField = "price",
 	},
 	totalPrice = {
 		title = L["Total Price"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 		sortField = "totalPrice",
 	},
 	time = {

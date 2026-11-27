@@ -33,7 +33,7 @@ Details_TinyThreat: disabled
 Details_Vanguard: disabled
 ForeverDungeonJournal: disabled
 ForeverAuras: disabled
-ForeverAurasArchive: disabled
+ForeverAurasArchive: enabled
 ForeverAurasModelPaths: disabled
 ForeverAurasOptions: disabled
 ForeverAurasTemplates: disabled

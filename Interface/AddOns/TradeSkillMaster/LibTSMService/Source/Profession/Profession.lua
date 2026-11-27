@@ -271,7 +271,7 @@ end
 ---@param recipeString string The recipe string
 ---@return boolean
 function Profession.HasVellum(recipeString)
-	if LibTSMService.IsVanillaClassic() or LibTSMService.IsBCClassic() then
+	if LibTSMService.IsVanillaClassic() or LibTSMService.IsBCClassic() or LibTSMService.IsForever() then
 		return false
 	end
 	local craftString = CraftString.FromRecipeString(recipeString)

@@ -31,7 +31,7 @@ local ITEM_HIGHLIGHT_TEXTURE = 130718
 local BaseButton = ComponentRegistry.Define("BaseButton", "Text")
 BaseButton._STATE_SCHEMA = BaseButton._STATE_SCHEMA:Extend("BaseButtonState")
 	:UpdateFieldDefault("justifyH", "CENTER")
-	:UpdateFieldDefault("font", "BODY_BODY1")
+	:UpdateFieldDefault("font", "body/regular/p")
 	:AddOptionalStringField("background")
 	:AddBooleanField("backgroundIsValid", false)
 	:AddStringField("highlightColor", "TRANSPARENT", Theme.IsValidColor)

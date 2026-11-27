@@ -2,9 +2,19 @@
 TitanCurrenciesMultiDb = {
 ["TITAN_FOREVER_UNDERMINEREAL"] = {
 ["charTable"] = {
+["Invited-Friend"] = {
+["currency"] = 0,
+["name"] = "|cff0070ddInvited",
+["faction"] = "Horde",
+},
 ["Herbalism-Altchair"] = {
 ["currency"] = 0,
 ["name"] = "|cffff7c0aHerbalism",
+["faction"] = "Horde",
+},
+["Cooking-Altchar"] = {
+["currency"] = 0,
+["name"] = "|cff0070ddCooking",
 ["faction"] = "Horde",
 },
 ["Invited-Undead"] = {
@@ -17,57 +27,90 @@ TitanCurrenciesMultiDb = {
 ["name"] = "|cffff7c0aTailoring",
 ["faction"] = "Horde",
 },
+["Skinning-Altchar"] = {
+["currency"] = 0,
+["name"] = "|cff0070ddSkinning",
+["faction"] = "Horde",
+},
 ["Mining-Altchar"] = {
 ["currency"] = 0,
 ["name"] = "|cffff7c0aMining",
 ["faction"] = "Horde",
 },
-["Invited-Friend"] = {
+["Scarcemats-Altchar"] = {
 ["currency"] = 0,
-["name"] = "|cff0070ddInvited",
+["name"] = "|cffff7c0aScarcemats",
 ["faction"] = "Horde",
 },
 },
 },
 ["TITAN_OUROM"] = {
 ["charTable"] = {
-["Herbalism-Altchair"] = {
-["value"] = 0,
-["realm"] = "Altchair",
-["name"] = "|cffff7c0aHerbalism",
-["faction"] = "Horde",
-},
-["Invited-Undead"] = {
-["value"] = 148243,
-["realm"] = "Undead",
-["name"] = "|cff8788eeInvited",
-["faction"] = "Horde",
-},
-["Tailoring-Altchar"] = {
-["value"] = 2940,
-["faction"] = "Horde",
-["name"] = "|cffff7c0aTailoring",
-["realm"] = "Altchar",
-},
-["Mining-Altchar"] = {
-["value"] = 0,
-["realm"] = "Altchar",
-["name"] = "|cffff7c0aMining",
-["faction"] = "Horde",
-},
 ["Invited-Friend"] = {
 ["value"] = 312,
 ["realm"] = "Friend",
 ["name"] = "|cff0070ddInvited",
 ["faction"] = "Horde",
 },
+["Herbalism-Altchair"] = {
+["value"] = 8441,
+["realm"] = "Altchair",
+["name"] = "|cffff7c0aHerbalism",
+["faction"] = "Horde",
+},
+["Cooking-Altchar"] = {
+["value"] = 131,
+["faction"] = "Horde",
+["name"] = "|cff0070ddCooking",
+["realm"] = "Altchar",
+},
+["Invited-Undead"] = {
+["value"] = 11267,
+["realm"] = "Undead",
+["name"] = "|cff8788eeInvited",
+["faction"] = "Horde",
+},
+["Tailoring-Altchar"] = {
+["value"] = 3021,
+["faction"] = "Horde",
+["name"] = "|cffff7c0aTailoring",
+["realm"] = "Altchar",
+},
+["Skinning-Altchar"] = {
+["value"] = 8838,
+["faction"] = "Horde",
+["name"] = "|cff0070ddSkinning",
+["realm"] = "Altchar",
+},
+["Mining-Altchar"] = {
+["value"] = 10157,
+["realm"] = "Altchar",
+["name"] = "|cffff7c0aMining",
+["faction"] = "Horde",
+},
+["Scarcemats-Altchar"] = {
+["value"] = 0,
+["faction"] = "Horde",
+["name"] = "|cffff7c0aScarcemats",
+["realm"] = "Altchar",
+},
 },
 },
 ["TITAN_FOREVER_RANKPOINTS"] = {
 ["charTable"] = {
+["Invited-Friend"] = {
+["currency"] = 0,
+["name"] = "|cff0070ddInvited",
+["faction"] = "Horde",
+},
 ["Herbalism-Altchair"] = {
 ["currency"] = 0,
 ["name"] = "|cffff7c0aHerbalism",
+["faction"] = "Horde",
+},
+["Cooking-Altchar"] = {
+["currency"] = 0,
+["name"] = "|cff0070ddCooking",
 ["faction"] = "Horde",
 },
 ["Invited-Undead"] = {
@@ -80,23 +123,38 @@ TitanCurrenciesMultiDb = {
 ["name"] = "|cffff7c0aTailoring",
 ["faction"] = "Horde",
 },
+["Skinning-Altchar"] = {
+["currency"] = 0,
+["name"] = "|cff0070ddSkinning",
+["faction"] = "Horde",
+},
 ["Mining-Altchar"] = {
 ["currency"] = 0,
 ["name"] = "|cffff7c0aMining",
 ["faction"] = "Horde",
 },
-["Invited-Friend"] = {
+["Scarcemats-Altchar"] = {
 ["currency"] = 0,
-["name"] = "|cff0070ddInvited",
+["name"] = "|cffff7c0aScarcemats",
 ["faction"] = "Horde",
 },
 },
 },
 ["TITAN_FOREVER_MERCHANTSFAVOR"] = {
 ["charTable"] = {
+["Invited-Friend"] = {
+["currency"] = 0,
+["name"] = "|cff0070ddInvited",
+["faction"] = "Horde",
+},
 ["Herbalism-Altchair"] = {
 ["currency"] = 0,
 ["name"] = "|cffff7c0aHerbalism",
+["faction"] = "Horde",
+},
+["Cooking-Altchar"] = {
+["currency"] = 0,
+["name"] = "|cff0070ddCooking",
 ["faction"] = "Horde",
 },
 ["Invited-Undead"] = {
@@ -109,23 +167,38 @@ TitanCurrenciesMultiDb = {
 ["name"] = "|cffff7c0aTailoring",
 ["faction"] = "Horde",
 },
+["Skinning-Altchar"] = {
+["currency"] = 0,
+["name"] = "|cff0070ddSkinning",
+["faction"] = "Horde",
+},
 ["Mining-Altchar"] = {
 ["currency"] = 0,
 ["name"] = "|cffff7c0aMining",
 ["faction"] = "Horde",
 },
-["Invited-Friend"] = {
+["Scarcemats-Altchar"] = {
 ["currency"] = 0,
-["name"] = "|cff0070ddInvited",
+["name"] = "|cffff7c0aScarcemats",
 ["faction"] = "Horde",
 },
 },
 },
 ["TITAN_DRKTKM"] = {
 ["charTable"] = {
+["Invited-Friend"] = {
+["currency"] = 0,
+["name"] = "|cff0070ddInvited",
+["faction"] = "Horde",
+},
 ["Herbalism-Altchair"] = {
 ["currency"] = 0,
 ["name"] = "|cffff7c0aHerbalism",
+["faction"] = "Horde",
+},
+["Cooking-Altchar"] = {
+["currency"] = 0,
+["name"] = "|cff0070ddCooking",
 ["faction"] = "Horde",
 },
 ["Invited-Undead"] = {
@@ -138,23 +211,38 @@ TitanCurrenciesMultiDb = {
 ["name"] = "|cffff7c0aTailoring",
 ["faction"] = "Horde",
 },
+["Skinning-Altchar"] = {
+["currency"] = 0,
+["name"] = "|cff0070ddSkinning",
+["faction"] = "Horde",
+},
 ["Mining-Altchar"] = {
 ["currency"] = 0,
 ["name"] = "|cffff7c0aMining",
 ["faction"] = "Horde",
 },
-["Invited-Friend"] = {
+["Scarcemats-Altchar"] = {
 ["currency"] = 0,
-["name"] = "|cff0070ddInvited",
+["name"] = "|cffff7c0aScarcemats",
 ["faction"] = "Horde",
 },
 },
 },
 ["TITAN_PVHNRM"] = {
 ["charTable"] = {
+["Invited-Friend"] = {
+["currency"] = 0,
+["name"] = "|cff0070ddInvited",
+["faction"] = "Horde",
+},
 ["Herbalism-Altchair"] = {
 ["currency"] = 0,
 ["name"] = "|cffff7c0aHerbalism",
+["faction"] = "Horde",
+},
+["Cooking-Altchar"] = {
+["currency"] = 0,
+["name"] = "|cff0070ddCooking",
 ["faction"] = "Horde",
 },
 ["Invited-Undead"] = {
@@ -167,14 +255,19 @@ TitanCurrenciesMultiDb = {
 ["name"] = "|cffff7c0aTailoring",
 ["faction"] = "Horde",
 },
+["Skinning-Altchar"] = {
+["currency"] = 0,
+["name"] = "|cff0070ddSkinning",
+["faction"] = "Horde",
+},
 ["Mining-Altchar"] = {
 ["currency"] = 0,
 ["name"] = "|cffff7c0aMining",
 ["faction"] = "Horde",
 },
-["Invited-Friend"] = {
+["Scarcemats-Altchar"] = {
 ["currency"] = 0,
-["name"] = "|cff0070ddInvited",
+["name"] = "|cffff7c0aScarcemats",
 ["faction"] = "Horde",
 },
 },

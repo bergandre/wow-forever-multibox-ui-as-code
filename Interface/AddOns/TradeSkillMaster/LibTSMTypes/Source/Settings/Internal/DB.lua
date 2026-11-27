@@ -548,6 +548,15 @@ function SettingsDB:RenameRealm(oldRealmName, newRealmName)
 	self._currentScopeKeys.profile = self._tbl._currentProfile[self._currentScopeKeys.char]
 end
 
+---Removes a character's char settings.
+---@param character string The name of the character
+---@param realm string The realm the character belongs to
+function SettingsDB:RemoveCharacter(character, realm)
+	local scopeKey = strjoin(Types.SCOPE_KEY_SEP, character, realm)
+	self:_DeleteScope("char", scopeKey)
+	self._tbl._currentProfile[scopeKey] = nil
+end
+
 
 
 -- ============================================================================
@@ -666,7 +675,7 @@ function SettingsDB.__private:_AccessibleCharacterIteratorHelper(accountFilter, 
 	local result = TempTable.Acquire()
 	for scopeKey, ownerAccount in pairs(self._tbl._syncOwner) do
 		if not accountFilter or ownerAccount == accountFilter then
-			local character = strmatch(scopeKey, "^(.+)"..String.Escape(Types.SCOPE_KEY_SEP..factionrealm))
+			local character = strmatch(scopeKey, "^(.+)"..String.Escape(Types.SCOPE_KEY_SEP..factionrealm).."$")
 			if character and (not altsOnly or factionrealm ~= self._currentScopeKeys.factionrealm or strjoin(Types.SCOPE_KEY_SEP, character, realm) ~= self._currentScopeKeys.char) then
 				tinsert(result, character)
 			end

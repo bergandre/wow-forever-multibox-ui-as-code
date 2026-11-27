@@ -2,10 +2,13 @@
 DecursiveDB = {
 ["profileKeys"] = {
 ["Invited Friend"] = "Default",
-["Tailoring Altchar"] = "Default",
-["Mining Altchar"] = "Default",
-["Herbalism Altchair"] = "Default",
+["Skinning Altchar"] = "Default",
 ["Invited Undead"] = "Default",
+["Tailoring Altchar"] = "Default",
+["Herbalism Altchair"] = "Default",
+["Mining Altchar"] = "Default",
+["Scarcemats Altchar"] = "Default",
+["Cooking Altchar"] = "Default",
 },
 ["global"] = {
 ["LastVersionAnnounce"] = 1794214887,
@@ -13,23 +16,23 @@ DecursiveDB = {
 ["t_SpellIDsSoundReg"] = {
 [12279] = {
 ["enabled"] = true,
-["spellType"] = 4,
 ["from"] = "history",
+["spellType"] = 4,
 },
 [8138] = {
 ["enabled"] = true,
-["spellType"] = 16,
 ["from"] = "history",
-},
-[16458] = {
-["enabled"] = true,
 ["spellType"] = 16,
-["from"] = "history",
 },
 [13884] = {
 ["enabled"] = true,
-["spellType"] = 8,
 ["from"] = "history",
+["spellType"] = 8,
+},
+[16458] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 16,
 },
 },
 },

@@ -217,6 +217,8 @@ function private.GetResultText(result)
 		return L["At above max price and not undercut."]
 	elseif result == AuctioningOperation.RESULT.CANCELING.UNDERCUT then
 		return L["You've been undercut."]
+	elseif result == AuctioningOperation.RESULT.CANCELING.BELOW_MIN then
+		return L["Below min price. Canceling."]
 	elseif result == AuctioningOperation.RESULT.CANCELING_EXCESS.REPOST then
 		return L["Canceling to repost at higher price."]
 	elseif result == AuctioningOperation.RESULT.CANCELING_EXCESS.RESET then

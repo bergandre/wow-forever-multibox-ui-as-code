@@ -427,7 +427,7 @@ function private.ValidateFilterPart(filter, mode)
 	end
 	if strfind(strlower(filter), "/disenchant") then
 		local targetItemString = str and private.GetTargetItem(str) or nil
-		if not Conversion.IsDisenchantTargetItem(targetItemString) then
+		if not targetItemString or not Conversion.IsDisenchantTargetItem(targetItemString) then
 			return nil, L["The specified item is not supported for disenchant searches."]
 		end
 	end

@@ -713,60 +713,89 @@ data["ClassSetsForever"] = {
 			name = ALIL["Epic"],
 			ContentPhase = 2,
 			[ALLIANCE_DIFF] = {
-				{ 1, 392 }, -- Warlock
-				{ 3, 389 }, -- Priest
-				{ 16, 388 }, -- Mage
-				{ 5, 394 }, -- Rogue
-				{ 20, 397 }, -- Druid
-				{ 7, 395 }, -- Hunter
-				{ 9, 384 }, -- Warrior
-				{ 24, 402 }, -- Paladin
+				{ 1, 392 }, -- Warlock (Threads)
+				{ 2, 389 }, -- Priest (Raiment)
+				{ 3, 2074 }, -- Priest (Investiture)
+				{ 4, 388 }, -- Mage (Regalia)
+				{ 5, 394 }, -- Rogue (Vestments)
+				{ 6, 397 }, -- Druid (Sanctuary)
+				{ 7, 2077 }, -- Druid (Refuge)
+				{ 8, 2078 }, -- Druid (Wildhide)
+				{ 9, 395 }, -- Hunter (Pursuit)
+				{ 10, 384 }, -- Warrior (Battlegear)
+				{ 11, 402 }, -- Paladin (Aegis)
+				{ 12, 2087 }, -- Paladin (Vindication)
+				{ 13, 2089 }, -- Shaman (Earthshaker)
+				{ 14, 2093 }, -- Shaman (Wartide)
+				{ 15, 2097 }, -- Shaman (Thunderfist)
 			},
 
 			[HORDE_DIFF] = {
-				{ 1, 391 }, -- Warlock
-				{ 3, 390 }, -- Priest
-				{ 16, 387 }, -- Mage
-				{ 5, 393 }, -- Rogue
-				{ 20, 398 }, -- Druid
-				{ 7, 396 }, -- Hunter
-				{ 9, 383 }, -- Warrior
-				{ 22, 386 }, -- Shaman
+				{ 1, 391 }, -- Warlock (Threads)
+				{ 2, 390 }, -- Priest (Raiment)
+				{ 3, 2073 }, -- Priest (Investiture)
+				{ 4, 387 }, -- Mage (Regalia)
+				{ 5, 393 }, -- Rogue (Vestments)
+				{ 6, 398 }, -- Druid (Sanctuary)
+				{ 7, 2076 }, -- Druid (Refuge)
+				{ 8, 2079 }, -- Druid (Wildhide)
+				{ 9, 396 }, -- Hunter (Pursuit)
+				{ 10, 383 }, -- Warrior (Battlegear)
+				{ 11, 2083 }, -- Paladin (Aegis)
+				{ 12, 2085 }, -- Paladin (Vindication)
+				{ 13, 386 }, -- Shaman (Earthshaker)
+				{ 14, 2091 }, -- Shaman (Wartide)
+				{ 15, 2095 }, -- Shaman (Thunderfist)
 			},
 		},
 		{ -- Rare
 			name = ALIL["Rare"],
-			ContentPhase = 4,
+			ContentPhase = 2,
 			[ALLIANCE_DIFF] = {
-				{ 1, 1774 }, --Lieutenant Commander's Threads (Warlock)
-				{ 3, 1768 }, --Lieutenant Commander's Raiment (Priest)
-				{ 4, 1769 }, --Lieutenant Commander's Investiture (Priest)
-				{ 6, 1767 }, --Lieutenant Commander's Regalia (Mage)
-				{ 8, 1770 }, --Lieutenant Commander's Vestments (Rogue)
-				{ 10, 1762 }, --Lieutenant Commander's Wildhide (Druid)
-				{ 11, 1763 }, --Lieutenant Commander's Refuge  (Druid)
-				{ 12, 1764 }, --Lieutenant Commander's Sanctuary (Druid)
-				{ 16, 1765 }, --Lieutenant Commander's Prowess (Hunter)
-				{ 17, 1766 }, --Lieutenant Commander's Pursuit (Hunter)
-				{ 19, 1775 }, --Lieutenant Commander's Battlegear (Warrior)
-				{ 21, 1776 }, --Lieutenant Commander's Redemption (Paladin)
-				{ 22, 1777 } --Lieutenant Commander's Vindication (Paladin)
+				{ 1, 346 }, -- Warlock (Threads)
+				{ 2, 547 }, -- Warlock (Dreadgear)
+				{ 3, 344 }, -- Priest (Raiment)
+				{ 4, 2075 }, -- Priest (Investiture)
+				{ 5, 343 }, -- Mage (Regalia)
+				{ 6, 348 }, -- Rogue (Vestments)
+				{ 7, 548 }, -- Rogue (Guard)
+				{ 8, 381 }, -- Druid (Sanctuary)
+				{ 9, 551 }, -- Druid (Refuge)
+				{ 10, 2081 }, -- Druid (Wildhide)
+				{ 11, 362 }, -- Hunter (Pursuit)
+				{ 12, 550 }, -- Hunter (Pursuance)
+				{ 13, 282 }, -- Warrior (Battlegear)
+				{ 14, 545 }, -- Warrior (Battlearmor)
+				{ 15, 401 }, -- Paladin (Aegis)
+				{ 16, 544 }, -- Paladin (Redoubt)
+				{ 17, 2086 }, -- Paladin (Vindication)
+				{ 18, 2088 }, -- Shaman (Earthshaker)
+				{ 19, 2092 }, -- Shaman (Wartide)
+				{ 20, 2096 }, -- Shaman (Thunderfist)
 			},
+
 			[HORDE_DIFF] = {
-				{ 1, 1760 }, --Champion's Threads (Warlock)
-				{ 3, 1754 }, --Champion's Raiment (Priest)
-				{ 4, 1755 }, --Champion's Investiture (Priest)
-				{ 6, 1753 }, --Champion's Regalia (Mage)
-				{ 8, 1756 }, --Champion's Vestments (Rogue)
-				{ 10, 1748 }, --Champion's Wildhide (Druid)
-				{ 11, 1749 }, --Champion's Refuge (Druid)
-				{ 12, 1750 }, --Champion's Sanctuary (Druid)
-				{ 16, 1751 }, --Champion's Prowess (Hunter)
-				{ 17, 1752 }, --Champion's Pursuit (Hunter)
-				{ 19, 1761 }, --Champion's Battlegear (Warrior)
-				{ 21, 1757 }, --Champion's Thunderfist (Shaman)
-				{ 22, 1758 }, --Champion's Wartide (Shaman)
-				{ 23, 1759 }, --Champion's Earthshaker (Shaman)
+				{ 1, 345 }, -- Warlock (Threads)
+				{ 2, 541 }, -- Warlock (Dreadgear)
+				{ 3, 540 }, -- Priest (Investiture)
+				{ 4, 549 }, -- Priest (Raiment)
+				{ 5, 2072 }, -- Priest (Investiture)
+				{ 6, 542 }, -- Mage (Arcanum)
+				{ 7, 546 }, -- Mage (Regalia)
+				{ 8, 522 }, -- Rogue (Vestments)
+				{ 9, 382 }, -- Druid (Sanctuary)
+				{ 10, 539 }, -- Druid (Refuge)
+				{ 11, 2080 }, -- Druid (Wildhide)
+				{ 12, 361 }, -- Hunter (Pursuit)
+				{ 13, 543 }, -- Hunter (Pursuance)
+				{ 14, 281 }, -- Warrior (Battlegear)
+				{ 15, 537 }, -- Warrior (Battlearmor)
+				{ 16, 2082 }, -- Paladin (Aegis)
+				{ 17, 2084 }, -- Paladin (Vindication)
+				{ 18, 301 }, -- Shaman (Earthshaker)
+				{ 19, 538 }, -- Shaman (Stormcaller)
+				{ 20, 2090 }, -- Shaman (Wartide)
+				{ 21, 2094 }, -- Shaman (Thunderfist)
 			},
 		},
 		PVP_RANKS,

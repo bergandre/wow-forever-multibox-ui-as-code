@@ -427,6 +427,7 @@ data["WailingCavernsForever"] = {
 				{ 4,  6446 }, -- Snakeskin Bag
 				{ 5,  273088 }, -- Snake Eye Kaleidoscope
 				{ 16, 9739 }, -- Gem of Anacondra
+				{ 17, 273098 }, -- Blueprint: Field Guide
 			},
 		},
 		{ -- WCKresh
@@ -479,6 +480,7 @@ data["WailingCavernsForever"] = {
 				{ 4,  10411 }, -- Footpads of the Fang
 				{ 5,  6459 }, -- Savage Trodders
 				{ 16, 9741 }, -- Gem of Serpentis
+				{ 17, 273087 }, -- Blueprint: Journeyman Campfire
 			},
 		},
 		{ -- WCVerdan
@@ -711,6 +713,7 @@ data["TheDeadminesForever"] = {
 				{ 6, 1934 },	-- Stonemason Trousers
 				{ 7, 1936 },	-- Goblin Screwdriver
 				{ 16, 8492 },	-- Parrot Cage (Green Wing Macaw)
+				{ 17, 1943 }, -- Goblin Mail Leggings
 			},
 		},
 		KEYS,
@@ -984,6 +987,18 @@ data["ExcavationSiteWetlands"] = {
 				{ 18, 273097 }, -- Blueprint: Rock Garden
 			},
 		},
+		{ -- ExcavationSiteWetlandsTrash
+			name = AL["Trash"],
+			ExtraList = true,
+			[NORMAL_DIFF] = {
+				{ 1, 286982 }, -- Unearthed Barrier
+				{ 2, 286983 }, -- Ancient Cleaver
+				{ 3, 286984 }, -- Mark of the Marsh
+				{ 4, 286985 }, -- Thicket Bindings
+				{ 5, 286986 }, -- Abandoned Leggings
+				{ 6, 287068 }, -- Excavated Dagger
+			},
+		},
 	}
 }
 
@@ -1205,6 +1220,7 @@ data["TheStockadeForever"] = {
 				{ 16, 251379 }, -- Plans: Crusader's Silvered Chain Leggings
 				{ 17, 252825 }, -- Pattern: Wisdom's Leather Leggings
 				{ 18, 3640 }, -- Head of Deepfury
+				{ 19, 252815 }, -- Pattern: Trapper's Leather Helm
 			},
 		},
 		{ -- SWStHamhock
@@ -1395,6 +1411,7 @@ data["ScarletMonasteryGraveyardForever"] = {
 				{ 19, 10331 }, -- Scarlet Gauntlets
 				{ 20, 10333 }, -- Scarlet Wristguards
 				{ 21, 10332 }, -- Scarlet Boots
+				{ 22, 5756 }, -- Sliverblade
 			},
 		},
 		{ -- SMScorn
@@ -1518,6 +1535,13 @@ data["CityOfDalaran"] = {
 				{ 1, 286987 }, -- Violet Sorcerer's Sandals
 				{ 2, 286989 }, -- Violet Sorcerer's Wraps
 				{ 3, 286988 }, -- Violet Sorcerer's Leggings
+				{ 4, 286990 }, -- Arcane Remnant Leggings
+				{ 5, 286991 }, -- Roused Nature Footwraps
+				{ 6, 286992 }, -- Construct's Grips
+				{ 7, 286993 }, -- Suffused Bindings
+				{ 8, 286994 }, -- Tattered Kirin Tor Cloak
+				{ 9, 286995 }, -- Guardian's Emblem
+				{ 10, 286996 }, -- City Guard's Tarnished Blade
 			},
 		},
 	}
@@ -1544,6 +1568,7 @@ data["RazorfenKraulForever"] = {
 				{ 2,  274152 }, -- Roogug's Severed Head
 				{ 3,  274149 }, -- Thornweaver Drape
 				{ 4,  252512 }, -- Brawler's Leather Helm
+				{ 5, 6841 }, -- Vial of Phlogiston
 			},
 		},
 		{ -- RFKAggem
@@ -1957,6 +1982,8 @@ data["ScarletMonasteryArmoryForever"] = {
 				{ 23, 10333 }, -- Scarlet Wristguards
 				{ 24, 10329 }, -- Scarlet Belt
 				{ 26, 23192 }, -- Tabard of the Scarlet Crusade
+				{ 27, 7758 }, -- Ruthless Shiv
+				{ 28, 7760 }, -- Warchief Kilt
 			},
 		},
 		KEYS,
@@ -1977,6 +2004,7 @@ data["TheDrownedCity"] = {
 				{ 1,  274598 }, -- Bloodslash Axe
 				{ 2,  274599 }, -- Oathbound Bracers
 				{ 3,  274600 }, -- Berserker Shackles
+				{ 4, 271718 }, -- Linken's Boots of Iron
 			},
 		},
 		{ -- TDCVarTaka
@@ -1986,6 +2014,7 @@ data["TheDrownedCity"] = {
 				{ 1,  274601 }, -- Harpoon of Command
 				{ 2,  274602 }, -- Brinebelly Leggings
 				{ 3,  274613 }, -- Priestess Cloak
+				{ 4, 271718 }, -- Linken's Boots of Iron
 			},
 		},
 		{ -- TDCPrimevalElemental
@@ -1995,6 +2024,7 @@ data["TheDrownedCity"] = {
 				{ 1,  274611 }, -- Robe of the Drowned
 				{ 2,  274612 }, -- Waterlogged Burial Shroud
 				{ 3,  274615 }, -- Heart of the Primeval
+				{ 4, 271718 }, -- Linken's Boots of Iron
 			},
 		},
 		{ -- TDCCaptainDreadrise
@@ -2004,13 +2034,18 @@ data["TheDrownedCity"] = {
 				{ 1,  274603 }, -- Dreadfrost Saber
 				{ 2,  274604 }, -- Frosty Blunderbuss
 				{ 3,  274605 }, -- Briny Sash
+				{ 4, 271718 }, -- Linken's Boots of Iron
 			},
 		},
 		{ -- TDCDeathlessMarrow
 			name = AL["Deathless Marrow"],
-			npcID = 269586,
+			npcID = 260202,
 			[NORMAL_DIFF] = {
-				{ 1, "INV_Box_01", nil, AL["Loot data not yet available"] },
+				{ 1,  274606 }, -- Bloodspine Staff
+				{ 2,  274607 }, -- Viscera Spaulders
+				{ 3,  274614 }, -- Knucklebone Ring
+				{ 16, 276894 }, -- Ancient Gurubashi Idol
+				{ 4, 271718 }, -- Linken's Boots of Iron
 			},
 		},
 		{ -- TDCMinloth
@@ -2020,6 +2055,7 @@ data["TheDrownedCity"] = {
 				{ 1,  274608 }, -- Maw of Min'loth
 				{ 2,  274609 }, -- Serpentbane Crown
 				{ 3,  274610 }, -- Ritual-Binder's Gloves
+				{ 4, 271718 }, -- Linken's Boots of Iron
 			},
 		},
 		{ -- TDCUmbra
@@ -2038,6 +2074,7 @@ data["TheDrownedCity"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  286646 }, -- Gill's Gills
 				{ 2,  286649 }, -- Tidebound Dagger
+				{ 3, 271718 }, -- Linken's Boots of Iron
 			},
 		},
 		{ -- TDCPyromancerBraxton
@@ -2047,6 +2084,22 @@ data["TheDrownedCity"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  286651 }, -- Flamestarter's Signet
 				{ 2,  286650 }, -- Pyromancer's Baton
+			},
+		},
+		{ -- TDCTrash
+			name = AL["Trash"],
+			ExtraList = true,
+			[NORMAL_DIFF] = {
+				{ 1,  286997 }, -- Depth-Risen Leggings
+				{ 2, 286998 }, -- Deep Flora Bindings
+				{ 3, 286999 }, -- Deathcrawler's Chest
+				{ 4, 287000 }, -- Skin-Flayed Footguards
+				{ 5, 287001 }, -- Waterlogged Shoulderpads
+				{ 6, 287002 }, -- Risen Sentry's Links
+				{ 7, 287003 }, -- Corroded Handguards
+				{ 8, 287004 }, -- Touch of the Depths
+				{ 9, 287005 }, -- Sword of Dismemberment
+				{ 10, 287006 }, -- Resurged Axe
 			},
 		},
 	}
@@ -2132,6 +2185,7 @@ data["ScarletMonasteryCathedralForever"] = {
 				{ 25, 10328 }, -- Scarlet Chestpiece
 				{ 26, 10331 }, -- Scarlet Gauntlets
 				{ 27, 10329 }, -- Scarlet Belt
+				{ 28, 7758 }, -- Ruthless Shiv
 			},
 		},
 		KEYS,
@@ -2196,6 +2250,7 @@ data["RazorfenDownsForever"] = {
 				{ 1,  10768 }, -- Boar Champion's Belt
 				{ 2,  10767 }, -- Savage Boar's Guard
 				{ 3,  10758 }, -- X'caliboar
+				{ 16, 251399 }, -- Plans: Sentinel's Boots
 			},
 		},
 		{ -- RFDAmnennar
@@ -2242,19 +2297,6 @@ data["RazorfenDownsForever"] = {
 				{ 9,  10571 }, -- Ebony Boneclub
 				{ 10, 10570 }, -- Manslayer
 				{ 11, 10573 }, -- Boneslasher
-			},
-		},
-		{ -- RFDLadyF
-			name = AL["Lady Falther'ess"],
-			npcID = 14686,
-			DisplayIDs = {{10698}},
-			AtlasMapBossID = 2,
-			ContentPhase = 6,
-			specialType = "scourgeInvasion",
-			ExtraList = true,
-			[NORMAL_DIFF] = {
-				{ 1,  23178 }, -- Mantle of Lady Falther'ess
-				{ 2,  23177 }, -- Lady Falther'ess' Finger
 			},
 		},
 		{ -- RFDHenryStern
@@ -2342,6 +2384,17 @@ data["KroldokStronghold"] = {
 				{ 16, 267086 }, -- Eye of Mugg
 			},
 		},
+		{ -- KSKroog
+			name = AL["Kroog"],
+			npcID = 262716,
+			Level = 41,
+			DisplayIDs = {{17273}},
+			specialType = "rare",
+			[NORMAL_DIFF] = {
+				{ 1, 279857 }, -- Kroog's Backscratcher
+				{ 2, 279863 }, -- Black Horn Necklace
+			},
+		},
 		{ -- KSTrash
 			name = AL["Trash"],
 			ExtraList = true,
@@ -2351,6 +2404,13 @@ data["KroldokStronghold"] = {
 				{ 3,  275005 }, -- Krol'dok Warplate Chest
 				{ 4,  287012 }, -- Krol'dok Warplate Gauntlets
 				{ 5,  287013 }, -- Krol'dok Warplate Legplates
+				{ 6, 287007 }, -- Stretched Footpads
+				{ 7, 287008 }, -- Ogre Magi's Mantle
+				{ 8, 287009 }, -- Twilight Enforcer's Legs
+				{ 9, 287010 }, -- Outrider's Gloves
+				{ 10, 287011 }, -- Guise of Battle
+				{ 11, 287015 }, -- Supreme Smasher
+				{ 12, 287016 }, -- Shadow-Seer Orb
 			},
 		},
 	}
@@ -2427,6 +2487,7 @@ data["UldamanForever"] = {
 				{ 1,  9409 }, -- Ironaya's Bracers
 				{ 2,  9407 }, -- Stoneweaver Leggings
 				{ 3,  9408 }, -- Ironshod Bludgeon
+				{ 4, 274484 }, -- Axe of Inevitable Ruin
 			},
 		},
 		{ -- UldObsidianSentinel
@@ -2441,6 +2502,7 @@ data["UldamanForever"] = {
 				{ 3, 274428 }, -- Dark Golem Breastplate
 				{ 4, 274425 }, -- White Obsidian Wand
 				{ 5, 274485 }, -- Axe of Lingering Dread
+				{ 16, 251400 }, -- Plans: Warder's Boots
 			},
 		},
 		{ -- UldAncientStoneKeeper
@@ -2452,6 +2514,7 @@ data["UldamanForever"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  9410 }, -- Cragfists
 				{ 3,  9411 }, -- Rockshard Pauldrons
+				{ 4, 274431 }, -- Sandstorm Staff
 			},
 		},
 		{ -- UldGalgannFirehammer
@@ -2593,6 +2656,9 @@ data["Zul'FarrakForever"] = {
 			specialType = "quest",
 			[NORMAL_DIFF] = {
 				{ 1,  10660 }, -- First Mosh'aru Tablet
+				{ 2, 274638 }, -- Sandfury Pauldrons
+				{ 3, 274639 }, -- Sacrificial Chain Vest
+				{ 4, 274641 }, -- Theka's Last Breath
 			},
 		},
 		{ -- ZFSandarrDunereaver
@@ -2605,6 +2671,8 @@ data["Zul'FarrakForever"] = {
 			specialType = "rare",
 			[NORMAL_DIFF] = {
 				{ 1,  9523, [ATLASLOOT_IT_AMOUNT1] = "2-4" }, -- First Mosh'aru Tablet
+				{ 2, 274659 }, -- Bloodsand Belt
+				{ 3, 274660 }, -- Sandarr's Shoulders
 			},
 		},
 		{ -- ZFWitchDoctorZumrah
@@ -2616,6 +2684,7 @@ data["Zul'FarrakForever"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  18083 }, -- Jumanza Grips
 				{ 2,  18082 }, -- Zum'rah's Vexing Cane
+				{ 3, 274642 }, -- Blood Ritual Ring
 			},
 		},
 		{ -- ZFNekrumGutchewer
@@ -2627,6 +2696,9 @@ data["Zul'FarrakForever"] = {
 			specialType = "quest",
 			[NORMAL_DIFF] = {
 				{ 1,  9471 }, -- Nekrum's Medallion
+				{ 2, 274643 }, -- Gutcutter Hatchet
+				{ 3, 274644 }, -- Undying Headdress
+				{ 4, 274645 }, -- Desert Ziggurat Drape
 			},
 		},
 		{ -- ZFSezzziz
@@ -2651,6 +2723,7 @@ data["Zul'FarrakForever"] = {
 			specialType = "rare",
 			[NORMAL_DIFF] = {
 				{ 1,  12471 }, -- Desertwalker Cane
+				{ 2, 12469 }, -- Mutilator
 			},
 		},
 		{ -- ZFSandfury
@@ -2672,6 +2745,9 @@ data["Zul'FarrakForever"] = {
 			specialType = "quest",
 			[NORMAL_DIFF] = {
 				{ 1,  8548 }, -- Divino-matic Rod
+				{ 2, 274646 }, -- Arch of the Covenant
+				{ 3, 274647 }, -- Farraki Kris
+				{ 4, 274648 }, -- The Desert Rose
 			},
 		},
 		{ -- ZFHydromancerVelratha
@@ -2684,6 +2760,9 @@ data["Zul'FarrakForever"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  9234 }, -- Tiara of the Deep
 				{ 2,  10661 }, -- Second Mosh'aru Tablet
+				{ 3, 274651 }, -- Zealot Plate
+				{ 4, 274652 }, -- Wall of Water
+				{ 5, 274653 }, -- Deep Ritual Girdle
 			},
 		},
 		{ -- ZFGahzrilla
@@ -2696,6 +2775,7 @@ data["Zul'FarrakForever"] = {
 				{ 1,  9469 }, -- Gahz'rilla Scale Armor
 				{ 3,  9467 }, -- Gahz'rilla Fang
 				{ 16, 8707 }, -- Gahz'rilla's Electrified Scale
+				{ 4, 274657 }, -- Hydra Leather Legs
 			},
 		},
 		{ -- ZFChiefUkorzSandscalp
@@ -2712,6 +2792,16 @@ data["Zul'FarrakForever"] = {
 				{ 6,  11086 }, -- Jang'thraze the Protector
 			},
 		},
+		{ -- ZFRuuzlu
+			name = AL["Ruuzlu"],
+			npcID = 7797,
+			Level = 46,
+			DisplayIDs = {{6687}},
+			[NORMAL_DIFF] = {
+				{ 1, 274654 }, -- Sandfury Guillotine
+				{ 2, 274655 }, -- Peacekeeper Wand
+			},
+		},
 		{ -- ZFZerillis
 			name = AL["Zerillis"],
 			npcID = 10082,
@@ -2721,6 +2811,7 @@ data["Zul'FarrakForever"] = {
 			specialType = "rare",
 			[NORMAL_DIFF] = {
 				{ 1,  12470 }, -- Sandstalker Ankleguards
+				{ 2, 274658 }, -- Dune Hacker
 			},
 		},
 		{ -- ZFTrash
@@ -2812,6 +2903,7 @@ data["MaraudonForever"] = {
 				{ 2,  17754 }, -- Infernal Trickster Leggings
 				{ 3,  17752 }, -- Satyr's Lash
 				{ 16, 17703 }, -- Celebrian Diamond
+				{ 4, 275864 }, -- Putridus Wall
 			},
 		},
 		{ -- MaraMeshlok
@@ -2963,6 +3055,7 @@ data["AlcazPrison"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  276734 }, -- Wrex's Pinky Ring
 				{ 2,  276732 }, -- Alcaz Willcrusher
+				{ 3, 276733 }, -- Grips of Control
 			},
 		},
 		{ -- APTheQuestioner
@@ -2973,6 +3066,7 @@ data["AlcazPrison"] = {
 				{ 1,  276742 }, -- Girdle of Extracted Answers
 				{ 2,  276743 }, -- Fingerbreaker Stamp
 				{ 3,  276741 }, -- Defias Enforcer's Shoulderpads
+				{ 4, 274029 }, -- Ornate Shackle Key
 			},
 		},
 		{ -- APTidemistressCazass
@@ -2982,6 +3076,8 @@ data["AlcazPrison"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  276736 }, -- Seascale Bracers
 				{ 2,  276737 }, -- Cloak of the Tidemistress
+				{ 3, 273883 }, -- Ca'zass's Head
+				{ 4, 276735 }, -- Tidesong Wand
 			},
 		},
 		{ -- APKaterinatheCleaner
@@ -2990,6 +3086,8 @@ data["AlcazPrison"] = {
 			Level = 52,
 			[NORMAL_DIFF] = {
 				{ 1,  276740 }, -- Sentimental Locket
+				{ 2, 276738 }, -- Katerina's Shanker
+				{ 3, 276739 }, -- Cutthroat Chestguard
 			},
 		},
 		{ -- APBlazeroar
@@ -2998,6 +3096,9 @@ data["AlcazPrison"] = {
 			Level = 53,
 			[NORMAL_DIFF] = {
 				{ 1, "INV_Box_01", nil, AL["Loot data not yet available"] },
+				{ 2, 276744 }, -- Zarla's Snack Pouch
+				{ 3, 276745 }, -- Beastbond Robe
+				{ 4, 276890 }, -- Zarla's Journal
 			},
 		},
 		{ -- APTrash
@@ -3008,6 +3109,12 @@ data["AlcazPrison"] = {
 				{ 2,  287019 }, -- Defias Enforcer's Mask
 				{ 3,  287020 }, -- Defias Enforcer's Chest
 				{ 4,  276746 }, -- Defias Enforcer's Legguards
+				{ 5, 287017 }, -- Chaplain's Mitre
+				{ 6, 287018 }, -- Compound Gloves
+				{ 7, 287022 }, -- Spaulders of Containment
+				{ 8, 287023 }, -- Iron-Wrought Cuffs
+				{ 9, 287024 }, -- Mark of Captivity
+				{ 10, 287025 }, -- Enchantresses' Spire
 			},
 		},
 	}
@@ -3052,6 +3159,7 @@ data["TheTempleOfAtal'HakkarForever"] = {
 				{ 1,  10800 }, -- Darkwater Bracers
 				{ 2,  10798 }, -- Atal'alarion's Tusk Ring
 				{ 3,  10799 }, -- Headspike
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- STSpawnOfHakkar
@@ -3067,7 +3175,7 @@ data["TheTempleOfAtal'HakkarForever"] = {
 		},
 		{ -- STAvatarofHakkar
 			name = AL["Avatar of Hakkar"],
-			npcID = 8443,
+			npcID = {8443, 8440},
 			DisplayIDs = {{8053}},
 			AtlasMapBossID = 3,
 			Level = 48,
@@ -3079,6 +3187,8 @@ data["TheTempleOfAtal'HakkarForever"] = {
 				{ 6,  10846 }, -- Bloodshot Greaves
 				{ 7,  10838 }, -- Might of Hakkar
 				{ 8,  10844 }, -- Spire of Hakkar
+				{ 9, 10663 }, -- Essence of Hakkar
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- STJammalan
@@ -3092,6 +3202,8 @@ data["TheTempleOfAtal'HakkarForever"] = {
 				{ 2,  10808 }, -- Gloves of the Atal'ai Prophet
 				{ 3,  10807 }, -- Kilt of the Atal'ai Prophet
 				{ 16, 6212 }, -- Head of Jammal'an
+				{ 17, 273119 }, -- Blueprint: Fishing Hut
+				{ 19, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- STOgom
@@ -3121,6 +3233,7 @@ data["TheTempleOfAtal'HakkarForever"] = {
 				{ 6,  12243 }, -- Smoldering Claw
 				{ 7,  10795 }, -- Drakeclaw Band
 				{ 8,  10796 }, -- Drakestone
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- STWeaver
@@ -3175,6 +3288,8 @@ data["TheTempleOfAtal'HakkarForever"] = {
 				{ 16, 20019 }, -- Tooth of Morphaz
 				{ 17, 20025 }, -- Blood of Morphaz
 				{ 18, 20085 }, -- Arcane Shard
+				{ 9, 20022 }, -- Azure Key
+				{ 20, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- STEranikus
@@ -3192,6 +3307,7 @@ data["TheTempleOfAtal'HakkarForever"] = {
 				{ 7,  10837 }, -- Tooth of Eranikus
 				{ 8,  10828 }, -- Dire Nail
 				{ 10, 10454 }, -- Essence of Eranikus
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- STTrash
@@ -3308,6 +3424,7 @@ data["BlackrockDepthsForever"] = {
 				{ 4,  11702 }, -- Grizzle's Skinner
 				{ 6,  11610 }, -- Plans: Dark Iron Pulverizer
 				--{ 2,  11608 }, -- Dark Iron Pulverizer
+				{ 7, 277117 }, -- Savage Gladiator Shoulders
 			},
 		},
 		{ -- BRDEviscerator
@@ -3474,6 +3591,7 @@ data["BlackrockDepthsForever"] = {
 				{ 4,  11767 }, -- Emberplate Armguards
 				{ 6,  19268 }, -- Ace of Elementals
 				{ 16, 11126 }, -- Tablet of Kurniya
+				{ 18, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- BRDBaelGar
@@ -3519,6 +3637,8 @@ data["BlackrockDepthsForever"] = {
 				{ 3,  11669 }, -- Naglering
 				{ 4,  11819 }, -- Second Wind
 				{ 16, 11465 }, -- Marshal Windsor's Lost Information
+				{ 17, 273113 }, -- Blueprint: Master Forge
+				{ 19, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- BRDGuzzler
@@ -3551,6 +3671,7 @@ data["BlackrockDepthsForever"] = {
 				{ 29, 11602 }, -- Grim Guzzler Key
 				{ 30, 11312 }, -- Lost Thunderbrew Recipe
 				{ 31, 11313 }, -- Ribbly's Head
+				{ 9, 276877 }, -- Brewmancer Nightcap
 			},
 		},
 		{ -- Phalanx
@@ -3566,6 +3687,7 @@ data["BlackrockDepthsForever"] = {
 				{ 3, 11744 }, -- Bloodfist
 				{ 4, 11743 }, -- Rockfist
 				{ 5, 11746 }, -- Golem Skull Helm
+				{ 6, 276879 }, -- Backroom Bulwark
 			},
 		},
 		{ -- BRDFlamelash
@@ -3581,6 +3703,7 @@ data["BlackrockDepthsForever"] = {
 				{ 4,  11814 }, -- Molten Fists
 				{ 5,  11832 }, -- Burst of Knowledge
 				{ 6,  11809 }, -- Flame Wrath
+				{ 16, 273122 }, -- Blueprint: Molten Foundry
 			},
 		},
 		{ -- BRDPanzor
@@ -3630,6 +3753,8 @@ data["BlackrockDepthsForever"] = {
 				{ 3,  22395 }, -- Totem of Rage
 				{ 4,  22400 }, -- Libram of Truth
 				{ 5,  22208 }, -- Lavastone Hammer
+				{ 6, 277129 }, -- Fragment of the Firelands
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- BRDPrincess
@@ -3666,6 +3791,7 @@ data["BlackrockDepthsForever"] = {
 				{ 11, 11931 }, -- Dreadforge Retaliator
 				{ 12, 11932 }, -- Guiding Stave of Wisdom
 				{ 16, 12033 }, -- Thaurissan Family Jewels
+				{ 18, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- BRDTrash
@@ -3777,6 +3903,7 @@ data["LowerBlackrockSpireForever"] = {
 				{ 7,  13167 }, -- Fist of Omokk
 				{ 8,  12336 }, -- Gemstone of Spirestone
 				{ 16, 12534 }, -- Omokk's Head
+				{ 18, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- LBRSSpirestoneBattleLord
@@ -3819,6 +3946,7 @@ data["LowerBlackrockSpireForever"] = {
 				{ 6,  12653 }, -- Riphook
 				{ 7,  12651 }, -- Blackcrow
 				{ 8,  12654 }, -- Doomshot
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- LBRSVoone
@@ -3836,6 +3964,7 @@ data["LowerBlackrockSpireForever"] = {
 				{ 6,  13173 }, -- Flightblade Throwing Axe
 				{ 7,  12582 }, -- Keris of Zul'Serak
 				{ 9,  12335 }, -- Gemstone of Smolderthorn
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- LBRSGrimaxe
@@ -3865,6 +3994,7 @@ data["LowerBlackrockSpireForever"] = {
 				{ 3,  13244 }, -- Gilded Gauntlets
 				{ 4,  13213 }, -- Smolderweb's Eye
 				{ 5,  13183 }, -- Venomspitter
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- LBRSCrystalFang
@@ -3894,6 +4024,7 @@ data["LowerBlackrockSpireForever"] = {
 				{ 4,  13178 }, -- Rosewine Circle
 				{ 5,  13053 }, -- Doombringer
 				{ 16,  18784 }, -- Top Half of Advanced Armorsmithing: Volume III
+				{ 18, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- LBRSZigris
@@ -3909,6 +4040,7 @@ data["LowerBlackrockSpireForever"] = {
 				{ 4,  13252 }, -- Cloudrunner Girdle
 				{ 6,  12835 }, -- Plans: Annihilator
 				--{ 5,  12798 }, -- Annihilator
+				{ 16, 273115 }, -- Blueprint: Iron Oven
 			},
 		},
 		{ -- LBRSHalycon
@@ -3923,6 +4055,7 @@ data["LowerBlackrockSpireForever"] = {
 				{ 2,  22313 }, -- Ironweave Bracers
 				{ 3,  13211 }, -- Slashclaw Bracers
 				{ 4,  13210 }, -- Pads of the Dread Wolf
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- LBRSSlavener
@@ -3937,6 +4070,7 @@ data["LowerBlackrockSpireForever"] = {
 				{ 3,  13208 }, -- Bleak Howler Armguards
 				{ 4,  13206 }, -- Wolfshear Leggings
 				{ 5,  13205 }, -- Rhombeard Protector
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- LBRSBashguud
@@ -3970,6 +4104,7 @@ data["LowerBlackrockSpireForever"] = {
 				{ 10, 13161 }, -- Trindlehaven Staff
 				{ 12, 12337 }, -- Gemstone of Bloodaxe
 				{ 16, 12780 }, -- General Drakkisath's Command
+				{ 18, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 
@@ -4031,6 +4166,8 @@ data["BlackmawHold"] = {
 			-- TODO: DisplayIDs, AtlasMapBossID once known
 			[NORMAL_DIFF] = {
 				{ 1,  280057 }, -- Robes of Dark Summons
+				{ 2, 280056 }, -- Flameslash Crescent
+				{ 3, 280058 }, -- Impish Chain Hood
 			},
 		},
 		{ -- BHBonesnouttheUnbroken
@@ -4039,6 +4176,8 @@ data["BlackmawHold"] = {
 			Level = 58,
 			[NORMAL_DIFF] = {
 				{ 1,  280059 }, -- Tuskblade Halberd
+				{ 2, 280060 }, -- Lucky Shovelnose Tuft
+				{ 3, 280061 }, -- Spike Crested Bracers
 			},
 		},
 		{ -- BHMoontouchedWanderer
@@ -4087,6 +4226,8 @@ data["BlackmawHold"] = {
 			Level = 59,
 			[NORMAL_DIFF] = {
 				{ 1,  280068 }, -- Bloody Claws of Attack
+				{ 2, 280069 }, -- Shamanic Wristguards
+				{ 3, 280070 }, -- Veilpiercer Girdle
 			},
 		},
 		{ -- BHBlackmawBehemoth
@@ -4095,6 +4236,8 @@ data["BlackmawHold"] = {
 			Level = 59,
 			[NORMAL_DIFF] = {
 				{ 1,  280066 }, -- Trousers of the Ebon Giant
+				{ 2, 280065 }, -- Behemoth Bones
+				{ 3, 280067 }, -- Blackmaw Chain Belt
 			},
 		},
 		{ -- BHUnboundSpirit
@@ -4104,6 +4247,7 @@ data["BlackmawHold"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  280072 }, -- Cowl of Dark Ambition
 				{ 2,  280071 }, -- Flamebreak Talisman
+				{ 3, 280073 }, -- Burnished Pridescales
 			},
 		},
 		{ -- BHVarroxBleakhoof
@@ -4113,6 +4257,7 @@ data["BlackmawHold"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  280076 }, -- Horns of Varrox
 				{ 2,  280074 }, -- Scalding Flamehoof
+				{ 3, 280075 }, -- Bleak Eye Shoulderplates
 			},
 		},
 		{ -- BHTrash
@@ -4123,6 +4268,10 @@ data["BlackmawHold"] = {
 				{ 2,  251453 }, -- Plans: Breastplate of Salvation
 				{ 3,  287034 }, -- Grove Subjugator's Blade
 				{ 4,  287028 }, -- Tormented Cuffs
+				{ 5, 287029 }, -- Nature Guardian's Legguards
+				{ 6, 287030 }, -- Blackmaw Bindings
+				{ 7, 287033 }, -- Furbolg Berserker's Boots
+				{ 8, 287036 }, -- Satyr's Touch
 			},
 		},
 	}
@@ -4149,6 +4298,7 @@ data["DireMaulEastForever"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  18267 }, -- Recipe: Runn Tum Tuber Surprise
 				{ 3,  18249 }, -- Crescent Key
+				{ 5,  18316 }, -- Obsidian Bauble
 				{ 16, 18261 }, -- Book of Incantations
 			},
 		},
@@ -4280,6 +4430,7 @@ data["UpperBlackrockSpireForever"] = {
 				{ 6,  12926 }, -- Flaming Band
 				{ 8,  23320 }, -- Tablet of Flame Shock VI
 				{ 16, 17322 }, -- Eye of the Emberseer
+				{ 18, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- UBRSSolakar
@@ -4369,6 +4520,7 @@ data["UpperBlackrockSpireForever"] = {
 				{ 14, 12939 }, -- Dal'Rend's Tribal Guardian
 				{ 15, 12583 }, -- Blackhand Doomsaw
 				{ 16, 12630 }, -- Head of Rend Blackhand
+				{ 18, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- UBRSBeast
@@ -4392,6 +4544,7 @@ data["UpperBlackrockSpireForever"] = {
 				{ 13, 12969 }, -- Seeping Willow
 				{ 15, 24101 }, -- Book of Ferocious Bite V
 				{ 16, 19227 }, -- Ace of Beasts
+				{ 17, 273109 }, -- Blueprint: Trapper's Workbench
 			},
 		},
 		{ -- UBRSDrakkisath
@@ -4423,6 +4576,7 @@ data["UpperBlackrockSpireForever"] = {
 				{ 23, 16726 }, -- Lightforge Breastplate
 				{ 24, 16730 }, -- Breastplate of Valor
 				{ 25, 16663 }, -- Blood of the Black Dragon Champion
+				{ 27, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- UBRSTrash
@@ -4440,6 +4594,10 @@ data["UpperBlackrockSpireForever"] = {
 				{ 10, 16673 }, -- Cord of Elements
 				{ 11, 16735 }, -- Bracers of Valor
 				{ 16, 16247 }, -- Formula: Enchant 2H Weapon - Superior Impact
+				{ 17, 16685 }, -- Magister's Belt
+				{ 18, 16716 }, -- Wildheart Belt
+				{ 19, 16717 }, -- Wildheart Gloves
+				{ 20, 16736 }, -- Belt of Valor
 			},
 		},
 		{
@@ -4526,6 +4684,7 @@ data["ShapersTerrace"] = {
 			Level = 61,
 			[NORMAL_DIFF] = {
 				{ 1,  280029 }, -- Cinderedge Crescent
+				{ 2, 280028 }, -- Heartflame Gauntlets
 			},
 		},
 		{ -- STBolt
@@ -4552,6 +4711,7 @@ data["ShapersTerrace"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  280031 }, -- Sparklance Wand
 				{ 2,  280027 }, -- Crownroar Chestplate
+				{ 3, 280028 }, -- Heartflame Gauntlets
 			},
 		},
 		{ -- STIzhaRelandTorRel
@@ -4573,6 +4733,7 @@ data["ShapersTerrace"] = {
 				{ 2,  280025 }, -- Leggings of Curation
 				{ 3,  273128 }, -- Maker's Spark
 				{ 4,  280024 }, -- Legplates of Reinforced Crystal
+				{ 16, 273116 }, -- Blueprint: Arcane Forge
 			},
 		},
 		{ -- STTrash
@@ -4580,6 +4741,8 @@ data["ShapersTerrace"] = {
 			ExtraList = true,
 			[NORMAL_DIFF] = {
 				{ 1,  287037 }, -- Shaper's Robe
+				{ 2, 287044 }, -- Predator's Shroud
+				{ 3, 287045 }, -- Ancient Mattock
 			},
 		},
 	}
@@ -4609,6 +4772,7 @@ data["DireMaulWestForever"] = {
 				{ 2,  18390 }, -- Tanglemoss Leggings
 				{ 4,  18352 }, -- Petrified Bark Shield
 				{ 5,  18353 }, -- Stoneflower Staff
+				{ 16, 273120 }, -- Blueprint: Seed Hybridizer
 			},
 		},
 		{ -- DMWIllyannaRavenoak
@@ -4939,6 +5103,10 @@ data["DireMaulNorthForever"] = {
 				{ 22, 18482 }, -- Ogre Toothpick Shooter
 				{ 23, 18481 }, -- Skullcracking Mace
 				{ 25, 18655 }, -- Schematic: Major Recombobulator
+				{ 26, 8766 }, -- Morning Glory Dew
+				{ 27, 8952 }, -- Roasted Quail
+				{ 28, 13444 }, -- Major Mana Potion
+				{ 29, 13446 }, -- Major Healing Potion
 			},
 		},
 		{ -- DMNTrash
@@ -4997,6 +5165,7 @@ data["ScholomanceForever"] = {
 				{ 8,  13967 }, -- Windreaver Greaves
 				{ 9,  14024 }, -- Frightalon
 				{ 10, 13983 }, -- Gravestone War Axe
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- SCHOLOJandiceBarov
@@ -5016,6 +5185,7 @@ data["ScholomanceForever"] = {
 				{ 9,  22394 }, -- Staff of Metanoia
 				{ 12, 13523 }, -- Blood of Innocents
 				{ 16, 13725 }, -- Krastinov's Bag of Horrors
+				{ 18, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- SCHOLORattlegore
@@ -5035,6 +5205,7 @@ data["ScholomanceForever"] = {
 				{ 8,  14531 }, -- Frightskull Shaft
 				{ 10, 18782 }, -- Top Half of Advanced Armorsmithing: Volume II
 				{ 12, 13873 }, -- Viewing Room Key
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- SCHOLODeathKnight
@@ -5075,6 +5246,7 @@ data["ScholomanceForever"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  18691 }, -- Dark Advisor's Pendant
 				{ 2,  14577 }, -- Skullsmoke Pants
+				{ 16, 273121 }, -- Blueprint: Sewing Machine
 			},
 		},
 		{ -- SCHOLORasFrostwhisper
@@ -5100,6 +5272,8 @@ data["ScholomanceForever"] = {
 				{ 15, 14487 }, -- Bonechill Hammer
 				{ 16, 13521 }, -- Recipe: Flask of Supreme Power
 				{ 17, 13626 }, -- Human Head of Ras Frostwhisper
+				{ 18, 273112 }, -- Blueprint: Alchemy Laboratory
+				{ 20, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- SCHOLOInstructorMalicia
@@ -5138,6 +5312,7 @@ data["ScholomanceForever"] = {
 				{ 28, 23200 }, -- Totem of Sustaining
 				{ 29, 18680 }, -- Ancient Bone Bow
 				{ 30, 18683 }, -- Hammer of the Vesper
+				{ 101, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- SCHOLODoctorTheolenKrastinov
@@ -5177,6 +5352,8 @@ data["ScholomanceForever"] = {
 				{ 28, 23200 }, -- Totem of Sustaining
 				{ 29, 18680 }, -- Ancient Bone Bow
 				{ 30, 18683 }, -- Hammer of the Vesper
+				{ 101, 273118 }, -- Blueprint: Plague Doctor's Laboratory
+				{ 102, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- SCHOLOLorekeeperPolkelt
@@ -5215,6 +5392,7 @@ data["ScholomanceForever"] = {
 				{ 28, 23200 }, -- Totem of Sustaining
 				{ 29, 18680 }, -- Ancient Bone Bow
 				{ 30, 18683 }, -- Hammer of the Vesper
+				{ 101, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- SCHOLOTheRavenian
@@ -5253,6 +5431,7 @@ data["ScholomanceForever"] = {
 				{ 28, 23200 }, -- Totem of Sustaining
 				{ 29, 18680 }, -- Ancient Bone Bow
 				{ 30, 18683 }, -- Hammer of the Vesper
+				{ 101, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- SCHOLOLordAlexeiBarov
@@ -5291,6 +5470,7 @@ data["ScholomanceForever"] = {
 				{ 28, 23200 }, -- Totem of Sustaining
 				{ 29, 18680 }, -- Ancient Bone Bow
 				{ 30, 18683 }, -- Hammer of the Vesper
+				{ 101, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- SCHOLOLadyIlluciaBarov
@@ -5328,6 +5508,7 @@ data["ScholomanceForever"] = {
 				{ 28, 23200 }, -- Totem of Sustaining
 				{ 29, 18680 }, -- Ancient Bone Bow
 				{ 30, 18683 }, -- Hammer of the Vesper
+				{ 101, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- SCHOLODarkmasterGandling
@@ -5359,6 +5540,7 @@ data["ScholomanceForever"] = {
 				{ 23, 13964 }, -- Witchblade
 				{ 25, 19276 }, -- Ace of Portals
 				{ 27, 13501 }, -- Recipe: Major Mana Potion
+				{ 29, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- SCHOLOTrash
@@ -5418,6 +5600,8 @@ data["ScholomanceForever"] = {
 				{ 3,  22331 }, -- Band of the Steadfast Hero
 				{ 4,  22332 }, -- Blade of Necromancy
 				{ 5,  22333 }, -- Hammer of Divine Might
+				{ 6, 21984 }, -- Left Piece of Lord Valthalak's Amulet
+				{ 7, 22046 }, -- Right Piece of Lord Valthalak's Amulet
 			},
 		},
 		KEYS,
@@ -5504,6 +5688,7 @@ data["StratholmeForever"] = {
 				{ 4,  13405 }, -- Wailing Nightbane Pauldrons
 				{ 5,  13409 }, -- Tearfall Bracers
 				{ 6,  13408 }, -- Soul Breaker
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- STRATPostmaster
@@ -5536,6 +5721,7 @@ data["StratholmeForever"] = {
 				{ 4,  13403 }, -- Grimgore Noose
 				{ 5,  13402 }, -- Timmy's Galoshes
 				{ 6,  13401 }, -- The Cruel Hand of Timmy
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- STRATMalorsStrongbox
@@ -5549,6 +5735,10 @@ data["StratholmeForever"] = {
 			AtlasMapBossID = 7,
 			[NORMAL_DIFF] = {
 				{ 1, "INV_Box_01", nil, AL["Malors Strongbox"], nil },
+				{ 2, 276397 }, -- Hand of the Zealous
+				{ 3, 276398 }, -- Scarlet Malice
+				{ 4, 276399 }, -- Plate of the Scarlet Bastion
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- STRATCrimsonHammersmith
@@ -5603,6 +5793,7 @@ data["StratholmeForever"] = {
 				{ 6,  13385 }, -- Tome of Knowledge
 				{ 8,  12811 }, -- Righteous Orb
 				{ 10, 22897 }, -- Tome of Conjure Food VII
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- STRATBalnazzar
@@ -5629,6 +5820,7 @@ data["StratholmeForever"] = {
 				{ 15, 13348 }, -- Demonshear
 				{ 16, 13520 }, -- Recipe: Flask of Distilled Wisdom
 				{ 18, 13250 }, -- Head of Balnazzar
+				{ 20, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- STRATMagistrateBarthilas
@@ -5647,6 +5839,7 @@ data["StratholmeForever"] = {
 				{ 5,  23198 }, -- Idol of Brutality
 				{ 6,  18725 }, -- Peacemaker
 				{ 8,  12382 }, -- Key to the City
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- STRATStonespine
@@ -5683,6 +5876,8 @@ data["StratholmeForever"] = {
 				{ 10, 13537 }, -- Chillhide Bracers
 				{ 11, 13539 }, -- Banshee's Touch
 				{ 12, 13514 }, -- Wail of the Banshee
+				{ 16, 273124 }, -- Blueprint: Loom
+				{ 18, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- STRATBlackGuardSwordsmith
@@ -5742,6 +5937,7 @@ data["StratholmeForever"] = {
 				{ 11, 13527 }, -- Lavawalker Greaves
 				{ 12, 13509 }, -- Clutch of Foresight
 				{ 16, 12833 }, -- Plans: Hammer of the Titans
+				{ 18, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- STRATRamsteintheGorger
@@ -5760,6 +5956,7 @@ data["StratholmeForever"] = {
 				{ 6,  13515 }, -- Ramstein's Lightning Bolts
 				{ 7,  13375 }, -- Crest of Retribution
 				{ 8,  13372 }, -- Slavedriver's Cane
+				{ 16, 226404 }, -- Tarnished Undermine Real
 			},
 		},
 		{ -- STRATBaronRivendare
@@ -5795,6 +5992,21 @@ data["StratholmeForever"] = {
 				{ 23, 16728 }, -- Lightforge Legplates
 				{ 24, 16732 }, -- Legplates of Valor
 				{ 25, 13251 }, -- Head of Baron Rivendare
+				{ 27, 226404 }, -- Tarnished Undermine Real
+			},
+		},
+		{ -- STEzraGrimm
+			name = AL["Ezra Grimm"],
+			npcID = 11058,
+			Level = 61,
+			DisplayIDs = {{10475}},
+			[NORMAL_DIFF] = {
+				{ 1, 13172 }, -- Grimm's Premium Tobacco
+				{ 2, 273129 }, -- Essence of Anarchy
+				{ 3, 276394 }, -- Luxurious Smoking Jacket
+				{ 4, 276395 }, -- Grimm's Packing Gloves
+				{ 5, 276396 }, -- Ezra's Seal of Authenticity
+				{ 16, 273117 }, -- Blueprint: Anarchist's Workbench
 			},
 		},
 		{ -- STRATTrash

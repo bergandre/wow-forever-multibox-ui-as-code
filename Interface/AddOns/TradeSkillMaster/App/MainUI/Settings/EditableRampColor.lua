@@ -20,11 +20,10 @@ local LABEL_HEIGHT = 20
 local LABEL_GAP = 4
 local FRAME_HEIGHT = LABEL_HEIGHT + LABEL_GAP + CARD_HEIGHT
 local DIALOG_WIDTH = 240
-local DIALOG_HEIGHT = 294
+local DIALOG_HEIGHT = 290
 
 ---@event EditableRampColorAction
 ---| "ACTION_HANDLE_RAMP_CHANGED" -> hue: number, chroma: number
----| "ACTION_CLOSE_DIALOG"
 
 
 
@@ -58,7 +57,7 @@ function EditableRampColor:__init()
 	self._onColor = Color(0, 0, 0, 255)
 
 	self._labelText = self:_CreateFontString(self._frame)
-	self._labelText:TSMSetFont("BODY_SMALL_SEMIBOLD")
+	self._labelText:TSMSetFont("body/medium/small")
 	self._labelText:TSMSetText(self._state:Publisher("label"))
 	self._labelText:TSMSubscribeTextColor(self:_GetOneShotPublisher("on/surface"))
 	self._labelText:SetHeight(LABEL_HEIGHT)
@@ -77,7 +76,7 @@ function EditableRampColor:__init()
 	self._chipRect:SetCornerRadius(CORNER_RADIUS)
 
 	self._chipText = self:_CreateFontString(self._cardFrame)
-	self._chipText:TSMSetFont("BODY_SMALL_SEMIBOLD")
+	self._chipText:TSMSetFont("body/medium/small")
 	self._chipText:TSMSetText("Aa")
 	self._chipText:SetPoint("LEFT", 12, 0)
 
@@ -151,30 +150,11 @@ function EditableRampColor.__private:_ShowDialog()
 	local hue, chroma = self._state.hue, self._state.chroma
 	local mainStep = ThemeColorSets.GetMainTokenStep(self._state.tokenClass)
 	local onStep = ThemeColorSets.GetOnTokenStep(self._state.tokenClass)
-	self:GetBaseElement():ShowDialogFrame(UIElements.New("BaseFrame", "rampColorDialog")
-		:SetLayout("VERTICAL")
+	self:GetBaseElement():ShowDialogFrame(UIElements.New("DialogFrame", "rampColorDialog")
 		:SetSize(DIALOG_WIDTH, DIALOG_HEIGHT)
-		:SetPadding(12, 12, 8, 12)
 		:AddAnchor("CENTER")
-		:SetRoundedBackgroundColor("container/low")
-		:SetMouseEnabled(true)
+		:SetTitle(self._state.label)
 		:SetManager(self._childManager)
-		:AddChild(UIElements.New("BaseFrame", "header")
-			:SetLayout("HORIZONTAL")
-			:SetHeight(24)
-			:SetMargin(0, 0, 0, 12)
-			:AddChild(UIElements.New("Text", "title")
-				:SetWidth("AUTO")
-				:SetFont("BODY_SMALL_SEMIBOLD")
-				:SetText(self._state.label)
-			)
-			:AddChild(UIElements.New("Spacer", "spacer"))
-			:AddChild(UIElements.New("BaseButton", "closeBtn")
-				:SetWidth(24)
-				:SetBackgroundAndSize("iconPack.24x24/Close/Default")
-				:SetAction("OnClick", "ACTION_CLOSE_DIALOG")
-			)
-		)
 		:AddChild(UIElements.New("RampColorPicker", "picker")
 			:SetPreviewSteps(mainStep, onStep)
 			:SetRamp(hue, chroma)
@@ -191,8 +171,6 @@ function EditableRampColor.__private:_ActionHandler(manager, state, action, ...)
 	if action == "ACTION_HANDLE_RAMP_CHANGED" then
 		local hue, chroma = ...
 		ThemeColorSets.SetCustomRamp(state.tokenClass, hue, chroma)
-	elseif action == "ACTION_CLOSE_DIALOG" then
-		self:GetBaseElement():HideDialog()
 	else
 		error("Unknown action: "..tostring(action))
 	end

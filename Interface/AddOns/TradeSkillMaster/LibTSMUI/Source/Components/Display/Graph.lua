@@ -78,8 +78,6 @@ function Graph:__init()
 	self._zoomStart = nil ---@type number!
 	self._zoomEnd = nil ---@type number!
 
-	self._frame:TSMSubscribeBackdropColor(self:_GetOneShotPublisher("container/lowest"))
-
 	self._plot = self:_CreateFrame()
 	self._plot:SetPoint("BOTTOMLEFT", PLOT_Y_LABEL_WIDTH, PLOT_X_LABEL_HEIGHT)
 	self._plot:SetPoint("TOPRIGHT", -PLOT_X_EXTRA_HIT_RECT, -PLOT_HIGHLIGHT_TEXT_HEIGHT - PLOT_Y_MARGIN)
@@ -100,7 +98,7 @@ function Graph:__init()
 
 	self._plot.hoverText = self:_CreateFontString(self._plot)
 	self._plot.hoverText:SetSize(PLOT_HIGHLIGHT_TEXT_WIDTH, PLOT_HIGHLIGHT_TEXT_HEIGHT)
-	self._plot.hoverText:TSMSetFont("TABLE_XSMALL")
+	self._plot.hoverText:TSMSetFont("numeric/regular/x-small")
 	self._plot.hoverText:TSMSubscribeTextColor(self:_GetOneShotPublisher("accent/main"))
 	self._plot.hoverText:Hide()
 
@@ -379,7 +377,7 @@ function Graph.__private:_CreateAxisLine()
 	line.text = self:_CreateFontString(plot) ---@diagnostic disable-line: inject-field
 	line.text:TSMSubscribeTextColor(self:_GetOneShotPublisher("on/surface", true))
 	line.text:SetSize(PLOT_Y_LABEL_WIDTH, PLOT_Y_LABEL_HEIGHT)
-	line.text:TSMSetFont("TABLE_XSMALL")
+	line.text:TSMSetFont("numeric/regular/x-small")
 	line.text:SetJustifyH("RIGHT")
 	return line
 end
@@ -388,7 +386,7 @@ function Graph.__private:_CreateAxisLabel()
 	local label = self:_CreateFontString(self._plot)
 	label:TSMSubscribeTextColor(self:_GetOneShotPublisher("on/surface", true))
 	label:SetSize(PLOT_X_LABEL_WIDTH, PLOT_X_LABEL_HEIGHT)
-	label:TSMSetFont("BODY_XSMALL")
+	label:TSMSetFont("body/regular/x-small")
 	label:SetJustifyV("TOP")
 	return label
 end

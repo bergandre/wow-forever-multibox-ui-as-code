@@ -2,9 +2,9 @@
 BattlefieldMapOptions = {
 ["locked"] = true,
 ["opacity"] = 0.7,
-["position"] = {
-["y"] = 335.999755859375,
-["x"] = 2344.820556640625,
-},
 ["showPlayers"] = true,
+["position"] = {
+["y"] = 336.0000610351563,
+["x"] = 2344.823486328125,
+},
 }

@@ -49,13 +49,14 @@ local private = {
 	bagTrackingCallbackTimer = nil,
 	bagTrackingQuantityCallbackTimer = nil,
 	updateTemp = {
-		newQuantities = {},
+		newBagQuantities = {},
+		newBankQuantities = {},
 		items = {},
 	},
-	prevQuantities = {},
+	prevBagQuantities = {},
+	prevBankQuantities = {},
 	updatesTemp = {},
 }
-local TOTAL_QUANTITY_ARG_FIELDS = { "bagQuantity", "bankQuantity" }
 
 
 
@@ -641,15 +642,19 @@ function private.DelayedBagTrackingQuantityCallback()
 	for _, tbl in pairs(updateTemp) do
 		assert(not next(tbl))
 	end
-	private.quantityDB:NewAutoReleaseQuery()
-		:VirtualField("totalQuantity", "number", private.TotalQuantityVirtualField, TOTAL_QUANTITY_ARG_FIELDS)
-		:AsTable(updateTemp.newQuantities, "levelItemString", "totalQuantity")
-	Table.GetChangedKeys(private.prevQuantities, updateTemp.newQuantities, updateTemp.items)
+	for _, levelItemString, bagQuantity, bankQuantity in BagTracking.QuantityIterator() do
+		updateTemp.newBagQuantities[levelItemString] = bagQuantity
+		updateTemp.newBankQuantities[levelItemString] = bankQuantity
+	end
+	Table.GetChangedKeys(private.prevBagQuantities, updateTemp.newBagQuantities, updateTemp.items)
+	Table.GetChangedKeys(private.prevBankQuantities, updateTemp.newBankQuantities, updateTemp.items)
 	if next(updateTemp.items) then
 		-- Add the base items
 		ItemString.AddBaseItemStringKeys(updateTemp.items)
-		wipe(private.prevQuantities)
-		Table.CopyFrom(private.prevQuantities, updateTemp.newQuantities)
+		wipe(private.prevBagQuantities)
+		Table.CopyFrom(private.prevBagQuantities, updateTemp.newBagQuantities)
+		wipe(private.prevBankQuantities)
+		Table.CopyFrom(private.prevBankQuantities, updateTemp.newBankQuantities)
 		private.quantityCallbacks:CallAll(updateTemp.items)
 	end
 	for _, tbl in pairs(updateTemp) do
@@ -716,10 +721,6 @@ end
 
 function private.FilterNonItemLevelStrings(levelItemString)
 	return levelItemString ~= ItemString.ToLevel(levelItemString)
-end
-
-function private.TotalQuantityVirtualField(bagQuantity, bankQuantity)
-	return bagQuantity + bankQuantity
 end
 
 function private.GetItemStringField(itemString)

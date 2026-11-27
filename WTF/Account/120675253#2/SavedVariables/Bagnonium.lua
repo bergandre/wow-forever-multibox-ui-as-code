@@ -24,12 +24,12 @@ Bagnonium_Sets = {
 },
 ["color"] = {
 },
-["height"] = 500.0001831054688,
+["height"] = 500.0017700195313,
 ["activeRules"] = {
 ["tabs"] = "all",
 ["sidebar"] = "all",
 },
-["width"] = 400.0002136230469,
+["width"] = 400.0014953613281,
 },
 ["guild"] = {
 ["color"] = {
@@ -73,12 +73,12 @@ Bagnonium_Sets = {
 },
 ["color"] = {
 },
-["height"] = 673.9999389648438,
+["height"] = 673.9998779296875,
 ["activeRules"] = {
 ["tabs"] = "all",
 ["sidebar"] = "all",
 },
-["width"] = 927.0000610351562,
+["width"] = 927,
 },
 },
 ["customRules"] = {

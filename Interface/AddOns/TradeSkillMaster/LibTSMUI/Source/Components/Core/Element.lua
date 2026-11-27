@@ -725,8 +725,8 @@ function Element.__protected:_CreateFontString(parentFrame)
 end
 
 ---@return AnimationGroupExtended
-function Element.__protected:_CreateAnimationGroup(texture)
-	return Widgets.CreateAnimationGroup(texture)
+function Element.__protected:_CreateAnimationGroup(obj)
+	return Widgets.CreateAnimationGroup(obj)
 end
 
 ---@return Rectangle

@@ -1,6 +1,6 @@
 
 PawnOptions = {
-["LastVersion"] = 2.1403,
+["LastVersion"] = 2.1408,
 ["LastPlayerFullName"] = "Tailoring Altchar",
 ["AutoSelectScales"] = false,
 ["ItemLevels"] = {

@@ -54,4 +54,5 @@
     <Script file="Source\API\AuctionHouse.lua" />
     <Script file="Source\API\AuctionHouseWrapper.lua" />
     <Script file="Source\API\FriendList.lua" />
+    <Script file="Source\API\AddonMessage.lua" />
 </Ui>

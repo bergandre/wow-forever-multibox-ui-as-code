@@ -182,17 +182,12 @@ function private.GetDashboardFrame(state)
 			:SetLayout("VERTICAL")
 			:SetMargin(0, 4, 0, 0)
 			:SetPadding(8, 0, 8, 8)
-			:SetRoundedBackgroundColor("container/medium")
-			:AddChild(UIElements.New("Text", "text")
-				:SetSize("AUTO", 24)
-				:SetFont("BODY_BODY1_EXTRABOLD")
-				:SetText(L["Activity Log"])
-			)
-			:AddChild(UIElements.New("DashboardFeed", "list")
-				:SetMargin(0, 0, 16, 0)
-				:SetPadding(0, 8, 0, 0)
-				:SetNews(AppHelper.GetNews())
-				:SetQuery(Activity.CreateQuery())
+			:SetRoundedBackgroundColor("container/low")
+			:AddChild(UIElements.New("SegmentedTabGroup", "tabs")
+				:SetBarMargin(0, 8)
+				:SetNavCallback(private.GetFeedContent)
+				:AddPath(L["Gold Activity"], true)
+				:AddPath(L["TSM News"])
 			)
 		)
 		:SetRightChild(UIElements.New("BaseFrame", "content")
@@ -207,13 +202,13 @@ function private.GetDashboardFrame(state)
 					:AddChild(UIElements.New("Text", "text")
 						:SetHeight(24)
 						:SetMargin(0, 8, 0, 0)
-						:SetFont("BODY_BODY1_EXTRABOLD")
+						:SetFont("body/bold/p")
 						:SetText(L["Player Gold"])
 					)
 					:AddChild(UIElements.New("Text", "text")
 						:SetHeight(16)
 						:SetMargin(0, 8, 0, 0)
-						:SetFont("BODY_XSMALL")
+						:SetFont("body/regular/x-small")
 						:SetText(state:Publisher("hoverTime"):MapNonNil(TimeFormat.DateTime):CoalesceNil(TimeFormat.Date(App.GetTime())))
 					)
 				)
@@ -410,6 +405,20 @@ end
 -- ============================================================================
 -- Private Helper Functions
 -- ============================================================================
+
+function private.GetFeedContent(_, path)
+	if path == L["Gold Activity"] then
+		return UIElements.New("DashboardFeed", "list")
+			:SetPadding(0, 8, 0, 0)
+			:SetQuery(Activity.CreateQuery())
+	elseif path == L["TSM News"] then
+		return UIElements.New("DashboardFeed", "list")
+			:SetPadding(0, 8, 0, 0)
+			:SetNews(AppHelper.GetNews())
+	else
+		error("Unknown path: "..tostring(path))
+	end
+end
 
 function private.GraphFormatX(timestamp, suggestedStep)
 	if suggestedStep > SECONDS_PER_DAY * 14 then

@@ -73,6 +73,8 @@ function AtlasLoot:OnInitialize()
 	self.dbRaw.RegisterCallback(self, "OnProfileCopied", "OnProfileChanged")
 	self.dbRaw.RegisterCallback(self, "OnProfileReset", "OnProfileChanged")
 
+	-- The revision of the last session, before it is overwritten: Core\Changelog.lua tells an update from a first install by it.
+	self.previousAddonRevision = self.dbGlobal.__addonrevision
 	self.dbGlobal.__addonrevision = self.IsDevVersion and 0 or self.__addonrevision
 
 	C_ChatInfo.RegisterAddonMessagePrefix(ALPrivate.ADDON_MSG_PREFIX)

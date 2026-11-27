@@ -10,6 +10,7 @@ local AddonSettings = LibTSMApp:Init("Service.AddonSettings")
 local SlashCommands = LibTSMApp:Include("Service.SlashCommands")
 local Iterator = LibTSMApp:From("LibTSMUtil"):Include("BaseType.Iterator")
 local OrderedTable = LibTSMApp:From("LibTSMUtil"):Include("BaseType.OrderedTable")
+local String = LibTSMApp:From("LibTSMUtil"):Include("Lua.String")
 local Table = LibTSMApp:From("LibTSMUtil"):Include("Lua.Table")
 local ExecutionTime = LibTSMApp:From("LibTSMUtil"):Include("Util.ExecutionTime")
 local Schema = LibTSMApp:From("LibTSMSystem"):Include("AddonSettings.Schema")
@@ -269,6 +270,21 @@ function private.ProcessUpgrade(db, upgradeObj)
 			db:Set("factionrealm", factionrealm, "userData", "craftingCooldownIgnore", {})
 		end
 	end
+	if prevVersion < 153 and LibTSMApp.IsForever() then
+		db:Set("global", nil, "coreOptions", "regionWide", false)
+	end
+	if prevVersion < 155 and LibTSMApp.IsForever() then
+		local characters = {}
+		for _, syncScopeKey in db:ScopeKeyIterator("sync") do
+			local character, faction = strmatch(syncScopeKey, "^(.+) %- ([^ ]+) %- Roleplay PvP$")
+			if character and not (SessionInfo.GetRealmName() == "Roleplay" and SessionInfo.IsPlayer(character)) and private.IsLocalSyncCharacter(db, character, faction.." - Roleplay PvP") and private.IsLocalSyncCharacter(db, character, faction.." - Roleplay") then
+				characters[character] = faction
+			end
+		end
+		for character, faction in pairs(characters) do
+			private.MoveRoleplayPvPCharacter(db, character, faction)
+		end
+	end
 	-- NOTE: When adding migrations, be careful of multiple migrations modifying the same key, as
 	-- the RemovedSettingIterator value could be stale.
 end
@@ -283,6 +299,127 @@ function private.RemoveBaseGroupDefaultOperation(groups, typeName)
 		if type(groupPath) == "string" and Group.GetParent(groupPath) == Group.GetRootPath() and groupInfo[typeName] then
 			groupInfo[typeName].override = true
 		end
+	end
+end
+
+---@param db SettingsDB
+---@param character string
+---@param factionrealm string
+---@return boolean
+function private.IsLocalSyncCharacter(db, character, factionrealm)
+	local accountKey = db:GetOwnerSyncAccountKey(character, factionrealm)
+	return accountKey ~= nil and accountKey == db:GetLocalSyncAccountKey(factionrealm)
+end
+
+---@param db SettingsDB
+---@param character string
+---@param faction string
+function private.MoveRoleplayPvPCharacter(db, character, faction)
+	local oldFactionrealm = faction.." - Roleplay"
+	local factionrealm = faction.." - Roleplay PvP"
+	local syncScopeKey = db:GetSyncScopeKeyByCharacter(character, factionrealm)
+	local oldGoldLog = db:Get("sync", db:GetSyncScopeKeyByCharacter(character, oldFactionrealm), "internalData", "goldLog")
+	db:Set("sync", syncScopeKey, "internalData", "goldLog", private.MergeGoldLogs(oldGoldLog, db:Get("sync", syncScopeKey, "internalData", "goldLog")))
+	private.MoveRoleplayPvPRecords(db, character, "csvSales", "saveTimeSales")
+	private.MoveRoleplayPvPRecords(db, character, "csvBuys", "saveTimeBuys")
+	private.MoveRoleplayPvPRecords(db, character, "csvCancelled", "saveTimeCancels")
+	private.MoveRoleplayPvPRecords(db, character, "csvExpired", "saveTimeExpires")
+	private.MoveRoleplayPvPRecords(db, character, "csvIncome")
+	private.MoveRoleplayPvPRecords(db, character, "csvExpense")
+	db:RemoveSyncCharacter(character, oldFactionrealm)
+	db:RemoveCharacter(character, "Roleplay")
+
+	local characterGuilds = db:Get("factionrealm", oldFactionrealm, "internalData", "characterGuilds")
+	local guild = characterGuilds[character]
+	for _, key in ipairs({ "pendingMail", "characterGuilds", "expiringMail", "expiringAuction" }) do
+		db:Get("factionrealm", oldFactionrealm, "internalData", key)[character] = nil
+	end
+	if guild and not Table.KeyByValue(characterGuilds, guild) then
+		local oldGuildGoldLogs = db:Get("factionrealm", oldFactionrealm, "internalData", "guildGoldLog")
+		if oldGuildGoldLogs[guild] then
+			local guildGoldLogs = db:Get("factionrealm", factionrealm, "internalData", "guildGoldLog")
+			guildGoldLogs[guild] = private.MergeGoldLogs(oldGuildGoldLogs[guild], guildGoldLogs[guild] or "")
+		end
+		for _, key in ipairs({ "guildVaults", "guildGoldLog", "guildGoldLogLastUpdate" }) do
+			local oldTbl = db:Get("factionrealm", oldFactionrealm, "internalData", key)
+			local tbl = db:Get("factionrealm", factionrealm, "internalData", key)
+			if tbl[guild] == nil then
+				tbl[guild] = oldTbl[guild]
+			end
+			oldTbl[guild] = nil
+		end
+	end
+
+	local IGNORED_COOLDOWN_SEP = "\001"
+	local oldPrefix = character.." - Roleplay"..IGNORED_COOLDOWN_SEP
+	local oldIgnored = db:Get("factionrealm", oldFactionrealm, "userData", "craftingCooldownIgnore")
+	local ignored = db:Get("factionrealm", factionrealm, "userData", "craftingCooldownIgnore")
+	for entry, value in pairs(oldIgnored) do
+		if strsub(entry, 1, #oldPrefix) == oldPrefix then
+			ignored[character.." - Roleplay PvP"..IGNORED_COOLDOWN_SEP..strsub(entry, #oldPrefix + 1)] = value
+			oldIgnored[entry] = nil
+		end
+	end
+	for _, craftInfo in pairs(db:Get("factionrealm", oldFactionrealm, "internalData", "crafts")) do
+		craftInfo.players[character] = nil
+	end
+	for _, key in ipairs({ "mailExcessGoldChar", "mailDisenchantablesChar" }) do
+		if db:Get("factionrealm", oldFactionrealm, "internalData", key) == character then
+			db:Set("factionrealm", oldFactionrealm, "internalData", key, "")
+		end
+	end
+end
+
+---@param oldGoldLog string
+---@param goldLog string
+---@return string
+function private.MergeGoldLogs(oldGoldLog, goldLog)
+	if oldGoldLog == "" then
+		return goldLog
+	end
+	return oldGoldLog..(strmatch(goldLog, "^[^\n]*(\n.+)$") or "")
+end
+
+---@param db SettingsDB
+---@param character string
+---@param csvKey string
+---@param saveTimesKey? string
+function private.MoveRoleplayPvPRecords(db, character, csvKey, saveTimesKey)
+	local oldRows = String.SafeSplit(db:Get("realm", "Roleplay", "internalData", csvKey), "\n")
+	local rows = String.SafeSplit(db:Get("realm", "Roleplay PvP", "internalData", csvKey), "\n")
+	local header = oldRows[1]
+	local fields = { strsplit(",", header) }
+	local playerIndex = Table.KeyByValue(fields, "player")
+	if not playerIndex or (rows[1] ~= "" and rows[1] ~= header) then
+		return
+	end
+	local sourceIndex = Table.KeyByValue(fields, "source")
+	local oldSaveTimes = saveTimesKey and String.SafeSplit(db:Get("realm", "Roleplay", "internalData", saveTimesKey), ",")
+	local keptRows, keptSaveTimes, movedRows, movedSaveTimes = { header }, {}, { header }, {}
+	local saveTimeIndex = 1
+	for i = 2, #oldRows do
+		local isMoved = select(playerIndex, strsplit(",", oldRows[i])) == character
+		tinsert(isMoved and movedRows or keptRows, oldRows[i])
+		if oldSaveTimes and (not sourceIndex or select(sourceIndex, strsplit(",", oldRows[i])) == "Auction") then
+			tinsert(isMoved and movedSaveTimes or keptSaveTimes, oldSaveTimes[saveTimeIndex])
+			saveTimeIndex = saveTimeIndex + 1
+		end
+	end
+	if #movedRows == 1 then
+		return
+	end
+	for i = 2, #rows do
+		tinsert(movedRows, rows[i])
+	end
+	db:Set("realm", "Roleplay", "internalData", csvKey, table.concat(keptRows, "\n"))
+	db:Set("realm", "Roleplay PvP", "internalData", csvKey, table.concat(movedRows, "\n"))
+	if saveTimesKey then
+		local saveTimes = db:Get("realm", "Roleplay PvP", "internalData", saveTimesKey)
+		if saveTimes ~= "" then
+			tinsert(movedSaveTimes, saveTimes)
+		end
+		db:Set("realm", "Roleplay", "internalData", saveTimesKey, table.concat(keptSaveTimes, ","))
+		db:Set("realm", "Roleplay PvP", "internalData", saveTimesKey, table.concat(movedSaveTimes, ","))
 	end
 end
 

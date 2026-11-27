@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: QuestLedger
+## Notes: Saves completed quest IDs, the quest log and bag quest items to SavedVariables for offline checks.
+## Author: Karums
+## Version: 0.1
+## SavedVariablesPerCharacter: QuestLedgerDB
+
+QuestLedger.lua

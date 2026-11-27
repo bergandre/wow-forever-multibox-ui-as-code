@@ -31,6 +31,18 @@ local RESTOCK_VALUE_RANGE = Range.StaticStartEnd(0, 50000)
 
 
 -- ============================================================================
+-- Module Loading
+-- ============================================================================
+
+ShoppingOperation:OnModuleLoad(function()
+	Util.ConfigureItemPrices(OPERATION_TYPE, function(itemString, operationSettings, key)
+		return CustomString.GetValue(operationSettings[key] --[[@as string]], itemString)
+	end)
+end)
+
+
+
+-- ============================================================================
 -- Module Functions
 -- ============================================================================
 
@@ -58,12 +70,7 @@ end
 ---@param itemString string The item string
 ---@return number?
 function ShoppingOperation.GetMaxPrice(itemString)
-	local operationSettings = private.GetSettingsByItem(itemString)
-	if not operationSettings then
-		return nil
-	end
-	local value = CustomString.GetValue(operationSettings.maxPrice, itemString)
-	return value
+	return Util.GetItemPrice(OPERATION_TYPE, itemString, "maxPrice")
 end
 
 ---Gets whether or not auctions of the item above the max price should be shown.
@@ -87,7 +94,7 @@ function ShoppingOperation.IsFiltered(itemString, itemBuyout)
 	if operationSettings.showAboveMaxPrice then
 		return false, false
 	end
-	local maxPrice = CustomString.GetValue(operationSettings.maxPrice, itemString)
+	local maxPrice = Util.GetItemPrice(OPERATION_TYPE, itemString, "maxPrice", operationSettings)
 	if itemBuyout > (maxPrice or 0) then
 		return true, true
 	end

@@ -7,6 +7,9 @@
 local LibTSMService = select(2, ...).LibTSMService
 local Util = LibTSMService:InitInternal("AuctionScan.Util")
 local ItemInfo = LibTSMService:Include("Item.ItemInfo")
+local private = {
+	hasItemInfo = {},
+}
 
 
 
@@ -19,6 +22,9 @@ local ItemInfo = LibTSMService:Include("Item.ItemInfo")
 ---@return boolean hasInfo
 ---@return boolean fetchedInfo
 function Util.HasItemInfo(itemString)
+	if private.hasItemInfo[itemString] then
+		return true, false
+	end
 	local itemName = ItemInfo.GetName(itemString)
 	local itemLevel = ItemInfo.GetItemLevel(itemString)
 	local quality = ItemInfo.GetQuality(itemString)
@@ -26,6 +32,7 @@ function Util.HasItemInfo(itemString)
 	local hasIsCommodity = (LibTSMService.IsVanillaClassic() or LibTSMService.IsBCClassic()) or ItemInfo.IsCommodity(itemString) ~= nil
 	local hasCanHaveVariations = ItemInfo.CanHaveVariations(itemString) ~= nil
 	if itemName and itemLevel and quality and minLevel and hasIsCommodity and hasCanHaveVariations then
+		private.hasItemInfo[itemString] = true
 		return true, false
 	else
 		return false, ItemInfo.FetchInfo(itemString)

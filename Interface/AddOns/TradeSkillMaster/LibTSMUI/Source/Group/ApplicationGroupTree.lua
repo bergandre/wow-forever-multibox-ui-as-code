@@ -132,23 +132,26 @@ end
 -- Protected/Private Class Methods
 -- ============================================================================
 
-function ApplicationGroupTree.__protected:_HandleQueryUpdate()
-	if not self._contextTable then
-		return
-	end
-	self.__super:_HandleQueryUpdate()
+function ApplicationGroupTree.__protected:_HandleGroupListUpdate()
 	-- Remove data which is no longer present from _contextTable
-	assert(not next(private.selectionTemp))
-	for _, groupPath in self:SelectedGroupsIterator() do
-		private.selectionTemp[groupPath] = true
-	end
 	local selectionTbl = self._contextTable.selected or self._contextTable.unselected
 	assert(selectionTbl)
-	wipe(selectionTbl)
+	assert(not next(private.selectionTemp))
 	for _, groupPath in ipairs(self._allGroupPaths) do
-		self:_SetSelected(groupPath, private.selectionTemp[groupPath])
+		private.selectionTemp[groupPath] = selectionTbl[groupPath] and true or nil
+	end
+	wipe(selectionTbl)
+	for groupPath in pairs(private.selectionTemp) do
+		selectionTbl[groupPath] = true
 	end
 	Table.WipeAndDeallocate(private.selectionTemp)
+	if self._keepTopLevelSelected then
+		for _, groupPath in ipairs(self._allGroupPaths) do
+			if Group.GetParent(groupPath) == Group.GetRootPath() then
+				self:_StoreSelected(groupPath, true)
+			end
+		end
+	end
 end
 
 function ApplicationGroupTree.__protected:_IsSelected(groupPath)
@@ -175,6 +178,15 @@ function ApplicationGroupTree.__private:_SetSelectedCascading(groupPath, selecte
 end
 
 function ApplicationGroupTree.__private:_SetSelected(groupPath, selected)
+	selected = self:_StoreSelected(groupPath, selected)
+	local row = self:_GetRowForGroupPath(groupPath)
+	if row then
+		row:SetSelected(selected or false)
+		self:_DrawRowFlag(row)
+	end
+end
+
+function ApplicationGroupTree.__private:_StoreSelected(groupPath, selected)
 	if self._keepTopLevelSelected and Group.GetParent(groupPath) == Group.GetRootPath() then
 		selected = true
 	end
@@ -185,12 +197,7 @@ function ApplicationGroupTree.__private:_SetSelected(groupPath, selected)
 	else
 		error("Invalid context table")
 	end
-
-	local row = self:_GetRowForGroupPath(groupPath)
-	if row then
-		row:SetSelected(selected or false)
-		self:_DrawRowFlag(row)
-	end
+	return selected
 end
 
 ---@param row ListRow

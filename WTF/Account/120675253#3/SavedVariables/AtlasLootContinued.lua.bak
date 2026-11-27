@@ -1,23 +1,37 @@
 
 AtlasLootDB = {
+["global"] = {
+["themeChoiceShown"] = true,
+["legacyHintShown"] = true,
+["__addonrevision"] = 12987,
+["Changelog"] = {
+["lastSeen"] = 5,
+},
+},
 ["profileKeys"] = {
 ["Invited - CAMWOW EU4 Realm 8 PvP"] = "Invited - CAMWOW EU4 Realm 8 PvP",
+["Cooking Altchar"] = "Cooking Altchar",
 ["Tailoring Altchar"] = "Tailoring Altchar",
-["Mining Altchar"] = "Mining Altchar",
+["Skinning Altchar"] = "Skinning Altchar",
 ["Invited Friend"] = "Invited Friend",
+["Mining Altchar"] = "Mining Altchar",
+["Herbalism Altchair"] = "Herbalism Altchair",
 ["Invited Undead"] = "Invited Undead",
-},
-["global"] = {
-["__addonrevision"] = 12958,
 },
 ["profiles"] = {
 ["Invited - CAMWOW EU4 Realm 8 PvP"] = {
 },
+["Cooking Altchar"] = {
+},
 ["Tailoring Altchar"] = {
+},
+["Skinning Altchar"] = {
+},
+["Invited Friend"] = {
 },
 ["Mining Altchar"] = {
 },
-["Invited Friend"] = {
+["Herbalism Altchair"] = {
 },
 ["Invited Undead"] = {
 },

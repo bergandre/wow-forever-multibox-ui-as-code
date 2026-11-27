@@ -21,7 +21,7 @@ local PROGRESS_SCALE = 1000
 
 local ProgressBar = ComponentRegistry.Define("ProgressBar", "Text")
 ProgressBar._STATE_SCHEMA = ProgressBar._STATE_SCHEMA:Extend("ProgressBarState")
-	:UpdateFieldDefault("font", "BODY_SMALL_SEMIBOLD")
+	:UpdateFieldDefault("font", "body/medium/small")
 	:UpdateFieldDefault("justifyH", "CENTER")
 	:UpdateFieldDefault("color", "accent/main")
 	:AddNumberField("progress", 0)

@@ -135,18 +135,18 @@ function CommodityList.__protected:_HandleRowAcquired(row)
 	-- Buyout text
 	local buyout = row:AddText("buyout")
 	buyout:SetHeight(self.ROW_HEIGHT)
-	buyout:TSMSetFont("TABLE_XSMALL")
+	buyout:TSMSetFont("numeric/regular/x-small")
 
 	-- Quantity text
 	local quantity = row:AddText("quantity")
 	quantity:TSMSetSize(60, self.ROW_HEIGHT)
-	quantity:TSMSetFont("TABLE_XSMALL")
+	quantity:TSMSetFont("numeric/regular/x-small")
 	quantity:SetJustifyH("RIGHT")
 
 	-- Percent text
 	local percent = row:AddText("percent")
 	percent:TSMSetSize(50, self.ROW_HEIGHT)
-	percent:TSMSetFont("TABLE_XSMALL")
+	percent:TSMSetFont("numeric/regular/x-small")
 	percent:SetJustifyH("RIGHT")
 
 	-- Layout the elements

@@ -18,7 +18,7 @@ local private = {
 }
 local FRAME_BACKDROP = { bgFile = "Interface\\Buttons\\WHITE8X8" }
 
----@alias ScrollFrameExtended ScrollFrame|BaseExtension
+---@class ScrollFrameExtended: ScrollFrame, BaseExtension
 
 
 
@@ -674,10 +674,10 @@ function Widgets.CreateTexture(owner, parentFrame, layer, subLayer)
 end
 
 ---Creates an animation group with extensions.
----@param texture Texture
+---@param obj AnimatableObject
 ---@return AnimationGroupExtended
-function Widgets.CreateAnimationGroup(texture)
-	return private.WithExtension(texture:CreateAnimationGroup(), AnimationGroupExtended)
+function Widgets.CreateAnimationGroup(obj)
+	return private.WithExtension(obj:CreateAnimationGroup(), AnimationGroupExtended)
 end
 
 

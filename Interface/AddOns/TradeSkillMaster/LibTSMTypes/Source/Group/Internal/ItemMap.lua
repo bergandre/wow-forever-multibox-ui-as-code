@@ -7,7 +7,6 @@
 local LibTSMTypes = select(2, ...).LibTSMTypes
 local GroupItemMap = LibTSMTypes:DefineInternalClassType("GroupItemMap")
 local ItemString = LibTSMTypes:Include("Item.ItemString")
-local SmartMap = LibTSMTypes:From("LibTSMUtil"):IncludeClassType("SmartMap")
 
 
 
@@ -43,8 +42,9 @@ end
 
 function GroupItemMap.__private:__init(inGroupFunc)
 	self._inGroupFunc = inGroupFunc
-	self._map = SmartMap.New("string", "string", self:__closure("_MapFunction"))
-	self._reader = self._map:CreateReader() ---@type SmartMapReader<string, string>
+	self._map = {} ---@type table<string,string>
+	self._firstVariant = {} ---@type table<string,string>
+	self._nextVariant = {} ---@type table<string,string|false>
 end
 
 
@@ -55,42 +55,43 @@ end
 
 ---Invalidates the map.
 function GroupItemMap:Invalidate()
-	self._map:Invalidate()
+	wipe(self._map)
+	wipe(self._firstVariant)
+	wipe(self._nextVariant)
 end
 
 ---Translates an itemString based on what's grouped.
 ---@param itemString string The item string
 ---@return string
 function GroupItemMap:Translate(itemString)
-	return self._reader[itemString]
-end
-
----Iterates over items in the map.
----@return fun():string, string @Iterator with fields: `itemString`, `mappedItemString`
----@return table
-function GroupItemMap:Iterator()
-	return self._map:Iterator()
+	local mappedItemString = self._map[itemString]
+	if not mappedItemString then
+		mappedItemString = self:_MapFunction(itemString)
+		self._map[itemString] = mappedItemString
+	end
+	return mappedItemString
 end
 
 ---Handles the value changing for a given item string.
 ---@param itemString string The item string
 function GroupItemMap:ValueChanged(itemString)
-	self._map:ValueChanged(itemString)
-	if itemString == ItemString.GetBaseFast(itemString) then
+	self._map[itemString] = nil
+	local baseItemString = ItemString.GetBaseFast(itemString)
+	if itemString == baseItemString then
 		-- This is a base item string, so need to also update all other items whose base item is equal to this item
-		for mapItemString in self._map:Iterator() do
-			---@cast mapItemString string
-			if ItemString.GetBaseFast(mapItemString) == itemString then
-				self._map:ValueChanged(mapItemString)
-			end
+		local mapItemString = self._firstVariant[itemString]
+		while mapItemString do
+			self._map[mapItemString] = nil
+			mapItemString = self._nextVariant[mapItemString]
 		end
 	elseif itemString == ItemString.ToLevel(itemString) then
 		-- This is a level item string, so need to also update all other items whose level item is equal to this item
-		for mapItemString in self._map:Iterator() do
-			---@cast mapItemString string
+		local mapItemString = self._firstVariant[baseItemString]
+		while mapItemString do
 			if ItemString.ToLevel(mapItemString) == itemString then
-				self._map:ValueChanged(mapItemString)
+				self._map[mapItemString] = nil
 			end
+			mapItemString = self._nextVariant[mapItemString]
 		end
 	end
 end
@@ -98,10 +99,9 @@ end
 ---Handles the value changing for the specified items.
 ---@param changedItems table<string,boolean> The items which changed
 function GroupItemMap:ValuesChanged(changedItems)
-	for itemString in self._map:Iterator() do
-		---@cast itemString string
+	for itemString in pairs(self._map) do
 		if changedItems[itemString] or changedItems[ItemString.GetBaseFast(itemString)] or changedItems[ItemString.ToLevel(itemString)] then
-			self._map:ValueChanged(itemString)
+			self._map[itemString] = nil
 		end
 	end
 end
@@ -113,6 +113,12 @@ end
 -- ============================================================================
 
 function GroupItemMap.__private:_MapFunction(itemString)
+	local baseItemString = ItemString.GetBaseFast(itemString)
+	if itemString ~= baseItemString and self._nextVariant[itemString] == nil then
+		self._nextVariant[itemString] = self._firstVariant[baseItemString] or false
+		self._firstVariant[baseItemString] = itemString
+	end
+
 	-- Check if the specific itemString is in a group
 	if self._inGroupFunc(itemString) then
 		return itemString
@@ -125,7 +131,6 @@ function GroupItemMap.__private:_MapFunction(itemString)
 	end
 
 	-- Check if the base itemString is in a group
-	local baseItemString = ItemString.GetBaseFast(itemString)
 	if self._inGroupFunc(baseItemString) then
 		return baseItemString
 	end

@@ -9,7 +9,7 @@ Usage: python3 tsm-analyze.py [--must Blacksmithing --must Cooking] [--later Eng
   --item  : print everything known about an item (holders, price, recipe uses, Zygor needs) and exit
 Reads only; run any time (prices are as fresh as the last TSM desktop-app sync).
 """
-import argparse, json, re, subprocess, sys
+import argparse, base64, json, re, struct, subprocess, sys, zlib
 from collections import defaultdict
 from pathlib import Path
 
@@ -107,6 +107,43 @@ def load_prices():
     return data
 
 
+# ---------------------------------------------------------------- TSM item cache (base64 -> raw deflate -> CBOR)
+def cbor(b, i=0):
+    ib = b[i]; mt, ai = ib >> 5, ib & 31; i += 1
+    if ai < 24: n = ai
+    elif ai == 24: n = b[i]; i += 1
+    elif ai == 25: n = struct.unpack(">H", b[i:i+2])[0]; i += 2
+    elif ai == 26:
+        if mt == 7: return struct.unpack(">f", b[i:i+4])[0], i + 4
+        n = struct.unpack(">I", b[i:i+4])[0]; i += 4
+    elif ai == 27:
+        if mt == 7: return struct.unpack(">d", b[i:i+8])[0], i + 8
+        n = struct.unpack(">Q", b[i:i+8])[0]; i += 8
+    if mt == 0: return n, i
+    if mt == 1: return -1 - n, i
+    if mt in (2, 3): return b[i:i+n].decode("utf-8", "replace"), i + n
+    if mt == 4:
+        out = []
+        for _ in range(n):
+            v, i = cbor(b, i); out.append(v)
+        return out, i
+    if mt == 7: return {20: False, 21: True, 22: None}.get(ai), i
+    raise ValueError(f"cbor type {mt}")
+
+
+def load_item_info():
+    lua = 'local f=io.open(arg[1],"rb"); local s=f:read("a"); f:close(); local e={}; load(s,"sv","t",e)(); io.write(e.TSMItemInfoDB.data)'
+    raw = subprocess.run(["lua", "-", str(TSM_SV)], input=lua.encode(), capture_output=True, check=True).stdout
+    rows, _ = cbor(zlib.decompress(base64.b64decode(raw), -15))
+    info = {}
+    for k in range(0, len(rows), 15):
+        r = rows[k:k+15]
+        s = r[0]
+        if s.startswith("i:") and s[2:].isdigit():
+            info[int(s[2:])] = {"name": r[1], "vendor": r[5], "quality": r[10], "bop": r[11], "class": r[8]}
+    return info
+
+
 # ---------------------------------------------------------------- names (item links + guide text)
 def load_names():
     names = {}
@@ -121,6 +158,9 @@ def load_names():
         for name, iid in re.findall(r"([A-Z][A-Za-z' :,-]+?)##(\d+)", p.read_text(encoding="utf-8", errors="ignore")):
             names.setdefault(int(iid), name.strip())
     return names
+
+
+GREY_ESTIMATE = 100  # AtlasLoot grey 0 = unknown (most Forever recipes): estimate learn + 100 (Classic: +50..+100)
 
 
 # ---------------------------------------------------------------- AtlasLoot recipes: reagent -> uses
@@ -138,7 +178,7 @@ def load_recipes():
         counts = [int(x) for x in counts.split(",") if x.strip()]
         for r, c in zip(reag, counts):
             uses[r].append({"recipe": spell_names.get(int(spell), f"spell {spell}"), "prof": PROF_NAMES.get(int(prof), str(prof)),
-                            "learn": int(learn), "grey": int(grey), "qty": c})
+                            "learn": int(learn), "grey": int(grey) or int(learn) + GREY_ESTIMATE, "greyKnown": int(grey) > 0, "qty": c})
     return uses
 
 
@@ -165,7 +205,7 @@ def load_zygor_needs(profs):
     return needs
 
 
-SMELTS_INTO = {2770: 2840, 2771: 3576, 2775: 2842, 2772: 3577}  # copper/tin/silver/iron ore -> bar (1:1)
+SMELTS_INTO = {2770: 2840, 2771: 3576, 2775: 2842, 2772: 3575, 2776: 3577}  # copper/tin/silver/iron/gold ore -> bar (1:1)
 
 
 def apply_smelting(inv, needs):
@@ -242,7 +282,7 @@ def decide(iid, have, price, recipes, needs, profs, must=()):
     live = [u for u in recipes.get(iid, []) if u["prof"] in must and u["grey"] > best_skill(u["prof"])]
     if live:
         u = min(live, key=lambda u: u["learn"])
-        return "KEEP", have, 0, [f'must-keep {u["prof"]}: {u["recipe"]} (learn {u["learn"]}, grey {u["grey"]}, '
+        return "KEEP", have, 0, [f'must-keep {u["prof"]}: {u["recipe"]} (learn {u["learn"]}, grey {u["grey"] if u["greyKnown"] else "~" + str(u["grey"])}, '
                                  f'you have {best_skill(u["prof"])})' + (f" +{len(live) - 1} more recipes" if len(live) > 1 else "")]
     keep_for = needs.get(iid, {})
     for cls, spell in CLASS_REAGENTS.get(iid, {}).items():
@@ -305,7 +345,8 @@ def lookup(queries, inv, prices, names, recipes, needs, profs, must):
                 skill = best_skill(u["prof"])
                 state = "grey for you" if skill and skill >= u["grey"] else (f"you have {skill}" if skill else "nobody has it")
                 tag = "MUST" if u["prof"] in must else ("later" if u["prof"] in profs else "")
-                print(f'    {u["prof"]:<14} {u["recipe"]:<40} x{u["qty"]}  learn {u["learn"]}, grey {u["grey"]}  ({state}) {tag}')
+                grey = u["grey"] if u["greyKnown"] else f'~{u["grey"]}'
+                print(f'    {u["prof"]:<14} {u["recipe"]:<40} x{u["qty"]}  learn {u["learn"]}, grey {grey}  ({state}) {tag}')
             if needs.get(iid):
                 print("  Zygor:  " + ", ".join(f"{pr} needs {n}" for pr, n in needs[iid].items()))
             print()
@@ -337,7 +378,7 @@ def main():
         p = prices.get(iid, {})
         verdict, reserved, surplus, reasons = decide(iid, it["total"], p, recipes, needs, profs, must)
         unit = p.get("marketValue") or p.get("marketValueRecent") or p.get("regionMarketValue")
-        other_uses = sorted({f'{u["prof"]} {u["learn"]}-{u["grey"]}' for u in recipes.get(iid, []) if u["prof"] not in profs})
+        other_uses = sorted({f'{u["prof"]} {u["learn"]}-{u["grey"] if u["greyKnown"] else "~" + str(u["grey"])}' for u in recipes.get(iid, []) if u["prof"] not in profs})
         rows.append({
             "id": iid, "name": names.get(iid, f"item {iid}"), "have": it["total"], "verdict": verdict,
             "keep": reserved, "surplus": surplus,

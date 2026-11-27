@@ -15,7 +15,7 @@ local UIUtils = App:From("LibTSMUI"):Include("Util.UIUtils")
 -- Element Definition
 -- ============================================================================
 
-local MailSendTextDialog = UIElements.Define("MailSendTextDialog", "BaseFrame")
+local MailSendTextDialog = UIElements.Define("MailSendTextDialog", "DialogFrame")
 MailSendTextDialog._STATE_SCHEMA = MailSendTextDialog._STATE_SCHEMA:Extend("MailSendTextDialogState")
 	:AddDeferredUIElementField("subjectInput", "Input")
 	:AddDeferredUIElementField("bodyInput", "MultiLineInput")
@@ -29,44 +29,18 @@ MailSendTextDialog._STATE_SCHEMA = MailSendTextDialog._STATE_SCHEMA:Extend("Mail
 -- Public Class Methods
 -- ============================================================================
 
-function MailSendTextDialog:__init()
-	self.__super:__init()
-	self._childManager = self:_CreateUIManager(self:__closure("_ActionHandler"))
-end
-
 function MailSendTextDialog:Acquire()
 	self.__super:Acquire()
-	self:SetLayout("VERTICAL")
 	self:SetSize(478, 314)
-	self:SetPadding(12)
 	self:AddAnchor("CENTER")
-	self:SetRoundedBackgroundColor("container/low")
+	self:SetTitle(L["Add Subject / Description"])
 	for _ in self._state:WithAutoStorePaused() do
 		local textEmptyPublisher = self._state:Publisher([[subject == "" and body == ""]])
 			:Share()
-		self:AddChild(UIElements.New("BaseFrame", "header")
-			:SetLayout("HORIZONTAL")
-			:SetHeight(24)
-			:SetMargin(0, 0, -4, 14)
-			:SetManager(self._childManager)
-			:AddChild(UIElements.New("Spacer", "spacer")
-				:SetWidth(20)
-			)
-			:AddChild(UIElements.New("Text", "title")
-				:SetFont("BODY_BODY1_EXTRABOLD")
-				:SetJustifyH("CENTER")
-				:SetText(L["Add Subject / Description"])
-			)
-			:AddChild(UIElements.New("BaseButton", "closeBtn")
-				:SetMargin(0, -4, 0, 0)
-				:SetBackgroundAndSize("iconPack.24x24/Close/Default")
-				:SetAction("OnClick", "ACTION_CLOSE_DIALOG")
-			)
-		)
 		self:AddChild(UIElements.New("Text", "subjectText")
 			:SetMargin(0, 0, 0, 4)
 			:SetHeight(20)
-			:SetFont("BODY_SMALL_SEMIBOLD")
+			:SetFont("body/medium/small")
 			:SetText(L["Subject"])
 		)
 		self:AddChild(UIElements.New("Input", "subjectInput")
@@ -80,7 +54,7 @@ function MailSendTextDialog:Acquire()
 		self:AddChild(UIElements.New("Text", "descriptionText")
 			:SetHeight(20)
 			:SetMargin(0, 0, 0, 4)
-			:SetFont("BODY_SMALL_SEMIBOLD")
+			:SetFont("body/medium/small")
 			:SetText(DESCRIPTION)
 		)
 		self:AddChild(UIElements.New("MultiLineInput", "bodyInput")
@@ -96,7 +70,7 @@ function MailSendTextDialog:Acquire()
 			:AddChild(UIElements.New("Text", "text")
 				:SetHeight(20)
 				:SetMargin(0, 4, 0, 0)
-				:SetFont("BODY_XSMALL")
+				:SetFont("body/regular/x-small")
 				:SetJustifyH("RIGHT")
 				:SetText(self._state:PublisherForFunctionWithKeys(strlenutf8, "body"):ToStringFormat(L["(%d/500 Characters)"]))
 			)
@@ -142,15 +116,13 @@ end
 
 ---@param manager UIManager<MailSendTextDialogState>
 ---@param state MailSendTextDialogState
-function MailSendTextDialog.__private:_ActionHandler(manager, state, action, ...)
-	if action == "ACTION_CLOSE_DIALOG" then
-		self:GetBaseElement():HideDialog()
-	elseif action == "ACTION_CLEAR_ALL" then
+function MailSendTextDialog.__protected:_ActionHandler(manager, state, action, ...)
+	if action == "ACTION_CLEAR_ALL" then
 		state.subject = ""
 		state.body = ""
 		state.subjectInput:SetFocused(false)
 		state.bodyInput:SetFocused(false)
 	else
-		error("Unknown action: "..tostring(action))
+		return self.__super:_ActionHandler(manager, state, action, ...)
 	end
 end

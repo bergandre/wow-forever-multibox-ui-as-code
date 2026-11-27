@@ -19,15 +19,22 @@ local ALPHABET = EnumType.New("FONT_ALPHABET", {
 	CYRILLIC = EnumType.NewValue(),
 })
 FontObject.ALPHABET = ALPHABET
-local TYPE = EnumType.New("FONT_TYPE", {
-	BODY_REGULAR = EnumType.NewValue(),
-	BODY_MEDIUM = EnumType.NewValue(),
-	BODY_SEMIBOLD = EnumType.NewValue(),
-	BODY_EXTRABOLD = EnumType.NewValue(),
-	ITEM = EnumType.NewValue(),
-	TABLE = EnumType.NewValue(),
+local FAMILY = EnumType.New("FONT_FAMILY", {
+	DISPLAY = EnumType.NewValue(),
+	BODY = EnumType.NewValue(),
+	NUMERIC = EnumType.NewValue(),
 })
-FontObject.TYPE = TYPE
+FontObject.FAMILY = FAMILY
+local WEIGHT = EnumType.New("FONT_WEIGHT", {
+	REGULAR = EnumType.NewValue(),
+	MEDIUM = EnumType.NewValue(),
+	BOLD = EnumType.NewValue(),
+})
+FontObject.WEIGHT = WEIGHT
+local CUSTOM_FONT_ALPHABETS = {
+	[ALPHABET.ROMAN] = true,
+	[ALPHABET.CYRILLIC] = true,
+}
 local ALPHABET_LOOKUP = {
 	enUS = ALPHABET.ROMAN,
 	esES = ALPHABET.ROMAN,
@@ -55,8 +62,8 @@ local DEFAULT_FONT_PATH = {
 -- ============================================================================
 
 ---Loads font path data.
----@param overrides table<EnumValue,table<EnumValue,string?>> Overrides by alphabet and type
-function FontObject.__static.LoadPaths(overrides)
+---@param paths table<EnumValue,table<EnumValue,string>> Paths by family and weight (missing entries use the game's default font)
+function FontObject.__static.LoadPaths(paths)
 	private.alphabet = ALPHABET_LOOKUP[GetLocale()]
 	assert(private.alphabet)
 
@@ -68,23 +75,27 @@ function FontObject.__static.LoadPaths(overrides)
 
 	-- Collect all the paths and queue loading of the fonts
 	private.paths = {}
-	for _, fontType in pairs(TYPE) do
-		local path = overrides[private.alphabet] and overrides[private.alphabet][fontType] or DEFAULT_FONT_PATH[private.alphabet]
-		assert(path)
-		private.QueueFontLoad(path)
-		private.paths[fontType] = path
+	for _, family in pairs(FAMILY) do
+		private.paths[family] = {}
+		for _, weight in pairs(WEIGHT) do
+			local path = CUSTOM_FONT_ALPHABETS[private.alphabet] and paths[family] and paths[family][weight] or DEFAULT_FONT_PATH[private.alphabet]
+			assert(path)
+			private.QueueFontLoad(path)
+			private.paths[family][weight] = path
+		end
 	end
 end
 
----Create a font object from a path and height.
----@param fontType EnumValue The font type (FontObject.TYPE)
+---Create a font object for a family and weight.
+---@param family EnumValue The font family (FontObject.FAMILY)
+---@param weight EnumValue The font weight (FontObject.WEIGHT)
 ---@param size number The size of the font in pixels
 ---@param lineHeight number The height of each line of text in pixels
 ---@param flags? 'OUTLINE'|'THICK'|'MONOCHROME' A set of flags
 ---@return FontObject
-function FontObject.__static.New(fontType, size, lineHeight, flags)
-	assert(TYPE:HasValue(fontType))
-	local path = private.paths[fontType]
+function FontObject.__static.New(family, weight, size, lineHeight, flags)
+	assert(FAMILY:HasValue(family) and WEIGHT:HasValue(weight))
+	local path = private.paths[family][weight]
 	assert(path and type(size) == "number" and type(lineHeight) == "number" and (flags == nil or type(flags) == "string"))
 	return FontObject(path, size, lineHeight, flags or "")
 end

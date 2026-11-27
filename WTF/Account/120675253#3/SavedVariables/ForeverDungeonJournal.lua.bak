@@ -1,13 +1,13 @@
 
 ForeverDungeonJournalDB = {
 ["rpgAccount"] = {
-["rpgQuests"] = {
+["rpgMaps"] = {
 },
 ["rpgBosses"] = {
 },
 ["rpgKills"] = {
 },
-["rpgMaps"] = {
+["rpgQuests"] = {
 },
 },
 ["questFaction"] = "Horde",
@@ -28,43 +28,23 @@ ForeverDungeonJournalDB = {
 [260799] = 949,
 [260803] = 1088,
 [246888] = 130208,
-[262297] = 143122,
-[260796] = 1035,
+[16059] = 15981,
+[255068] = 9786,
 [246993] = 130220,
-[260800] = 1337,
+[260804] = 545,
 [261974] = 143035,
 [7023] = 5285,
-[260804] = 545,
-[247001] = 130223,
+[255069] = 200,
+[274715] = 807,
 [246600] = 14272,
 [246990] = 130218,
-[274715] = 807,
-[255069] = 200,
-[255068] = 9786,
-[16059] = 15981,
+[247001] = 130223,
+[260800] = 1337,
+[260796] = 1035,
+[262297] = 143122,
 },
 ["trackerHintShown"] = true,
 ["bossHintShown"] = true,
-["lootFilter"] = {
-["enabled"] = false,
-["classOnly"] = false,
-["recipes"] = false,
-["schools"] = {
-},
-["matchAll"] = true,
-["resists"] = {
-},
-["weaponTypes"] = {
-},
-["stats"] = {
-},
-["armorTypes"] = {
-},
-},
-["portraitTexturesByNpcID"] = {
-},
-["learnedQuestIDs"] = {
-},
 ["learnedItemIDs"] = {
 ["grips of control"] = {
 ["id"] = 276733,
@@ -121,6 +101,26 @@ ForeverDungeonJournalDB = {
 ["tidesong wand"] = {
 ["id"] = 276735,
 ["name"] = "Tidesong Wand",
+},
+},
+["portraitTexturesByNpcID"] = {
+},
+["learnedQuestIDs"] = {
+},
+["lootFilter"] = {
+["enabled"] = false,
+["classOnly"] = false,
+["recipes"] = false,
+["schools"] = {
+},
+["matchAll"] = true,
+["resists"] = {
+},
+["armorTypes"] = {
+},
+["stats"] = {
+},
+["weaponTypes"] = {
 },
 },
 }

@@ -7,8 +7,10 @@
 local LibTSMTypes = select(2, ...).LibTSMTypes
 local Util = LibTSMTypes:InitInternal("Operation.Util")
 
+---@alias OperationRelationships table<string,string>
+
 ---@class OperationSettings
----@field relationships table<string,string>
+---@field relationships OperationRelationships
 ---@field ignorePlayer table<string,boolean>
 ---@field ignoreFactionrealm table<string,boolean>
 ---@field [string] number|string|boolean|table

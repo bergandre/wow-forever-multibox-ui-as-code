@@ -21,6 +21,9 @@ local Spell = LibTSMService:From("LibTSMWoW"):Include("API.Spell")
 ---@param spellId number The recipe spell ID
 ---@return string|string[]|nil
 function Data.GetIndirectCraftResult(spellId)
+	if LibTSMService.IsForever() then
+		return nil
+	end
 	return EnchantData.Recipes[spellId] or SalvageData.MassMill[spellId] or EnchantData.QualityRecipes[spellId] or nil
 end
 

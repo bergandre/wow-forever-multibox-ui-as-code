@@ -1,9 +1,9 @@
 
 Scrap_Sets = {
 ["latest"] = {
-["id"] = "12.1.10",
+["id"] = "12.1.11",
 ["cooldown"] = 1795143544,
-["who"] = "Lilith Cryptborn",
+["who"] = "Pookie Rawr",
 },
 ["tutorial"] = 5,
 ["list"] = {

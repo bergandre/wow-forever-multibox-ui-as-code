@@ -1,0 +1,16 @@
+## Interface: 30404
+## Author: Okrah, Lag
+## Version: 12987
+## Dependencies: AtlasLootContinued
+## LoadOnDemand: 1
+
+## Title: AtlasLoot Continued |cFF0099FF[Upgrades]|r
+## Notes: Find upgrades for your equipment slots in the loot tables
+
+## X-Category: Map
+## X-License: GPL v2
+
+## X-AtlasLoot-LootModule: 1
+
+Upgrades.lua
+data.lua

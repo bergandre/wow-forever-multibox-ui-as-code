@@ -13,7 +13,7 @@ local COL_INFO = {
 	name = {
 		title = NAME,
 		justifyH = "LEFT",
-		font = "ITEM_XSMALL",
+		font = "display/regular/x-small",
 		hasTooltip = true,
 		disableHiding = true,
 		sortField = "name",
@@ -26,13 +26,13 @@ local COL_INFO = {
 	have = {
 		title = L["Have"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 		sortField = "numHave",
 	},
 	need = {
 		title = NEED,
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 		sortField = "numNeed",
 	},
 }

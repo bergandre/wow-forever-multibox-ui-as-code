@@ -817,10 +817,22 @@ function ttBars.HealthBarMixin:GetColor(tip, unitRecord)
 end
 
 -- update value
+local healthBarColorCurve;
+
 function ttBars.HealthBarMixin:UpdateValue(tip, unitRecord)
-	self:SetStatusBarColor(self:GetColor(tip, unitRecord));
+	local r, g, b, a = self:GetColor(tip, unitRecord);
+	
+	local function setStatusBarColorFn(r, g, b, a)
+		self:SetStatusBarColor(r, g, b, a);
+		
+		if (GameTooltipStatusBar) then
+			GameTooltipStatusBar:SetStatusBarColor(r, g, b, a);
+			GameTooltipStatusBar.lockColor = true;
+		end
+	end
 	
 	if (unitRecord == LFF_UNIT_RECORD.SecretValue) then
+		setStatusBarColorFn(r, g, b, a);
 		return;
 	end
 	
@@ -832,6 +844,31 @@ function ttBars.HealthBarMixin:UpdateValue(tip, unitRecord)
 		valuePercentIfValueIsSecretValue = unitRecord.healthPercentIfHealthIsSecretValue,
 		valueMissingIfValueIsSecretValue = unitRecord.healthMissingIfHealthIsSecretValue
 	};
+	
+	-- color of the bar for low HP (fades from the low HP color at 0% to the normal color at 100%). needs the curve API of the game, so fall back to the normal color if it's missing.
+	local colorSet = false;
+	
+	if (cfg.enableHealthBarColorLowHP) and (C_CurveUtil) and (C_CurveUtil.CreateColorCurve) and (Enum.LuaCurveType) and (UnitHealthPercent) then
+		local ok = pcall(function()
+			if (not healthBarColorCurve) then
+				healthBarColorCurve = C_CurveUtil.CreateColorCurve();
+				
+				healthBarColorCurve:SetType(Enum.LuaCurveType.Linear);
+			end
+			
+			healthBarColorCurve:ClearPoints();
+			healthBarColorCurve:AddPoint(0, CreateColor(unpack(cfg.healthBarColorLowHP)));
+			healthBarColorCurve:AddPoint(1, CreateColor(r, g, b, a));
+			
+			setStatusBarColorFn(UnitHealthPercent(unitRecord.id, true, healthBarColorCurve):GetRGBA());
+		end);
+		
+		colorSet = ok;
+	end
+	
+	if (not colorSet) then
+		setStatusBarColorFn(r, g, b, a);
+	end
 	
 	if (valueParams.value) then
 		self:SetMinMaxValues(0, valueParams.maxValue);

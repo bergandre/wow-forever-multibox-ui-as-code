@@ -77,7 +77,10 @@ function Schema.Get()
 	-- [150] renamed the Forever realms to Normal, Roleplay, and Roleplay PvP
 	-- [151] cleared factionrealm.internalData.{crafts,craftingQueue}, factionrealm.userData.craftingCooldownIgnore on classic
 	-- [152] added global.internalData.groupImportResults
-	return Settings.NewSchema(152, 102)
+	-- [153] reset global.coreOptions.regionWide on forever
+	-- [154] added global.appearanceOptions.lockWindows
+	-- [155] moved RP PvP characters' gold logs and accounting data off the Roleplay realm on forever
+	return Settings.NewSchema(155, 102)
 		:EnterScope("global")
 			:EnterNamespace("debug")
 				:AddBoolean("chatLoggingEnabled", false, 102)
@@ -96,6 +99,7 @@ function Schema.Get()
 			:LeaveNamespace()
 			:EnterNamespace("appearanceOptions")
 				:AddBoolean("taskListBackgroundLock", false, 102)
+				:AddBoolean("lockWindows", false, 154)
 				:AddBoolean("showTotalMoney", false, 102)
 				:AddString("activeThemeKey", "default", 137)
 				:AddTable("customThemeRamps", {}, 137)

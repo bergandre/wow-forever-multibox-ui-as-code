@@ -11,7 +11,6 @@ local Group = LibTSMTypes:Include("Group")
 local GroupOperation = LibTSMTypes:Include("GroupOperation")
 local CustomString = LibTSMTypes:Include("CustomString")
 local Encoder = LibTSMTypes:From("LibTSMUtil"):IncludeClassType("Encoder")
-local Memory = LibTSMTypes:From("LibTSMUtil"):Include("Lua.Memory")
 local Table = LibTSMTypes:From("LibTSMUtil"):Include("Lua.Table")
 local private = {
 	encoder = nil,
@@ -60,8 +59,9 @@ end
 ---@param groupOperations? table<GroupPathValue,table> The group operations
 ---@param operations? table<string,table<string,OperationSettings>> The operations and their settings
 ---@param customSources? table<string,string> The custom sources
+---@param relationships? table<string,table<string,OperationRelationships>> The relationships between the operations
 ---@return string
-function GroupExport.__static.GenerateString(groupName, items, groups, groupOperations, operations, customSources)
+function GroupExport.__static.GenerateString(groupName, items, groups, groupOperations, operations, customSources, relationships)
 	groupOperations = groupOperations or EMPTY_GROUP_OPERATIONS
 	operations = operations or EMPTY_OPERATIONS
 	customSources = customSources or EMPTY_CUSTOM_SOURCES
@@ -71,9 +71,13 @@ function GroupExport.__static.GenerateString(groupName, items, groups, groupOper
 			private.isOperationSettingsTable[operationSettings] = true
 		end
 	end
-	local str = private.encoder:Serialize(MAGIC_STR, VERSION, groupName, items, groups, groupOperations, operations, customSources)
+	local str = nil
+	if relationships and next(relationships) then
+		str = private.encoder:Serialize(MAGIC_STR, VERSION, groupName, items, groups, groupOperations, operations, customSources, relationships)
+	else
+		str = private.encoder:Serialize(MAGIC_STR, VERSION, groupName, items, groups, groupOperations, operations, customSources)
+	end
 	Table.WipeAndDeallocate(private.isOperationSettingsTable)
-	Memory.CollectGarbage()
 	return str
 end
 
@@ -94,8 +98,9 @@ function GroupExport.__private:__init()
 	self._items = {}
 	self._operations = {}
 	self._groupOperations = {}
+	self._relationships = {}
 	self._customSources = {}
-	self._str = nil ---@type string!
+	self._strCache = {} ---@type table<string,string>
 end
 
 
@@ -124,9 +129,9 @@ function GroupExport:Reset()
 		end
 	end
 	wipe(self._groupOperations)
+	wipe(self._relationships)
 	wipe(self._customSources)
-	self._str = nil
-	Memory.CollectGarbage()
+	wipe(self._strCache)
 end
 
 ---Sets the group path.
@@ -163,23 +168,21 @@ function GroupExport:SetOperationsIncluded(includeOperations, includeCustomSourc
 	assert(self._ignoredOperationTypes and self._groupPath)
 	assert(includeOperations or not includeCustomSources)
 	assert(type(includeOperations) == "boolean" and type(includeCustomSources) == "boolean")
-	if includeOperations ~= self._includeOperations then
-		self._includeOperations = includeOperations
-		self._str = nil
-	end
-	if includeCustomSources ~= self._includeCustomSources then
-		self._includeCustomSources = includeCustomSources
-		if not self._exportValid or next(self._customSources) then
-			self._str = nil
-		end
-	end
+	self._includeOperations = includeOperations
+	self._includeCustomSources = includeCustomSources
 end
 
 ---Gets the export string.
 ---@return string
 function GroupExport:GetString()
 	self:_Execute()
-	return self._str
+	local key = self:_GetStringCacheKey()
+	local str = self._strCache[key]
+	if not str then
+		str = self:_GenerateString()
+		self._strCache[key] = str
+	end
+	return str
 end
 
 ---Gets the number of items included in the export
@@ -232,16 +235,24 @@ function GroupExport.__private:_Execute()
 	assert(self._groupPath)
 	if not self._exportValid then
 		self:_Export()
-		self._str = nil
+		wipe(self._strCache)
 	end
-	if not self._str then
-		self:_UpdateString()
+end
+
+function GroupExport.__private:_GetStringCacheKey()
+	if not self._includeOperations then
+		return "NONE"
+	elseif self._includeCustomSources and next(self._customSources) then
+		return "ALL"
+	else
+		return "OPERATIONS"
 	end
 end
 
 function GroupExport.__private:_Export()
 	self:_ExportGroups()
 	self:_ExportOperations()
+	self:_ExportRelationships()
 	self:_ExportCustomSources()
 	self._exportValid = true
 end
@@ -280,6 +291,24 @@ function GroupExport.__private:_ExportOperations()
 	return self._operations, self._groupOperations
 end
 
+function GroupExport.__private:_ExportRelationships()
+	wipe(self._relationships)
+	for moduleName, moduleOperations in pairs(self._operations) do
+		for operationName, operationSettings in pairs(moduleOperations) do
+			for key, targetOperationName in pairs(operationSettings.relationships) do
+				while targetOperationName and not moduleOperations[targetOperationName] do
+					targetOperationName = Operation.Exists(moduleName, targetOperationName) and Operation.GetRelationship(moduleName, targetOperationName, key) or nil
+				end
+				if targetOperationName then
+					self._relationships[moduleName] = self._relationships[moduleName] or {}
+					self._relationships[moduleName][operationName] = self._relationships[moduleName][operationName] or {}
+					self._relationships[moduleName][operationName][key] = targetOperationName
+				end
+			end
+		end
+	end
+end
+
 function GroupExport.__private:_ExportCustomSources()
 	wipe(self._customSources)
 	for moduleName, moduleOperations in pairs(self._operations) do
@@ -300,13 +329,13 @@ function GroupExport.__private:_GetCustomSources(str)
 	end
 end
 
-function GroupExport.__private:_UpdateString()
+function GroupExport.__private:_GenerateString()
 	if self._includeOperations and self._includeCustomSources then
-		self._str = GroupExport.GenerateString(Group.GetName(self._groupPath), self._items, self._groups, self._groupOperations, self._operations, self._customSources)
+		return GroupExport.GenerateString(Group.GetName(self._groupPath), self._items, self._groups, self._groupOperations, self._operations, self._customSources, self._relationships)
 	elseif self._includeOperations then
-		self._str = GroupExport.GenerateString(Group.GetName(self._groupPath), self._items, self._groups, self._groupOperations, self._operations)
+		return GroupExport.GenerateString(Group.GetName(self._groupPath), self._items, self._groups, self._groupOperations, self._operations, nil, self._relationships)
 	else
 		assert(not self._includeCustomSources)
-		self._str = GroupExport.GenerateString(Group.GetName(self._groupPath), self._items, self._groups)
+		return GroupExport.GenerateString(Group.GetName(self._groupPath), self._items, self._groups)
 	end
 end

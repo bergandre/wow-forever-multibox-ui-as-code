@@ -101,7 +101,7 @@ function DropdownList.__protected:_HandleRowAcquired(row)
 
 	-- Add the text
 	local text = row:AddText("text")
-	text:TSMSetFont("BODY_SMALL")
+	text:TSMSetFont("body/regular/small")
 	text:SetJustifyH("LEFT")
 	text:SetHeight(self.ROW_HEIGHT)
 	text:SetPoint("LEFT", Theme.GetColSpacing() / 2, 0)

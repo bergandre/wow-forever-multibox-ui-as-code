@@ -5,7 +5,7 @@
 -- ------------------------------------------------------------------------------ --
 
 local LibTSMUI = select(2, ...).LibTSMUI
-local DragContext = LibTSMUI:InitInternal("Util.DragContext")
+local DragContext = LibTSMUI:Init("Util.DragContext")
 local private = {
 	context = nil,
 }

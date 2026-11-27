@@ -59,9 +59,12 @@ function GroupImport.__private:__init(defaultGroupName, customSourceExistsFunc, 
 	self._groups = nil ---@type table<GroupPathValue,any>!
 	self._groupOperations = nil ---@type table<GroupPathValue,table>!
 	self._operations = nil ---@type table<string,table<string,OperationSettings>>!
+	self._relationships = nil ---@type table<string,table<string,OperationRelationships>>!
 	self._customSources = nil ---@type table<string,string>!
 	self._numChangedOperations = nil
 	self._filteredGroups = {}
+	self._groupNumItems = {}
+	self._groupNumExistingItems = {}
 	self._ignoredOperationTypes = {}
 	for _, typeName in ipairs(ignoredOperationTypes) do
 		self._ignoredOperationTypes[typeName] = true
@@ -79,6 +82,8 @@ end
 ---@return (true success, number numInvalidItems, number numChangedOperations)
 ---|       (false, nil, nil)
 function GroupImport:Process(str)
+	wipe(self._groupNumItems)
+	wipe(self._groupNumExistingItems)
 	local success, numInvalidItems, numChangedOperations = self:_DecodeNewImport(str, true)
 	if not success then
 		success, numInvalidItems, numChangedOperations = self:_DecodeOldImport(str, true)
@@ -98,6 +103,7 @@ end
 ---@return table? groupOperations
 ---@return table? operations
 ---@return table? customSources
+---@return table? relationships
 ---@return boolean? isNew
 function GroupImport:RawDecode(str) ---@diagnostic disable-line: unused-function
 	local success = self:_DecodeNewImport(str, false)
@@ -108,7 +114,7 @@ function GroupImport:RawDecode(str) ---@diagnostic disable-line: unused-function
 	if not success then
 		success = self:_DecodeOldGroupOrItemListImport(str, false)
 	end
-	return self._groupName, self._items, self._groups, self._groupOperations, self._operations, self._customSources, isNew
+	return self._groupName, self._items, self._groups, self._groupOperations, self._operations, self._customSources, self._relationships, isNew
 end
 
 ---Gets the totals for the current import string.
@@ -119,12 +125,19 @@ end
 ---@return number numExistingOperations
 ---@return number numExistingCustomSources
 function GroupImport:GetTotals()
-	local numExistingItems = 0
-	for itemString, groupPath in pairs(self._items) do
-		if not self._filteredGroups[groupPath] then
+	if not next(self._groupNumItems) then
+		for itemString, groupPath in pairs(self._items) do
+			self._groupNumItems[groupPath] = (self._groupNumItems[groupPath] or 0) + 1
 			if Group.IsItemInGroup(itemString) then
-				numExistingItems = numExistingItems + 1
+				self._groupNumExistingItems[groupPath] = (self._groupNumExistingItems[groupPath] or 0) + 1
 			end
+		end
+	end
+	local numItems, numExistingItems = 0, 0
+	for groupPath, num in pairs(self._groupNumItems) do
+		if not self._filteredGroups[groupPath] then
+			numItems = numItems + num
+			numExistingItems = numExistingItems + (self._groupNumExistingItems[groupPath] or 0)
 		end
 	end
 	assert(not next(private.customSourcesTemp))
@@ -158,12 +171,6 @@ function GroupImport:GetTotals()
 		end
 	end
 	wipe(private.customSourcesTemp)
-	local numItems = 0
-	for _, groupPath in pairs(self._items) do
-		if not self._filteredGroups[groupPath] then
-			numItems = numItems + 1
-		end
-	end
 	local numGroups = 0
 	for groupPath in pairs(self._groups) do
 		if not self._filteredGroups[groupPath] then
@@ -224,6 +231,20 @@ function GroupImport:Commit(moveExistingItems, includeOperations, replaceOperati
 			end
 			wipe(private.operationsTemp)
 		end
+		for moduleName, moduleRelationships in pairs(self._relationships) do
+			local moduleOperations = self._operations[moduleName]
+			for operationName, operationRelationships in pairs(moduleRelationships) do
+				if moduleOperations[operationName] then
+					for key, targetOperationName in pairs(operationRelationships) do
+						if not moduleOperations[targetOperationName] then
+							operationRelationships[key] = nil
+						end
+					end
+				else
+					moduleRelationships[operationName] = nil
+				end
+			end
+		end
 		if not replaceOperations then
 			-- Remove existing operations from the import context
 			for moduleName, moduleOperations in pairs(self._operations) do
@@ -255,7 +276,7 @@ function GroupImport:Commit(moveExistingItems, includeOperations, replaceOperati
 		for _, moduleOperations in pairs(self._operations) do
 			numOperations = numOperations + Table.Count(moduleOperations)
 		end
-		Operation.Import(self._operations, replaceOperations)
+		Operation.Import(self._operations, self._relationships, replaceOperations)
 	end
 	if not includeOperations then
 		wipe(self._groupOperations)
@@ -288,8 +309,11 @@ function GroupImport:Reset()
 	self._groups = nil
 	self._groupOperations = nil
 	self._operations = nil
+	self._relationships = nil
 	self._customSources = nil
 	wipe(self._filteredGroups)
+	wipe(self._groupNumItems)
+	wipe(self._groupNumExistingItems)
 end
 
 
@@ -309,7 +333,7 @@ end
 
 function GroupImport.__private:_DecodeNewImport(str, dedupGroup)
 	-- Decode and decompress (if it's not a new import, the decode should fail)
-	local success, magicStr, version, groupName, items, groups, groupOperations, operations, customSources = private.encoder:Deserialize(str)
+	local success, magicStr, version, groupName, items, groups, groupOperations, operations, customSources, relationships = private.encoder:Deserialize(str)
 	if not success then
 		Log.Err("Failed to deserialize new import string")
 		return false
@@ -336,6 +360,9 @@ function GroupImport.__private:_DecodeNewImport(str, dedupGroup)
 		return false
 	elseif type(customSources) ~= "table" then
 		Log.Err("Invalid customSources type: "..tostring(customSources))
+		return false
+	elseif relationships ~= nil and type(relationships) ~= "table" then
+		Log.Err("Invalid relationships type: "..tostring(relationships))
 		return false
 	end
 
@@ -408,6 +435,9 @@ function GroupImport.__private:_DecodeNewImport(str, dedupGroup)
 		return false
 	end
 
+	relationships = relationships or {}
+	self:_ValidateRelationshipsTable(relationships, operations)
+
 	Log.Info("Decoded new import string")
 	if dedupGroup then
 		self._groupName = self:_DedupImportGroupName(groupName)
@@ -418,6 +448,7 @@ function GroupImport.__private:_DecodeNewImport(str, dedupGroup)
 	self._groups = groups
 	self._groupOperations = groupOperations
 	self._operations = operations
+	self._relationships = relationships
 	self._customSources = customSources
 	return true, numInvalidItems, numChangedOperations
 end
@@ -515,6 +546,7 @@ function GroupImport.__private:_DecodeOldImport(str, dedupGroup)
 	self._groups = groups
 	self._groupOperations = groupOperations
 	self._operations = operations
+	self._relationships = {}
 	self._customSources = {}
 	return true, numInvalidItems, numChangedOperations
 end
@@ -543,6 +575,7 @@ function GroupImport.__private:_DecodeOldGroupOrItemListImport(str, dedupGroup)
 	self._groups = groups
 	self._groupOperations = groupOperations
 	self._operations = {}
+	self._relationships = {}
 	self._customSources = {}
 	return true, numInvalidItems, 0
 end
@@ -629,6 +662,30 @@ function GroupImport.__private:_ValidateOperationsTable(operations, strict)
 		end
 	end
 	return numChangedOperations
+end
+
+function GroupImport.__private:_ValidateRelationshipsTable(relationships, operations)
+	for moduleName, moduleRelationships in pairs(relationships) do
+		local moduleOperations = operations[moduleName]
+		if not moduleOperations or type(moduleRelationships) ~= "table" then
+			Log.Warn("Ignoring relationships of invalid module (%s)", tostring(moduleName))
+			relationships[moduleName] = nil
+		else
+			for operationName, operationRelationships in pairs(moduleRelationships) do
+				if not moduleOperations[operationName] or type(operationRelationships) ~= "table" then
+					Log.Warn("Ignoring relationships of invalid operation (%s, %s)", moduleName, tostring(operationName))
+					moduleRelationships[operationName] = nil
+				else
+					for key, targetOperationName in pairs(operationRelationships) do
+						if type(key) ~= "string" or type(targetOperationName) ~= "string" or targetOperationName == operationName or not moduleOperations[targetOperationName] then
+							Log.Warn("Ignoring invalid relationship (%s, %s, %s, %s)", moduleName, operationName, tostring(key), tostring(targetOperationName))
+							operationRelationships[key] = nil
+						end
+					end
+				end
+			end
+		end
+	end
 end
 
 function GroupImport.__private:_ValidateGroupOperationsTable(groupOperations, groups, operations, strict)

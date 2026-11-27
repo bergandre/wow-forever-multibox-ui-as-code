@@ -244,7 +244,7 @@ local function RegisterAddonCompartment()
 end
 
 local function SetToonZoneInfo()
-	local toon_info = TitanSettings.Players[TitanSettings.Player].Info ---@class CharInfo
+	local toon_info = TitanSettings.Players[Titan_G.utils.GetPlayer()].Info ---@class CharInfo
 	toon_info.zoneText = GetZoneText()
 	toon_info.subZoneText = GetSubZoneText() or ""
 end
@@ -255,7 +255,7 @@ end
 
 --local Collect info for time played
 local function SetToonPlayedInfo(action, total, level)
-	local toon_info = TitanSettings.Players[TitanSettings.Player].Info ---@class CharInfo
+	local toon_info = TitanSettings.Players[Titan_G.utils.GetPlayer()].Info ---@class CharInfo
 
 	if toon_info == nil then
 		-- Titan not ready?
@@ -417,8 +417,7 @@ local function SetupTitan()
 	RegisterForEvents()
 
 	local _ = nil
-	TitanSettings.Player, _, _ = Titan_G.utils.GetPlayer()
-	SetToonInfo(TitanSettings.Player)
+	SetToonInfo(Titan_G.utils.GetPlayer())
 	Titan_Debug.Out('titan', 'p_e_w', "Init settings done")
 end
 
@@ -488,6 +487,9 @@ end
 ---local Ensure the Titan tooltip backdrop is set.
 local function StyleTooltip()
 
+	if TitanPanelTooltip and SharedTooltip_SetBackdropStyle then
+		SharedTooltip_SetBackdropStyle(TitanPanelTooltip)
+	end
 	--[[ 2026 Jul
 Skinning addons (ElvUI, EllesmereUI, ...) restyle a fixed list of tooltips when they
 initialize, then catch every other tooltip by hooking SharedTooltip_SetBackdropStyle.
@@ -501,9 +503,6 @@ default style TitanPanelTooltip already has. A nil style means default.
 
 In effect, this allows an addon to 'skin' Titan tooltips to its own style.
 	--]]
-	if TitanPanelTooltip and SharedTooltip_SetBackdropStyle then
-		SharedTooltip_SetBackdropStyle(TitanPanelTooltip)
-	end
 end
 
 ---Handle PLAYER_ENTERING_WORLD Initialize Titan, set and display Titan bars and plugins.
@@ -533,6 +532,7 @@ function Titan_G.control.frame:PLAYER_ENTERING_WORLD(arg1, arg2, arg3, arg4)
 	if arg1 == true then -- login, only once
 		-- if tooltip gets stuck allow user to tap ESC to clear
 		tinsert(UISpecialFrames, "TitanPanelTooltip")
+
 	else
 	end
 
@@ -540,8 +540,9 @@ function Titan_G.control.frame:PLAYER_ENTERING_WORLD(arg1, arg2, arg3, arg4)
 		or arg2 == true -- reload
 	then
 		-- StopTitan will force error and end this routine
+		Titan_G.utils.SetPlayer()
 
-		call_ok, ret_val = pcall(SetupTitan)
+		call_ok, ret_val = pcall(SetupTitan) -- including player
 		if call_ok then
 			-- Titan initialized properly
 		else
@@ -597,7 +598,7 @@ function Titan_G.control.frame:PLAYER_LOGOUT()
 	Titan_G.InitializedPEW = false
 
 	--]]
-	SetToonLogout(TitanSettings.Player)
+	SetToonLogout(Titan_G.utils.GetPlayer())
 end
 
 ---Handle ZONE_CHANGED_INDOORS Hide Titan top bars if user requested to hide Top bar(s) in BG or arena
@@ -648,14 +649,14 @@ end
 
 ---Store in profile
 function Titan_G.control.frame:PLAYER_MONEY()
-	local toon_info = TitanSettings.Players[TitanSettings.Player].Info
+	local toon_info = TitanSettings.Players[Titan_G.utils.GetPlayer()].Info ---@class CharInfo
 	-- 2026 Mar Add more info for Alts
 	toon_info.gold_toon = GetMoney() -- NO Warband
 end
 
 ---Store in profile
 function Titan_G.control.frame:PLAYER_EQUIPMENT_CHANGED()
-	local toon_info = TitanSettings.Players[TitanSettings.Player].Info
+	local toon_info = TitanSettings.Players[Titan_G.utils.GetPlayer()].Info
 	-- 2026 Mar Add more info for Alts
 	local avgItemLevel, avgItemLevelEquipped, avgItemLevelPvp = GetAverageItemLevel()
 	toon_info.itemLevelAve = avgItemLevel -- not accurate w/o tracking armor in bags
@@ -669,26 +670,29 @@ end
 
 ---For /played in profile
 function Titan_G.control.frame:TIME_PLAYED_MSG(a1, a2, ...)
---	local toon_info = TitanSettings.Players[TitanSettings.Player].Info ---@class CharInfo
+--	local toon_info = TitanSettings.Players[Titan_G.utils.GetPlayer()].Info ---@class CharInfo
 	SetToonPlayedInfo('update', a1, a2)
 end
 
 ---For player level in profile
-function Titan_G.control.frame:PLAYER_LEVEL_UP(...)
---	local toon_info = TitanSettings.Players[TitanSettings.Player].Info ---@class CharInfo
+function Titan_G.control.frame:PLAYER_LEVEL_UP(a1, ...)
+	local toon_info = TitanSettings.Players[Titan_G.utils.GetPlayer()].Info ---@class CharInfo
+	toon_info.level = a1
+	toon_info.levelText = tostring(a1)
+
 	SetToonPlayedInfo('level')
 end
 
 ---For player XP in profile
 function Titan_G.control.frame:PLAYER_XP_UPDATE(...)
-	local toon_info = TitanSettings.Players[TitanSettings.Player].Info ---@class CharInfo
+	local toon_info = TitanSettings.Players[Titan_G.utils.GetPlayer()].Info ---@class CharInfo
 	toon_info.unit_xp = UnitXP("player")
 	toon_info.unit_xp_max = UnitXPMax("player")
 end
 
 ---For player hearth in profile
 function Titan_G.control.frame:HEARTHSTONE_BOUND(...)
-	local toon_info = TitanSettings.Players[TitanSettings.Player].Info ---@class CharInfo
+	local toon_info = TitanSettings.Players[Titan_G.utils.GetPlayer()].Info ---@class CharInfo
 	-- seems to return current location if hearth not bound
 	toon_info.hearth_binding = GetBindLocation()
 end

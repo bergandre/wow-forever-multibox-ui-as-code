@@ -6,7 +6,12 @@ AtlasLootDB = {
 ["Karums - CAMWOW EU5 Realm 4 PvP"] = "Karums - CAMWOW EU5 Realm 4 PvP",
 },
 ["global"] = {
-["__addonrevision"] = 12958,
+["themeChoiceShown"] = true,
+["legacyHintShown"] = true,
+["__addonrevision"] = 12987,
+["Changelog"] = {
+["lastSeen"] = 5,
+},
 },
 ["profiles"] = {
 ["Karums Warrior"] = {
@@ -21,10 +26,11 @@ nil,
 0,
 0,
 },
+["style"] = "legacy",
 ["selected"] = {
 nil,
 "RazorfenKraulForever",
-4,
+nil,
 1,
 0,
 },

@@ -60,6 +60,7 @@ local RESULT = EnumType.NewNested("AUCTIONING_OPERATION_RESULT", {
 	},
 	CANCELING = {
 		UNDERCUT = EnumType.NewValue(),
+		BELOW_MIN = EnumType.NewValue(),
 	},
 	NOT_CANCELING = {
 		NOT_UNDERCUT = EnumType.NewValue(),
@@ -122,6 +123,7 @@ local IS_GOLD_PRICE_KEY = {
 ---@field aboveMax string
 ---@field cancelUndercut boolean
 ---@field cancelRepost boolean
+---@field cancelBelowMin boolean
 ---@field cancelRepostThreshold string
 ---@field matchStackSize boolean
 ---@field stackSize string
@@ -196,7 +198,8 @@ end)
 ---@param localizedName string The localized operation type name
 ---@param defaultZeroUndercut boolean Whether the default undercut should be 0c
 ---@param maxStackSizeFunc? fun(itemString: string): number? Function to look up the max stack size (or nil if stack size shouldn't be considered)
-function AuctioningOperation.Load(localizedName, defaultZeroUndercut, maxStackSizeFunc)
+---@param includeCancelBelowMin boolean Whether or not to include the cancelBelowMin setting
+function AuctioningOperation.Load(localizedName, defaultZeroUndercut, maxStackSizeFunc, includeCancelBelowMin)
 	assert(not private.valueRange)
 	private.defaultZeroUndercut = defaultZeroUndercut
 	private.includeStackSize = maxStackSizeFunc and true or false
@@ -227,6 +230,9 @@ function AuctioningOperation.Load(localizedName, defaultZeroUndercut, maxStackSi
 		:AddBooleanSetting("cancelUndercut", true)
 		:AddBooleanSetting("cancelRepost", true)
 		:AddCustomStringSetting("cancelRepostThreshold", "1g")
+	if includeCancelBelowMin then
+		operationType:AddBooleanSetting("cancelBelowMin")
+	end
 	if maxStackSizeFunc then
 		operationType:AddBooleanSetting("matchStackSize")
 		operationType:AddCustomStringSetting("stackSize", "1")
@@ -582,7 +588,7 @@ end
 ---@return any? errArg
 ---@return any? errArg2
 function AuctioningOperation.ValidateForCanceling(itemString, operationSettings)
-	if not operationSettings.cancelUndercut and not operationSettings.cancelRepost then
+	if not operationSettings.cancelUndercut and not operationSettings.cancelRepost and not operationSettings.cancelBelowMin then
 		return RESULT.WONT_CANCEL.DISABLED
 	end
 
@@ -661,13 +667,19 @@ function AuctioningOperation.MakeCancelDecision(itemString, operationSettings, l
 		if cancelRepostThreshold and resetPrice and listedAuction.itemBuyout < (resetPrice - cancelRepostThreshold) then ---@diagnostic disable-line: invalid-op
 			-- Canceling to post at reset price
 			return true, RESULT.CANCELING_EXCESS.RESET
+		elseif operationSettings.cancelBelowMin then
+			return true, RESULT.CANCELING.BELOW_MIN
 		else
 			return false, RESULT.WONT_CANCEL.BELOW_MIN
 		end
 	elseif lowestAuction.buyout < minPrice then
-		-- Lowest buyout is below min price, so do nothing
-		return false, RESULT.WONT_CANCEL.BELOW_MIN
-	elseif operationSettings.cancelUndercut and scanResult.playerLowestItemBuyout and ((listedAuction.itemBuyout - undercut) > scanResult.playerLowestItemBuyout or (private.defaultZeroUndercut and (listedAuction.itemBuyout - undercut) == scanResult.playerLowestItemBuyout and listedAuction.auctionId ~= scanResult.playerLowestAuctionId and listedAuction.auctionId < (scanResult.nonPlayerLowestAuctionId or 0))) then
+		-- Lowest buyout is below min price
+		if operationSettings.cancelBelowMin then
+			return true, RESULT.CANCELING.BELOW_MIN
+		else
+			return false, RESULT.WONT_CANCEL.BELOW_MIN
+		end
+	elseif operationSettings.cancelUndercut and scanResult.playerLowestItemBuyout and (listedAuction.itemBuyout > scanResult.playerLowestItemBuyout or (private.defaultZeroUndercut and listedAuction.itemBuyout == scanResult.playerLowestItemBuyout and listedAuction.auctionId ~= scanResult.playerLowestAuctionId and listedAuction.auctionId < (scanResult.nonPlayerLowestAuctionId or 0))) then
 		-- We've undercut this auction
 		return true, RESULT.CANCELING_EXCESS.PLAYER_UNDERCUT
 	elseif scanResult.isPlayerOnlySeller then
@@ -735,8 +747,12 @@ end
 
 ---@param operationSettings AuctioningOperationSettings
 function private.SanitizeSettings(operationSettings)
-	if not private.includeStackSize and operationSettings.stackSize and tonumber(operationSettings.postCap) and tonumber(operationSettings.stackSize) then
-		operationSettings.postCap = tonumber(operationSettings.postCap) * tonumber(operationSettings.stackSize) ---@diagnostic disable-line: invalid-op
+	if not private.includeStackSize and operationSettings.stackSize then
+		local postCap = tonumber(operationSettings.postCap)
+		local stackSize = tonumber(operationSettings.stackSize)
+		if postCap and stackSize then
+			operationSettings.postCap = tostring(postCap * stackSize)
+		end
 	end
 	if private.defaultZeroUndercut and (type(operationSettings.undercut) == "number" and operationSettings.undercut or Money.FromString(operationSettings.undercut) or math.huge) < COPPER_PER_SILVER then
 		operationSettings.undercut = "0c"

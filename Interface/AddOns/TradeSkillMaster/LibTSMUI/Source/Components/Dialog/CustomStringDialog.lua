@@ -17,7 +17,7 @@ local private = {}
 -- Element Definition
 -- ============================================================================
 
-local CustomStringDialog = ComponentRegistry.Define("CustomStringDialog", "BaseFrame")
+local CustomStringDialog = ComponentRegistry.Define("CustomStringDialog", "DialogFrame")
 CustomStringDialog._STATE_SCHEMA = CustomStringDialog._STATE_SCHEMA:Extend("CustomStringDialogState")
 	:AddDeferredUIElementField("stringInput", "SyntaxInput")
 	:AddStringField("title", "")
@@ -36,19 +36,13 @@ function CustomStringDialog:__init()
 	self._configured = false
 	self._value = nil
 	self._originalValue = nil
-	self._childManager = self:_CreateUIManager(self:__closure("_ActionHandler"))
 end
 
 function CustomStringDialog:Acquire()
 	self.__super:Acquire()
 	self
-		:SetLayout("VERTICAL")
 		:SetSize(590, 442)
-		:SetPadding(12)
-		:SetRoundedBackgroundColor("container/low")
-		:SetBorderColor("outline/variant")
 		:AddAnchor("CENTER")
-		:SetMouseEnabled(true)
 	for _ in self._state:WithAutoStorePaused() do
 		self:AddChild(UIElements.New("BaseFrame", "header")
 			:SetLayout("HORIZONTAL")
@@ -56,12 +50,12 @@ function CustomStringDialog:Acquire()
 			:SetMargin(0, 0, -4, 8)
 			:AddChild(UIElements.New("Text", "title")
 				:SetWidth("AUTO")
-				:SetFont("BODY_BODY1_EXTRABOLD")
+				:SetFont("body/bold/p")
 				:SetJustifyH("LEFT")
 				:SetText(EDIT..": ")
 			)
 			:AddChild(UIElements.New("Text", "title")
-				:SetFont("BODY_BODY1_EXTRABOLD")
+				:SetFont("body/bold/p")
 				:SetJustifyH("LEFT")
 				:SetText(self._state:Publisher("title"))
 			)
@@ -78,17 +72,16 @@ function CustomStringDialog:Acquire()
 		self:AddChild(UIElements.New("BaseFrame", "footer")
 			:SetLayout("HORIZONTAL")
 			:SetHeight(28)
+			:SetSpacing(8)
 			:SetMargin(0, 0, 8, 0)
 			:SetManager(self._childManager)
 			:AddChild(UIElements.New("Text", "status")
-				:SetMargin(0, 10, 0, 0)
-				:SetFont("BODY_XSMALL")
+				:SetFont("body/regular/x-small")
 				:SetJustifyH("RIGHT")
 				:SetText(self._state:PublisherForFunctionWithKeys(private.ValidationErrorToStatusText, "validationError"))
 			)
 			:AddChild(UIElements.New("MediumPrimaryActionButton", "cancelBtn")
 				:SetWidth(81)
-				:SetMargin(0, 10, 0, 0)
 				:SetText(CANCEL)
 				:SetAction("OnClick", "ACTION_CANCEL")
 			)
@@ -141,9 +134,7 @@ end
 ---@param manager UIManager<CustomStringDialogState>
 ---@param state CustomStringDialogState
 function CustomStringDialog.__protected:_ActionHandler(manager, state, action, ...)
-	if action == "ACTION_CLOSE_DIALOG" then
-		self:GetBaseElement():HideDialog()
-	elseif action == "ACTION_CANCEL" then
+	if action == "ACTION_CANCEL" then
 		self:_HandleValue(self._originalValue)
 		return manager:ProcessAction("ACTION_CLOSE_DIALOG")
 	elseif action == "ACTION_SAVE" then
@@ -159,7 +150,7 @@ function CustomStringDialog.__protected:_ActionHandler(manager, state, action, .
 		local shouldSave = ...
 		return manager:ProcessAction(shouldSave and "ACTION_SAVE" or "ACTION_CANCEL")
 	else
-		error("Unknown action: "..tostring(action))
+		return self.__super:_ActionHandler(manager, state, action, ...)
 	end
 end
 

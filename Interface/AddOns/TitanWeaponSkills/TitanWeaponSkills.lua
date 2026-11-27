@@ -5,7 +5,7 @@ local L = ns.L
 local locale = GetLocale()
 
 local GetAddOnMetadata = C_AddOns and C_AddOns.GetAddOnMetadata or GetAddOnMetadata
-local VERSION = GetAddOnMetadata(ADDON_NAME, "Version") or "1.1.4"
+local VERSION = GetAddOnMetadata(ADDON_NAME, "Version") or "1.1.5"
 
 local Elib = LibStub and LibStub("Elib-4.0", true)
 if not Elib then
@@ -21,28 +21,24 @@ Color.GREEN = "|cFF3DDC53"
 Color.ORANGE = "|cFFFFA500"
 Color.GRAY = "|cFF888888"
 
--- Project detection (Classic Era vs TBC Classic vs WoW Forever)
--- WoW Forever reports interface 16xxx (beta: 16001); treated like TBC+ (Shaman Dual Wield).
+-- Forever reports build 16xxx and counts as TBC+ (Shaman Dual Wield).
 local isTBC = false
+local isForever = false
 do
     local projectId = WOW_PROJECT_ID
-    if projectId and WOW_PROJECT_BURNING_CRUSADE_CLASSIC and projectId == WOW_PROJECT_BURNING_CRUSADE_CLASSIC then
+    local build = select(4, GetBuildInfo())
+    if build and build >= 16000 and build < 17000 then
+        isForever = true
+    end
+    if isForever or (projectId and WOW_PROJECT_BURNING_CRUSADE_CLASSIC and projectId == WOW_PROJECT_BURNING_CRUSADE_CLASSIC) then
         isTBC = true
-    else
-        local build = select(4, GetBuildInfo())
-        if build and ((build >= 20000 and build < 30000) or (build >= 16000 and build < 17000)) then
-            isTBC = true
-        end
+    elseif build and build >= 20000 and build < 30000 then
+        isTBC = true
     end
 end
 
---[[
-    Stable weapon definitions.
-    names: exact localized skill line names (must be exact to avoid Axes vs Two-Handed Axes).
-    classes: English class tokens that can learn this skill.
-    spellIds: optional proficiency / passive spell IDs (spellbook / IsPlayerSpell fallback).
-    binary: no progressive skill ranks (e.g. Dual Wield).
-]]
+-- names must match the client's skill names exactly (Axes vs Two-Handed Axes).
+-- binary: no ranks (Dual Wield). spellIds: proficiency spells, used as a fallback.
 local WEAPON_DEFS = {
     {
         id = "AXES",
@@ -51,7 +47,7 @@ local WEAPON_DEFS = {
             enUS = "Axes", deDE = "Äxte", frFR = "Haches", esES = "Hachas", esMX = "Hachas",
             ruRU = "Топоры", zhCN = "斧", zhTW = "斧", koKR = "도끼",
         },
-        -- Rogues cannot train Axes until WotLK; not available in Classic Era / TBC.
+        -- Rogues get Axes in Forever only (added below).
         classes = { WARRIOR = true, PALADIN = true, HUNTER = true, SHAMAN = true },
     },
     {
@@ -110,7 +106,7 @@ local WEAPON_DEFS = {
             esES = "Armas de asta", esMX = "Armas de asta",
             ruRU = "Древковое оружие", zhCN = "长柄武器", zhTW = "長柄武器", koKR = "장창류",
         },
-        -- Druids cannot use Polearms in Classic Era or TBC (briefly added then reverted on Era).
+        -- Druids get Polearms in Forever only (added below).
         classes = { WARRIOR = true, PALADIN = true, HUNTER = true },
     },
     {
@@ -139,9 +135,9 @@ local WEAPON_DEFS = {
             esES = "Armas de puño", esMX = "Armas de puño",
             ruRU = "Кистевое оружие", zhCN = "拳套", zhTW = "拳套", koKR = "장착 무기류",
         },
-        -- Hunters cannot use Fist Weapons in Classic Era or TBC.
+        -- Hunters get Fist Weapons in Forever only (added below).
         classes = { WARRIOR = true, ROGUE = true, SHAMAN = true, DRUID = true },
-        -- Proficiency only; combat skill ranks are tracked via Unarmed.
+        -- Proficiency only; ranks come from Unarmed.
         spellIds = { 15590 },
         rankFromId = "UNARMED",
     },
@@ -222,7 +218,7 @@ local WEAPON_DEFS = {
             esES = "Doble empuñadura", esMX = "Doble empuñadura",
             ruRU = "Бой двумя оружиями", zhCN = "双武器", zhTW = "雙武器", koKR = "쌍수 무기",
         },
-        -- Dual Wield: Warrior/Hunter/Rogue in both; Shaman only via TBC Enhancement talent.
+        -- Shaman only from TBC (Enhancement talent).
         classes = isTBC
             and { WARRIOR = true, HUNTER = true, ROGUE = true, SHAMAN = true }
             or { WARRIOR = true, HUNTER = true, ROGUE = true },
@@ -232,11 +228,36 @@ local WEAPON_DEFS = {
     },
 }
 
+-- Forever-only additions: extra class access and Feral Combat.
+if isForever then
+    local forever = {
+        AXES = "ROGUE",
+        POLEARMS = "DRUID",
+        FIST_WEAPONS = "HUNTER",
+    }
+    for _, def in ipairs(WEAPON_DEFS) do
+        local class = forever[def.id]
+        if class then
+            def.classes[class] = true
+        end
+    end
+
+    table.insert(WEAPON_DEFS, {
+        id = "FERAL_COMBAT",
+        icon = "Interface\\Icons\\Ability_Druid_CatForm",
+        names = {
+            enUS = "Feral Combat", deDE = "Wilder Kampf", frFR = "Combat farouche",
+            esES = "Combate feral", esMX = "Combate feral", ruRU = "Сила зверя",
+        },
+        classes = { DRUID = true },
+    })
+end
+
 local sessionGains = {}
 local skillCache = {}
 local cacheDirty = true
 local refreshingCache = false
-local tooltipDebug = false -- toggled by /tws tooltip
+local tooltipDebug = false
 
 local function GetDisplayName(weaponDef)
     return weaponDef.names[locale] or weaponDef.names.enUS or weaponDef.id
@@ -250,12 +271,12 @@ local function BuildNameLookup(weaponDef)
     return lookup
 end
 
--- Classic skill line IDs, used for direct lookup where the skill list cannot be expanded (WoW Forever).
+-- Skill line IDs for the direct lookup in Forever.
 local SKILL_IDS = {
     SWORDS = 43, AXES = 44, BOWS = 45, GUNS = 46, MACES = 54, TWO_HANDED_SWORDS = 55,
     DEFENSE = 95, DUAL_WIELD = 118, STAVES = 136, TWO_HANDED_MACES = 160, UNARMED = 162,
     TWO_HANDED_AXES = 172, DAGGERS = 173, THROWN = 176, CROSSBOWS = 226, WANDS = 228,
-    POLEARMS = 229, FIST_WEAPONS = 473,
+    POLEARMS = 229, FIST_WEAPONS = 473, FERAL_COMBAT = 3014,
 }
 
 local weaponDefsById = {}
@@ -290,20 +311,19 @@ local function IsWeaponProficiencyKnown(weaponDef)
     return IsSpellProficiencyKnown(weaponDef.spellIds)
 end
 
--- Forever moved the skill API into C_SkillInfo; Classic Era/TBC still use the globals.
+-- Forever has the skill API in C_SkillInfo; Classic Era/TBC use the globals.
 local API_GetNumSkillLines = GetNumSkillLines or (C_SkillInfo and C_SkillInfo.GetNumSkillLines)
 local API_ExpandSkillHeader = ExpandSkillHeader or (C_SkillInfo and C_SkillInfo.ExpandSkillHeader)
 local API_CollapseSkillHeader = CollapseSkillHeader or (C_SkillInfo and C_SkillInfo.CollapseSkillHeader)
 local RawGetSkillLineInfo = GetSkillLineInfo or (C_SkillInfo and C_SkillInfo.GetSkillLineInfo)
 
--- Forever has no global skill API and ignores ExpandSkillHeader, so weapon skills
--- (children of the collapsed "Weapon Skills" header) are looked up by skill line ID instead.
+-- Forever ignores ExpandSkillHeader, so weapons are looked up by skill ID there.
 local API_GetSkillLineInfoByID = not GetNumSkillLines and C_SkillInfo and C_SkillInfo.GetSkillLineInfoByID or nil
 
 local function API_GetSkillLineInfo(index)
     local first = RawGetSkillLineInfo(index)
     if type(first) == "table" then
-        -- Table-style return (retail-like field names); Forever reports isCollapsed, not isExpanded.
+        -- Forever returns a table with isCollapsed instead of isExpanded.
         local isExpanded = first.isExpanded
         if isExpanded == nil and first.isCollapsed ~= nil then
             isExpanded = not first.isCollapsed
@@ -331,7 +351,7 @@ local function RefreshSkillCache()
             for _, def in ipairs(WEAPON_DEFS) do
                 local info = def.skillId and API_GetSkillLineInfoByID(def.skillId)
                 if type(info) == "table" and info.name and not info.isHeader then
-                    -- Keyed by weapon id, not name: localized names differ between clients.
+                    -- Keyed by weapon id; localized names differ between clients.
                     newCache[def.id] = { name = info.name, rank = info.rank or 0, maxRank = info.maxRank or 0 }
                 end
             end
@@ -340,17 +360,17 @@ local function RefreshSkillCache()
             for name, data in pairs(newCache) do
                 skillCache[name] = data
             end
-            -- Empty result usually means skill data was not loaded yet; retry on next access.
+            -- Empty usually means skill data isn't loaded yet; retry next time.
             cacheDirty = next(newCache) == nil
             return
         end
 
         local collapsedHeaders = {}
-        -- Expanding/collapsing while the skill UI is open re-enters SkillFrame and can stack-overflow.
+        -- Toggling headers while the skill UI is open can overflow the stack.
         local canToggleHeaders = not IsSkillFrameOpen()
 
         if canToggleHeaders then
-            -- Expand collapsed headers backwards so inserted rows do not shift unread indices.
+            -- Expand backwards so inserted rows don't shift indices.
             for i = API_GetNumSkillLines() or 0, 1, -1 do
                 local skillName, isHeader, isExpanded = API_GetSkillLineInfo(i)
                 if isHeader and not isExpanded and skillName then
@@ -371,7 +391,7 @@ local function RefreshSkillCache()
         end
 
         if canToggleHeaders then
-            -- Restore previously collapsed headers (backwards again).
+            -- Collapse them again, also backwards.
             for i = API_GetNumSkillLines() or 0, 1, -1 do
                 local skillName, isHeader = API_GetSkillLineInfo(i)
                 if isHeader and skillName and collapsedHeaders[skillName] then
@@ -452,7 +472,7 @@ local function CreateWeaponPlugin(weaponDef)
         end
         local markedLearned = TitanGetVar and TitanGetVar(titanId, "MarkLearned")
 
-        -- Fist Weapons etc.: proficiency is binary, ranks come from another skill (Unarmed).
+        -- Fist Weapons: binary proficiency, ranks come from Unarmed.
         if weaponDef.rankFromId then
             local rankSource = weaponDefsById[weaponDef.rankFromId]
             local rank, maxRank
@@ -507,7 +527,7 @@ local function CreateWeaponPlugin(weaponDef)
                 return skillName, weaponDef.icon, rank, maxRank, true, hasRanks
             end
 
-            -- Binary skills / spell-only / manual mark: no progressive ranks.
+            -- Binary, spell-only or manually marked: no ranks.
             return displayName, weaponDef.icon, 0, 0, true, false
         end
 
@@ -521,7 +541,7 @@ local function CreateWeaponPlugin(weaponDef)
     end
 
     local function ReloadPlugin()
-        -- Ignore SKILL_LINES_CHANGED fired by our own Expand/CollapseSkillHeader calls.
+        -- Our own header toggling fires SKILL_LINES_CHANGED.
         if refreshingCache then
             return
         end
@@ -552,7 +572,7 @@ local function CreateWeaponPlugin(weaponDef)
     local function CreateToolTip(...)
         TooltipDebug("called", ...)
 
-        -- Titan Classic (TBC) hands us a tooltip without owner or anchor; attach it to our panel button.
+        -- Titan Classic passes a hidden tooltip without owner; anchor it to our button.
         local button = _G["TitanPanel" .. titanId .. "Button"]
         if button and not GameTooltip:IsShown() then
             local _, centerY = button:GetCenter()
@@ -657,7 +677,7 @@ local function CreateWeaponPlugin(weaponDef)
         menus = menus,
     })
 
-    -- Titan Classic (TBC) does not hide our custom tooltip when the mouse leaves the button.
+    -- Titan Classic doesn't hide our tooltip on leave.
     button:HookScript("OnLeave", function(self)
         if GameTooltip:GetOwner() == self then
             GameTooltip:Hide()
@@ -678,7 +698,7 @@ local function Initialize()
     end
 end
 
--- /tws debug: prints which skill API is in use and what each weapon lookup returns.
+-- /tws debug: API mode and per-weapon lookup results.
 local function PrintDebug()
     local function out(msg)
         DEFAULT_CHAT_FRAME:AddMessage("|cffeda55fTWS:|r " .. msg)
@@ -695,7 +715,7 @@ local function PrintDebug()
     RefreshSkillCache()
 
     for _, def in ipairs(WEAPON_DEFS) do
-        local line = def.id .. " (id " .. tostring(def.skillId) .. ")"
+        local line = def.id .. " (id " .. tostring(def.skillId) .. (def.unconfirmedId and ", unconfirmed" or "") .. ")"
         if API_GetSkillLineInfoByID and def.skillId then
             local info = API_GetSkillLineInfoByID(def.skillId)
             if type(info) == "table" then
@@ -714,20 +734,46 @@ local function PrintDebug()
     end
 end
 
+-- /tws scan [maxId]: skill line IDs with data (default 1-2000, Forever only).
+local function PrintScan(maxId)
+    local function out(msg)
+        DEFAULT_CHAT_FRAME:AddMessage("|cffeda55fTWS:|r " .. msg)
+    end
+
+    if not API_GetSkillLineInfoByID then
+        out("scan is only available when skill lines are looked up by ID (WoW Forever).")
+        return
+    end
+
+    maxId = math.min(maxId or 2000, 100000)
+    local found = 0
+    for id = 1, maxId do
+        local info = API_GetSkillLineInfoByID(id)
+        if type(info) == "table" and info.name then
+            found = found + 1
+            out("id " .. id .. ": " .. tostring(info.name) .. " " .. tostring(info.rank) .. "/"
+                .. tostring(info.maxRank) .. (info.isHeader and " [header]" or ""))
+        end
+    end
+    out("scan 1-" .. maxId .. " done, " .. found .. " skill lines found")
+end
+
 SLASH_TITANWEAPONSKILLS1 = "/tws"
 SlashCmdList["TITANWEAPONSKILLS"] = function(msg)
     msg = msg and msg:lower() or ""
     if msg:match("^%s*debug") then
         PrintDebug()
+    elseif msg:match("^%s*scan") then
+        PrintScan(tonumber(msg:match("scan%s+(%d+)")))
     elseif msg:match("^%s*tooltip") then
         tooltipDebug = not tooltipDebug
         DEFAULT_CHAT_FRAME:AddMessage("|cffeda55fTWS:|r tooltip debug " .. (tooltipDebug and "ON" or "OFF"))
     else
-        DEFAULT_CHAT_FRAME:AddMessage("|cffeda55fTWS:|r /tws debug | /tws tooltip")
+        DEFAULT_CHAT_FRAME:AddMessage("|cffeda55fTWS:|r /tws debug | /tws scan | /tws tooltip")
     end
 end
 
--- Player info is available at load for character-specific addons; fall back if needed.
+-- Wait for PLAYER_LOGIN if class info isn't available yet.
 if UnitClass("player") then
     Initialize()
 else

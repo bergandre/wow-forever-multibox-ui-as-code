@@ -2502,9 +2502,14 @@ Plater.AnchorNamesByPhraseId = {
 				if (plateFrame and plateFrame.unitFrame.PlaterOnScreen) then
 					local unitFrame = plateFrame.unitFrame
 					local unitName, unitSurname = UnitName (unitID)
+					--forever: the friend list holds the full name (name and surname)
+					local unitFullName = unitName
+					if (IS_WOW_PROJECT_FOREVER and unitSurname) then
+						unitFullName = unitName .. Constants.CharacterNameSeparatorConsts.CHARACTERNAME_SURNAME_SEPARATOR .. unitSurname
+					end
 					local unitNameTranslit = unitName
-					if (IS_WOW_PROJECT_FOREVER and unitSurname and DB_PLATE_CONFIG[plateFrame.actorType].show_surname) then
-						unitNameTranslit = unitName .. Constants.CharacterNameSeparatorConsts.CHARACTERNAME_SURNAME_SEPARATOR .. unitSurname
+					if (IS_WOW_PROJECT_FOREVER and DB_PLATE_CONFIG[plateFrame.actorType].show_surname) then
+						unitNameTranslit = unitFullName
 					end
 					if DB_USE_CUSTOM_NAMES then
 						unitNameTranslit = LibCustomNames.UnitName (unitID)
@@ -2515,9 +2520,11 @@ Plater.AnchorNamesByPhraseId = {
 					plateFrame [MEMBER_NAME] = unitNameTranslit
 					plateFrame [MEMBER_NAMELOWER] = (IS_WOW_PROJECT_MIDNIGHT and plateFrame [MEMBER_NAME] or "") or lower (plateFrame [MEMBER_NAME])
 					plateFrame.unitNameInternal = unitName
+					plateFrame.unitFullNameInternal = unitFullName
 					unitFrame [MEMBER_NAME] = plateFrame [MEMBER_NAME]
 					unitFrame [MEMBER_NAMELOWER] = plateFrame [MEMBER_NAMELOWER]
 					unitFrame.unitNameInternal = unitName
+					unitFrame.unitFullNameInternal = unitFullName
 					
 					if (plateFrame.IsSelf) then
 						--name isn't shown in the personal bar
@@ -3610,19 +3617,34 @@ Plater.AnchorNamesByPhraseId = {
 				--Plater.SetAnchor(unitFrame.softInteractIconFrame, unitFrame.softInteractIcon.anchor or { side = 8, x = 0, y = 18, }, unitFrame.PlateFrame)
 			
 
-				if PixelUtil.SetRoundLayoutToNearestPixelRecursively then
-					unitFrame:SetRoundLayoutToNearestPixel(true)
-					for _, region in ipairs({unitFrame:GetRegions()}) do
-						region:SetRoundLayoutToNearestPixel(true)
+				--whole pixel layout where the client has it, and no texture sharpening, it shimmers while the plate scales
+				local hasRoundLayout = PixelUtil.SetRoundLayoutToNearestPixelRecursively ~= nil
+				local setPixelLayout
+				setPixelLayout = function(frame)
+					if (hasRoundLayout) then
+						frame:SetRoundLayoutToNearestPixel(true)
+					end
+
+					for _, region in ipairs({frame:GetRegions()}) do
+						if (hasRoundLayout) then
+							region:SetRoundLayoutToNearestPixel(true)
+						end
+
+						if (region.SetSnapToPixelGrid) then
+							region:SetSnapToPixelGrid(false)
+							region:SetTexelSnappingBias(0)
+						end
 					end
 
 					--aura containers (marked by frameInfo) are skipped, their blizzard aura buttons are forbidden to addon code
-					for _, child in ipairs({unitFrame:GetChildren()}) do
+					for _, child in ipairs({frame:GetChildren()}) do
 						if (not child.frameInfo) then
-							PixelUtil.SetRoundLayoutToNearestPixelRecursively(child, true)
+							setPixelLayout(child)
 						end
 					end
 				end
+
+				setPixelLayout(unitFrame)
 
 			--> name plate created hook
 				if (HOOK_NAMEPLATE_CREATED.ScriptAmount > 0) then
@@ -4065,9 +4087,14 @@ Plater.AnchorNamesByPhraseId = {
 			--cache values
 			local unitName, unitSurname = UnitName (unitID)
 			unitName = unitName or ""
+			--forever: the friend list holds the full name (name and surname)
+			local unitFullName = unitName
+			if (IS_WOW_PROJECT_FOREVER and unitSurname) then
+				unitFullName = unitName .. Constants.CharacterNameSeparatorConsts.CHARACTERNAME_SURNAME_SEPARATOR .. unitSurname
+			end
 			local unitNameTranslit = unitName
-			if (IS_WOW_PROJECT_FOREVER and unitSurname and DB_PLATE_CONFIG[plateFrame.actorType].show_surname) then
-				unitNameTranslit = unitName .. Constants.CharacterNameSeparatorConsts.CHARACTERNAME_SURNAME_SEPARATOR .. unitSurname
+			if (IS_WOW_PROJECT_FOREVER and DB_PLATE_CONFIG[plateFrame.actorType].show_surname) then
+				unitNameTranslit = unitFullName
 			end
 			if DB_USE_CUSTOM_NAMES then
 				unitNameTranslit = LibCustomNames.UnitName (unitID) or ""
@@ -4081,6 +4108,7 @@ Plater.AnchorNamesByPhraseId = {
 			plateFrame.namePlateIsBossMob = UnitIsBossMob and UnitIsBossMob(unitID)
 			plateFrame.namePlateIsLieutenant = UnitIsLieutenant and UnitIsLieutenant(unitID)
 			plateFrame.unitNameInternal = unitName
+			plateFrame.unitFullNameInternal = unitFullName
 
 			--clear name schedules
 			unitFrame.ScheduleNameUpdate = nil
@@ -4094,6 +4122,7 @@ Plater.AnchorNamesByPhraseId = {
 			unitFrame.namePlateIsBossMob = plateFrame.namePlateIsBossMob
 			unitFrame.namePlateIsLieutenant = plateFrame.namePlateIsLieutenant
 			unitFrame.unitNameInternal = unitName
+			unitFrame.unitFullNameInternal = unitFullName
 			unitFrame [MEMBER_UNITID] = unitID
 			unitFrame.namePlateThreatPercent = 0
 			unitFrame.namePlateThreatIsTanking = nil
@@ -5247,7 +5276,11 @@ function Plater.OnInit() --private --~oninit ~init
 							end
 							--TextureLoadingGroupMixin.AddTexture({ textures = self }, "explicitIsPlayer")
 						end
-						TextureLoadingGroupMixin.AddTexture({ textures = self.optionTable }, "colorNameBySelection")
+						if Plater.db.profile.use_advanced_default_coloring then
+							TextureLoadingGroupMixin.AddTexture({ textures = self.optionTable }, "colorNameBySelection")
+						else
+							TextureLoadingGroupMixin.RemoveTexture({ textures = self.optionTable }, "colorNameBySelection")
+						end
 					--end
 				end)
 
@@ -7096,27 +7129,35 @@ end
 	
 	-- default blizzard plate shenanigans
 	function Plater.UpdateBaseNameplateOptions()
-		if IS_WOW_PROJECT_MIDNIGHT_API then
-			if Plater.db.profile.hide_realm_name_on_blizzard then
-				TextureLoadingGroupMixin.RemoveTexture({ textures = NamePlateFriendlyFrameOptions }, "updateNameUsesGetUnitName")
-			else
-				TextureLoadingGroupMixin.AddTexture({ textures = NamePlateFriendlyFrameOptions }, "updateNameUsesGetUnitName")
-			end
-			return 
+		if Plater.db.profile.hide_realm_name_on_blizzard then
+			TextureLoadingGroupMixin.RemoveTexture({ textures = NamePlateFriendlyFrameOptions }, "updateNameUsesGetUnitName")
+		else
+			TextureLoadingGroupMixin.AddTexture({ textures = NamePlateFriendlyFrameOptions }, "updateNameUsesGetUnitName")
 		end
+
 		if GetCVarBool ("nameplateShowOnlyNames") or Plater.db.profile.saved_cvars.nameplateShowOnlyNames == "1" then
 			TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFrameSetUpOptions }, "hideHealthbar")
 			TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFrameSetUpOptions }, "hideCastbar")
-			TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFrameSetUpOptions }, "colorNameBySelection")
-			TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFrameSetUpOptions }, "colorNameWithExtendedColors")
 			TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFriendlyFrameOptions }, "hideHealthbar")
 			TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFriendlyFrameOptions }, "hideCastbar")
-			TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFriendlyFrameOptions }, "colorNameBySelection")
-			TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFriendlyFrameOptions }, "colorNameWithExtendedColors")
 			TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateEnemyFrameOptions }, "hideHealthbar")
 			TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateEnemyFrameOptions }, "hideCastbar")
-			TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateEnemyFrameOptions }, "colorNameBySelection")
-			TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateEnemyFrameOptions }, "colorNameWithExtendedColors")
+
+			if Plater.db.profile.use_advanced_default_coloring then
+				TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFrameSetUpOptions }, "colorNameBySelection")
+				TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFrameSetUpOptions }, "colorNameWithExtendedColors")
+				TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFriendlyFrameOptions }, "colorNameBySelection")
+				TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFriendlyFrameOptions }, "colorNameWithExtendedColors")
+				TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateEnemyFrameOptions }, "colorNameBySelection")
+				TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateEnemyFrameOptions }, "colorNameWithExtendedColors")
+			else
+				TextureLoadingGroupMixin.RemoveTexture({ textures = DefaultCompactNamePlateFrameSetUpOptions }, "colorNameBySelection")
+				TextureLoadingGroupMixin.RemoveTexture({ textures = DefaultCompactNamePlateFrameSetUpOptions }, "colorNameWithExtendedColors")
+				TextureLoadingGroupMixin.RemoveTexture({ textures = DefaultCompactNamePlateFriendlyFrameOptions }, "colorNameBySelection")
+				TextureLoadingGroupMixin.RemoveTexture({ textures = DefaultCompactNamePlateFriendlyFrameOptions }, "colorNameWithExtendedColors")
+				TextureLoadingGroupMixin.RemoveTexture({ textures = DefaultCompactNamePlateEnemyFrameOptions }, "colorNameBySelection")
+				TextureLoadingGroupMixin.RemoveTexture({ textures = DefaultCompactNamePlateEnemyFrameOptions }, "colorNameWithExtendedColors")
+			end
 			
 			TextureLoadingGroupMixin.RemoveTexture({ textures = DefaultCompactNamePlateFrameSetUpOptions }, "showLevel")
 			TextureLoadingGroupMixin.RemoveTexture({ textures = DefaultCompactNamePlateFriendlyFrameOptions }, "showLevel")
@@ -7130,29 +7171,40 @@ end
 			TextureLoadingGroupMixin.RemoveTexture({ textures = DefaultCompactNamePlateEnemyFrameOptions }, "hideCastbar")
 			
 			
-			if not IS_WOW_PROJECT_MAINLINE then
-				--other defaults
+			--other defaults
+			if Plater.db.profile.use_advanced_default_coloring then
+				TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFrameSetUpOptions }, "colorNameBySelection")
+				TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFrameSetUpOptions }, "colorNameWithExtendedColors")
+				TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFriendlyFrameOptions }, "colorNameBySelection")
+				TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFriendlyFrameOptions }, "colorNameWithExtendedColors")
+				TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateEnemyFrameOptions }, "colorNameBySelection")
+				TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateEnemyFrameOptions }, "colorNameWithExtendedColors")
+			else
 				TextureLoadingGroupMixin.RemoveTexture({ textures = DefaultCompactNamePlateFrameSetUpOptions }, "colorNameBySelection")
 				TextureLoadingGroupMixin.RemoveTexture({ textures = DefaultCompactNamePlateFrameSetUpOptions }, "colorNameWithExtendedColors")
 				TextureLoadingGroupMixin.RemoveTexture({ textures = DefaultCompactNamePlateFriendlyFrameOptions }, "colorNameBySelection")
 				TextureLoadingGroupMixin.RemoveTexture({ textures = DefaultCompactNamePlateFriendlyFrameOptions }, "colorNameWithExtendedColors")
 				TextureLoadingGroupMixin.RemoveTexture({ textures = DefaultCompactNamePlateEnemyFrameOptions }, "colorNameBySelection")
 				TextureLoadingGroupMixin.RemoveTexture({ textures = DefaultCompactNamePlateEnemyFrameOptions }, "colorNameWithExtendedColors")
-				
-				TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFrameSetUpOptions }, "showLevel")
-				TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFriendlyFrameOptions }, "showLevel")
-				TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateEnemyFrameOptions }, "showLevel")
 			end
+				
+			TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFrameSetUpOptions }, "showLevel")
+			TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateFriendlyFrameOptions }, "showLevel")
+			TextureLoadingGroupMixin.AddTexture({ textures = DefaultCompactNamePlateEnemyFrameOptions }, "showLevel")
 
 		end
-		if not IS_WOW_PROJECT_MAINLINE then
-			for _, plateFrame in pairs(C_NamePlate.GetNamePlates(true)) do
-				if (plateFrame and plateFrame.UnitFrame and plateFrame.UnitFrame.CastBar) then
-					if GetCVarBool ("nameplateShowOnlyNames") or Plater.db.profile.saved_cvars.nameplateShowOnlyNames == "1" then
-						TextureLoadingGroupMixin.RemoveTexture({ textures = plateFrame.UnitFrame.CastBar }, "showCastbar")
-					else
-						TextureLoadingGroupMixin.AddTexture({ textures = plateFrame.UnitFrame.CastBar }, "showCastbar")
-					end
+
+		for _, plateFrame in pairs(C_NamePlate.GetNamePlates(true)) do
+			if (plateFrame and plateFrame.UnitFrame and plateFrame.UnitFrame.CastBar) then
+				if GetCVarBool ("nameplateShowOnlyNames") or Plater.db.profile.saved_cvars.nameplateShowOnlyNames == "1" then
+					TextureLoadingGroupMixin.RemoveTexture({ textures = plateFrame.UnitFrame.CastBar }, "showCastbar")
+				else
+					TextureLoadingGroupMixin.AddTexture({ textures = plateFrame.UnitFrame.CastBar }, "showCastbar")
+				end
+				if Plater.db.profile.use_advanced_default_coloring then
+					TextureLoadingGroupMixin.AddTexture({ textures = plateFrame.UnitFrame.optionTable }, "colorNameBySelection")
+				else
+					TextureLoadingGroupMixin.RemoveTexture({ textures = plateFrame.UnitFrame.optionTable }, "colorNameBySelection")
 				end
 			end
 		end
@@ -8454,7 +8506,7 @@ end
 				DF:SetFontColor (nameFontString, unpack(Plater.db.profile.plate_config [ACTORTYPE_FRIENDLY_PLAYER].actorname_guild_color))
 				plateFrame.isFriend = true
 				
-			elseif (Plater.db.profile.plate_config [ACTORTYPE_FRIENDLY_PLAYER].actorname_use_friends_color and not issecretvalue(plateFrame.unitNameInternal) and Plater.FriendsCache [plateFrame.unitNameInternal]) then
+			elseif (Plater.db.profile.plate_config [ACTORTYPE_FRIENDLY_PLAYER].actorname_use_friends_color and not issecretvalue(plateFrame.unitFullNameInternal) and Plater.FriendsCache [plateFrame.unitFullNameInternal]) then
 				--is regular friend
 				DF:SetFontColor (nameFontString, unpack(Plater.db.profile.plate_config [ACTORTYPE_FRIENDLY_PLAYER].actorname_friend_color))
 				--DF:SetFontOutline (nameFontString, plateConfigs.actorname_text_shadow)
@@ -8654,7 +8706,7 @@ end
 			DF:SetFontColor (guildString, unpack(Plater.db.profile.plate_config [ACTORTYPE_FRIENDLY_PLAYER].actorname_guild_color))
 			plateFrame.isFriend = true
 		
-		elseif (Plater.db.profile.plate_config [ACTORTYPE_FRIENDLY_PLAYER].actorname_use_friends_color and not issecretvalue(plateFrame.unitNameInternal) and Plater.FriendsCache [plateFrame.unitNameInternal]) then
+		elseif (Plater.db.profile.plate_config [ACTORTYPE_FRIENDLY_PLAYER].actorname_use_friends_color and not issecretvalue(plateFrame.unitFullNameInternal) and Plater.FriendsCache [plateFrame.unitFullNameInternal]) then
 			--is regular friend
 			DF:SetFontColor (nameString, unpack(Plater.db.profile.plate_config [ACTORTYPE_FRIENDLY_PLAYER].actorname_friend_color))
 			DF:SetFontColor (guildString, unpack(Plater.db.profile.plate_config [ACTORTYPE_FRIENDLY_PLAYER].actorname_friend_color))
@@ -11942,7 +11994,7 @@ end
 	
 	--return if the unit is in the friends list
 	function Plater.IsUnitInFriendsList (unitFrame)
-		return Plater.FriendsCache [unitFrame.unitNameInternal]
+		return Plater.FriendsCache [unitFrame.unitFullNameInternal]
 	end
 	
 	--> api version of the tap denied function

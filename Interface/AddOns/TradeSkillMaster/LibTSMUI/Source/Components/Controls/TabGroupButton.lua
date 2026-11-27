@@ -20,7 +20,7 @@ local STATE_COLOR_LOOKUP = {
 
 local TabGroupButton = ComponentRegistry.Define("TabGroupButton", "BaseButton")
 TabGroupButton._STATE_SCHEMA = TabGroupButton._STATE_SCHEMA:Extend("TabGroupButtonState")
-	:UpdateFieldDefault("font", "BODY_BODY1_EXTRABOLD")
+	:UpdateFieldDefault("font", "body/bold/p")
 	:AddBooleanField("isSelected", false)
 	:AddBooleanField("isMouseOver", false)
 	:Commit()

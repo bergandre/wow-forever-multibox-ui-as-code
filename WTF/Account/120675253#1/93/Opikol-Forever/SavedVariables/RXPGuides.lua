@@ -9,17 +9,6 @@ RXPCData = {
 },
 ["questNameCache"] = {
 },
-["guideDisabled"] = {
-[0] = 481,
-},
-["flightPaths"] = {
-},
-["guideProgress"] = {
-},
-["stepSkip"] = {
-},
-["discardPile"] = {
-},
 ["guideMetaData"] = {
 ["RestedXP Forever Guide (H)||50-51 Stranglethorn/Blasted Lands"] = {
 ["guideId"] = 2342917451,
@@ -1700,6 +1689,17 @@ RXPCData = {
 ["displayname"] = "6-10 Durotar",
 },
 },
+["flightPaths"] = {
+},
+["guideProgress"] = {
+},
+["stepSkip"] = {
+},
+["discardPile"] = {
+},
+["guideDisabled"] = {
+[0] = 481,
+},
 }
 RXPCTrackingData = {
 ["profileKeys"] = {
@@ -1708,6 +1708,7 @@ RXPCTrackingData = {
 },
 ["profiles"] = {
 ["Opikol - PvP"] = {
+["trackedGuid"] = "Player-6946-008CEDC4",
 ["levels"] = {
 {
 ["groupExperience"] = 0,
@@ -1721,7 +1722,6 @@ RXPCTrackingData = {
 },
 },
 },
-["trackedGuid"] = "Player-6946-008CEDC4",
 },
 ["Opikol Forever"] = {
 ["levels"] = {

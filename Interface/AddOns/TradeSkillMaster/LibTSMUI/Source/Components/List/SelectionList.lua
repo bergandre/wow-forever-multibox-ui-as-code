@@ -60,7 +60,7 @@ end
 function SelectionList.__protected:_HandleRowAcquired(row)
 	local text = row:AddText("name")
 	text:SetHeight(self.ROW_HEIGHT)
-	text:TSMSetFont("BODY_SMALL")
+	text:TSMSetFont("body/regular/small")
 	text:SetJustifyH("LEFT")
 	text:SetPoint("LEFT", Theme.GetColSpacing() / 2, 0)
 	text:SetPoint("RIGHT", -Theme.GetColSpacing() / 2, 0)

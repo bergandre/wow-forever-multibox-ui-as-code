@@ -15,10 +15,10 @@ Quartz3DB = {
 },
 },
 },
-["Player"] = {
+["EnemyCasts"] = {
 ["profiles"] = {
 ["Default"] = {
-["x"] = 548.8091430664062,
+["centerpos"] = true,
 },
 },
 },
@@ -43,10 +43,10 @@ Quartz3DB = {
 },
 },
 },
-["EnemyCasts"] = {
+["Player"] = {
 ["profiles"] = {
 ["Default"] = {
-["centerpos"] = true,
+["x"] = 548.8091430664062,
 },
 },
 },
@@ -58,11 +58,6 @@ Quartz3DB = {
 },
 },
 },
-["profileKeys"] = {
-["Mining Altchar"] = "Default",
-["Invited Undead"] = "Default",
-["Tailoring Altchar"] = "Default",
-},
 ["global"] = {
 ["configDialog"] = {
 ["status"] = {
@@ -72,6 +67,14 @@ Quartz3DB = {
 ["children"] = {
 },
 },
+},
+["profileKeys"] = {
+["Cooking Altchar"] = "Default",
+["Herbalism Altchair"] = "Default",
+["Skinning Altchar"] = "Default",
+["Mining Altchar"] = "Default",
+["Tailoring Altchar"] = "Default",
+["Invited Undead"] = "Default",
 },
 ["profiles"] = {
 ["Default"] = {

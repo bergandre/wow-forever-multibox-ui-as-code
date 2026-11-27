@@ -14,13 +14,16 @@ VER 3 0000000000000023 "fearW" "134400"
 #showtooltip
 /cast [mod:shift,@player][help,nodead][@focus,help,nodead][@player] Fear Ward
 END
+VER 3 0000000000000022 "flashH f" "134400"
+#showtooltip
+/cast [mod:shift,@player][help,nodead][@focus,help,nodead][@player] Flash Heal
+END
 VER 3 000000000000001F "flashH f" "134400"
 #showtooltip
 /cast [mod:shift,@player][help,nodead][@focus,help,nodead][@player] Flash Heal
 END
-VER 3 0000000000000022 "flashH f" "134400"
-#showtooltip
-/cast [mod:shift,@player][help,nodead][@focus,help,nodead][@player] Flash Heal
+VER 3 0000000000000017 "focus" "133569"
+/focus
 END
 VER 3 000000000000001E "FOLLOW" "4630458"
 /follow Karums Warrior
@@ -58,26 +61,22 @@ VER 3 0000000000000013 "renew f" "134400"
 #showtooltip
 /cast [mod:shift,@player][mod:alt,@mouseover,help,nodead][mod:ctrl,@focus,help,nodead][help,nodead][@focus,help,nodead][@player] Renew
 END
-VER 3 000000000000000C "RXP ITEM" "134400"
+VER 3 000000000000000C "RXP ITEM" "3615911"
 #showtooltip
 /click RXPItemFrameButton1 LeftButton 1
 /click RXPItemFrameButton1 LeftButton
 END
 VER 3 0000000000000024 "RXPFollow" "Inv_boots_02"
-/targetexact Karums
-/follow
+//You are not in a party.
 END
 VER 3 0000000000000001 "RXPTargeting" "Ability_eyeoftheowl"
-/targetexact Urda
+/targetexact Chief Engineer Bilgewhizzle
 /tm !7
 /targetlasttarget [dead]
 END
 VER 3 000000000000001A "sef" "134400"
 /console SoftTargetInteractRange 30
 /console SoftTargetInteractArc 2
-END
-VER 3 0000000000000017 "set focus" "1386545"
-/focus
 END
 VER 3 000000000000000B "shoot" "134400"
 #showtooltip

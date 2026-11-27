@@ -10,6 +10,67 @@ These are in a seperate file to
 --- Release notes. Keep structure; most recent on 'top'
 local recent_changes = {
    {
+      version = "9.3.7",
+      when = "2026/11/15",
+      topics = {
+         {
+            topic = "Titan",
+            lines = {
+               "Fix for errors on a fresh install of Titan.",
+               "A re-install of Titan works fine.",
+            },
+         },
+         {
+            topic = "Devs",
+            lines = {
+               "Treat TitanPanelRightClickMenu_* as deprecated!!!",
+               "Switch to Titan_Menu or your own custom menu implementation.",
+               "Blizzard could remove the UIDropDownMenu functionality at any time.",
+            },
+         },
+      },
+   },
+   {
+      version = "9.3.6",
+      when = "2026/11/09",
+      topics = {
+         {
+            topic = "Titan",
+            lines = {
+               "Fix for errors when playing with custom profiles.",
+            },
+         },
+         {
+            topic = "Ammo",
+            lines = {
+               "Update for Forever; adjusted threshold colors.",
+               "Icon now reflects ammo being used.",
+               "Thrown handles durability(%) and count (Classic Era).",
+            },
+         },
+         {
+            topic = "Loot",
+            lines = {
+               "Should not throw errors in Classic while in combat.",
+            },
+         },
+         {
+            topic = "Alts",
+            lines = {
+               "Fix for level and gold not being tracked.",
+            },
+         },
+         {
+            topic = "Devs",
+            lines = {
+               "Treat TitanPanelRightClickMenu_* as deprecated!!!",
+               "Switch to Titan_Menu or your own custom menu implementation.",
+               "Blizzard could remove the UIDropDownMenu functionality at any time.",
+            },
+         },
+      },
+   },
+   {
       version = "9.3.5",
       when = "2026/10/13",
       topics = {
@@ -130,52 +191,6 @@ local recent_changes = {
                "Treat TitanPanelRightClickMenu_* as deprecated!!!",
                "Switch to Titan_Menu or your own custom menu implementation.",
                "Blizzard could remove the UIDropDownMenu functionality at any time.",
-            },
-         },
-      },
-   },
-   {
-      version = "9.3.2",
-      when = "2026/08/18",
-      topics = {
-         {
-            topic = "Titan",
-            lines = {
-               "Fix drag and drop.",
-               "Fix error on delete of Profile.",
-            },
-         },
-      },
-   },
-   {
-      version = "9.3.1",
-      when = "2026/08/08",
-      topics = {
-         {
-            topic = "TitanXP",
-            lines = {
-               "Restore XP kills to level.",
-            },
-         },
-         {
-            topic = "TitanUI",
-            lines = {
-               "Add lists for key binds and addons.",
-            },
-         },
-      },
-   },
-   {
-      version = "9.3.0",
-      when = "2026/07/22",
-      topics = {
-         {
-            topic = "Titan",
-            lines = {
-               "Remove frame adjust code.",
-               "Remove old drop down lib code.",
-               "Unused var cleanup.",
-               "Ace3: Checkbox - r1399-alpha.",
             },
          },
       },

@@ -33,7 +33,7 @@ local WARNING_TEXTS = {
 -- Element Definition
 -- ============================================================================
 
-local AuctionCommodityBuyConfirmationDialog = UIElements.Define("AuctionCommodityBuyConfirmationDialog", "BaseFrame")
+local AuctionCommodityBuyConfirmationDialog = UIElements.Define("AuctionCommodityBuyConfirmationDialog", "DialogFrame")
 AuctionCommodityBuyConfirmationDialog._STATE_SCHEMA = AuctionCommodityBuyConfirmationDialog._STATE_SCHEMA:Extend("AuctionCommodityBuyConfirmationDialogState")
 	:AddDeferredUIElementField("view", "ViewContainer")
 	:AddDeferredUIElementField("detailsQuantityInput", "NumberInput")
@@ -66,9 +66,7 @@ AuctionCommodityBuyConfirmationDialog:_AddActionScripts("OnBuyoutClicked", "OnCo
 
 function AuctionCommodityBuyConfirmationDialog:__init()
 	self.__super:__init()
-	---@type UIManager<AuctionCommodityBuyConfirmationDialogState>
-	self._childManager = self:_CreateUIManager(self:__closure("_ActionHandler"))
-		:SuppressActionLog("ACTION_QUANTITY_INPUT_CHANGED")
+	self._childManager:SuppressActionLog("ACTION_QUANTITY_INPUT_CHANGED")
 	self._quoteTimer = DelayTimer.New("COMMODITY_QUOTE_TIMER", self:__closure("_HandleQuoteTick"))
 	self._closeTimer = DelayTimer.New("COMMODITY_CLOSE_TIMER", self._childManager:CallbackToProcessAction("ACTION_CLOSE_DIALOG"))
 	self._marketValueFunc = nil ---@type AuctionCommodityBuyConfirmationMarketValueFunc!
@@ -77,11 +75,6 @@ end
 function AuctionCommodityBuyConfirmationDialog:Acquire()
 	self.__super:Acquire()
 	self
-		:SetLayout("VERTICAL")
-		:SetPadding(12)
-		:SetMouseEnabled(true)
-		:SetRoundedBackgroundColor("container/low")
-		:SetBorderColor("outline/variant")
 		:AddChild(UIElements.New("ViewContainer", "view")
 			:SetManager(self._childManager)
 			:SetNavCallback(self:__closure("_GetContentFrame"))
@@ -98,7 +91,9 @@ end
 function AuctionCommodityBuyConfirmationDialog:Release()
 	self._marketValueFunc = nil
 	if self._state.future then
-		self._childManager:CancelFuture("future")
+		---@type UIManager<AuctionCommodityBuyConfirmationDialogState>
+		local manager = self._childManager
+		manager:CancelFuture("future")
 	end
 	self._quoteTimer:Cancel()
 	self._closeTimer:Cancel()
@@ -139,34 +134,17 @@ end
 function AuctionCommodityBuyConfirmationDialog.__private:_GetContentFrame(_, path)
 	local state = self._state
 	if path == "loading" then
+		self:SetTitle(L["Order Confirmation"])
 		-- Just a placeholder before everything is configured
 		return UIElements.New("BaseFrame", "loading")
 	elseif path == "details" then
+		self:SetTitle(L["Order Confirmation"])
 		private.UpdateStatePrices(state)
 		private.UpdateStateQuoteDuration(state)
 		local details = nil
 		for _ in state:WithAutoStorePaused() do
 			details = UIElements.New("BaseFrame", "details")
 				:SetLayout("VERTICAL")
-				:AddChild(UIElements.New("BaseFrame", "header")
-					:SetLayout("HORIZONTAL")
-					:SetHeight(24)
-					:SetMargin(0, 0, -4, 10)
-					:AddChild(UIElements.New("Spacer", "spacer"))
-					:AddChild(UIElements.New("Text", "title")
-						:SetWidth(240)
-						:SetMargin(24, 0, 0, 0)
-						:SetJustifyH("CENTER")
-						:SetFont("BODY_BODY1_EXTRABOLD")
-						:SetText(L["Order Confirmation"])
-					)
-					:AddChild(UIElements.New("Spacer", "spacer"))
-					:AddChild(UIElements.New("BaseButton", "closeBtn")
-						:SetMargin(0, -4, 0, 0)
-						:SetBackgroundAndSize("iconPack.24x24/Close/Default")
-						:SetAction("OnClick", "ACTION_CLOSE_DIALOG")
-					)
-				)
 				:AddChild(UIElements.New("BaseFrame", "content")
 					:SetLayout("HORIZONTAL")
 					:SetManager(self._childManager)
@@ -185,7 +163,7 @@ function AuctionCommodityBuyConfirmationDialog.__private:_GetContentFrame(_, pat
 							)
 							:AddChild(UIElements.New("Text", "name")
 								:SetHeight(36)
-								:SetFont("ITEM_BODY1")
+								:SetFont("display/regular/p")
 								:SetText(UIUtils.GetDisplayItemName(state.itemString) or "?")
 							)
 						)
@@ -194,7 +172,7 @@ function AuctionCommodityBuyConfirmationDialog.__private:_GetContentFrame(_, pat
 							:SetHeight(24)
 							:SetMargin(0, 0, 0, 16)
 							:AddChild(UIElements.New("Text", "desc")
-								:SetFont("BODY_SMALL")
+								:SetFont("body/regular/small")
 								:SetText(AUCTION_HOUSE_QUANTITY_LABEL..":")
 							)
 							:AddChild(UIElements.New("NumberInput", "input")
@@ -213,12 +191,12 @@ function AuctionCommodityBuyConfirmationDialog.__private:_GetContentFrame(_, pat
 							:SetMargin(0, 0, 0, 16)
 							:AddChild(UIElements.New("Text", "desc")
 								:SetWidth("AUTO")
-								:SetFont("BODY_SMALL_SEMIBOLD")
+								:SetFont("body/medium/small")
 								:SetText(AUCTION_HOUSE_UNIT_PRICE_LABEL..":")
 							)
 							:AddChild(UIElements.New("Text", "money")
 								:SetJustifyH("RIGHT")
-								:SetFont("BODY_SMALL")
+								:SetFont("body/regular/small")
 								:SetText(state:PublisherForFunctionWithKeys(private.StateToPriceString, "quantity", "totalPrice", "marketValue"))
 							)
 						)
@@ -227,12 +205,12 @@ function AuctionCommodityBuyConfirmationDialog.__private:_GetContentFrame(_, pat
 							:SetHeight(20)
 							:AddChild(UIElements.New("Text", "desc")
 								:SetWidth("AUTO")
-								:SetFont("BODY_SMALL_SEMIBOLD")
+								:SetFont("body/medium/small")
 								:SetText(AUCTION_HOUSE_TOTAL_PRICE_LABEL..":")
 							)
 							:AddChild(UIElements.New("Text", "money")
 								:SetJustifyH("RIGHT")
-								:SetFont("BODY_SMALL")
+								:SetFont("body/regular/small")
 								:SetText(state:PublisherForFunctionWithKeys(Money.ToStringForAH, "totalPrice"))
 							)
 						)
@@ -240,7 +218,7 @@ function AuctionCommodityBuyConfirmationDialog.__private:_GetContentFrame(_, pat
 						:AddChild(UIElements.New("Text", "warning")
 							:SetHeight(20)
 							:SetMargin(0, 0, 0, 6)
-							:SetFont("BODY_XSMALL")
+							:SetFont("body/regular/x-small")
 							:SetJustifyH("CENTER")
 							:SetTextColor("warning/main")
 							:SetText(state:Publisher([[(not requireManualClick and "none") or (maxPrice >= marketThreshold and "matValue") or "alert"]]):Map(WARNING_TEXTS))
@@ -270,31 +248,14 @@ function AuctionCommodityBuyConfirmationDialog.__private:_GetContentFrame(_, pat
 		end
 		return details
 	elseif path == "confirm" then
+		self:SetTitle(L["Buyout Above Threshold"])
 		private.UpdateStatePrices(state)
 		private.UpdateStateQuoteDuration(state)
 		local confirm = nil
 		for _ in state:WithAutoStorePaused() do
 			confirm = UIElements.New("BaseFrame", "confirm")
 				:SetLayout("VERTICAL")
-				:SetMargin(0, 0, -4, 10)
-				:AddChild(UIElements.New("BaseFrame", "header")
-					:SetLayout("HORIZONTAL")
-					:SetHeight(24)
-					:SetMargin(0, 0, 0, 10)
-					:AddChild(UIElements.New("Spacer", "spacer"))
-					:AddChild(UIElements.New("Text", "title")
-						:SetWidth(240)
-						:SetJustifyH("CENTER")
-						:SetFont("BODY_BODY1_EXTRABOLD")
-						:SetText(L["Buyout Above Threshold"])
-					)
-					:AddChild(UIElements.New("Spacer", "spacer"))
-					:AddChild(UIElements.New("BaseButton", "closeBtn")
-						:SetMargin(0, -4, 0, 0)
-						:SetBackgroundAndSize("iconPack.24x24/Close/Default")
-						:SetAction("OnClick", "ACTION_CLOSE_DIALOG")
-					)
-				)
+				:SetMargin(0, 0, 0, 10)
 				:AddChild(UIElements.New("BaseFrame", "item")
 					:SetLayout("HORIZONTAL")
 					:SetPadding(6)
@@ -308,7 +269,7 @@ function AuctionCommodityBuyConfirmationDialog.__private:_GetContentFrame(_, pat
 					)
 					:AddChild(UIElements.New("Text", "name")
 						:SetHeight(36)
-						:SetFont("ITEM_BODY1")
+						:SetFont("display/regular/p")
 						:SetText(UIUtils.GetDisplayItemName(state.itemString) or "?")
 					)
 				)
@@ -317,13 +278,13 @@ function AuctionCommodityBuyConfirmationDialog.__private:_GetContentFrame(_, pat
 					:SetHeight(24)
 					:SetMargin(0, 0, 0, 16)
 					:AddChild(UIElements.New("Text", "desc")
-						:SetFont("BODY_SMALL_SEMIBOLD")
+						:SetFont("body/medium/small")
 						:SetText(AUCTION_HOUSE_QUANTITY_LABEL..":")
 					)
 					:AddChild(UIElements.New("Spacer", "spacer"))
 					:AddChild(UIElements.New("Text", "text")
 						:SetJustifyH("RIGHT")
-						:SetFont("BODY_SMALL")
+						:SetFont("body/regular/small")
 						:SetText(state.quantity)
 					)
 				)
@@ -332,13 +293,13 @@ function AuctionCommodityBuyConfirmationDialog.__private:_GetContentFrame(_, pat
 					:SetHeight(20)
 					:SetMargin(0, 0, 0, 16)
 					:AddChild(UIElements.New("Text", "desc")
-						:SetFont("BODY_SMALL_SEMIBOLD")
+						:SetFont("body/medium/small")
 						:SetText(AUCTION_HOUSE_UNIT_PRICE_LABEL..":")
 					)
 					:AddChild(UIElements.New("Spacer", "spacer"))
 					:AddChild(UIElements.New("Text", "text")
 						:SetJustifyH("RIGHT")
-						:SetFont("BODY_SMALL")
+						:SetFont("body/regular/small")
 						:SetText(state:PublisherForFunctionWithKeys(private.StateToPriceString, "quantity", "totalPrice", "marketValue"))
 					)
 				)
@@ -347,22 +308,23 @@ function AuctionCommodityBuyConfirmationDialog.__private:_GetContentFrame(_, pat
 					:SetHeight(20)
 					:SetMargin(0, 0, 0, 34)
 					:AddChild(UIElements.New("Text", "desc")
-						:SetFont("BODY_SMALL_SEMIBOLD")
+						:SetFont("body/medium/small")
 						:SetText(AUCTION_HOUSE_TOTAL_PRICE_LABEL..":")
 					)
 					:AddChild(UIElements.New("Spacer", "spacer"))
 					:AddChild(UIElements.New("Text", "text")
 						:SetJustifyH("RIGHT")
-						:SetFont("BODY_SMALL")
+						:SetFont("body/regular/small")
 						:SetText(state:PublisherForFunctionWithKeys(Money.ToStringForAH, "totalPrice"))
 					)
 				)
 				:AddChild(UIElements.New("BaseFrame", "footer")
 					:SetLayout("HORIZONTAL")
+					:SetHeight(28)
+					:SetSpacing(8)
 					:SetMargin(0, 0, 0, 16)
 					:AddChild(UIElements.New("MediumSecondaryActionButton", "cancelBtn")
 						:SetWidth(298)
-						:SetMargin(0, 8, 0, 0)
 						:SetText(L["No, cancel"])
 						:SetAction("OnClick", "ACTION_CANCEL_CONFIRMATION")
 					)
@@ -381,10 +343,8 @@ end
 
 ---@param manager UIManager<AuctionCommodityBuyConfirmationDialogState>
 ---@param state AuctionCommodityBuyConfirmationDialogState
-function AuctionCommodityBuyConfirmationDialog.__private:_ActionHandler(manager, state, action, ...)
-	if action == "ACTION_CLOSE_DIALOG" then
-		self:GetBaseElement():HideDialog()
-	elseif action == "ACTION_QUANTITY_INPUT_CHANGED" then
+function AuctionCommodityBuyConfirmationDialog.__protected:_ActionHandler(manager, state, action, ...)
+	if action == "ACTION_QUANTITY_INPUT_CHANGED" then
 		self:_UpdateDetails(state, false)
 	elseif action == "ACTION_BUYOUT_CLICKED" then
 		if not state.prepareSuccess then
@@ -426,7 +386,7 @@ function AuctionCommodityBuyConfirmationDialog.__private:_ActionHandler(manager,
 		state.prepareQuantity = state.quantity
 		state.prepareTotalBuyout = state.totalPrice
 		if future then
-			self._childManager:ManageFuture("future", future, "ACTION_FUTURE_DONE")
+			manager:ManageFuture("future", future, "ACTION_FUTURE_DONE")
 		end
 		private.UpdateStateQuoteDuration(state)
 		if state.prepareSuccess then
@@ -459,7 +419,7 @@ function AuctionCommodityBuyConfirmationDialog.__private:_ActionHandler(manager,
 		self:_SendActionScript("OnBuyoutClicked", inputQuantity)
 		self:GetBaseElement():HideDialog()
 	else
-		error("Unknown action: "..tostring(action))
+		return self.__super:_ActionHandler(manager, state, action, ...)
 	end
 end
 

@@ -4,6 +4,15 @@
 -- * A lightweight Titan Panel plugin that displays your current server layer.
 -- * Detects layers via NPC GUID parsing (same technique as NovaWorldBuffs).
 -- * Can also read from NWB if it's loaded, for seamless transition.
+-- *
+-- * WoW Forever: no detection since the 2026-11-20 server hotfix. Blizzard
+-- * announced that day that layering addons would be disabled through API
+-- * changes. Measured on 1.60.1.71037 (GlassPanel #169, LayerProbe): seven
+-- * NPCs read together, two of them side by side, gave seven different server
+-- * fields and seven zone fields, so no GUID field tells the layer any more
+-- * (#3 had read the server field). The realm is hidden too (GetRealmName()
+-- * and GetNormalizedRealmName() are ""). On Forever the button says so and
+-- * nothing is read, saved or listened to.
 -- **************************************************************************
 
 -- ******************************** Constants *******************************
@@ -11,15 +20,27 @@ local TITAN_LAYER_ID = "Layer"
 local TITAN_BUTTON = "TitanPanel" .. TITAN_LAYER_ID .. "Button"
 
 local ADDON_NAME = "TitanLayer"
-local VERSION = "1.1.1"
+local VERSION = "1.3.0"
 
 -- ******************************** Variables *******************************
-local currentZoneID = 0
+local currentLayerID = 0
 local currentMapID = nil
 local knownLayers = {}       -- sightings on the player's current map
 local sortedLayers = {}      -- sorted zoneIDs on that map
 local realmMaps = {}         -- { [uiMapID] = { [zoneID] = lastSeen } }
 local layerExpireTime = 7200 -- 2 hours, layers reset on server restarts
+
+-- WoW Forever (Interface 16xxx) no longer exposes the layer (see the header).
+local BUILD = select(4, GetBuildInfo())
+local FOREVER = type(BUILD) == "number" and BUILD >= 16000 and BUILD < 20000
+local OFF_TEXT = "Since a server update on 20 November 2026, NPCs on WoW Forever no longer"
+    .. " reveal their layer (Blizzard announced it would disable layering addons),"
+    .. " so TitanLayer can't show it there."
+local OFF_LINES = "Since a server update on 20 November 2026,\n"
+    .. "NPCs on WoW Forever no longer reveal their layer\n"
+    .. "(Blizzard announced it would disable layering addons),\n"
+    .. "so TitanLayer can't show it there."
+local GRAY = { r = 0.6, g = 0.6, b = 0.6 }
 
 -- Companion/pet creature NPC IDs to ignore (common ones that travel with the player)
 local ignoredCreatures = {}
@@ -34,7 +55,12 @@ end
 
 local function LiveMap()
     local mapID = C_Map and C_Map.GetBestMapForUnit and Plain(C_Map.GetBestMapForUnit("player"))
-    return type(mapID) == "number" and mapID or nil
+    if type(mapID) ~= "number" then return nil end
+    return mapID
+end
+
+local function ForgetCurrent()
+    currentLayerID = 0
 end
 
 local function ServerTime()
@@ -66,7 +92,7 @@ end
 local function SelectMap(mapID)
     if mapID == currentMapID then return end
     currentMapID = mapID
-    currentZoneID = 0
+    ForgetCurrent()
     knownLayers = mapID and realmMaps[mapID] or {}
     RebuildSortedLayers()
 end
@@ -85,7 +111,7 @@ local function CurrentLayer()
         end
     end
     if changed then RebuildSortedLayers() end
-    return GetLayerNumForZoneID(currentZoneID)
+    return GetLayerNumForZoneID(currentLayerID)
 end
 
 --- Try to read the layer from NovaWorldBuffs if it is loaded.
@@ -102,28 +128,36 @@ local function GetNWBLayer()
     return nil
 end
 
---- Parse a unit's GUID and extract the zoneID (server instance ID).
---- Creature GUIDs look like: "Creature-0-SERVER-INSTANCE-ZONE-NPC-SPAWN"
+--- Parse a unit's GUID and extract its layer id.
+--- Creature GUIDs look like: "Creature-0-SERVER-INSTANCE-ZONE-NPC-SPAWN".
+--- The ZONE field, as NovaWorldBuffs reads it. Never on Forever (the header).
 ---@param unit string
----@return number|nil zoneID
----@return boolean isCreature
-local function GetZoneIDFromUnit(unit)
+---@return number|nil layerID
+local function GetLayerIDFromUnit(unit)
+    if FOREVER then return nil end
     local guid = Plain(UnitGUID(unit))
     if type(guid) ~= "string" then
-        return nil, false
+        return nil
     end
 
     local unitType, _, _, _, zoneID, npcID = strsplit("-", guid)
     if unitType ~= "Creature" then
-        return nil, false
+        return nil
     end
 
     local npcNum = tonumber(npcID)
     if npcNum and ignoredCreatures[npcNum] then
-        return nil, false
+        return nil
     end
 
-    return tonumber(zoneID), true
+    -- Totems and guardians carry the place they were summoned.
+    if UnitPlayerControlled and Plain(UnitPlayerControlled(unit)) == true then
+        return nil
+    end
+
+    local id = tonumber(zoneID)
+    if not id or id <= 0 then return nil end
+    return id
 end
 
 --- Process a unit to detect/update layer info.
@@ -135,10 +169,10 @@ local function ProcessUnit(unit, confirmOnly)
         return
     end
 
-    local zoneID, isCreature = GetZoneIDFromUnit(unit)
+    local zoneID = GetLayerIDFromUnit(unit)
     local mapID = LiveMap()
     local now = ServerTime()
-    if not zoneID or not isCreature or not mapID or not now then
+    if not zoneID or not mapID or not now then
         return
     end
 
@@ -167,13 +201,14 @@ local function ProcessUnit(unit, confirmOnly)
     end
     RebuildSortedLayers()
 
-    currentZoneID = zoneID
+    currentLayerID = zoneID
     -- Update the Titan button
     TitanPanelButton_UpdateButton(TITAN_LAYER_ID)
     return true
 end
 
 local function RescanUnits()
+    if FOREVER then return end
     if ProcessUnit("target") or ProcessUnit("mouseover") then return end
     if TitanGetVar(TITAN_LAYER_ID, "ScanNameplates") then
         for i = 1, 40 do
@@ -184,6 +219,11 @@ end
 
 local function LoadSavedLayers()
     local db = type(TitanLayerDB) == "table" and TitanLayerDB or {}
+    if FOREVER then
+        -- Nothing to keep: no layer can be read there any more (the header).
+        TitanLayerDB = {}
+        return
+    end
     local saved = type(db.realms) == "table" and db.realms or {}
     local realm = Plain(GetRealmName())
     if type(realm) ~= "string" then realm = "?" end
@@ -229,6 +269,7 @@ local nwbMaxLayer = 0         -- highest layer number seen from NWB comms
 local nwbLayerCounts = {}     -- { [layerNum] = count } how many guildies per layer
 
 local function ResetLayers()
+    ForgetCurrent()
     wipe(realmMaps)
     currentMapID = nil
     SelectMap(LiveMap())
@@ -238,51 +279,66 @@ local function ResetLayers()
     TitanPanelButton_UpdateButton(TITAN_LAYER_ID)
 end
 
--- AceComm multi-part reassembly buffer
-local multipartSpool = {}     -- { [key] = string or {string, string, ...} }
+-- AceComm multi-part reassembly buffer, bounded (audit, #1): per sender, the
+-- parts so far, their size and when the message started.
+-- * A message over NWB_MAX_BYTES of encoded bytes, in any framing (single,
+--   escaped or multi-part), is dropped before anything is decoded: LibDeflate
+--   has no limit on what it inflates, so what we accept is the only bound. A
+--   layer report is a short string; NWB's large data broadcasts on the same
+--   prefix fall to this, which costs nothing TitanLayer reads.
+-- * A partial message older than NWB_SPOOL_TTL seconds is dropped at the next
+--   NWB message, so a sender who never finishes retains nothing for long.
+local NWB_MAX_BYTES = 4096
+local NWB_SPOOL_TTL = 60
+local multipartSpool = {}     -- { [key] = { parts = {...}, size = n, at = GetTime() } }
+
+local function DropStaleSpools()
+    local now = GetTime()
+    for key, spool in pairs(multipartSpool) do
+        if now - spool.at > NWB_SPOOL_TTL then multipartSpool[key] = nil end
+    end
+end
 
 --- Reassemble AceComm multi-part messages.
 --- AceComm framing: \001 = first, \002 = next, \003 = last, \004 = escape, no prefix = single.
 ---@param message string raw addon message
 ---@param distribution string
 ---@param sender string
----@return string|nil complete Complete message if ready, nil if still assembling
+---@return string|nil complete Complete message if ready, nil if still assembling or refused
 local function HandleAceCommFraming(message, distribution, sender)
     local control, rest = string.match(message, "^([\001-\009])(.*)")
     if not control then
         -- Single-part message, complete
+        if #message > NWB_MAX_BYTES then return nil end
         return message
     end
 
     local key = NWB_PREFIX .. "\t" .. distribution .. "\t" .. sender
+    if #rest > NWB_MAX_BYTES then
+        -- Over the budget on its own: whatever it belongs to goes with it.
+        multipartSpool[key] = nil
+        return nil
+    end
 
     if control == "\001" then
         -- First part
-        multipartSpool[key] = rest
+        multipartSpool[key] = { parts = { rest }, size = #rest, at = GetTime() }
         return nil
-    elseif control == "\002" then
-        -- Middle part
-        local old = multipartSpool[key]
-        if not old then return nil end
-        if type(old) ~= "table" then
-            multipartSpool[key] = { old, rest }
-        else
-            table.insert(old, rest)
+    elseif control == "\002" or control == "\003" then
+        -- Middle or last part
+        local spool = multipartSpool[key]
+        if not spool then return nil end
+        spool.size = spool.size + #rest
+        if spool.size > NWB_MAX_BYTES then
+            multipartSpool[key] = nil
+            return nil
         end
-        return nil
-    elseif control == "\003" then
-        -- Last part
-        local old = multipartSpool[key]
+        spool.parts[#spool.parts + 1] = rest
+        if control == "\002" then return nil end
         multipartSpool[key] = nil
-        if not old then return nil end
-        if type(old) == "table" then
-            table.insert(old, rest)
-            return table.concat(old)
-        else
-            return old .. rest
-        end
+        return table.concat(spool.parts)
     elseif control == "\004" then
-        -- Escape: strip control, rest is full message
+        -- Escape: strip control, rest is full message (within the budget)
         return rest
     end
 
@@ -352,7 +408,8 @@ end
 --- Process a decoded NWB message and extract layer info.
 ---@param deserialized string
 ---@param sender string
-local function ProcessNWBMessage(deserialized, sender)
+---@param realm string the player's normalized realm name (read by the caller)
+local function ProcessNWBMessage(deserialized, sender, realm)
     if type(deserialized) ~= "string" then return end
 
     local args = Explode(" ", deserialized, 4)
@@ -362,12 +419,16 @@ local function ProcessNWBMessage(deserialized, sender)
     local _, layerStr = strsplit("-", args[3], 2)
     if not layerStr then return end
 
+    -- An integer 0..50, checked before it's stored (audit, #1): a NaN (what
+    -- tonumber("nan") gives on a C99 runtime) passes both range comparisons
+    -- and would throw as a table key in the rebuild below, after being
+    -- stored, so every later message would throw too; a fraction is no layer.
     local layerNum = tonumber(layerStr)
-    if not layerNum or layerNum < 0 or layerNum > 50 then return end
+    if not layerNum or layerNum % 1 ~= 0 or layerNum < 0 or layerNum > 50 then return end
 
     -- Normalize sender name
     if not string.match(sender, "-") then
-        sender = sender .. "-" .. GetNormalizedRealmName()
+        sender = sender .. "-" .. realm
     end
 
     if layerNum == 0 then
@@ -386,11 +447,15 @@ end
 ---@param distribution string
 ---@param sender string
 local function OnNWBAddonMessage(message, distribution, sender)
+    DropStaleSpools()   -- at every NWB message, before anything is skipped
     if distribution ~= "GUILD" then return end
+    if type(message) ~= "string" or type(sender) ~= "string" then return end
 
-    -- Skip our own messages
-    local me = UnitName("player")
-    local meRealm = me .. "-" .. GetNormalizedRealmName()
+    -- Skip our own messages. A name or realm that can't be read yet skips
+    -- the message instead of throwing on the concatenation (audit, #1).
+    local me, realm = UnitName("player"), GetNormalizedRealmName()
+    if type(me) ~= "string" or type(realm) ~= "string" then return end
+    local meRealm = me .. "-" .. realm
     if sender == me or sender == meRealm then return end
 
     -- Reassemble AceComm framing
@@ -402,7 +467,7 @@ local function OnNWBAddonMessage(message, distribution, sender)
     if not deserialized then return end
 
     -- Extract layer info
-    ProcessNWBMessage(deserialized, sender)
+    ProcessNWBMessage(deserialized, sender, realm)
 end
 
 -- ******************************** Titan Plugin Functions *******************
@@ -412,6 +477,9 @@ end
 ---@return string label
 ---@return string value
 local function GetButtonText(id)
+    if FOREVER then
+        return "Layer: ", TitanUtils_GetColoredText("off", GRAY)
+    end
     local layerNum = CurrentLayer()
     local useNWB = TitanGetVar(TITAN_LAYER_ID, "PreferNWB")
 
@@ -444,6 +512,10 @@ end
 ---Generate tooltip text
 ---@return string
 local function GetTooltipText()
+    if FOREVER then
+        return TitanUtils_GetColoredText("Layer detection is off on WoW Forever.", {r = 1, g = 0.5, b = 0})
+            .. "\n\n" .. TitanUtils_GetNormalText(OFF_LINES)
+    end
     local text = ""
 
     -- Current layer
@@ -470,7 +542,7 @@ local function GetTooltipText()
     -- Zone ID info
     if TitanGetVar(TITAN_LAYER_ID, "ShowZoneID") and CurrentLayer() > 0 then
         text = text .. "\n" .. TitanUtils_GetNormalText("Zone ID: ")
-            .. TitanUtils_GetHighlightText(tostring(currentZoneID))
+            .. TitanUtils_GetHighlightText(tostring(currentLayerID))
     end
 
     -- NWB guild layer distribution (from passive listening)
@@ -495,7 +567,7 @@ local function GetTooltipText()
         text = text .. "\n\n" .. TitanUtils_GetNormalText("Known Layers On This Map:")
         for i, zoneID in ipairs(sortedLayers) do
             local marker = ""
-            if zoneID == currentZoneID then
+            if zoneID == currentLayerID then
                 marker = " |cff00ff00<-- You|r"
             end
             text = text .. "\n  " .. TitanUtils_GetHighlightText("Layer " .. i)
@@ -550,19 +622,19 @@ local function OnEvent(self, event, ...)
         ProcessUnit(unitID, true)
 
     elseif event == "GROUP_JOINED" or event == "GROUP_LEFT" then
-        -- The layer hop can occur after the group event.
-        currentZoneID = 0
+        -- Classic: the layer hop can occur after the group event.
+        currentLayerID = 0
         TitanPanelButton_UpdateButton(TITAN_LAYER_ID)
         for _, delay in ipairs({ 5, 15, 30 }) do
             C_Timer.After(delay, function()
-                currentZoneID = 0
+                currentLayerID = 0
                 RescanUnits()
                 TitanPanelButton_UpdateButton(TITAN_LAYER_ID)
             end)
         end
 
     elseif event == "ZONE_CHANGED_NEW_AREA" then
-        currentZoneID = 0
+        ForgetCurrent()
         SelectMap(LiveMap())
         RescanUnits()
         TitanPanelButton_UpdateButton(TITAN_LAYER_ID)
@@ -577,7 +649,7 @@ local function OnEvent(self, event, ...)
     elseif event == "UNIT_PHASE" then
         local unit = ...
         if Plain(unit) == "player" then
-            currentZoneID = 0
+            ForgetCurrent()
             TitanPanelButton_UpdateButton(TITAN_LAYER_ID)
         end
 
@@ -594,6 +666,10 @@ end
 ---@param button string
 local function OnClick(self, button)
     if button == "LeftButton" then
+        if FOREVER then
+            print("|cff33ff99TitanLayer:|r " .. OFF_TEXT)
+            return
+        end
         local layerNum = CurrentLayer()
         local useNWB = TitanGetVar(TITAN_LAYER_ID, "PreferNWB")
         if useNWB then
@@ -606,7 +682,7 @@ local function OnClick(self, button)
         if layerNum > 0 then
             local msg = "Currently on Layer " .. layerNum
             if CurrentLayer() > 0 and TitanGetVar(TITAN_LAYER_ID, "ShowZoneID") then
-                msg = msg .. " (ID: " .. currentZoneID .. ")"
+                msg = msg .. " (ID: " .. currentLayerID .. ")"
             end
 
             local chatType = TitanGetVar(TITAN_LAYER_ID, "AnnounceChannel") or "SAY"
@@ -640,6 +716,12 @@ local function PrepareMenu()
 
     if level == 1 then
         TitanPanelRightClickMenu_AddTitle(TitanPlugins[TITAN_LAYER_ID].menuText)
+        if FOREVER then
+            -- Nothing to configure: no layer is read there (the header).
+            TitanPanelRightClickMenu_AddSpacer()
+            TitanPanelRightClickMenu_AddControlVars(TITAN_LAYER_ID)
+            return
+        end
 
         -- Announce channel submenu
         TitanPanelRightClickMenu_AddSpacer()
@@ -734,7 +816,8 @@ local function OnLoad(self)
         tooltipTextFunction = GetTooltipText,
         icon = "Interface\\Icons\\INV_Misc_Map_01",
         iconWidth = 16,
-        notes = "Displays your current server layer on Titan Panel.\n"
+        notes = FOREVER and ("Displays your current server layer on Titan Panel.\n" .. OFF_LINES)
+            or "Displays your current server layer on Titan Panel.\n"
             .. "- Detects layers from target and mouseover NPC GUIDs; nameplates confirm known IDs.\n"
             .. "- Passively listens to NovaWorldBuffs guild comms for total layer count.\n"
             .. "- Shows Layer X/Y when using NWB's layer number and guild data is available.\n"
@@ -762,7 +845,7 @@ local function OnLoad(self)
     }
 
     -- Register NWB addon message prefix for passive listening
-    if nwbListenerReady then
+    if nwbListenerReady and not FOREVER then
         C_ChatInfo.RegisterAddonMessagePrefix(NWB_PREFIX)
     end
 
@@ -773,6 +856,11 @@ end
 ---Show handler
 ---@param self Button
 local function OnShow(self)
+    if FOREVER then
+        -- No NPC, zone or guild message tells the layer there (the header).
+        TitanPanelButton_UpdateButton(TITAN_LAYER_ID)
+        return
+    end
     self:RegisterEvent("PLAYER_TARGET_CHANGED")
     self:RegisterEvent("UPDATE_MOUSEOVER_UNIT")
     self:RegisterEvent("GROUP_JOINED")
@@ -848,7 +936,9 @@ SLASH_TITANLAYER1 = "/titanlayer"
 SLASH_TITANLAYER2 = "/tlayer"
 SlashCmdList["TITANLAYER"] = function(msg)
     msg = string.lower(msg or "")
-    if msg == "reset" then
+    if FOREVER then
+        print("|cff33ff99TitanLayer:|r " .. OFF_TEXT)
+    elseif msg == "reset" then
         ResetLayers()
         print("|cff33ff99TitanLayer:|r This realm's layer data has been reset.")
     else
@@ -859,7 +949,7 @@ SlashCmdList["TITANLAYER"] = function(msg)
                 display = display .. " of " .. nwbMaxLayer
             end
             print("|cff33ff99TitanLayer:|r You are on " .. display
-                .. (currentZoneID > 0 and (" (Zone ID: " .. currentZoneID .. ")") or ""))
+                .. (currentLayerID > 0 and (" (Zone ID: " .. currentLayerID .. ")") or ""))
         else
             print("|cff33ff99TitanLayer:|r Layer not yet detected. Target any NPC!")
         end

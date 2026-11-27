@@ -16,8 +16,9 @@ local TextureAtlas = LibTSMUI:From("LibTSMService"):Include("UI.TextureAtlas")
 local private = {
 	updateTemp = {
 		groups = {},
+		inQuery = {},
 		shouldKeep = {},
-		pathExists = {},
+		hidden = {},
 	},
 }
 local FLAG_WIDTH = 6
@@ -130,8 +131,11 @@ end
 ---@return self
 function GroupTree:SetSearchString(value)
 	if type(value) == "string" then
-		self._searchStr = String.Escape(value)
-		self:_HandleQueryUpdate()
+		value = String.Escape(value)
+		if value ~= self._searchStr then
+			self._searchStr = value
+			self:_HandleQueryUpdate()
+		end
 	else
 		self:_MethodPublisher(value, "SetSearchString")
 	end
@@ -210,7 +214,7 @@ function GroupTree.__protected:_HandleRowAcquired(row)
 	-- Text
 	local text = row:AddText("text")
 	text:SetHeight(self.ROW_HEIGHT)
-	text:TSMSetFont("BODY_SMALL")
+	text:TSMSetFont("body/regular/small")
 	text:SetJustifyH("LEFT")
 
 	-- Layout the elements
@@ -295,8 +299,8 @@ end
 function GroupTree.__protected:_HandleRowLeave(row)
 	-- The data might not exist anymore, so just hide the tooltip to be safe
 	TooltipUI.Hide()
-	if row:GetDataIndex() then
-		self:_DrawRowFlag(row)
+	if not row:IsSelected() then
+		row:GetTexture("flag"):TSMSetColorTexture("container/low")
 	end
 end
 
@@ -316,48 +320,60 @@ function GroupTree.__protected:_HandleQueryUpdate()
 	for _, tbl in pairs(updateTemp) do
 		assert(not next(tbl))
 	end
+	local rootPath = Group.GetRootPath()
 	if self._moduleOperationFilter then
 		for _, groupPath, hasOperation in self._query:Iterator("groupPath", "has"..self._moduleOperationFilter.."Operation") do
-			updateTemp.shouldKeep[groupPath] = hasOperation
+			tinsert(updateTemp.groups, groupPath)
+			updateTemp.inQuery[groupPath] = true
+			if hasOperation then
+				updateTemp.shouldKeep[groupPath] = true
+			end
+		end
+		for i = #updateTemp.groups, 1, -1 do
+			local groupPath = updateTemp.groups[i]
 			if updateTemp.shouldKeep[groupPath] then
-				updateTemp.shouldKeep[Group.GetRootPath()] = true
-				-- Add all parent groups to the keep table as well
-				local checkPath = Group.GetParent(groupPath)
-				while checkPath and checkPath ~= Group.GetRootPath() do
-					updateTemp.shouldKeep[checkPath] = true
-					checkPath = Group.GetParent(checkPath)
+				local parentPath = Group.GetParent(groupPath)
+				while parentPath and not updateTemp.inQuery[parentPath] do
+					parentPath = Group.GetParent(parentPath)
+				end
+				if parentPath then
+					updateTemp.shouldKeep[parentPath] = true
 				end
 			end
 		end
-		for _, groupPath in self._query:Iterator("groupPath") do
+		for _, groupPath in ipairs(updateTemp.groups) do
 			if updateTemp.shouldKeep[groupPath] then
-				tinsert(updateTemp.groups, groupPath)
+				tinsert(self._allGroupPaths, groupPath)
 			end
 		end
 	else
-		self._query:AsTable(updateTemp.groups, "groupPath")
+		self._query:AsTable(self._allGroupPaths, "groupPath")
 	end
 
 	-- Remove collapsed state for any groups which no longer exist or no longer have children
-	for i, groupPath in ipairs(updateTemp.groups) do
-		updateTemp.pathExists[groupPath] = true
-		local nextGroupPath = updateTemp.groups[i + 1]
+	for i, groupPath in ipairs(self._allGroupPaths) do
+		local nextGroupPath = self._allGroupPaths[i + 1]
 		self._hasChildrenLookup[groupPath] = nextGroupPath and Group.IsChild(nextGroupPath, groupPath) or nil
 	end
-	for groupPath in pairs(self._contextTable.collapsed) do
-		if groupPath == Group.GetRootPath() or not updateTemp.pathExists[groupPath] or not self._hasChildrenLookup[groupPath] then
-			self._contextTable.collapsed[groupPath] = nil
+	local collapsed = self._contextTable.collapsed
+	for groupPath in pairs(collapsed) do
+		if groupPath == rootPath or not self._hasChildrenLookup[groupPath] then
+			collapsed[groupPath] = nil
 		end
 	end
 
-	for _, groupPath in ipairs(updateTemp.groups) do
-		tinsert(self._allGroupPaths, groupPath)
-		if self._searchStr ~= "" or not self:_IsGroupHidden(groupPath) then
-			local groupName = groupPath == Group.GetRootPath() and L["Base Group"] or Group.GetName(groupPath)
-			if strmatch(strlower(groupName), self._searchStr) and (self._searchStr == "" or groupPath ~= Group.GetRootPath()) then
-				tinsert(self._groupPath, groupPath)
-				self._dataIndexLookup[groupPath] = #self._groupPath
-			end
+	for _, groupPath in ipairs(self._allGroupPaths) do
+		local isShown = nil
+		if self._searchStr == "" then
+			local isHidden = private.IsGroupHidden(groupPath, updateTemp.hidden, collapsed)
+			updateTemp.hidden[groupPath] = isHidden
+			isShown = not isHidden
+		else
+			isShown = groupPath ~= rootPath and strmatch(strlower(Group.GetName(groupPath)), self._searchStr)
+		end
+		if isShown then
+			tinsert(self._groupPath, groupPath)
+			self._dataIndexLookup[groupPath] = #self._groupPath
 		end
 	end
 
@@ -365,24 +381,12 @@ function GroupTree.__protected:_HandleQueryUpdate()
 		Table.WipeAndDeallocate(tbl)
 	end
 
+	self:_HandleGroupListUpdate()
 	self:_SetNumRows(#self._groupPath)
 	self:Draw()
 end
 
-function GroupTree.__private:_IsGroupHidden(groupPath)
-	if groupPath == Group.GetRootPath() then
-		return false
-	elseif self._contextTable.collapsed[Group.GetRootPath()] then
-		return true
-	end
-	local parent = Group.GetParent(groupPath)
-	while parent and parent ~= Group.GetRootPath() do
-		if self._contextTable.collapsed[parent] then
-			return true
-		end
-		parent = Group.GetParent(parent)
-	end
-	return false
+function GroupTree.__protected:_HandleGroupListUpdate()
 end
 
 -- Can be overridden
@@ -398,4 +402,24 @@ end
 function GroupTree.__protected:_GetRowForGroupPath(groupPath)
 	local index = groupPath and self._dataIndexLookup[groupPath]
 	return index and self:_GetRow(index) or nil
+end
+
+
+
+-- ============================================================================
+-- Private Helper Functions
+-- ============================================================================
+
+function private.IsGroupHidden(groupPath, hiddenLookup, collapsed)
+	local parentPath = Group.GetParent(groupPath)
+	while parentPath and parentPath ~= Group.GetRootPath() do
+		local parentHidden = hiddenLookup[parentPath]
+		if parentHidden ~= nil then
+			return parentHidden or collapsed[parentPath] or false
+		elseif collapsed[parentPath] then
+			return true
+		end
+		parentPath = Group.GetParent(parentPath)
+	end
+	return false
 end

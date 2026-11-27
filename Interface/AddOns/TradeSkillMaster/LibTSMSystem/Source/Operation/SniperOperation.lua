@@ -18,6 +18,18 @@ local OPERATION_TYPE = "Sniper"
 
 
 -- ============================================================================
+-- Module Loading
+-- ============================================================================
+
+SniperOperation:OnModuleLoad(function()
+	Util.ConfigureItemPrices(OPERATION_TYPE, function(itemString, operationSettings, key)
+		return CustomString.GetValue(operationSettings[key] --[[@as string]], itemString)
+	end)
+end)
+
+
+
+-- ============================================================================
 -- Module Functions
 -- ============================================================================
 
@@ -40,12 +52,7 @@ end
 ---@param itemString string The item string
 ---@return number?
 function SniperOperation.GetMaxPrice(itemString)
-	local operationSettings = private.GetSettingsByItem(itemString)
-	if not operationSettings then
-		return nil
-	end
-	local value = CustomString.GetValue(operationSettings.belowPrice, itemString)
-	return value
+	return Util.GetItemPrice(OPERATION_TYPE, itemString, "belowPrice")
 end
 
 

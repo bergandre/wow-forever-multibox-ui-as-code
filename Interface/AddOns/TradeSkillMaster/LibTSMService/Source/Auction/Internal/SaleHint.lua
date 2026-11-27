@@ -46,12 +46,13 @@ end
 ---@param buyout number The buyout price
 ---@return string?
 function SaleHint.GetItemString(name, stackSize, buyout)
-	if not LibTSMService.IsVanillaClassic() and not LibTSMService.IsBCClassic() and stackSize > 1 then
+	local isUnitPrice = not LibTSMService.IsVanillaClassic() and not LibTSMService.IsBCClassic()
+	if isUnitPrice then
 		buyout = buyout / stackSize
 	end
 	for info in pairs(private.storage) do
 		local infoName, itemString, infoStackSize, infoBuyout = strsplit(SALE_HINT_SEP, info)
-		if infoName == name and tonumber(infoStackSize) == stackSize and tonumber(infoBuyout) == buyout then
+		if infoName == name and tonumber(infoBuyout) == buyout and (isUnitPrice or tonumber(infoStackSize) == stackSize) then
 			return itemString
 		end
 	end

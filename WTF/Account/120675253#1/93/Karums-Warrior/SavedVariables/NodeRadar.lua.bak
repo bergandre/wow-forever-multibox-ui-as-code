@@ -2,7 +2,7 @@
 NodeRadarCharDB = {
 ["track"] = {
 ["last"] = {
-["ore"] = 187,
+["ore"] = 201,
 },
 ["ignored"] = {
 [2770] = true,

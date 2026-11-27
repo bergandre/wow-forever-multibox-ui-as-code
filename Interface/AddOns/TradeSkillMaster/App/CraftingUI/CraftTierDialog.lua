@@ -18,7 +18,7 @@ local UIElements = App:From("LibTSMUI"):Include("UIElements")
 -- Element Definition
 -- ============================================================================
 
-local CraftTierDialog = UIElements.Define("CraftTierDialog", "BaseFrame")
+local CraftTierDialog = UIElements.Define("CraftTierDialog", "DialogFrame")
 CraftTierDialog._STATE_SCHEMA = CraftTierDialog._STATE_SCHEMA:Extend("CraftTierDialogState")
 	:AddDeferredUIElementField("innerFrame", "BaseFrame")
 	:AddBooleanField("hasCraftString", false)
@@ -31,48 +31,19 @@ CraftTierDialog:_AddActionScripts("OnQualityChanged")
 -- Public Class Methods
 -- ============================================================================
 
-function CraftTierDialog:__init()
-	self.__super:__init()
-	self._childManager = self:_CreateUIManager(self:__closure("_ActionHandler"))
-end
-
 function CraftTierDialog:Acquire()
 	self.__super:Acquire()
 	self
-		:SetLayout("VERTICAL")
-		:SetSize(254, 118)
-		:SetPadding(1)
-		:SetMouseEnabled(true)
-		:SetRoundedBackgroundColor("container/low")
-		:SetBorderColor("outline/variant")
-		:AddChild(UIElements.New("BaseFrame", "header")
-			:SetLayout("HORIZONTAL")
-			:SetHeight(24)
-			:SetMargin(0, 0, 4, 0)
-			:SetManager(self._childManager)
-			:AddChild(UIElements.New("Spacer", "spacer")
-				:SetWidth(28)
-			)
-			:AddChild(UIElements.New("Text", "title")
-				:SetJustifyH("CENTER")
-				:SetFont("BODY_BODY1_EXTRABOLD")
-				:SetText(L["Select Tier"])
-			)
-			:AddChild(UIElements.New("BaseButton", "closeBtn")
-				:SetMargin(0, 4, 0, 0)
-				:SetBackgroundAndSize("iconPack.24x24/Close/Default")
-				:SetAction("OnClick", "ACTION_CLOSE_DIALOG")
-			)
-		)
+		:SetSize(268, 132)
+		:SetTitle(L["Select Tier"])
 		:AddChild(UIElements.New("BaseFrame", "options")
 			:SetLayout("HORIZONTAL")
-			:SetHeight(88)
-			:SetPadding(4, 0, 4, 4)
+			:SetHeight(80)
 			:SetManager(self._childManager)
 			:AddChild(UIElements.New("Spacer", "leftSpacer"))
 			:AddChild(UIElements.New("BaseFrame", "inner")
 				:SetLayout("HORIZONTAL")
-				:SetHeight(88)
+				:SetHeight(80)
 				:BindElement(self._state, "innerFrame")
 			)
 			:AddChild(UIElements.New("Spacer", "rightSpacer"))
@@ -105,7 +76,7 @@ function CraftTierDialog:SetCraftString(craftString)
 			numOptions = numOptions + 1
 		end
 	end
-	self:SetWidth(max(numOptions, 2) * 124 + 6)
+	self:SetWidth(max(numOptions, 2) * 124 + 20)
 	return self
 end
 
@@ -117,14 +88,12 @@ end
 
 ---@param manager UIManager<CraftTierDialogState>
 ---@param state CraftTierDialogState
-function CraftTierDialog.__private:_ActionHandler(manager, state, action, ...)
-	if action == "ACTION_CLOSE_DIALOG" then
-		self:GetBaseElement():HideDialog()
-	elseif action == "ACTION_UPDATE_QUALITY" then
+function CraftTierDialog.__protected:_ActionHandler(manager, state, action, ...)
+	if action == "ACTION_UPDATE_QUALITY" then
 		local craftString, concentration = ...
 		self:_SendActionScript("OnQualityChanged", craftString, concentration)
 		return manager:ProcessAction("ACTION_CLOSE_DIALOG")
 	else
-		error("Unknown action: "..tostring(action))
+		return self.__super:_ActionHandler(manager, state, action, ...)
 	end
 end

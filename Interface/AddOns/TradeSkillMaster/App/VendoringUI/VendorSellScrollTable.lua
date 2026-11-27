@@ -15,7 +15,7 @@ local COL_INFO = {
 	item = {
 		title = L["Item"],
 		justifyH = "LEFT",
-		font = "ITEM_XSMALL",
+		font = "display/regular/x-small",
 		hasTooltip = true,
 		disableTooltipLinking = true,
 		disableHiding = true,
@@ -24,13 +24,13 @@ local COL_INFO = {
 	vendorSell = {
 		title = L["Vendor Sell"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 		sortField = "vendorSell",
 	},
 	potential = {
 		title = L["Potential"],
 		justifyH = "RIGHT",
-		font = "TABLE_XSMALL",
+		font = "numeric/regular/x-small",
 		sortField = "potentialValue",
 	},
 }
