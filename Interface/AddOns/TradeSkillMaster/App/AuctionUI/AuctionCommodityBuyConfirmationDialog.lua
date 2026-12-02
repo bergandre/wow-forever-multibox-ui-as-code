@@ -121,7 +121,7 @@ function AuctionCommodityBuyConfirmationDialog:Configure(auctionScan, subRow, de
 	self._state.marketValue = marketValueFunc(subRow) or 0
 	private.UpdateStatePrices(self._state)
 	self._state.view:SetPath("details", true)
-	self._childManager:ProcessAction("ACTION_PREPARE")
+	self._childManager:ProcessAction("ACTION_PREPARE", defaultQuantity)
 	return self
 end
 
@@ -172,7 +172,7 @@ function AuctionCommodityBuyConfirmationDialog.__private:_GetContentFrame(_, pat
 							:SetHeight(24)
 							:SetMargin(0, 0, 0, 16)
 							:AddChild(UIElements.New("Text", "desc")
-								:SetFont("body/regular/small")
+								:SetFont("body/medium/small")
 								:SetText(AUCTION_HOUSE_QUANTITY_LABEL..":")
 							)
 							:AddChild(UIElements.New("NumberInput", "input")
@@ -275,7 +275,7 @@ function AuctionCommodityBuyConfirmationDialog.__private:_GetContentFrame(_, pat
 				)
 				:AddChild(UIElements.New("BaseFrame", "quantity")
 					:SetLayout("HORIZONTAL")
-					:SetHeight(24)
+					:SetHeight(20)
 					:SetMargin(0, 0, 0, 16)
 					:AddChild(UIElements.New("Text", "desc")
 						:SetFont("body/medium/small")
@@ -349,7 +349,7 @@ function AuctionCommodityBuyConfirmationDialog.__protected:_ActionHandler(manage
 	elseif action == "ACTION_BUYOUT_CLICKED" then
 		if not state.prepareSuccess then
 			-- This is a prepare click
-			return manager:ProcessAction("ACTION_PREPARE")
+			return manager:ProcessAction("ACTION_PREPARE", state.quantity)
 		end
 		assert(state.prepareQuantity == state.quantity)
 		private.UpdateStatePrices(state)
@@ -362,29 +362,32 @@ function AuctionCommodityBuyConfirmationDialog.__protected:_ActionHandler(manage
 	elseif action == "ACTION_COMMODITY_ROW_CLICKED" then
 		local index = ...
 		local quantity = state.detailsItemList:GetTotalQuantity(index)
+		manager:ProcessAction("ACTION_PREPARE", quantity)
 		state.detailsQuantityInput
 			:SetValue(quantity)
 			:Draw()
 		state.quantity = quantity
-		manager:ProcessAction("ACTION_PREPARE")
 		self:_UpdateDetails(state, true)
 	elseif action == "ACTION_PREPARE" then
-		if state.quantity == state.prepareQuantity then
+		local quantity = ...
+		if quantity == state.prepareQuantity then
 			return
 		end
+		local totalPrice = private.GetPrices(state.auctionScan, state.itemString, quantity)
+		local itemBuyout = quantity > 0 and Math.Ceil(totalPrice / quantity, (App.IsMistsClassic() or App.IsForever()) and 1 or COPPER_PER_SILVER) or nil
+		local result, future = state.auctionScan:PrepareForBidOrBuyout(nil, state.subRow, true, quantity, itemBuyout)
 		if state.future then
 			manager:CancelFuture("future")
 		end
+		state.quantity = quantity
 		private.UpdateStatePrices(state)
-		local itemBuyout = state.quantity > 0 and Math.Ceil(state.totalPrice / state.quantity, (App.IsMistsClassic() or App.IsForever()) and 1 or COPPER_PER_SILVER) or nil
-		local result, future = state.auctionScan:PrepareForBidOrBuyout(nil, state.subRow, true, state.quantity, itemBuyout)
 		state.prepareSuccess = false
 		if not result then
 			state.prepareQuantity = nil
 			return
 		end
-		state.prepareQuantity = state.quantity
-		state.prepareTotalBuyout = state.totalPrice
+		state.prepareQuantity = quantity
+		state.prepareTotalBuyout = totalPrice
 		if future then
 			manager:ManageFuture("future", future, "ACTION_FUTURE_DONE")
 		end
@@ -464,10 +467,19 @@ end
 -- ============================================================================
 
 function private.UpdateStatePrices(state)
-	local remainingQuantity = state.quantity
+	state.totalPrice, state.maxPrice = private.GetPrices(state.auctionScan, state.itemString, state.quantity)
+end
+
+---@param auctionScan AuctionScanManager
+---@param itemString string
+---@param quantity number
+---@return number totalPrice
+---@return number maxPrice
+function private.GetPrices(auctionScan, itemString, quantity)
+	local remainingQuantity = quantity
 	local totalPrice, maxPrice = 0, 0
-	for _, query in state.auctionScan:QueryIterator() do
-		for _, subRow in query:ItemSubRowIterator(state.itemString) do
+	for _, query in auctionScan:QueryIterator() do
+		for _, subRow in query:ItemSubRowIterator(itemString) do
 			if remainingQuantity > 0 then
 				local _, itemBuyout = subRow:GetBuyouts()
 				local _, numOwnerItems = subRow:GetOwnerInfo()
@@ -479,8 +491,7 @@ function private.UpdateStatePrices(state)
 			end
 		end
 	end
-	state.totalPrice = totalPrice
-	state.maxPrice = maxPrice
+	return totalPrice, maxPrice
 end
 
 function private.UpdateStateQuoteDuration(state)

@@ -69,34 +69,20 @@ local AuctioningLogScrollTable = UIElements.Define("AuctioningLogScrollTable", "
 function AuctioningLogScrollTable:__init()
 	self.__super:__init(COL_INFO)
 	self._customSourceItemStringDataCol = "item_tooltip"
-	self._query = nil ---@type DatabaseQuery!
 	self._data.rawIndex = {}
 	self._selectedIndex = nil
 end
 
 function AuctioningLogScrollTable:Release()
-	local query = self._query
-	self._query = nil
 	self._selectedIndex = nil
 	self.__super:Release()
-	if query then
-		query:Release()
-	end
 end
 
 ---Sets the query used to populate the table.
 ---@param query DatabaseQuery The query object
 ---@return self
 function AuctioningLogScrollTable:SetQuery(query)
-	assert(self._settings)
-	assert(not self._query)
-	self._query = query
-	query
-		:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_DrawSortFlag()
-	self:_AddQueryUpdatePublisher(query, self:__closure("_HandleQueryUpdate"))
-	return self
+	return self:_SetSortedQuery(query, true)
 end
 
 ---Sets the selected row.
@@ -137,7 +123,7 @@ end
 -- Protected/Private Class Methods
 -- ============================================================================
 
-function AuctioningLogScrollTable.__private:_HandleQueryUpdate()
+function AuctioningLogScrollTable.__protected:_HandleQueryUpdate()
 	-- TODO: Optimize this using diffs
 	for _, tbl in pairs(self._data) do
 		wipe(tbl)
@@ -163,13 +149,4 @@ function AuctioningLogScrollTable.__protected:_HandleRowDraw(row)
 	local dataIndex = row:GetDataIndex()
 	self.__super:_HandleRowDraw(row)
 	row:SetSelected(self._data.rawIndex[dataIndex] == self._selectedIndex)
-end
-
-function AuctioningLogScrollTable.__protected:_HandleHeaderCellClick(button, mouseButton)
-	if not self.__super:_HandleHeaderCellClick(button, mouseButton) then
-		return
-	end
-	self._query:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_HandleQueryUpdate()
 end

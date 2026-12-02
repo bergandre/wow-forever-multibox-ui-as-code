@@ -79,12 +79,10 @@ LedgerTransactionsScrollTable:_AddActionScripts("OnItemRowClick")
 function LedgerTransactionsScrollTable:__init()
 	self.__super:__init(COL_INFO)
 	self._customSourceItemStringDataCol = "item_tooltip"
-	self._query = nil ---@type DatabaseQuery!
 	self._createdGroupName = nil
 end
 
 function LedgerTransactionsScrollTable:Release()
-	self._query = nil
 	self._createdGroupName = nil
 	self.__super:Release()
 end
@@ -102,16 +100,8 @@ end
 ---@param query DatabaseQuery The query object
 ---@return self
 function LedgerTransactionsScrollTable:SetQuery(query)
-	assert(self._settings)
-	assert(not self._query)
-	self._query = query
-	query
-		:ResetFilters()
-		:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_DrawSortFlag()
-	self:_AddQueryUpdatePublisher(query, self:__closure("_HandleQueryUpdate"))
-	return self
+	query:ResetFilters()
+	return self:_SetSortedQuery(query, false)
 end
 
 ---Sets the filters.
@@ -154,11 +144,8 @@ end
 -- Protected/Private Class Methods
 -- ============================================================================
 
-function LedgerTransactionsScrollTable.__private:_HandleQueryUpdate()
+function LedgerTransactionsScrollTable.__protected:_HandleQueryUpdate()
 	-- TODO: Optimize this using diffs
-	for _, tbl in pairs(self._data) do
-		wipe(tbl)
-	end
 	assert(self._createdGroupName)
 	wipe(self._createGroupsData)
 	for _, filteredItemString in self._query:Iterator("filteredItemString") do
@@ -184,13 +171,4 @@ end
 function LedgerTransactionsScrollTable.__protected:_HandleRowClick(row)
 	local dataIndex = row:GetDataIndex()
 	self:_SendActionScript("OnItemRowClick", self._query:GetNthResult(dataIndex, "filteredItemString"))
-end
-
-function LedgerTransactionsScrollTable.__protected:_HandleHeaderCellClick(button, mouseButton)
-	if not self.__super:_HandleHeaderCellClick(button, mouseButton) then
-		return
-	end
-	self._query:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_HandleQueryUpdate()
 end

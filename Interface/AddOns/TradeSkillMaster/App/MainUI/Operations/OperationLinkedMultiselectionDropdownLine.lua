@@ -27,7 +27,6 @@ OperationLinkedMultiselectionDropdownLine._STATE_SCHEMA = OperationLinkedMultise
 
 function OperationLinkedMultiselectionDropdownLine:Acquire()
 	self.__super:Acquire()
-	self:SetHeight(46)
 	for _ in self._state:WithAutoStorePaused() do
 		self:AddChild(UIElements.New("MultiselectionDropdown", "dropdown")
 			:SetHeight(24)

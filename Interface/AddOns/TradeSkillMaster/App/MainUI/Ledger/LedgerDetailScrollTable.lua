@@ -75,35 +75,21 @@ local LedgerDetailScrollTable = UIElements.Define("LedgerDetailScrollTable", "Sc
 
 function LedgerDetailScrollTable:__init()
 	self.__super:__init(COL_INFO)
-	self._query = nil ---@type DatabaseQuery!
 	self._deleteValidateFunc = nil ---@type LedgerDetailScrollTableDeleteValidateFunc!
 	self._deleteFunc = nil ---@type LedgerDetailScrollTableDeleteFunc!
 end
 
 function LedgerDetailScrollTable:Release()
-	local query = self._query
-	self._query = nil
 	self._deleteValidateFunc = nil
 	self._deleteFunc = nil
 	self.__super:Release()
-	if query then
-		query:Release()
-	end
 end
 
 ---Sets the query used to populate the table.
 ---@param query DatabaseQuery The query object
 ---@return self
 function LedgerDetailScrollTable:SetQuery(query)
-	assert(self._settings)
-	assert(not self._query)
-	self._query = query
-	query
-		:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_DrawSortFlag()
-	self:_AddQueryUpdatePublisher(query, self:__closure("_HandleQueryUpdate"))
-	return self
+	return self:_SetSortedQuery(query, true)
 end
 
 ---Sets functions to use to delete records.
@@ -122,7 +108,7 @@ end
 -- Protected/Private Class Methods
 -- ============================================================================
 
-function LedgerDetailScrollTable.__private:_HandleQueryUpdate()
+function LedgerDetailScrollTable.__protected:_HandleQueryUpdate()
 	-- TODO: Optimize this using diffs
 	for _, tbl in pairs(self._data) do
 		wipe(tbl)
@@ -170,13 +156,4 @@ function LedgerDetailScrollTable.__protected:_HandleRowClick(row, mouseButton)
 	local deleteFunc = self._deleteFunc
 	assert(deleteFunc)
 	self:GetBaseElement():ShowConfirmationDialog(L["Delete Record?"], subtitle, deleteFunc, uuid)
-end
-
-function LedgerDetailScrollTable.__protected:_HandleHeaderCellClick(button, mouseButton)
-	if not self.__super:_HandleHeaderCellClick(button, mouseButton) then
-		return
-	end
-	self._query:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_HandleQueryUpdate()
 end

@@ -4,6 +4,7 @@ TipTac_Config = {
 ["Herbalism Altchair"] = "Default",
 ["Karums Warrior"] = "Default",
 ["Mining Altchar"] = "Default",
+["Scarcemats Altchar"] = "Default",
 ["Invited Undead"] = "Default",
 ["Invited Friend"] = "Default",
 ["Karums - PvP"] = "Default",

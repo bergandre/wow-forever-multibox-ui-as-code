@@ -12,11 +12,6 @@ PawnCommon = {
 ["ShowTooltipIcons"] = true,
 ["ShowUpgradesOnTooltips"] = true,
 ["ShowSocketingAdvisor"] = true,
-["ShowSpecIcons"] = true,
-["LastVersion"] = 2.1408,
-["ButtonPosition"] = 2,
-["Digits"] = 1,
-["ShowQuestUpgradeAdvisor"] = true,
 ["Scales"] = {
 ["\"Classic\":WARRIOR2"] = {
 ["Color"] = "c69b6d",
@@ -301,10 +296,13 @@ PawnCommon = {
 ["ClassID"] = 11,
 ["LocalizedName"] = "Druid: Feral (Tank)",
 ["PerCharacterOptions"] = {
+["Herbalism Altchair"] = {
+["Visible"] = true,
+},
 ["Mining Altchar"] = {
 ["Visible"] = true,
 },
-["Herbalism Altchair"] = {
+["Scarcemats Altchar"] = {
 ["Visible"] = true,
 },
 ["Tailoring Altchar"] = {
@@ -323,10 +321,13 @@ PawnCommon = {
 ["ClassID"] = 11,
 ["LocalizedName"] = "Druid: Feral (Damage)",
 ["PerCharacterOptions"] = {
+["Herbalism Altchair"] = {
+["Visible"] = true,
+},
 ["Mining Altchar"] = {
 ["Visible"] = true,
 },
-["Herbalism Altchair"] = {
+["Scarcemats Altchar"] = {
 ["Visible"] = true,
 },
 ["Tailoring Altchar"] = {
@@ -361,10 +362,13 @@ PawnCommon = {
 ["ClassID"] = 11,
 ["LocalizedName"] = "Druid: Restoration",
 ["PerCharacterOptions"] = {
+["Herbalism Altchair"] = {
+["Visible"] = true,
+},
 ["Mining Altchar"] = {
 ["Visible"] = true,
 },
-["Herbalism Altchair"] = {
+["Scarcemats Altchar"] = {
 ["Visible"] = true,
 },
 ["Tailoring Altchar"] = {
@@ -409,10 +413,13 @@ PawnCommon = {
 ["ClassID"] = 11,
 ["LocalizedName"] = "Druid: Balance",
 ["PerCharacterOptions"] = {
+["Herbalism Altchair"] = {
+["Visible"] = true,
+},
 ["Mining Altchar"] = {
 ["Visible"] = true,
 },
-["Herbalism Altchair"] = {
+["Scarcemats Altchar"] = {
 ["Visible"] = true,
 },
 ["Tailoring Altchar"] = {
@@ -466,5 +473,10 @@ PawnCommon = {
 ["UnenchantedColor"] = "bfbfbf",
 },
 },
+["LastVersion"] = 2.1408,
+["ButtonPosition"] = 2,
+["Digits"] = 1,
+["ShowQuestUpgradeAdvisor"] = true,
+["ShowSpecIcons"] = true,
 ["IgnoreGemsWhileLeveling"] = true,
 }

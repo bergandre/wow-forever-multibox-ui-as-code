@@ -22,8 +22,11 @@ RXPData = {
 },
 ["cacheVersion"] = 30,
 ["defaultProfile"] = false,
-["release"] = "v4.11.37",
 ["trainGenericSpells"] = true,
+["release"] = "v4.11.40",
+["questNames"] = {
+["locale"] = "enUS",
+},
 ["realmData"] = {
 [""] = {
 },
@@ -32,29 +35,51 @@ RXPData = {
 ["CAMWOW EU4 Realm 4 PvP"] = {
 },
 },
-["questNames"] = {
-["locale"] = "enUS",
-},
 }
 RXPDB = {
 ["profileKeys"] = {
 ["Karums - PvP"] = "global",
-["Karums Warrior"] = "global",
+["Opikol - PvP"] = "global",
 ["Gniloe Forever"] = "global",
 ["Karums Priest"] = "global",
-["Opikol - PvP"] = "global",
 ["Hypr Land"] = "global",
+["Karums Warrior"] = "global",
 },
 ["profiles"] = {
 ["global"] = {
 ["reports"] = {
 ["splits"] = {
+["Karums Warrior|WARRIOR|CAMWOW EU5 Realm 4 PvP"] = {
+["current"] = {
+["duration"] = 22004,
+["text"] = "Level Time: 06:06:44",
+},
+["title"] = "Karums Warrior (WARRIOR) - CAMWOW EU5 Realm 4 PvP",
+["history"] = {
+["levels"] = {
+[11] = {
+["text"] = "Level 12           -",
+},
+[12] = {
+["totalDuration"] = 65702,
+["text"] = "Level 13    18:15:02",
+["duration"] = 65702,
+},
+},
+},
+["reportKey"] = "Karums Warrior|WARRIOR|CAMWOW EU5 Realm 4 PvP",
+["total"] = {
+["duration"] = 87706,
+["text"] = "Total Time: 24:21:46",
+},
+},
 ["Karums Priest|PRIEST|"] = {
 ["current"] = {
-["duration"] = 13016,
-["text"] = "Level Time: 03:36:56",
+["duration"] = 0,
+["text"] = "Level Time: 00:00",
 },
-["title"] = "Karums Priest (PRIEST) - ",
+["title"] = "Karums Priest (Priest) - ",
+["playerLevel"] = 51,
 ["history"] = {
 ["levels"] = {
 nil,
@@ -233,49 +258,50 @@ nil,
 ["text"] = "Level 45   328:30:21",
 ["duration"] = 35374,
 },
+{
+["totalDuration"] = 1202204,
+["text"] = "Level 46   333:56:44",
+["duration"] = 19583,
+},
+{
+["totalDuration"] = 1224533,
+["text"] = "Level 47   340:08:53",
+["duration"] = 22329,
+},
+{
+["totalDuration"] = 1244370,
+["text"] = "Level 48   345:39:30",
+["duration"] = 19837,
+},
+{
+["totalDuration"] = 1266077,
+["text"] = "Level 49   351:41:17",
+["duration"] = 21707,
+},
+{
+["totalDuration"] = 1281790,
+["text"] = "Level 50   356:03:10",
+["duration"] = 15713,
+},
+{
+["totalDuration"] = 1302624,
+["text"] = "Level 51   361:50:24",
+["duration"] = 20834,
+},
 },
 },
 ["reportKey"] = "Karums Priest|PRIEST|",
 ["total"] = {
-["duration"] = 736916,
-["text"] = "Total Time: 204:41:56",
-},
-},
-["Karums Warrior|WARRIOR|CAMWOW EU5 Realm 4 PvP"] = {
-["current"] = {
-["text"] = "Level Time: 06:06:44",
-["duration"] = 22004,
-},
-["title"] = "Karums Warrior (WARRIOR) - CAMWOW EU5 Realm 4 PvP",
-["total"] = {
-["text"] = "Total Time: 24:21:46",
-["duration"] = 87706,
-},
-["reportKey"] = "Karums Warrior|WARRIOR|CAMWOW EU5 Realm 4 PvP",
-["history"] = {
-["levels"] = {
-[11] = {
-["text"] = "Level 12           -",
-},
-[12] = {
-["totalDuration"] = 65702,
-["text"] = "Level 13    18:15:02",
-["duration"] = 65702,
-},
-},
+["duration"] = 843909,
+["text"] = "Total Time: 234:25:09",
 },
 },
 ["Karums Priest|PRIEST|CAMWOW EU4 Realm 4 PvP"] = {
 ["current"] = {
-["text"] = "Level Time: 44:47",
 ["duration"] = 2687,
+["text"] = "Level Time: 44:47",
 },
 ["title"] = "Karums Priest (PRIEST) - CAMWOW EU4 Realm 4 PvP",
-["total"] = {
-["text"] = "Total Time: 156:34:31",
-["duration"] = 563671,
-},
-["reportKey"] = "Karums Priest|PRIEST|CAMWOW EU4 Realm 4 PvP",
 ["history"] = {
 ["levels"] = {
 nil,
@@ -431,6 +457,11 @@ nil,
 },
 },
 },
+["reportKey"] = "Karums Priest|PRIEST|CAMWOW EU4 Realm 4 PvP",
+["total"] = {
+["duration"] = 563671,
+["text"] = "Total Time: 156:34:31",
+},
 },
 },
 },
@@ -440,34 +471,55 @@ nil,
 RXPSettings = {
 ["profileKeys"] = {
 ["Karums - PvP"] = "Karums - PvP",
-["Karums Warrior"] = "Karums Warrior",
+["Opikol - PvP"] = "Opikol - PvP",
 ["Gniloe Forever"] = "Gniloe Forever",
 ["Karums Priest"] = "Karums Warrior",
-["Opikol - PvP"] = "Opikol - PvP",
 ["Hypr Land"] = "Hypr Land",
+["Karums Warrior"] = "Karums Warrior",
 },
 ["profiles"] = {
 ["Karums - PvP"] = {
 ["activeTargetScale"] = 1.15,
 ["gnomeTele"] = false,
 ["groupMode"] = true,
-["enableCompleteStepAnnouncements"] = true,
-["tbcStart"] = 2,
-["season"] = 0,
-["enableQuestRewardAutomation"] = true,
+["tbcWBF"] = true,
 ["portalTele"] = false,
+["season"] = 0,
+["frameSizes"] = {
+["activeItemFrame"] = {
+78.16057586669922,
+42.99994277954102,
+},
+["activeTargetFrame"] = {
+85.80768585205078,
+18.00002479553223,
+},
+["RXPFrame"] = {
+383.0000305175781,
+230.8327331542969,
+},
+["arrowFrame"] = {
+40.00001525878906,
+39.99998474121094,
+},
+["levelSplits"] = {
+109.8978118896484,
+160.5401458740234,
+},
+},
+["tbcStart"] = 2,
 ["enableGroupQuests"] = true,
 ["autoDiscardItems"] = true,
 ["windowScale"] = 1.25,
-["autoSellJunk"] = true,
+["enablelevelSplits"] = true,
 ["enableTrainerAutomation"] = true,
-["guideFontSize"] = 10,
-["hardcore"] = false,
+["disableArrow"] = false,
+["shareQuests"] = true,
 ["arrowScale"] = 1.25,
 ["enableCollectStepAnnouncements"] = true,
-["disableArrow"] = false,
+["frameHeight"] = 230.8327331542969,
 ["macroAnnounced"] = true,
-["shareQuests"] = true,
+["hardcore"] = false,
 ["framePositions"] = {
 ["activeItemFrame"] = {
 {
@@ -478,22 +530,13 @@ nil,
 184,
 },
 },
-["levelSplits"] = {
+["activeTargetFrame"] = {
 {
 "TOPRIGHT",
 nil,
 "TOPRIGHT",
--327.0000305175781,
--146,
-},
-},
-["arrowFrame"] = {
-{
-"RIGHT",
-nil,
-"RIGHT",
--185.0000152587891,
-173,
+-237.0000152587891,
+-68.99999237060547,
 },
 },
 ["RXPFrame"] = {
@@ -514,19 +557,27 @@ nil,
 -59.99968338012695,
 },
 },
-["activeTargetFrame"] = {
+["arrowFrame"] = {
+{
+"RIGHT",
+nil,
+"RIGHT",
+-185.0000152587891,
+173,
+},
+},
+["levelSplits"] = {
 {
 "TOPRIGHT",
 nil,
 "TOPRIGHT",
--237.0000152587891,
--68.99999237060547,
+-327.0000305175781,
+-146,
 },
 },
 },
 ["enableLevelUpAnnounceGroup"] = true,
 ["createFollowMacro"] = true,
-["compareNextLevelSplit"] = true,
 ["dungeons"] = {
 ["ULDA"] = true,
 ["SFK"] = true,
@@ -543,144 +594,77 @@ nil,
 ["ST"] = true,
 ["ZF"] = true,
 },
+["compareNextLevelSplit"] = true,
 ["soloSelfFound"] = false,
-["frameHeight"] = 230.8327331542969,
-["enablelevelSplits"] = true,
-["frameSizes"] = {
-["activeItemFrame"] = {
-78.16057586669922,
-42.99994277954102,
-},
-["levelSplits"] = {
-109.8978118896484,
-160.5401458740234,
-},
-["RXPFrame"] = {
-383.0000305175781,
-230.8327331542969,
-},
-["arrowFrame"] = {
-40.00001525878906,
-39.99998474121094,
-},
-["activeTargetFrame"] = {
-85.80768585205078,
-18.00002479553223,
-},
-},
-["goblinTele"] = false,
-["tbcWBF"] = true,
-},
-["Karums Warrior"] = {
-["groupMode"] = true,
-["tbcStart"] = 2,
-["hardcore"] = false,
-["enableQuestRewardAutomation"] = true,
-["anchorOrientation"] = "bottom",
-["skipQuest"] = {
-},
-["season"] = 0,
-["guideFontSize"] = 11,
-["phase"] = 5,
-["createFollowMacro"] = true,
-["enablelevelSplits"] = true,
-["frameSizes"] = {
-["activeItemFrame"] = {
-78.25634765625,
-43.00001525878906,
-},
-["arrowFrame"] = {
-49.60026550292969,
-49.59999084472656,
-},
-["RXPFrame"] = {
-515.0570678710938,
-244.3473358154297,
-},
-["activeTargetFrame"] = {
-91.00021362304688,
-42.9999885559082,
-},
-["levelSplits"] = {
-158.7693176269531,
-232.7692718505859,
-},
-},
-["hideCompletedSteps"] = false,
-["enableTrainerAutomation"] = false,
-["arrowScale"] = 1.55,
-["shareQuests"] = true,
-["enableLevelUpAnnounceGroup"] = true,
-["dungeons"] = {
-["DM"] = true,
-["SM"] = true,
-["ST"] = true,
-["KS"] = true,
-["ULDA"] = true,
-},
-["soloSelfFound"] = false,
-["goblinTele"] = false,
-["tbcWBF"] = true,
-["gnomeTele"] = false,
-["levelSplitsFontSize"] = 17,
-["portalTele"] = false,
-["enableGroupQuests"] = true,
-["autoDiscardItems"] = true,
-["arrowText"] = 11,
-["frameHeight"] = 244.3473358154297,
-["macroAnnounced"] = true,
-["openTrackerReportOnCharOpen"] = true,
-["windowScale"] = 1.1,
+["guideFontSize"] = 10,
 ["autoSellJunk"] = true,
-["enableCollectStepAnnouncements"] = true,
-["framePositions"] = {
+["enableQuestRewardAutomation"] = true,
+["goblinTele"] = false,
+["enableCompleteStepAnnouncements"] = true,
+},
+["Opikol - PvP"] = {
+["tbcStart"] = 2,
+["gnomeTele"] = false,
+["portalTele"] = false,
+["frameSizes"] = {
+["arrowFrame"] = {
+31.99995231628418,
+31.99995231628418,
+},
+["RXPFrame"] = {
+235.0000152587891,
+125.0000610351563,
+},
 ["activeItemFrame"] = {
-{
-"CENTER",
-nil,
-"CENTER",
--107.0004501342773,
--198.0004119873047,
+0,
+43.00000381469727,
+},
+["activeTargetFrame"] = {
+83.9999008178711,
+17.99993896484375,
 },
 },
+["hardcore"] = false,
+["framePositions"] = {
 ["arrowFrame"] = {
 {
-"BOTTOM",
-nil,
-"BOTTOM",
-666.0029907226562,
-99.00020599365234,
+"TOP",
+"UIParent",
+"TOP",
+0,
+0,
 },
 },
 ["RXPFrame"] = {
 {
-"RIGHT",
-nil,
-"RIGHT",
--202.6231689453125,
--169.8092346191406,
+"LEFT",
+"UIParent",
+"LEFT",
+0,
+35,
+},
+},
+["activeItemFrame"] = {
+{
+"CENTER",
+"UIParent",
+"CENTER",
+0,
+0,
 },
 },
 ["activeTargetFrame"] = {
 {
-"TOP",
-nil,
-"TOP",
-260.9999084472656,
--134.0001220703125,
-},
-},
-["levelSplits"] = {
-{
-"RIGHT",
-nil,
-"RIGHT",
--27.69437980651856,
--101.7953338623047,
+"CENTER",
+"UIParent",
+"CENTER",
+0,
+0,
 },
 },
 },
-["enableCompleteStepAnnouncements"] = true,
+["goblinTele"] = false,
+["tbcWBF"] = true,
 },
 ["Gniloe Forever"] = {
 ["gnomeTele"] = false,
@@ -695,11 +679,11 @@ nil,
 0,
 },
 },
-["activeTargetFrame"] = {
+["arrowFrame"] = {
 {
-"CENTER",
+"TOP",
 "UIParent",
-"CENTER",
+"TOP",
 0,
 0,
 },
@@ -722,11 +706,11 @@ nil,
 35,
 },
 },
-["arrowFrame"] = {
+["activeTargetFrame"] = {
 {
-"TOP",
+"CENTER",
 "UIParent",
-"TOP",
+"CENTER",
 0,
 0,
 },
@@ -736,9 +720,9 @@ nil,
 ["tbcStart"] = 2,
 ["portalTele"] = true,
 ["frameSizes"] = {
-["activeTargetFrame"] = {
-0,
-40.00000381469727,
+["arrowFrame"] = {
+31.99990081787109,
+31.99999046325684,
 },
 ["RXPFrame"] = {
 235.0000152587891,
@@ -748,9 +732,9 @@ nil,
 78.25634765625,
 42.9999885559082,
 },
-["arrowFrame"] = {
-31.99990081787109,
-31.99999046325684,
+["activeTargetFrame"] = {
+0,
+40.00000381469727,
 },
 },
 ["goblinTele"] = false,
@@ -761,13 +745,13 @@ nil,
 ["macroAnnounced"] = true,
 ["hardcore"] = false,
 ["framePositions"] = {
-["arrowFrame"] = {
+["activeTargetFrame"] = {
 {
-"TOP",
+"TOPRIGHT",
 nil,
-"TOP",
--17.99999618530273,
--180.9999542236328,
+"TOPRIGHT",
+-66,
+-259.9999389648438,
 },
 },
 ["RXPFrame"] = {
@@ -788,13 +772,13 @@ nil,
 -263,
 },
 },
-["activeTargetFrame"] = {
+["arrowFrame"] = {
 {
-"TOPRIGHT",
+"TOP",
 nil,
-"TOPRIGHT",
--66,
--259.9999389648438,
+"TOP",
+-17.99999618530273,
+-180.9999542236328,
 },
 },
 },
@@ -802,9 +786,9 @@ nil,
 ["tbcStart"] = 2,
 ["portalTele"] = false,
 ["frameSizes"] = {
-["arrowFrame"] = {
-32.00000762939453,
-32.00000762939453,
+["activeTargetFrame"] = {
+84.3698959350586,
+43.00000762939453,
 },
 ["RXPFrame"] = {
 408.9999694824219,
@@ -814,73 +798,9 @@ nil,
 80.61363983154297,
 43.00000762939453,
 },
-["activeTargetFrame"] = {
-84.3698959350586,
-43.00000762939453,
-},
-},
-["goblinTele"] = false,
-["tbcWBF"] = true,
-},
-["Opikol - PvP"] = {
-["tbcStart"] = 2,
-["gnomeTele"] = false,
-["portalTele"] = false,
-["framePositions"] = {
-["activeTargetFrame"] = {
-{
-"CENTER",
-"UIParent",
-"CENTER",
-0,
-0,
-},
-},
-["RXPFrame"] = {
-{
-"LEFT",
-"UIParent",
-"LEFT",
-0,
-35,
-},
-},
-["activeItemFrame"] = {
-{
-"CENTER",
-"UIParent",
-"CENTER",
-0,
-0,
-},
-},
 ["arrowFrame"] = {
-{
-"TOP",
-"UIParent",
-"TOP",
-0,
-0,
-},
-},
-},
-["hardcore"] = false,
-["frameSizes"] = {
-["activeTargetFrame"] = {
-83.9999008178711,
-17.99993896484375,
-},
-["RXPFrame"] = {
-235.0000152587891,
-125.0000610351563,
-},
-["activeItemFrame"] = {
-0,
-43.00000381469727,
-},
-["arrowFrame"] = {
-31.99995231628418,
-31.99995231628418,
+32.00000762939453,
+32.00000762939453,
 },
 },
 ["goblinTele"] = false,
@@ -891,11 +811,11 @@ nil,
 ["macroAnnounced"] = true,
 ["hardcore"] = false,
 ["framePositions"] = {
-["activeTargetFrame"] = {
+["arrowFrame"] = {
 {
-"CENTER",
+"TOP",
 "UIParent",
-"CENTER",
+"TOP",
 0,
 0,
 },
@@ -918,11 +838,11 @@ nil,
 0,
 },
 },
-["arrowFrame"] = {
+["activeTargetFrame"] = {
 {
-"TOP",
+"CENTER",
 "UIParent",
-"TOP",
+"CENTER",
 0,
 0,
 },
@@ -932,9 +852,9 @@ nil,
 ["tbcStart"] = 2,
 ["portalTele"] = false,
 ["frameSizes"] = {
-["activeTargetFrame"] = {
-84.37007904052734,
-43.00000762939453,
+["arrowFrame"] = {
+32.00000762939453,
+32.00000762939453,
 },
 ["RXPFrame"] = {
 235,
@@ -944,13 +864,118 @@ nil,
 80.61363983154297,
 43.00000762939453,
 },
-["arrowFrame"] = {
-32.00000762939453,
-32.00000762939453,
+["activeTargetFrame"] = {
+84.37007904052734,
+43.00000762939453,
 },
 },
 ["goblinTele"] = false,
 ["tbcWBF"] = true,
+},
+["Karums Warrior"] = {
+["groupMode"] = true,
+["enableCollectStepAnnouncements"] = true,
+["enableTrainerAutomation"] = false,
+["tbcStart"] = 2,
+["windowScale"] = 1.1,
+["hardcore"] = false,
+["anchorOrientation"] = "bottom",
+["skipQuest"] = {
+},
+["season"] = 0,
+["guideFontSize"] = 11,
+["phase"] = 5,
+["createFollowMacro"] = true,
+["enablelevelSplits"] = true,
+["frameSizes"] = {
+["RXPFrame"] = {
+515.0003051757812,
+28.0000057220459,
+},
+["levelSplits"] = {
+163.6922760009766,
+227.9998626708984,
+false,
+},
+["arrowFrame"] = {
+49.60019683837891,
+49.59999084472656,
+},
+},
+["hideCompletedSteps"] = false,
+["itemUpgradeSpec"] = "Discipline",
+["arrowScale"] = 1.55,
+["shareQuests"] = true,
+["enableLevelUpAnnounceGroup"] = true,
+["dungeons"] = {
+["DM"] = true,
+["SM"] = true,
+["ULDA"] = true,
+["KS"] = true,
+["ST"] = true,
+},
+["soloSelfFound"] = false,
+["openTrackerReportOnCharOpen"] = true,
+["tbcWBF"] = true,
+["gnomeTele"] = false,
+["levelSplitsFontSize"] = 17,
+["portalTele"] = false,
+["enableGroupQuests"] = true,
+["autoDiscardItems"] = true,
+["arrowText"] = 11,
+["frameHeight"] = 10,
+["macroAnnounced"] = true,
+["framePositions"] = {
+["activeItemFrame"] = {
+{
+"CENTER",
+nil,
+"CENTER",
+-107.0004119873047,
+-198.0004119873047,
+},
+},
+["levelSplits"] = {
+{
+"RIGHT",
+nil,
+"RIGHT",
+-27.69436645507813,
+-101.795280456543,
+},
+},
+["RXPFrame"] = {
+{
+"BOTTOMRIGHT",
+nil,
+"BOTTOMRIGHT",
+-197.9596557617188,
+150.437744140625,
+},
+},
+["activeTargetFrame"] = {
+{
+"TOP",
+nil,
+"TOP",
+260.999755859375,
+-134.0001373291016,
+},
+},
+["arrowFrame"] = {
+{
+"BOTTOM",
+nil,
+"BOTTOM",
+649.9996948242188,
+98.99999237060547,
+},
+},
+},
+["autoSellJunk"] = true,
+["goblinTele"] = false,
+["enableQuestRewardAutomation"] = true,
+["enableCompleteStepAnnouncements"] = true,
 },
 },
 }

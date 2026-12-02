@@ -60,33 +60,19 @@ OperationSummaryScrollTable:_AddActionScripts("OnOperationConfigure")
 function OperationSummaryScrollTable:__init()
 	self.__super:__init(COL_INFO)
 	self._data.slotId = {}
-	self._query = nil ---@type DatabaseQuery!
 	self._selectedOperations = {}
 end
 
 function OperationSummaryScrollTable:Release()
-	local query = self._query
-	self._query = nil
 	wipe(self._selectedOperations)
 	self.__super:Release()
-	if query then
-		query:Release()
-	end
 end
 
 ---Sets the query used to populate the table.
 ---@param query DatabaseQuery The query object
 ---@return self
 function OperationSummaryScrollTable:SetQuery(query)
-	assert(self._settings)
-	assert(not self._query)
-	self._query = query
-	query
-		:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_DrawSortFlag()
-	self:_AddQueryUpdatePublisher(query, self:__closure("_HandleQueryUpdate"))
-	return self
+	return self:_SetSortedQuery(query, true)
 end
 
 ---Iterates over the selected operations.
@@ -137,7 +123,7 @@ end
 -- Protected/Private Class Methods
 -- ============================================================================
 
-function OperationSummaryScrollTable.__private:_HandleQueryUpdate()
+function OperationSummaryScrollTable.__protected:_HandleQueryUpdate()
 	-- TODO: Optimize this using diffs
 	for _, tbl in pairs(self._data) do
 		wipe(tbl)
@@ -195,17 +181,4 @@ function OperationSummaryScrollTable.__protected:_HandleRowClick(row, mouseButto
 	elseif mouseButton == "RightButton" then
 		self:_SendActionScript("OnOperationConfigure", operationName)
 	end
-end
-
-function OperationSummaryScrollTable.__protected:_HandleHeaderCellClick(button, mouseButton)
-	local id = Table.GetDistinctKey(self._header.cells, button)
-	if not COL_INFO[id].sortField then
-		-- Don't allow sorting by this row
-		return
-	elseif not self.__super:_HandleHeaderCellClick(button, mouseButton) then
-		return
-	end
-	self._query:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_HandleQueryUpdate()
 end

@@ -26,6 +26,7 @@ local ChatMessage = App:From("LibTSMService"):Include("UI.ChatMessage")
 local BagTracking = App:From("LibTSMService"):Include("Inventory.BagTracking")
 local Mail = App:From("LibTSMService"):Include("Mail")
 local UIElements = App:From("LibTSMUI"):Include("UIElements")
+local PlayerInfo = App:From("LibTSMApp"):Include("Service.PlayerInfo")
 local private = {
 	confirmationVisible = false,
 }
@@ -82,7 +83,6 @@ local STATE_SCHEMA = Reactive.CreateStateSchema("AuctionBuyScanState")
 ---@field findResult number[]!
 ---@field selectedAuction (AuctionRow|AuctionSubRow)!
 
----@alias AuctionBuyScanIsPlayerFunc fun(characterName: string, includeAlts: boolean): boolean
 ---@alias AuctionBuyScanAlertThresholdFunc fun(itemString: string): number?
 
 
@@ -93,19 +93,17 @@ local STATE_SCHEMA = Reactive.CreateStateSchema("AuctionBuyScanState")
 
 ---Creates a new auction buy scan object for a shopping scan.
 ---@param scanTypeName string The name of the type of scan to use for locking
----@param isPlayerFunc AuctionBuyScanIsPlayerFunc Function which checks if a character belongs to the player
 ---@param alertThresholdFunc AuctionBuyScanAlertThresholdFunc Function to get the confirmation alert threshold for an item
 ---@return AuctionBuyScan
-function AuctionBuyScan.__static.NewBrowse(scanTypeName, isPlayerFunc, alertThresholdFunc)
-	return AuctionBuyScan(SCAN_TYPE.BROWSE, scanTypeName, isPlayerFunc, alertThresholdFunc)
+function AuctionBuyScan.__static.NewBrowse(scanTypeName, alertThresholdFunc)
+	return AuctionBuyScan(SCAN_TYPE.BROWSE, scanTypeName, alertThresholdFunc)
 end
 
 ---Creates a new auction buy scan object for a sniper scan.
 ---@param scanTypeName string The name of the type of scan to use for locking
----@param isPlayerFunc AuctionBuyScanIsPlayerFunc Function which checks if a character belongs to the player
 ---@return AuctionBuyScan
-function AuctionBuyScan.__static.NewSniper(scanTypeName, isPlayerFunc)
-	return AuctionBuyScan(SCAN_TYPE.SNIPER, scanTypeName, isPlayerFunc)
+function AuctionBuyScan.__static.NewSniper(scanTypeName)
+	return AuctionBuyScan(SCAN_TYPE.SNIPER, scanTypeName)
 end
 
 
@@ -114,8 +112,7 @@ end
 -- Meta Class Methods
 -- ============================================================================
 
-function AuctionBuyScan.__private:__init(scanType, scanTypeName, isPlayerFunc, alertThresholdFunc)
-	self._isPlayerFunc = isPlayerFunc ---@type AuctionBuyScanIsPlayerFunc
+function AuctionBuyScan.__private:__init(scanType, scanTypeName, alertThresholdFunc)
 	self._alertThresholdFunc = alertThresholdFunc ---@type AuctionBuyScanAlertThresholdFunc?
 
 	local state = STATE_SCHEMA:CreateState()
@@ -484,11 +481,11 @@ function AuctionBuyScan.__private:_ActionHandler(manager, state, action, ...)
 		if selection and selection:IsSubRow() then
 			---@cast selection AuctionSubRow
 			local ownerStr = selection:GetOwnerInfo()
-			local isPlayerOrAlt = self._isPlayerFunc(ownerStr, true)
+			local isPlayerOrAlt = PlayerInfo.IsPlayer(ownerStr, true, true, true)
 			state.selectedAuction = selection
 			state.selectionCanBid = not isPlayerOrAlt and state.auctionScan:CanBid(selection)
 			state.selectionCanBuy = not isPlayerOrAlt and state.auctionScan:CanBuy(selection)
-			state.selectionCanCancel = not IS_LEGACY_AH and self._isPlayerFunc(ownerStr, false)
+			state.selectionCanCancel = not IS_LEGACY_AH and PlayerInfo.IsPlayer(ownerStr)
 			state.findHashIsSelection = state.findHash == selection:GetHashes()
 		else
 			state.selectedAuction = selection
@@ -749,7 +746,7 @@ function AuctionBuyScan.__private:_ActionHandler(manager, state, action, ...)
 		end
 		assert(itemDisplayedBid and itemBuyout)
 
-		local undercut = (not IS_LEGACY_AH or self._isPlayerFunc(ownerStr, true)) and 0 or 1
+		local undercut = (not IS_LEGACY_AH or PlayerInfo.IsPlayer(ownerStr, true, true, true)) and 0 or 1
 		local bid = itemDisplayedBid - undercut
 		local buyout = itemBuyout - undercut
 		if App.IsRetail() then
@@ -760,7 +757,7 @@ function AuctionBuyScan.__private:_ActionHandler(manager, state, action, ...)
 		buyout = Math.Bound(buyout, 0, AuctionHouse.GetMaxPrice())
 
 		state.auctionScrollTable:GetBaseElement():ShowDialogFrame(UIElements.New("ShoppingPostDialog", "dialog")
-			:SetSize(326, IS_LEGACY_AH and 380 or 344)
+			:SetSize(336, IS_LEGACY_AH and 396 or 360)
 			:AddAnchor("CENTER")
 			:SetAuction(itemString, bid, buyout, quantity, undercut, state.postDuration)
 			:SetManager(manager)

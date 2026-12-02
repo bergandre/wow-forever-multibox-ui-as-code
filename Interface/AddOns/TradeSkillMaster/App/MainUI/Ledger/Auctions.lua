@@ -13,6 +13,7 @@ local Reactive = App:From("LibTSMReactive"):Include("Reactive")
 local UIManager = App:From("LibTSMReactive"):IncludeClassType("UIManager")
 local ItemInfo = App:From("LibTSMService"):Include("Item.ItemInfo")
 local AuctionsService = App:From("LibTSMService"):Include("Ledger.Auctions")
+local TransactionsService = App:From("LibTSMService"):Include("Ledger.Transactions")
 local Theme = App:From("LibTSMService"):Include("UI.Theme")
 local UIElements = App:From("LibTSMUI"):Include("UIElements")
 local UIUtils = App:From("LibTSMUI"):Include("Util.UIUtils")
@@ -256,6 +257,7 @@ function private.ActionHandler(manager, state, action, ...)
 		state.footer:Draw()
 	elseif action == "ACTION_SHOW_ITEM" then
 		local itemString = ...
+		TransactionsService.UpdateSmartMap(state.filteredItemMode)
 		private.showItemCallback(itemString, "sale")
 	else
 		error("Unknown action: "..tostring(action))

@@ -53,30 +53,13 @@ VendorBuybackScrollTable:_AddActionScripts("OnBuyback")
 function VendorBuybackScrollTable:__init()
 	self.__super:__init(COL_INFO)
 	self._customSourceItemStringDataCol = "item_tooltip"
-	self._query = nil ---@type DatabaseQuery!
-end
-
-function VendorBuybackScrollTable:Release()
-	local query = self._query
-	self._query = nil
-	self.__super:Release()
-	if query then
-		query:Release()
-	end
 end
 
 ---Sets the query used to populate the table.
 ---@param query DatabaseQuery The query object
 ---@return self
 function VendorBuybackScrollTable:SetQuery(query)
-	assert(self._settings)
-	assert(not self._query)
-	self._query = query
-	query:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_DrawSortFlag()
-	self:_AddQueryUpdatePublisher(query, self:__closure("_HandleQueryUpdate"))
-	return self
+	return self:_SetSortedQuery(query, true)
 end
 
 
@@ -85,7 +68,7 @@ end
 -- Protected/Private Class Methods
 -- ============================================================================
 
-function VendorBuybackScrollTable.__private:_HandleQueryUpdate()
+function VendorBuybackScrollTable.__protected:_HandleQueryUpdate()
 	-- TODO: Optimize this using diffs
 	for _, tbl in pairs(self._data) do
 		wipe(tbl)
@@ -117,13 +100,4 @@ end
 
 function VendorBuybackScrollTable.__protected:_HandleRowLeave()
 	SetCursor(nil)
-end
-
-function VendorBuybackScrollTable.__protected:_HandleHeaderCellClick(button, mouseButton)
-	if not self.__super:_HandleHeaderCellClick(button, mouseButton) then
-		return
-	end
-	self._query:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_HandleQueryUpdate()
 end

@@ -7,6 +7,7 @@
 local LibTSMUI = select(2, ...).LibTSMUI
 local L = LibTSMUI.Locale.GetTable()
 local UIUtils = LibTSMUI:Init("Util.UIUtils")
+local AuctionHouse = LibTSMUI:From("LibTSMWoW"):Include("API.AuctionHouse")
 local Item = LibTSMUI:From("LibTSMWoW"):Include("API.Item")
 local TradeSkill = LibTSMUI:From("LibTSMWoW"):Include("API.TradeSkill")
 local ItemInfo = LibTSMUI:From("LibTSMService"):Include("Item.ItemInfo")
@@ -24,16 +25,8 @@ local TIME_LEFT_COLOR_KEYS = {
 }
 do
 	-- Set the TIME_LEFT_STRINGS values
-	local hours = {}
-	if LibTSMUI.IsVanillaClassic() then
-		hours = { 0.5, 2, 8, 24 }
-	elseif LibTSMUI.IsBCClassic() then
-		hours = { 0.5, 2, 12, 48 }
-	else
-		hours = { 1, 2, 24, 48 }
-	end
-	assert(#hours == #TIME_LEFT_COLOR_KEYS)
-	for i, hourValue in ipairs(hours) do
+	assert(#AuctionHouse.TIME_LEFT_HOURS == #TIME_LEFT_COLOR_KEYS)
+	for i, hourValue in ipairs(AuctionHouse.TIME_LEFT_HOURS) do
 		if hourValue >= 1 then
 			TIME_LEFT_STRINGS[i] = format(L["%dh"], hourValue)
 		else

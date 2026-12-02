@@ -595,7 +595,7 @@ step
     .goto 1413/1,-1886.42,-2387.20
 .target 碎牙
 >>与 |cRXP_FRIENDLY_碎牙|r 对话
-    .accept 878 >>接受任务野猪人的内战
+    .accept 878 >>接受任务 野猪人的内战
 step
     .goto 1413/1,-1886.42,-2387.20
     .fp Camp Taurajo >> 获得陶拉祖营地的飞行点
@@ -614,9 +614,9 @@ step
 step
     .goto 1413/1,-2666.68,-481.94--??
 >>与 |cRXP_FRIENDLY_图加·符文图腾|r 对话
-    .turnin 877 >>交任务死水绿洲
+    .turnin 877 >>交任务  死水绿洲
 .target 图加·符文图腾
-    .accept 880 >>接受任务 变异的生物
+    .accept 880 >>接受任务变异的生物
 step
     .goto 1413/1,-2646.42,-522.48
 .target 曼科里克
@@ -698,9 +698,9 @@ step
 step
     .goto 1413/1,-954.15,-272.49
 >>与 |cRXP_FRIENDLY_希雷斯·碎石|r 对话
-    .turnin 1061 >> 交任务石爪之灵
+    .turnin 1061 >> 交任务  石爪之灵
 .target 希雷斯·碎石
-    .accept 1062 >> 接受任务 地精侵略者
+    .accept 1062 >> 接受任务地精侵略者
 .target 玛卡巴·扁蹄
 >>与 |cRXP_FRIENDLY_玛卡巴·扁蹄|r 对话
     .accept 6548 >> 接受任务 为我的村庄复仇
@@ -916,7 +916,7 @@ step
     .goto 1413/1,-2646.42,-522.48
 .target 曼科里克
 >>与 |cRXP_FRIENDLY_曼科里克|r 对话
-    .turnin 899 >>交任务复仇的怒火
+    .turnin 899 >>交任务  复仇的怒火
 step
     >>塔顶
     .goto 1413/1,-2605.88,-475.180
@@ -930,7 +930,7 @@ step
 >>与 |cRXP_FRIENDLY_药剂师赫布瑞姆|r 对话
     .turnin 848 >>交任务  菌类孢子
 .target 药剂师赫布瑞姆
-    .accept 853 >>接受任务 药剂师扎玛
+    .accept 853 >>接受任务药剂师扎玛
 step
     .goto 1413/1,-2595.75,-434.64
     .fly Camp Taurajo >>飞往陶拉祖营地
@@ -941,10 +941,10 @@ step
 step
     .goto 1413/1,-1896.55,-2387.20
 >>与 |cRXP_FRIENDLY_碎牙|r 对话
-    .turnin 878 >>交任务野猪人的内战
+    .turnin 878 >>交任务  野猪人的内战
 .target 碎牙
     .accept 5052 >>接受任务 阿迦玛甘的血岩碎片
-    .turnin 5052 >>交任务阿迦玛甘的血岩碎片
+    .turnin 5052 >>交任务  阿迦玛甘的血岩碎片
 --N Different classes needing different buffs, e.g. need speed buff later for Mulgore run for classes that didnt get FP earlier
 step
     .goto 1413/1,-1916.82,-2380.44
@@ -992,7 +992,7 @@ step
     .goto 1413/1,-1926.95,-2380.44
 .target 乔恩·星眼
 >>与 |cRXP_FRIENDLY_乔恩·星眼|r 对话
-    .turnin 884 >>交任务奥瓦坦卡
+    .turnin 884 >>交任务  奥瓦坦卡
     .isOnQuest 884
 step
     .goto 1413/1,-1926.95,-2380.44
@@ -1067,7 +1067,7 @@ step
 .target 玛卡巴·扁蹄
     .accept 6401 >>接受任务卡雅还活着
 .target 希雷斯·碎石
-    .accept 1063 >>接受任务 巫婆长老
+    .accept 1063 >>接受任务巫婆长老
 --    .accept 1068 >> Accept Shredding Machines
 step
     .goto 1442/1,-235.98,-180.03
@@ -1093,9 +1093,9 @@ step
 step
     .goto 1456/1,-213.96,-1065.010
 >>与 |cRXP_FRIENDLY_玛加萨·恐怖图腾|r 对话
-    .turnin 1063 >> 交任务  巫婆长老
+    .turnin 1063 >> 交任务巫婆长老
 .target 玛加萨·恐怖图腾
-    .accept 1064 >> 接受任务 被遗忘者的援助
+    .accept 1064 >> 接受任务被遗忘者的援助
 step
     .goto 1456/1,-303.93,-1048.73
 >>与 |cRXP_FRIENDLY_大德鲁伊哈缪尔·符文图腾|r 对话

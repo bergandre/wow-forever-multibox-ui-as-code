@@ -73,10 +73,61 @@ NITdatabase = {
 ["classLocalized"] = "Shaman",
 ["guild"] = "No guild",
 },
+["Invited Undead"] = {
+["guild"] = "No guild",
+[6265] = 0,
+["marks"] = {
+[20558] = 0,
+[20559] = 0,
+[20560] = 0,
+},
+["race"] = "Undead",
+["durabilityAverage"] = 84.78260869565217,
+["resting"] = true,
+["bossKills"] = {
+},
+["gold"] = 2889,
+["quests"] = {
+},
+["levelLog"] = {
+{
+["y"] = 0.2467421646657205,
+["x"] = 0.4068903508022373,
+["subzoneName"] = "Deathknell",
+["zone"] = 1415,
+["zoneName"] = "Tirisfal Glades",
+["timestamp"] = 1794018257,
+["played"] = 2,
+["gold"] = 0,
+},
+},
+["trackedItems"] = {
+},
+["realm"] = "PvP",
+["savedInstances"] = {
+},
+["raceEnglish"] = "Scourge",
+["raceLocalized"] = "Undead",
+["gender"] = "Female",
+["maxXP"] = 400,
+["classEnglish"] = "WARLOCK",
+["time"] = 1794048067,
+["questsMonthly"] = {
+},
+["currentXP"] = 255,
+["restedXP"] = 18,
+["totalBagSlots"] = 52,
+["freeBagSlots"] = 49,
+["questsDaily"] = {
+},
+["guildRankName"] = "No guild rank",
+["classLocalized"] = "Warlock",
+["level"] = 1,
+},
 ["Skinning Altchar"] = {
 ["guild"] = "No guild",
 ["currentXP"] = 0,
-["raceEnglish"] = "Tauren",
+[17030] = 0,
 ["quests"] = {
 },
 ["marks"] = {
@@ -124,63 +175,12 @@ NITdatabase = {
 },
 [17058] = 0,
 ["classLocalized"] = "Shaman",
-[17030] = 0,
-},
-["Invited Undead"] = {
-["guild"] = "No guild",
-[6265] = 0,
-["marks"] = {
-[20558] = 0,
-[20559] = 0,
-[20560] = 0,
-},
-["resting"] = true,
-["durabilityAverage"] = 84.78260869565217,
-["race"] = "Undead",
-["bossKills"] = {
-},
-["gold"] = 2889,
-["quests"] = {
-},
-["level"] = 1,
-["trackedItems"] = {
-},
-["realm"] = "PvP",
-["savedInstances"] = {
-},
-["raceEnglish"] = "Scourge",
-["raceLocalized"] = "Undead",
-["gender"] = "Female",
-["maxXP"] = 400,
-["classEnglish"] = "WARLOCK",
-["time"] = 1794048067,
-["questsMonthly"] = {
-},
-["currentXP"] = 255,
-["restedXP"] = 18,
-["totalBagSlots"] = 52,
-["freeBagSlots"] = 49,
-["questsDaily"] = {
-},
-["guildRankName"] = "No guild rank",
-["classLocalized"] = "Warlock",
-["levelLog"] = {
-{
-["y"] = 0.2467421646657205,
-["x"] = 0.4068903508022373,
-["subzoneName"] = "Deathknell",
-["zone"] = 1415,
-["zoneName"] = "Tirisfal Glades",
-["timestamp"] = 1794018257,
-["played"] = 2,
-["gold"] = 0,
-},
-},
+["raceEnglish"] = "Tauren",
 },
 ["Tailoring Altchar"] = {
 ["guild"] = "No guild",
 ["raceEnglish"] = "Tauren",
-["resting"] = true,
+["race"] = "Tauren",
 ["marks"] = {
 [20558] = 0,
 [20559] = 0,
@@ -188,11 +188,10 @@ NITdatabase = {
 },
 ["classLocalized"] = "Druid",
 ["durabilityAverage"] = 100,
-["race"] = "Tauren",
+["resting"] = true,
 ["bossKills"] = {
 },
-["gold"] = 55155,
-["level"] = 1,
+["gold"] = 5065,
 ["levelLog"] = {
 {
 ["y"] = 0.7762560789918991,
@@ -205,6 +204,7 @@ NITdatabase = {
 ["played"] = 2,
 },
 },
+["level"] = 1,
 ["trackedItems"] = {
 },
 ["savedInstances"] = {
@@ -220,11 +220,11 @@ NITdatabase = {
 },
 ["currentXP"] = 100,
 ["restedXP"] = 600,
-["totalBagSlots"] = 52,
-["freeBagSlots"] = 51,
+["totalBagSlots"] = 58,
+["freeBagSlots"] = 24,
 ["questsDaily"] = {
 },
-["time"] = 1795523986,
+["time"] = 1795982987,
 ["quests"] = {
 },
 ["guildRankName"] = "No guild rank",
@@ -232,7 +232,7 @@ NITdatabase = {
 ["Herbalism Altchair"] = {
 ["currentXP"] = 0,
 ["raceEnglish"] = "Tauren",
-["race"] = "Tauren",
+["resting"] = false,
 ["marks"] = {
 [20558] = 0,
 [20559] = 0,
@@ -240,12 +240,23 @@ NITdatabase = {
 },
 ["classLocalized"] = "Druid",
 ["durabilityAverage"] = 100,
-["resting"] = false,
+["race"] = "Tauren",
 ["bossKills"] = {
 },
 ["gold"] = 0,
 ["time"] = 1794843482,
-["level"] = 1,
+["levelLog"] = {
+{
+["y"] = 0.7762560789918991,
+["x"] = 0.4447664477844423,
+["subzoneName"] = "Camp Narache",
+["zone"] = 1412,
+["zoneName"] = "Mulgore",
+["timestamp"] = 1794843479,
+["gold"] = 0,
+["played"] = 2,
+},
+},
 ["trackedItems"] = {
 },
 ["realm"] = "PvP",
@@ -265,18 +276,7 @@ NITdatabase = {
 [17026] = 0,
 ["questsDaily"] = {
 },
-["levelLog"] = {
-{
-["y"] = 0.7762560789918991,
-["x"] = 0.4447664477844423,
-["subzoneName"] = "Camp Narache",
-["zone"] = 1412,
-["zoneName"] = "Mulgore",
-["timestamp"] = 1794843479,
-["gold"] = 0,
-["played"] = 2,
-},
-},
+["level"] = 1,
 ["quests"] = {
 },
 ["guildRankName"] = "No guild rank",
@@ -293,11 +293,31 @@ NITdatabase = {
 ["quests"] = {
 },
 ["durabilityAverage"] = 100,
-["race"] = "Tauren",
+["resting"] = false,
 ["bossKills"] = {
 },
 ["gold"] = 0,
 ["time"] = 1794839181,
+["level"] = 1,
+["trackedItems"] = {
+},
+["savedInstances"] = {
+},
+["maxXP"] = 400,
+["freeBagSlots"] = 17,
+["raceLocalized"] = "Tauren",
+["gender"] = "Female",
+[17038] = 0,
+["classEnglish"] = "DRUID",
+["realm"] = "PvP",
+["questsMonthly"] = {
+},
+["currentXP"] = 0,
+["restedXP"] = 0,
+["totalBagSlots"] = 20,
+[17026] = 0,
+["questsDaily"] = {
+},
 ["levelLog"] = {
 {
 ["y"] = 0.6406624696540832,
@@ -310,28 +330,8 @@ NITdatabase = {
 ["gold"] = 0,
 },
 },
-["trackedItems"] = {
-},
-["savedInstances"] = {
-},
-["maxXP"] = 400,
-["freeBagSlots"] = 17,
-["raceLocalized"] = "Tauren",
-["gender"] = "Female",
-[17038] = 0,
-["classEnglish"] = "DRUID",
-["realm"] = "PvP",
-["questsMonthly"] = {
-},
-["currentXP"] = 0,
-["restedXP"] = 0,
-["totalBagSlots"] = 20,
-[17026] = 0,
-["questsDaily"] = {
-},
-["level"] = 1,
 ["classLocalized"] = "Druid",
-["resting"] = false,
+["race"] = "Tauren",
 },
 ["Scarcemats Altchar"] = {
 ["guild"] = "No guild",
@@ -342,14 +342,36 @@ NITdatabase = {
 [20559] = 0,
 [20560] = 0,
 },
-["gender"] = "Female",
+["quests"] = {
+},
 ["durabilityAverage"] = 100,
 ["race"] = "Tauren",
 ["bossKills"] = {
 },
 ["gold"] = 0,
-["quests"] = {
+["resting"] = false,
+["level"] = 1,
+["trackedItems"] = {
 },
+["realm"] = "PvP",
+[17038] = 0,
+[17026] = 0,
+["raceLocalized"] = "Tauren",
+["gender"] = "Female",
+["maxXP"] = 400,
+["classEnglish"] = "DRUID",
+["guildRankName"] = "No guild rank",
+["questsMonthly"] = {
+},
+["time"] = 1795568954,
+["restedXP"] = 0,
+["totalBagSlots"] = 20,
+["freeBagSlots"] = 17,
+["questsDaily"] = {
+},
+["savedInstances"] = {
+},
+["classLocalized"] = "Druid",
 ["levelLog"] = {
 {
 ["y"] = 0.6406624696540832,
@@ -362,33 +384,11 @@ NITdatabase = {
 ["gold"] = 0,
 },
 },
-["trackedItems"] = {
-},
-["savedInstances"] = {
-},
-[17038] = 0,
-[17026] = 0,
-["raceLocalized"] = "Tauren",
-["resting"] = false,
-["maxXP"] = 400,
-["classEnglish"] = "DRUID",
-["guildRankName"] = "No guild rank",
-["questsMonthly"] = {
-},
-["time"] = 1795568954,
-["restedXP"] = 0,
-["totalBagSlots"] = 20,
-["freeBagSlots"] = 17,
-["questsDaily"] = {
-},
-["level"] = 1,
-["classLocalized"] = "Druid",
-["realm"] = "PvP",
 },
 ["Cooking Altchar"] = {
 ["guild"] = "No guild",
-["raceEnglish"] = "Tauren",
 [17030] = 0,
+["raceEnglish"] = "Tauren",
 ["classLocalized"] = "Shaman",
 ["marks"] = {
 [20558] = 0,
@@ -439,23 +439,23 @@ NITdatabase = {
 ["currentXP"] = 0,
 },
 },
-["weeklyResetTime"] = 1795579198,
+["weeklyResetTime"] = 1796183998,
 ["trades"] = {
 {
 ["targetMoney"] = 1500,
 ["playerMoney"] = 0,
 ["time"] = 1794019907,
 ["tradeWhoRealm"] = "PvP",
-["tradeWhoClass"] = "PRIEST",
-["where"] = "Silverpine Forest",
 ["tradeWho"] = "Karums Priest",
+["where"] = "Silverpine Forest",
+["tradeWhoClass"] = "PRIEST",
 },
 {
 ["targetMoney"] = 0,
 ["playerMoney"] = 200,
-["tradeWhoClass"] = "PALADIN",
-["tradeWhoRealm"] = "PvP",
 ["tradeWho"] = "Say Themmeow",
+["tradeWhoRealm"] = "PvP",
+["tradeWhoClass"] = "PALADIN",
 ["where"] = "Tirisfal Glades",
 ["time"] = 1794002434,
 },
@@ -464,43 +464,43 @@ NITdatabase = {
 ["playerMoney"] = 50,
 ["time"] = 1793957283,
 ["tradeWhoRealm"] = "PvP",
-["tradeWho"] = "Daak Bngabo",
-["where"] = "Orgrimmar",
 ["tradeWhoClass"] = "WARLOCK",
+["where"] = "Orgrimmar",
+["tradeWho"] = "Daak Bngabo",
 },
 {
 ["targetMoney"] = 0,
 ["playerMoney"] = 1300,
 ["time"] = 1793910895,
 ["tradeWhoRealm"] = "PvP",
-["tradeWho"] = "Karums Warrior",
-["where"] = "Orgrimmar",
 ["tradeWhoClass"] = "WARRIOR",
+["where"] = "Orgrimmar",
+["tradeWho"] = "Karums Warrior",
 },
 {
 ["targetMoney"] = 0,
 ["playerMoney"] = 1000,
-["tradeWhoClass"] = "WARRIOR",
-["tradeWhoRealm"] = "PvP",
 ["tradeWho"] = "Karums Warrior",
+["tradeWhoRealm"] = "PvP",
+["tradeWhoClass"] = "WARRIOR",
 ["where"] = "Orgrimmar",
 ["time"] = 1793905231,
 },
 {
 ["targetMoney"] = 100,
 ["playerMoney"] = 0,
-["tradeWho"] = "Gniloe Forever",
-["tradeWhoRealm"] = "PvP",
 ["tradeWhoClass"] = "MAGE",
+["tradeWhoRealm"] = "PvP",
+["tradeWho"] = "Gniloe Forever",
 ["where"] = "Orgrimmar",
 ["time"] = 1793889763,
 },
 {
 ["targetMoney"] = 0,
 ["playerMoney"] = 100,
-["tradeWho"] = "Gniloe Forever",
-["tradeWhoRealm"] = "PvP",
 ["tradeWhoClass"] = "MAGE",
+["tradeWhoRealm"] = "PvP",
+["tradeWho"] = "Gniloe Forever",
 ["where"] = "Orgrimmar",
 ["time"] = 1793889211,
 },
@@ -509,16 +509,16 @@ NITdatabase = {
 ["playerMoney"] = 500,
 ["time"] = 1793888675,
 ["tradeWhoRealm"] = "PvP",
-["tradeWho"] = "Frosty Dan",
-["where"] = "Orgrimmar",
 ["tradeWhoClass"] = "MAGE",
+["where"] = "Orgrimmar",
+["tradeWho"] = "Frosty Dan",
 },
 {
 ["targetMoney"] = 200,
 ["playerMoney"] = 0,
-["tradeWhoClass"] = "WARRIOR",
-["tradeWhoRealm"] = "PvP",
 ["tradeWho"] = "Karums Warrior",
+["tradeWhoRealm"] = "PvP",
+["tradeWhoClass"] = "WARRIOR",
 ["where"] = "Durotar",
 ["time"] = 1793883975,
 },

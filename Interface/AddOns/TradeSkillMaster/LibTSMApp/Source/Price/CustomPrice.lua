@@ -70,9 +70,8 @@ AddonSettings.RegisterOnLoad(CustomPrice, function(db)
 			private.settings.customPriceSourceFormat[name] = nil
 		end
 	end
-	for name in pairs(private.settings.customPriceSources) do
-		private.settings.customPriceSourceFormat[name] = private.settings.customPriceSourceFormat[name] or "gold"
-	end
+	private.AddMissingSourceFormats()
+	CustomString.RegisterCustomSourceCallback(private.AddMissingSourceFormats)
 	for name in pairs(private.settings.customPriceTooltips) do
 		if not private.settings.customPriceSources[name] then
 			private.settings.customPriceTooltips[name] = nil
@@ -214,5 +213,11 @@ function private.LoopHandler(str)
 	if (private.lastLoopError or 0) + 1 < LibTSMApp.GetTime() then
 		private.lastLoopError = LibTSMApp.GetTime()
 		ChatMessage.PrintUser(L["Loop detected in the following custom price:"].." "..ChatMessage.ColorUserAccentText(str))
+	end
+end
+
+function private.AddMissingSourceFormats()
+	for name in pairs(private.settings.customPriceSources) do
+		private.settings.customPriceSourceFormat[name] = private.settings.customPriceSourceFormat[name] or "gold"
 	end
 end

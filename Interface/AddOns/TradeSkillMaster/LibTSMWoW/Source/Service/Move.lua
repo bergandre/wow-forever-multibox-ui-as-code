@@ -7,15 +7,17 @@
 local LibTSMWoW = select(2, ...).LibTSMWoW
 local Move = LibTSMWoW:Init("Service.Move")
 local CombatLockdown = LibTSMWoW:Include("Service.CombatLockdown")
-local Table = LibTSMWoW:From("LibTSMUtil"):Include("Lua.Table")
 local private = {
 	combatLockdownPublisher = nil, ---@diagnostic disable-line: tsm-private
-	framePoints = {},
+	isOffScreen = {},
+	restorePoint = {},
+	restoreScale = {},
 	ignoreSetPoint = {},
 	pointHooked = {},
 	pendingRestore = {},
 	pendingOffScreen = {},
 }
+local OFF_SCREEN_SCALE = 0.001
 local DEFAULT_POINTS = {
 	["ProfessionsFrame"] = {
 		anchor = "TOPLEFT",
@@ -53,27 +55,8 @@ local DEFAULT_POINTS = {
 		y = -116,
 	},
 }
-local DEFAULT_ATTRIBUTES = {
-	["ProfessionsFrame"] = {
-		["xoffset"] = 35,
-		["width"] = LibTSMWoW.IsForever() and 750 or 942,
-	},
-	["TradeSkillFrame"] = {
-		["xoffset"] = -16,
-		["width"] = 352,
-	},
-	["CraftFrame"] = {
-		["xoffset"] = -16,
-		["width"] = 352,
-	},
-	["AuctionHouseFrame"] = {
-		["xoffset"] = 0,
-		["width"] = 800,
-	},
-	["MerchantFrame"] = {
-		["xoffset"] = 0,
-		["width"] = 336,
-	},
+local SCALED_DOWN_FRAMES = {
+	["AuctionHouseFrame"] = true,
 }
 local COMBAT_LOCKED_FRAMES = {
 	["ProfessionsFrame"] = true,
@@ -112,32 +95,22 @@ function Move.SetDefaultUIOffScreen(defaultFrame)
 	end
 	private.pendingRestore[defaultFrame] = nil
 	private.pendingOffScreen[defaultFrame] = nil
-	local frameName = defaultFrame:GetName()
-	defaultFrame.ignoreFramePositionManager = true
-	SetUIPanelAttribute(defaultFrame, "xoffset", -32)
-	SetUIPanelAttribute(defaultFrame, "width", 0)
-	UpdateUIPanelPositions(defaultFrame)
-	if not private.framePoints[frameName] then
-		private.framePoints[frameName] = {}
-	end
-	if not next(private.framePoints[frameName]) then
-		if defaultFrame:GetPoint(1) then
-			Table.InsertMultiple(private.framePoints[frameName], defaultFrame:GetPoint(1))
-		elseif DEFAULT_POINTS[frameName] then
-			local point = DEFAULT_POINTS[frameName]
-			Table.InsertMultiple(private.framePoints[frameName], point.anchor, point.parent, point.relAnchor, point.x, point.y)
+	if not private.isOffScreen[defaultFrame] then
+		private.isOffScreen[defaultFrame] = true
+		private.SaveRestorePoint(defaultFrame)
+		if SCALED_DOWN_FRAMES[defaultFrame:GetName()] then
+			private.restoreScale[defaultFrame] = defaultFrame:GetScale()
 		end
 	end
-	defaultFrame:ClearAllPoints()
-	defaultFrame:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 100000, 100000)
-	if not private.pointHooked[frameName] then
+	if not private.pointHooked[defaultFrame] then
 		hooksecurefunc(defaultFrame, "SetPoint", private.SetPointHook)
-		private.pointHooked[frameName] = true
+		private.pointHooked[defaultFrame] = true
 	end
+	private.MoveOffScreen(defaultFrame)
 end
 
----Restores the default UI to its original point and restores the default UI panel attributes, deferring until the
----default UI is no longer locked if needed.
+---Restores the default UI to the point the default UI last gave it, deferring until the default UI is no longer locked
+---if needed.
 ---@param defaultFrame Frame
 function Move.RestoreDefaultUI(defaultFrame)
 	if Move.IsDefaultUILocked(defaultFrame) then
@@ -146,22 +119,20 @@ function Move.RestoreDefaultUI(defaultFrame)
 	end
 	private.pendingRestore[defaultFrame] = nil
 	private.pendingOffScreen[defaultFrame] = nil
-	local frameName = defaultFrame:GetName()
-	defaultFrame:ClearAllPoints()
-	if private.framePoints[frameName] and next(private.framePoints[frameName]) then
-		local point, region, relativePoint, x, y = Table.UnpackAndWipe(private.framePoints[frameName])
-		defaultFrame:SetPoint(point, region, relativePoint, x, y)
-	elseif DEFAULT_POINTS[frameName] then
-		local point = DEFAULT_POINTS[frameName]
-		defaultFrame:SetPoint(point.anchor, point.parent, point.relAnchor, point.x, point.y)
+	if not private.isOffScreen[defaultFrame] then
+		return
 	end
-	defaultFrame.ignoreFramePositionManager = nil
-	if DEFAULT_ATTRIBUTES[frameName] then
-		for k, v in pairs(DEFAULT_ATTRIBUTES[frameName]) do
-			SetUIPanelAttribute(defaultFrame, k, v)
-		end
+	private.isOffScreen[defaultFrame] = nil
+	if private.restoreScale[defaultFrame] then
+		defaultFrame:SetScale(private.restoreScale[defaultFrame])
+		private.restoreScale[defaultFrame] = nil
 	end
-	UpdateUIPanelPositions(defaultFrame)
+	local restorePoint = private.restorePoint[defaultFrame]
+	if restorePoint.point then
+		local scale = defaultFrame:GetScale()
+		defaultFrame:ClearAllPoints()
+		defaultFrame:SetPoint(restorePoint.point, restorePoint.relativeTo, restorePoint.relativePoint, restorePoint.x / scale, restorePoint.y / scale)
+	end
 end
 
 
@@ -179,20 +150,48 @@ function private.HandleCombatLockdownChange(inCombat)
 	end
 	for defaultFrame in pairs(private.pendingOffScreen) do
 		private.pendingOffScreen[defaultFrame] = nil
-		private.SetPointHook(defaultFrame)
+		private.MoveOffScreen(defaultFrame)
 	end
 end
 
+function private.SaveRestorePoint(frame)
+	local restorePoint = private.restorePoint[frame]
+	if not restorePoint then
+		restorePoint = {}
+		private.restorePoint[frame] = restorePoint
+	end
+	local point, relativeTo, relativePoint, x, y = frame:GetPoint(1)
+	local scale = frame:GetScale()
+	local defaultPoint = DEFAULT_POINTS[frame:GetName()]
+	if not point and defaultPoint then
+		point, relativeTo, relativePoint, x, y = defaultPoint.anchor, defaultPoint.parent, defaultPoint.relAnchor, defaultPoint.x, defaultPoint.y
+		scale = 1
+	end
+	restorePoint.point = point
+	restorePoint.relativeTo = relativeTo
+	restorePoint.relativePoint = relativePoint
+	restorePoint.x = point and x * scale
+	restorePoint.y = point and y * scale
+end
+
+function private.MoveOffScreen(frame)
+	private.ignoreSetPoint[frame] = true
+	if private.restoreScale[frame] then
+		frame:SetScale(OFF_SCREEN_SCALE)
+	end
+	frame:ClearAllPoints()
+	frame:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 100000, 100000)
+	private.ignoreSetPoint[frame] = nil
+end
+
 function private.SetPointHook(frame)
-	local name = frame:GetName()
-	if private.ignoreSetPoint[name] or not private.framePoints[name] or not next(private.framePoints[name]) then
+	if private.ignoreSetPoint[frame] or not private.isOffScreen[frame] then
 		return
-	elseif Move.IsDefaultUILocked(frame) then
+	end
+	private.SaveRestorePoint(frame)
+	if Move.IsDefaultUILocked(frame) then
 		private.pendingOffScreen[frame] = true
 		return
 	end
-	private.ignoreSetPoint[name] = true
-	frame:ClearAllPoints()
-	frame:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 100000, 100000)
-	private.ignoreSetPoint[name] = nil
+	private.MoveOffScreen(frame)
 end

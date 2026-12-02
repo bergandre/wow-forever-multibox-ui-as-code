@@ -20,7 +20,6 @@ local ItemInfo = App:From("LibTSMService"):Include("Item.ItemInfo")
 local UIElements = App:From("LibTSMUI"):Include("UIElements")
 local UIUtils = App:From("LibTSMUI"):Include("Util.UIUtils")
 local AddonSettings = App:From("LibTSMApp"):Include("Service.AddonSettings")
-local PlayerInfo = App:From("LibTSMApp"):Include("Service.PlayerInfo")
 local ShoppingApp = App:From("LibTSMApp"):Include("Shopping")
 local TaskList = App:From("LibTSMApp"):Include("TaskList")
 local private = {
@@ -95,7 +94,7 @@ AddonSettings.RegisterOnLoad(Shopping, function(db)
 		:AddFrameBuilder(private.GetShoppingFrame)
 
 	-- Create the auction buy scan
-	state.auctionBuyScan = AuctionBuyScan.NewBrowse(L["Browse"], private.IsPlayer, private.GetAlertThreshold)
+	state.auctionBuyScan = AuctionBuyScan.NewBrowse(L["Browse"], private.GetAlertThreshold)
 	private.manager:AddCancellable(state:Publisher("scrollTable")
 		:CallMethod(state.auctionBuyScan, "SetAuctionScrollTable")
 	)
@@ -332,7 +331,6 @@ function private.GetScanFrame(state)
 				:SetSettings(private.settings, "shoppingAuctionScrollingTable")
 				:SetCreatedGroupName(L["Browse"].." - "..state.searchName)
 				:SetBrowseResultsVisible(true)
-				:SetIsPlayerFunction(PlayerInfo.AuctionOwnerIsPlayer)
 				:BindElement(state, "scrollTable")
 			)
 		)
@@ -498,14 +496,6 @@ end
 -- ============================================================================
 -- Private Helper Functions
 -- ============================================================================
-
-function private.IsPlayer(character, includeAlts)
-	if includeAlts then
-		return PlayerInfo.IsPlayer(character, true, true, true)
-	else
-		return PlayerInfo.IsPlayer(character)
-	end
-end
 
 function private.GetAlertThreshold(itemString)
 	return private.settings.buyoutConfirm and (CustomString.GetValue(private.settings.buyoutAlertSource, itemString) or 0) or nil

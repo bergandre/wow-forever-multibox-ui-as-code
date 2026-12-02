@@ -145,7 +145,7 @@ function GroupImport:GetTotals()
 	for moduleName, moduleOperations in pairs(self._operations) do
 		assert(not next(private.operationsTemp))
 		for groupPath, operations in pairs(self._groupOperations) do
-			if not self._filteredGroups[groupPath] then
+			if operations[moduleName] and not self._filteredGroups[groupPath] then
 				for _, operationName in ipairs(operations[moduleName]) do
 					private.operationsTemp[operationName] = true
 				end
@@ -218,7 +218,7 @@ function GroupImport:Commit(moveExistingItems, includeOperations, replaceOperati
 		for moduleName, moduleOperations in pairs(self._operations) do
 			assert(not next(private.operationsTemp))
 			for groupPath, operations in pairs(self._groupOperations) do
-				if not self._filteredGroups[groupPath] then
+				if operations[moduleName] and not self._filteredGroups[groupPath] then
 					for _, operationName in ipairs(operations[moduleName]) do
 						private.operationsTemp[operationName] = true
 					end

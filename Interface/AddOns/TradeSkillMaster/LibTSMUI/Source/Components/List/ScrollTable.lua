@@ -184,6 +184,9 @@ function ScrollTable:__init(colInfo)
 	self._sortDisabled = false
 	self._settings = nil ---@type SettingsView!
 	self._settingsKey = nil ---@type string!
+	self._query = nil ---@type DatabaseQuery!
+	self._isQuerySorted = false
+	self._autoReleaseQuery = false
 	self._actionIcon = {}
 	self._createGroupsData = {}
 	self._customSourceItemStringDataCol = false
@@ -197,6 +200,10 @@ function ScrollTable:__init(colInfo)
 end
 
 function ScrollTable:Release()
+	local query = self._autoReleaseQuery and self._query or nil
+	self._query = nil
+	self._isQuerySorted = false
+	self._autoReleaseQuery = false
 	self._sortDisabled = false
 	self._settings = nil
 	self._settingsKey = nil
@@ -206,6 +213,9 @@ function ScrollTable:Release()
 		wipe(tbl)
 	end
 	self.__super:Release()
+	if query then
+		query:Release()
+	end
 end
 
 ---Sets the settings view and key.
@@ -260,9 +270,30 @@ function ScrollTable.__protected:_GetSettingsDefaultReadOnly()
 	return self._settings:GetDefaultReadOnly(self._settingsKey)
 end
 
+---Sets the query which populates the table and is ordered by the sort column's `sortField`. Its results changing or a header click changing the sort calls `_HandleQueryUpdate()`.
+---@param query DatabaseQuery The query
+---@param autoRelease boolean Whether to auto-release the query when the table is released
+---@return self
+function ScrollTable.__protected:_SetSortedQuery(query, autoRelease)
+	assert(self._settings)
+	assert(not self._query)
+	self._query = query
+	self._isQuerySorted = true
+	self._autoReleaseQuery = autoRelease
+	query:ResetOrderBy()
+		:OrderBy(self:_GetSortFieldInfo())
+	self:_DrawSortFlag()
+	self:_AddQueryUpdatePublisher(query, self:__closure("_HandleQueryUpdate"))
+	return self
+end
+
+function ScrollTable.__protected:_HandleQueryUpdate()
+	error("Must be implemented by subclass")
+end
+
 ---@return string field
 ---@return boolean ascending
-function ScrollTable.__protected:_GetSortFieldInfo()
+function ScrollTable.__private:_GetSortFieldInfo()
 	local settingsValue = self:_GetSettingsValue()
 	local colInfo = self._colInfo[settingsValue.sortCol]
 	assert(colInfo and colInfo.sortField)
@@ -308,7 +339,11 @@ function ScrollTable.__private:_ValidateSettings()
 			Log.Err("Col settings has no 'id' value")
 			wipe(private.colsTemp)
 			return false
-		elseif not private.colsTemp[col.id] and self._customSourceItemStringDataCol then
+		elseif not private.colsTemp[col.id] and not self._customSourceItemStringDataCol then
+			Log.Err("Col settings has invalid 'id' value (%s)", col.id)
+			wipe(private.colsTemp)
+			return false
+		elseif not private.colsTemp[col.id] then
 			local sourceKey, isCustomSource = self:_GetCustomStringSourceKey(col.id)
 			if not sourceKey then
 				Log.Err("Col settings has invalid 'id' value (%s)", col.id)
@@ -452,6 +487,7 @@ function ScrollTable.__protected:_DrawHeader()
 			assert(not colSettings.hidden and sourceKey)
 			assert(not next(private.headerInfoCellTemp))
 			private.headerInfoCellTemp.title = CustomString.GetSourceInfo(sourceKey) or sourceKey
+			private.headerInfoCellTemp.justifyH = EXTRA_SOURCE_TEXT_INFO.justifyH
 			cell = self:_CreateHeaderCell(private.headerInfoCellTemp --[[@as ScrollTable.ColInfo]])
 			wipe(private.headerInfoCellTemp)
 			self._header.cells[colSettings.id] = cell
@@ -708,6 +744,8 @@ function ScrollTable.__protected:_HandleHeaderCellClick(button, mouseButton)
 	if self._customSourceItemStringDataCol and self:_GetCustomStringSourceKey(id) then
 		-- Can't sort by custom string source columns
 		return false
+	elseif self._isQuerySorted and not self._colInfo[id].sortField then
+		return false
 	end
 	local settingsValue = self:_GetSettingsValue()
 	if id == settingsValue.sortCol then
@@ -717,6 +755,11 @@ function ScrollTable.__protected:_HandleHeaderCellClick(button, mouseButton)
 		settingsValue.sortAscending = true
 	end
 	self:_DrawSortFlag()
+	if self._isQuerySorted then
+		self._query:ResetOrderBy()
+			:OrderBy(self:_GetSortFieldInfo())
+		self:_HandleQueryUpdate()
+	end
 	return true
 end
 

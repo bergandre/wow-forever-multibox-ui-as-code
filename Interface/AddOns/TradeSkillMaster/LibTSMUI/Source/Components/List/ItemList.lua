@@ -30,7 +30,6 @@ local MOVE_FRAME_PADDING = 8
 local EXPANDER_TEXTURE_EXPANDED = "iconPack.12x12/Caret/Down"
 local EXPANDER_TEXTURE_COLLAPSED = "iconPack.12x12/Caret/Right"
 local CHECK_TEXTURE = "iconPack.14x14/Checkmark/Default"
-local MAX_REMOVE_MULTI_NUM = 7900
 
 
 
@@ -232,7 +231,7 @@ function ItemList:_HandleQueryUpdate(query)
 					self._sectionNumRows[sectionIndex] = self._sectionNumRows[sectionIndex] - #uuids
 				end
 				if #uuids > 0 then
-					private.RemoveMulti(self._data, startIndex, #uuids)
+					Table.RemoveRange(self._data, startIndex, startIndex + #uuids - 1)
 				end
 				for _, uuid in ipairs(uuids) do
 					local itemString = self._itemString[uuid]
@@ -303,7 +302,7 @@ function ItemList:_HandleQueryUpdate(query)
 				end
 			end
 			if dataLen > 0 then
-				private.RemoveMulti(self._data, dataStartOffset + 1, dataLen)
+				Table.RemoveRange(self._data, dataStartOffset + 1, dataStartOffset + dataLen)
 			end
 		end
 		dataLen = numResults
@@ -604,14 +603,6 @@ end
 
 function private.GetItemText(itemString)
 	return UIUtils.GetDisplayItemName(itemString) or Theme.GetColor("error/main"):ColorText("?")
-end
-
-function private.RemoveMulti(tbl, startIndex, num)
-	if num > MAX_REMOVE_MULTI_NUM then
-		Table.RemoveRange(tbl, startIndex, startIndex + num - 1)
-	else
-		table.removemulti(tbl, startIndex, num)
-	end
 end
 
 function private.MoveFrameOnUpdate(frame)

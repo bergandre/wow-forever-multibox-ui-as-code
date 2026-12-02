@@ -252,6 +252,13 @@ function Profession.GetMatInfo(craftString, index)
 	return Scanner.GetMatInfo(craftString, index)
 end
 
+---Gets the quantity of a mat which is available for crafting.
+---@param itemString string The item string
+---@return number
+function Profession.GetMatQuantity(itemString)
+	return CraftInfo.GetMatQuantity(itemString)
+end
+
 ---Returns whether or not the character has all the materials needed for a recipe.
 ---@param craftString string The craft string
 ---@return boolean
@@ -392,6 +399,22 @@ end
 ---@return boolean
 function Profession.HasCraftString(craftString)
 	return Scanner.HasCraftString(craftString)
+end
+
+---Gets the craft string for the known rank, highest unlocked level or lowest craftable quality of a spell.
+---@param spellId number
+---@return string
+function Profession.GetDefaultCraftString(spellId)
+	return Scanner.GetDefaultCraftString(spellId)
+end
+
+---Iterates over the craftable qualities of a spell.
+---@param spellId number
+---@return fun(): number, string @Iterator with fields: `quality`, `craftString`
+---@return number
+---@return number
+function Profession.QualityIterator(spellId)
+	return Scanner.QualityIterator(spellId)
 end
 
 ---Returns an iterator for materials of a craft string.

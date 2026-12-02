@@ -18,6 +18,7 @@ local AuctionHouseUIUtils = App:From("LibTSMUI"):Include("AuctionHouse.AuctionHo
 local UIElements = App:From("LibTSMUI"):Include("UIElements")
 local TooltipUI = App:From("LibTSMUI"):Include("TooltipUI")
 local UIUtils = App:From("LibTSMUI"):Include("Util.UIUtils")
+local PlayerInfo = App:From("LibTSMApp"):Include("Service.PlayerInfo")
 local private = {
 	subRowsTemp = {}, ---@type AuctionSubRow[]
 	subRowSortValueTemp = {},
@@ -114,8 +115,6 @@ local COL_INFO = {
 	},
 }
 
----@alias AuctionScrollTableIsPlayerFunction fun(ownerStr: string): boolean
-
 
 
 -- ============================================================================
@@ -138,7 +137,6 @@ function AuctionScrollTable:__init(colInfo)
 	self._data.sortValue = {}
 	self._auctionScan = nil ---@type AuctionScanManager!
 	self._marketValueFunc = nil
-	self._isPlayerFunc = nil ---@type AuctionScrollTableIsPlayerFunction!
 	self._expanded = {}
 	self._rawData = {} ---@type (AuctionRow|AuctionSubRow)[]
 	self._rowByItem = {} ---@type table<string,AuctionRow>
@@ -164,7 +162,6 @@ function AuctionScrollTable:Release()
 	end
 	self._auctionScan = nil
 	self._marketValueFunc = nil
-	self._isPlayerFunc = nil
 	wipe(self._expanded)
 	wipe(self._rawData)
 	wipe(self._rowByItem)
@@ -230,15 +227,6 @@ function AuctionScrollTable:SetMarketValueFunction(func)
 		self._marketValueFunc = func
 		self:_UpdateData()
 	end
-	return self
-end
-
----Sets the function to use to check if an owner string includes the player.
----@param func AuctionScrollTableIsPlayerFunction The function
----@return self
-function AuctionScrollTable:SetIsPlayerFunction(func)
-	assert(not self._auctionScan)
-	self._isPlayerFunc = func
 	return self
 end
 
@@ -765,7 +753,7 @@ function AuctionScrollTable.__protected:_LoadDeferredRowData(dataIndex)
 		local timeLeft = row:GetListingInfo()
 		self._data.timeLeft[dataIndex] = UIUtils.GetTimeLeftString(timeLeft)
 		local ownerStr = row:GetOwnerInfo()
-		if self._isPlayerFunc(ownerStr) then
+		if PlayerInfo.AuctionOwnerIsPlayer(ownerStr) then
 			self._data.seller[dataIndex] = Theme.GetColor("accent/main"):ColorText(ownerStr)
 		else
 			self._data.seller[dataIndex] = ownerStr

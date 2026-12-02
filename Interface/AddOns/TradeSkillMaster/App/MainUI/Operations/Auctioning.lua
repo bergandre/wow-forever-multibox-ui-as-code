@@ -19,13 +19,20 @@ local private = {
 	manager = nil,
 }
 local OPERATION_TYPE_NAME = "Auctioning"
-local IGNORE_DURATION_OPTIONS = {
-	L["None"],
-}
+local IGNORE_DURATION_OPTIONS = {}
+local IGNORE_DURATION_KEYS = { 0, 1, 2, 3 }
+local DURATION_KEYS = {}
 do
-	for i = 1, 3 do
-		local str, detailStr = AuctionHouse.GetTimeLeftStrings(i)
-		tinsert(IGNORE_DURATION_OPTIONS, str.." ("..detailStr..")")
+	for _, key in ipairs(IGNORE_DURATION_KEYS) do
+		if key == 0 then
+			tinsert(IGNORE_DURATION_OPTIONS, L["None"])
+		else
+			local str, detailStr = AuctionHouse.GetTimeLeftStrings(key)
+			tinsert(IGNORE_DURATION_OPTIONS, str.." ("..detailStr..")")
+		end
+	end
+	for duration = 1, #AuctionHouse.DURATIONS do
+		tinsert(DURATION_KEYS, duration)
 	end
 end
 local BELOW_MIN_ITEMS = { L["Don't Post Items"], L["Post at Minimum Price"], L["Post at Maximum Price"], L["Post at Normal Price"], L["Ignore Auctions Below Min"] }
@@ -138,9 +145,9 @@ function private.GetDetailsSettings(state)
 			:AddChild(UIElements.New("BaseFrame", "content")
 				:SetLayout("VERTICAL")
 				:AddChildrenWithFunction(private.AddMaxStackSizeSetting, state)
-				:AddChild(UIElements.New("OperationLinkedAuctioningIgnoreDuration", "ignoreLowDuration")
-					:ConfigureText(L["Ignore auctions by duration"], SETTING_TOOLTIPS.ignoreLowDuration)
-					:SetItems(IGNORE_DURATION_OPTIONS)
+				:AddChild(UIElements.New("OperationLinkedSelectionDropdownLine", "ignoreLowDuration")
+					:ConfigureText(L["Ignore auctions by duration"], L["Select duration"], SETTING_TOOLTIPS.ignoreLowDuration)
+					:SetItems(IGNORE_DURATION_OPTIONS, IGNORE_DURATION_KEYS)
 					:SetOperationSetting(OPERATION_TYPE_NAME, state.operationName, "ignoreLowDuration")
 				)
 			)
@@ -174,10 +181,10 @@ function private.GetPostingSettings(state)
 			:SetLargeHeading()
 			:SetHeadingDescription(L["Posting Options"], L["Adjust the settings below to set how groups attached to this operation will be auctioned."])
 			:SetDescriptionHeight(40)
-			:AddChild(UIElements.New("OperationLinkedListDropdownLine", "duration")
+			:AddChild(UIElements.New("OperationLinkedSelectionDropdownLine", "duration")
 				:SetMargin(0, 0, 0, 12)
 				:ConfigureText(L["Auction duration"], L["Select duration"], SETTING_TOOLTIPS.duration)
-				:SetItems(AuctionHouse.DURATIONS)
+				:SetItems(AuctionHouse.DURATIONS, DURATION_KEYS)
 				:SetOperationSetting(OPERATION_TYPE_NAME, state.operationName, "duration")
 			)
 			:AddChild(UIElements.New("OperationLinkedNumberInputLine", "postCap")

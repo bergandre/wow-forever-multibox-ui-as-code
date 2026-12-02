@@ -184,7 +184,9 @@ fixed in `dotfiles/hypr/hyprland.lua` with window rule `render_unfocused = true`
   while Wow.exe runs (only when every account is at character select: SVs load on entering world).
   Same script adds Vendoring op `Vendor Junk` on the base group (ungrouped items) + Boophie
   gear/materials/misc groups (not consumables, recipes, quest items, profession, bags, pets,
-  quivers). Sells when RequiredLevel ≤ account's highest char level − 10 (BagBrother; TSM formulas
+  quivers). Sells when RequiredLevel ≤ account's highest char level − 10 (level from NovaInstanceTracker since
+  2026-11-28: BagBrother's `level` is wrong after a real logout on Forever — warrior 66 / priest 42 at real 48,
+  right only after `/reload` — which pushed the vendor cutoff 18 levels too high; TSM formulas
   can't read player level → re-run after leveling) AND (vendor ≥ 80% AH market, or region sale
   rate < 30%, or outgrown gear with no AH data). `sellSoulbound = true`. Rule sits in `keepQty`
   (0 sell / 10000 keep) because an invalid keepQty sells nothing, while an invalid `vsMarketValue`
@@ -218,7 +220,8 @@ fixed in `dotfiles/hypr/hyprland.lua` with window rule `render_unfocused = true`
   groups have `override = true` with no Auctioning op; `#Default` would undercut to 25%).
   `AH_ITEMS` = whole item kinds mailed (all, op `Items to AH`) to `Invited Undead` and posted with
   `Sell Mats`: group `AH - Mage Scrolls` = Forever mage Comprehension scrolls (17 IDs from the TSM
-  item cache, icon 237446; new scrolls must be added by ID).
+  item cache, icon 237446; new scrolls must be added by ID). `AH - Lockboxes` (since 2026-11-28, 9 Classic
+  lockbox IDs, Ornate Bronze → Eternium) is in `AH_ITEMS_MAIL_ONLY`: mailed to `Invited Undead`, no Auctioning op.
   On 2026-11-21 `Sell Mats` + the sharpening-stone keep were missing on all accounts (an earlier
   run got overwritten by in-world clients): after a run, check `Sell Mats` exists in each TSM file.
   TSM char names use a space (`Karums Warrior`), not a hyphen.
@@ -236,8 +239,8 @@ fixed in `dotfiles/hypr/hyprland.lua` with window rule `render_unfocused = true`
   vault `~/Documents/obsidian/gaming/Wow_FOREVER/` (`wow_forever.md` in its root = table of contents since 2026-11-25, a `dataviewjs` block that builds the tree on its own: fixed sections Characters, Catch-up, Dungeons, Professions, Reference (root notes), Creator videos, then any new top folder; one line per folder = main note (named like the folder) + other notes inline, `notes/` merged into its dungeon, cards + `map/` skipped; one folder per dungeon — multi-wing ones nest: `dungeons/Scarlet Monastery/<Wing>/`, files without prefix — `dungeons/<Dungeon>/` holds only the main note (TLDR + interactive map + links); `notes/` = quests + loot notes, `map/` = map data (boss/trash banner source), image, generated map; `art/`; shared `items/`, `abilities/` (incl. player warrior abilities/talents) and `npcs/` cards — every mention in a note is an icon link to its card (`wow:notes` rule, `linkify.py`); the `wowmap-jump` plugin also opens cards from `data-wm-open` in HTML blocks; since 2026-11-21 also `characters/<Char>/` (hub note with
   a `## Catch-up` table = source of skill/gear numbers, spec folders `<Spec>/` with `Leveling`, `Rotation`, `Weapons` option tables, `Talents` trees — names repeat, so linked by full vault path + alias),
   `professions/<prof>/` (gathering: note + `maps/`, gather-zones writes there; crafting, Blacksmithing since 2026-11-24, Cooking since 2026-11-25 (no `materials.md`):
-  `leveling.md` + generated `recipes.md` + `materials.md`, linked by full vault path — rules and the Wowhead data cache in
-  the plugin's `profession-plan/SKILL.md`; shared `merchants-favor.md`; `profession-benchmarks.md` stays in
+  `leveling.md` + generated `recipes.md` + `materials.md` (+ hand-written `blacksmithing/imperial-plate.md`, 2026-11-30: Tanaris quest plans, checklist), linked by full vault path — rules and the Wowhead data cache in
+  the plugin's `profession-plan/SKILL.md`; shared `merchants-favor.md` (crates on hand, vendors) + `favor-and-reputation.md` (since 2026-11-30: Durotar Supply and Logistics mechanics, standing, plan to Honored); `profession-benchmarks.md` stays in
   `professions/`), `catchup/` (lean `catchup.md` embedding each `<Char>#Catch-up`, plus `PLAN40.md`)). Boss pin clicks → banner need the vault plugin `.obsidian/plugins/wowmap-jump` (notes can't run JS; plain `#id` links get eaten by Obsidian's image click).
   Quest completion is not in SavedVariables; dungeon-quests prints an in-game `/run` check macro.
   Exception: the custom **QuestLedger** addon (`Interface/AddOns/QuestLedger`, 2026-11-19) saves per
@@ -254,6 +257,12 @@ fixed in `dotfiles/hypr/hyprland.lua` with window rule `render_unfocused = true`
   Wowhead list pages (`/forever/spells/professions/<prof>`, `/forever/items/recipes/<prof>`) give every recipe with real
   Forever skill colours in one `g_listviews` read. Fetching ~100 item pages in a loop from inside the page tripped the
   "confirm you are human" check (2026-11-24) — one page per navigation only. Even so it appeared after ~40 item pages in a row (2026-11-25): ~30 per session.
+  Classic Wowhead (`www.wowhead.com/classic/npc=<id>`, `/classic/zone=<id>`) answers plain curl with the short UA
+  `Mozilla/5.0` (a full Chrome UA string gets 403, as does everything under `/forever/`): the NPC page's `abilities`
+  listview = the mob's spell IDs, the zone page's `npcs` listview = every mob of a dungeon. Used for Zul'Farrak
+  (2026-11-29), which has no method.gg Forever guide (22 dungeons there, none above Uldaman) — `tactics.py` falls
+  back to it by itself. Site slugs for ZF: `zulfarrak` (foreverchanges, warcrafttavern Classic). Forever spell
+  tooltips of Classic mobs show nonsense damage numbers (Icicle "6552 Frost damage") — don't quote them.
   `forever-xp.com/quests/<id>/` works with plain curl (objectives, chain, route verdict, Forever-only
   quests too; Questie Forever data) — good fallback when Chrome is down; it has no per-item pages
   for quest items (tested 2026-11-23).

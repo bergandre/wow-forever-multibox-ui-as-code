@@ -80,7 +80,7 @@ BaseDropdown:_AddActionScripts("OnSelectionChanged")
 function BaseDropdown:__init(isMultiselect)
 	local frame = self:_CreateButton()
 	self._frame = frame
-	self.__super:__init(frame)
+	self.__super:__init(frame, true)
 
 	self._isMultiselect = isMultiselect
 	self._childManager = self:_CreateUIManager(self:__closure("_ActionHandler"))
@@ -165,11 +165,6 @@ function BaseDropdown:SetDisabled(value)
 		self:_MethodPublisher(value, "SetDisabled")
 	end
 	return self
-end
-
----@deprecated
-function BaseDropdown:SetBackgroundColor()
-	error("BaseDropdown does not support this method", 2)
 end
 
 ---@deprecated

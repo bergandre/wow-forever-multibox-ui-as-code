@@ -189,9 +189,9 @@ function CommodityList.__protected:_HandleRowClick(row, mouseButton)
 	if not index then
 		return
 	end
+	self:_SendActionScript("OnRowClick", index)
 	self._selectedIndex = index
 	self:_DrawRows()
-	self:_SendActionScript("OnRowClick", index)
 end
 
 function CommodityList.__private:_GetWarningBtnTooltip(dataIndex)

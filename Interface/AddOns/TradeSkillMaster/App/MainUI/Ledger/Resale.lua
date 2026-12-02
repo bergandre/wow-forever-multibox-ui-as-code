@@ -224,7 +224,6 @@ function private.GetResaleFrame(state)
 		)
 
 	private.manager:ProcessAction("ACTION_HANDLE_FILTER_CHANGED")
-	private.manager:ProcessAction("ACTION_UPDATE_QUERY_AND_FILTER")
 	return content
 end
 
@@ -241,7 +240,6 @@ end
 function private.ActionHandler(manager, state, action, ...)
 	if action == "ACTION_HANDLE_ITEM_MODE_CHANGED" then
 		manager:ProcessAction("ACTION_HANDLE_FILTER_CHANGED")
-		manager:ProcessAction("ACTION_UPDATE_QUERY_AND_FILTER")
 	elseif action == "ACTION_HANDLE_GROUP_FILTER_CHANGED" then
 		wipe(private.groupFilter)
 		for groupPath in state.groupSelector:SelectedGroupIterator() do

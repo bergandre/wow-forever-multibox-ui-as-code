@@ -1,14 +1,11 @@
-## v4.15.9 Changes
+## v4.15.11 Changes
 
-* [Retail] Fixed sales of ranked commodities, such as Thalassian Phoenix Oil, not being recorded from mail
-* [Retail] Fixed the Post and Save buttons staying disabled after entering a commodity buyout below the current bid
-* [Retail/Forever] Added support for AHDB v2 price sources, including a new AHDBMedianBuyout source
-* [Forever] Fixed error when crafting enchants
-* [Forever] Fixed the position of TSM's switch buttons on the default UI
-* [All] Added Gold Activity and TSM News tabs to the Dashboard
-* [All] Added the current scale to a tooltip while shift-dragging to resize TSM windows
-* [All] Fixed Auctioning cancel scans not cancelling your own auctions that are undercut by less than a full undercut amount
-* [All] Fixed clicking inside some TSM dialogs closing them
-* [All] Updated the layout of TSM dialogs and button rows
+* [Retail] Updated for 12.1.7
+* [Retail] Fixed error after logging in on 12.1.7
+* [Retail] Named the TSM tabs on the default vendor and profession windows so other addons can anchor to them
+* [Retail/Classic/Forever] Fixed the time left shown for auctions in the AH
+* [Classic] Fixed the Craft button not enabling after moving near an anvil or other required tool
+* [Classic/Forever] Fixed auctions posted for 2, 8 or 24 hours being tracked as expiring after 12, 24 or 48 hours
+* [Forever] Fixed auction durations showing as 12, 24 and 48 hours instead of 2, 8 and 24 hours
 
 [Known Issues](https://support.tradeskillmaster.com/en_US/known_issues)

@@ -9,24 +9,19 @@ local L = App.Locale.GetTable()
 local Table = App:From("LibTSMUtil"):Include("Lua.Table")
 local Money = App:From("LibTSMUtil"):Include("UI.Money")
 local CraftString = App:From("LibTSMTypes"):Include("Crafting.CraftString")
-local MatString = App:From("LibTSMTypes"):Include("Crafting.MatString")
-local Group = App:From("LibTSMTypes"):Include("Group")
-local GroupOperation = App:From("LibTSMTypes"):Include("GroupOperation")
-local Item = App:From("LibTSMWoW"):Include("API.Item")
 local TradeSkill = App:From("LibTSMWoW"):Include("API.TradeSkill")
 local Crafting = App:From("LibTSMService"):Include("Crafting")
-local ItemInfo = App:From("LibTSMService"):Include("Item.ItemInfo")
 local Profession = App:From("LibTSMService"):Include("Profession")
 local ChatMessage = App:From("LibTSMService"):Include("UI.ChatMessage")
 local Theme = App:From("LibTSMService"):Include("UI.Theme")
 local UIElements = App:From("LibTSMUI"):Include("UIElements")
+local CraftingApp = App:From("LibTSMApp"):Include("Crafting")
 local private = {
 	updateTemp = {
 		currentCategoryPath = {},
 		insertedSpellId = {},
 		newCategoryPath = {},
 	},
-	handledMatStringTemp = {},
 }
 local FAVORITE_CATEGORY_ID = -1
 local INDENT_WIDTH = 8
@@ -75,7 +70,6 @@ local COL_INFO = {
 	},
 }
 
----@alias ProfessionScrollTableFavoritesContextTable table<number,true?>
 ---@class ProfessionScrollTable.SettingsValue: ScrollTable.SettingsValue
 ---@field collapsed table<number,boolean?>
 
@@ -97,7 +91,6 @@ ProfessionScrollTable:_AddActionScripts("OnSelectionChanged")
 function ProfessionScrollTable:__init()
 	self.__super:__init(COL_INFO)
 	self._query = nil ---@type DatabaseQuery!
-	self._favoritesContextTable = nil ---@type ProfessionScrollTableFavoritesContextTable!
 	self._rawData = {}
 	self._isCraftString = {}
 	self._selectedCraftString = nil
@@ -124,7 +117,6 @@ end
 function ProfessionScrollTable:Release()
 	local query = self._query
 	self._query = nil
-	self._favoritesContextTable = nil
 	wipe(self._rawData)
 	wipe(self._isCraftString)
 	self._selectedCraftString = nil
@@ -133,18 +125,6 @@ function ProfessionScrollTable:Release()
 	if query then
 		query:Release()
 	end
-end
-
----Sets the settings view and key.
----@param settings SettingsView The settings object
----@param key string The settings key
----@param favorites ProfessionScrollTableFavoritesContextTable Table to store favorite craft information
----@return self
-function ProfessionScrollTable:SetSettings(settings, key, favorites)
-	assert(type(favorites) == "table")
-	self.__super:SetSettings(settings, key)
-	self._favoritesContextTable = favorites
-	return self
 end
 
 ---Sets whether or not the query should be loaded.
@@ -211,10 +191,11 @@ end
 ---@param craftString? string The craft string of the recipe to select
 ---@return self
 function ProfessionScrollTable:SetSelectedCraft(craftString)
-	local dataIndex = craftString and Table.KeyByValue(self._rawData, craftString) or nil
+	local dataIndex = craftString and self:_GetDataIndexBySpellId(CraftString.GetSpellId(craftString)) or nil
 	if craftString and not dataIndex then
 		return self
 	end
+	craftString = dataIndex and self._rawData[dataIndex] or nil
 	local prevDataIndex = self._selectedCraftString and Table.KeyByValue(self._rawData, self._selectedCraftString) or nil
 	if craftString == self._selectedCraftString and (not craftString or dataIndex) then
 		if dataIndex then
@@ -269,7 +250,7 @@ function ProfessionScrollTable.__protected:_IsValidSettingsKey(key)
 	return self.__super:_IsValidSettingsKey(key) or key == "collapsed"
 end
 
-function ProfessionScrollTable.__private:_HandleQueryUpdate()
+function ProfessionScrollTable.__protected:_HandleQueryUpdate()
 	wipe(self._rawData)
 	wipe(self._isCraftString)
 
@@ -279,12 +260,7 @@ function ProfessionScrollTable.__private:_HandleQueryUpdate()
 	end
 	for _, craftString in self._query:Iterator("craftString") do
 		local spellId = CraftString.GetSpellId(craftString)
-		local isInserted, lowerLevelIndex = self:_IsCraftStringInserted(craftString, updateTemp.insertedSpellId)
-		if self._favoritesContextTable[spellId] and (not isInserted or lowerLevelIndex) then
-			if lowerLevelIndex then
-				tremove(self._rawData, lowerLevelIndex)
-				updateTemp.insertedSpellId[spellId] = nil
-			end
+		if Crafting.IsFavoriteCraft(spellId) and not updateTemp.insertedSpellId[spellId] then
 			local categoryId = FAVORITE_CATEGORY_ID
 			if categoryId ~= updateTemp.currentCategoryPath[#updateTemp.currentCategoryPath] then
 				-- This is a new category, so create new category headers
@@ -305,12 +281,7 @@ function ProfessionScrollTable.__private:_HandleQueryUpdate()
 	end
 	for _, craftString, categoryId in self._query:Iterator("craftString", "categoryId") do
 		local spellId = CraftString.GetSpellId(craftString)
-		local isInserted, lowerLevelIndex = self:_IsCraftStringInserted(craftString, updateTemp.insertedSpellId)
-		if not self._favoritesContextTable[spellId] and (not isInserted or lowerLevelIndex) then
-			if lowerLevelIndex then
-				tremove(self._rawData, lowerLevelIndex)
-				updateTemp.insertedSpellId[spellId] = nil
-			end
+		if not Crafting.IsFavoriteCraft(spellId) and not updateTemp.insertedSpellId[spellId] then
 			if categoryId ~= updateTemp.currentCategoryPath[#updateTemp.currentCategoryPath] then
 				-- This is a new category
 				assert(not next(updateTemp.newCategoryPath))
@@ -406,19 +377,13 @@ function ProfessionScrollTable.__private:_HandleQueryUpdate()
 	end
 end
 
-function ProfessionScrollTable.__private:_IsCraftStringInserted(craftString, insertedSpellId)
-	local spellId = CraftString.GetSpellId(craftString)
-	local prevIndex = insertedSpellId[spellId]
-	local prevCraftString = prevIndex and self._rawData[prevIndex]
-	if not prevCraftString then
-		return false
+function ProfessionScrollTable.__private:_GetDataIndexBySpellId(spellId)
+	for i, data in ipairs(self._rawData) do
+		if self._isCraftString[data] and CraftString.GetSpellId(data) == spellId then
+			return i
+		end
 	end
-	local level = CraftString.GetLevel(craftString)
-	if not level then
-		return true
-	end
-	local isHigherLevel = level > (CraftString.GetLevel(prevCraftString) or -1)
-	return true, isHigherLevel and prevIndex or nil
+	return nil
 end
 
 function ProfessionScrollTable.__private:_IsCategoryHidden(categoryId)
@@ -501,7 +466,7 @@ function ProfessionScrollTable.__protected:_HandleRowDraw(row)
 
 	local favorite = row:GetTexture("favorite")
 	if self._isCraftString[data] then
-		favorite:TSMSetTexture(self._favoritesContextTable[CraftString.GetSpellId(data)] and FAVORITE_TEXTURE_ACTIVE or FAVORITE_TEXTURE_INACTIVE)
+		favorite:TSMSetTexture(Crafting.IsFavoriteCraft(CraftString.GetSpellId(data)) and FAVORITE_TEXTURE_ACTIVE or FAVORITE_TEXTURE_INACTIVE)
 	else
 		favorite:Hide()
 	end
@@ -549,8 +514,9 @@ function ProfessionScrollTable.__protected:_HandleRowClick(row, mouseButton)
 		local favorite = row:GetTexture("favorite")
 		if favorite:IsVisible() and favorite:IsMouseOver() then
 			local spellId = CraftString.GetSpellId(data)
-			self._favoritesContextTable[spellId] = not self._favoritesContextTable[spellId] or nil
-			favorite:TSMSetTexture(self._favoritesContextTable[spellId] and FAVORITE_TEXTURE_ACTIVE or FAVORITE_TEXTURE_INACTIVE)
+			local isFavorite = not Crafting.IsFavoriteCraft(spellId)
+			Crafting.SetFavoriteCraft(spellId, isFavorite)
+			favorite:TSMSetTexture(isFavorite and FAVORITE_TEXTURE_ACTIVE or FAVORITE_TEXTURE_INACTIVE)
 			self:_HandleQueryUpdate()
 		elseif IsShiftKeyDown() then
 			Profession.LinkRecipe(data)
@@ -580,56 +546,10 @@ function ProfessionScrollTable.__protected:_HandleMoreDialogClick(menuDialog, id
 end
 
 function ProfessionScrollTable.__private:_CreateGroups()
-	local profName = Profession.GetCurrentProfession()
+	local profName, numItems, numMats = CraftingApp.CreateProfessionGroups()
 	if not profName then
 		ChatMessage.PrintUser(L["There is currently no profession open, so cannot create profession groups."])
-		return
-	end
-	local itemsGroupPath = Group.JoinPath(profName, L["Items"])
-	local matsGroupPath = Group.JoinPath(profName, L["Materials"])
-	for _ in GroupOperation.WithDBRebuildPaused() do
-		if not Group.Exists(profName) then
-			GroupOperation.CreateGroup(profName)
-		end
-		if not Group.Exists(itemsGroupPath) then
-			GroupOperation.CreateGroup(itemsGroupPath)
-		end
-		if not Group.Exists(matsGroupPath) then
-			GroupOperation.CreateGroup(matsGroupPath)
-		end
-	end
-
-	local numMats, numItems = 0, 0
-	assert(not next(private.handledMatStringTemp))
-	-- TODO: Use self._query instead
-	local query = Profession.CreateScannerQuery()
-		:AutoRelease()
-	for _, craftString in query:Iterator("craftString") do
-		local itemString = Profession.GetItemStringByCraftString(craftString)
-		if itemString and not Group.IsItemInGroup(itemString) and not ItemInfo.IsSoulbound(itemString) then
-			Group.SetItemGroup(itemString, itemsGroupPath)
-			numItems = numItems + 1
-		end
-		for _, matString in Profession.MatIterator(craftString) do
-			if not private.handledMatStringTemp[matString] then
-				private.handledMatStringTemp[matString] = true
-				local matType = MatString.GetType(matString)
-				if matType == MatString.TYPE.NORMAL or matType == MatString.TYPE.QUALITY then
-					for matItemString in MatString.ItemIterator(matString) do
-						local classId = ItemInfo.GetClassId(matItemString)
-						assert(classId)
-						if not Group.IsItemInGroup(matItemString) and not ItemInfo.IsSoulbound(matItemString) and not Item.VariationImpactsQualityByClass(classId) then
-							Group.SetItemGroup(matItemString, matsGroupPath)
-							numMats = numMats + 1
-						end
-					end
-				end
-			end
-		end
-	end
-	Table.WipeAndDeallocate(private.handledMatStringTemp)
-
-	if numMats > 0 or numItems > 0 then
+	elseif numItems > 0 or numMats > 0 then
 		ChatMessage.PrintfUser(L["%s group updated with %d items and %d materials."], profName, numItems, numMats)
 	else
 		ChatMessage.PrintfUser(L["%s group is already up to date."], profName)

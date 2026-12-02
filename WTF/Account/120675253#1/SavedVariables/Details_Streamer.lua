@@ -21,7 +21,7 @@ Details_StreamerDB = {
 499.9999694824219,
 },
 ["minimap"] = {
-["minimapPos"] = 160,
+["minimapPos"] = 348.4465896300667,
 ["radius"] = 160,
 ["hide"] = false,
 },

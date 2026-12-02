@@ -78,7 +78,7 @@ end)
 ---Loads the craft info DB from the settings tables.
 ---@param crafts table<string,CraftInfo> The craft info settings table
 ---@param mats table<string,MatInfo> The mat info settings table
----@param favoriteCrafts table<string,boolean> The favorite craft info settings table
+---@param favoriteCrafts table<number,boolean> The favorite craft info settings table
 function CraftInfoDB.Load(crafts, mats, favoriteCrafts)
 	private.craftSettingsTable = crafts
 	private.matSettingsTable = mats
@@ -409,6 +409,20 @@ end
 function CraftInfoDB.SetMatCustomValue(itemString, value)
 	private.matSettingsTable[itemString].customValue = value
 	private.matItemDB:UpdateRow(private.matItemDB:GetUniqueRow("itemString", itemString), "customValue", value or "")
+end
+
+---Returns whether or not a craft is a favorite.
+---@param spellId number The spell ID of the craft
+---@return boolean
+function CraftInfoDB.IsFavorite(spellId)
+	return private.favoriteCraftSettingsTable[spellId] or false
+end
+
+---Sets whether or not a craft is a favorite.
+---@param spellId number The spell ID of the craft
+---@param isFavorite boolean Whether or not the craft is a favorite
+function CraftInfoDB.SetFavorite(spellId, isFavorite)
+	private.favoriteCraftSettingsTable[spellId] = isFavorite or nil
 end
 
 ---Returns a new query for the spell DB.

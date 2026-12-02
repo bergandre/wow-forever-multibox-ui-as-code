@@ -15,11 +15,15 @@ local IgnoredCooldowns = LibTSMService:Include("Crafting.IgnoredCooldowns")
 local Procs = LibTSMService:Include("Crafting.Procs")
 local Quality = LibTSMService:Include("Crafting.Quality")
 local Queue = LibTSMService:Include("Crafting.Queue")
+local BagTracking = LibTSMService:Include("Inventory.BagTracking")
 local Conversions = LibTSMService:Include("Item.Conversions")
 local ItemInfo = LibTSMService:Include("Item.ItemInfo")
+local Profession = LibTSMService:Include("Profession")
 local Math = LibTSMService:From("LibTSMUtil"):Include("Lua.Math")
 local Table = LibTSMService:From("LibTSMUtil"):Include("Lua.Table")
+local EnumType = LibTSMService:From("LibTSMUtil"):Include("BaseType.EnumType")
 local TempTable = LibTSMService:From("LibTSMUtil"):Include("BaseType.TempTable")
+local CraftString = LibTSMService:From("LibTSMTypes"):Include("Crafting.CraftString")
 local MatQuantityString = LibTSMService:From("LibTSMTypes"):Include("Crafting.MatQuantityString")
 local MatString = LibTSMService:From("LibTSMTypes"):Include("Crafting.MatString")
 local RecipeString = LibTSMService:From("LibTSMTypes"):Include("Crafting.RecipeString")
@@ -28,6 +32,12 @@ local ItemString = LibTSMService:From("LibTSMTypes"):Include("Item.ItemString")
 local CustomString = LibTSMService:From("LibTSMTypes"):Include("CustomString")
 local private = {}
 Crafting.SYNC_STATUS = CraftingSync.STATUS
+Crafting.CRAFT_BLOCKER = EnumType.New("CRAFTING_CRAFT_BLOCKER", {
+	NOT_IN_PROFESSION = EnumType.NewValue(),
+	TOOLS = EnumType.NewValue(),
+	COOLDOWN = EnumType.NewValue(),
+	MATS = EnumType.NewValue(),
+})
 local INDIRECT_RESULT_MATERIALS = {
 	["i:194545"] = true -- Prismatic Ore
 }
@@ -67,7 +77,7 @@ end
 ---Loads the settings tables.
 ---@param crafts table<string,CraftInfo> The craft info settings table
 ---@param mats table<string,MatInfo> The mat info settings table
----@param favoriteCrafts table<string,boolean> The favorite craft info settings table
+---@param favoriteCrafts table<number,boolean> The favorite craft info settings table
 ---@param queue table<string,number> The queue settings table
 ---@param ignored table<string,true> The ignored cooldowns settings table
 ---@param mixedQualityThreshold number The threshold for mixed quality mats
@@ -135,6 +145,20 @@ end
 ---@return number
 function Crafting.GetNumResult(craftString)
 	return CraftInfoDB.GetNumResult(craftString)
+end
+
+---Returns whether or not a craft is a favorite.
+---@param spellId number The spell ID of the craft
+---@return boolean
+function Crafting.IsFavoriteCraft(spellId)
+	return CraftInfoDB.IsFavorite(spellId)
+end
+
+---Sets whether or not a craft is a favorite.
+---@param spellId number The spell ID of the craft
+---@param isFavorite boolean Whether or not the craft is a favorite
+function Crafting.SetFavoriteCraft(spellId, isFavorite)
+	CraftInfoDB.SetFavorite(spellId, isFavorite)
 end
 
 ---Iterates over the mats for a given craft.
@@ -323,6 +347,44 @@ function Crafting.GetNumCraftableRecipeString(recipeString)
 	return CraftInfoDBUtil.GetNumCraftableRecipeString(recipeString)
 end
 
+---Gets the number of times a salvage recipe can be crafted with the item in a bag slot.
+---@param recipeString string The recipe string
+---@param salvageSlotId number The slot ID of the item to salvage
+---@return number num
+---@return number numFromSlot
+function Crafting.GetNumSalvageCraftable(recipeString, salvageSlotId)
+	local craftString = CraftString.FromRecipeString(recipeString)
+	local numFromSlot = floor(BagTracking.GetQuantityBySlotId(salvageSlotId) / Profession.GetCraftedQuantityRange(craftString))
+	local _, _, hasQualityMats = Profession.GetRecipeQualityInfo(craftString)
+	if not hasQualityMats then
+		return numFromSlot, numFromSlot
+	end
+	return min(numFromSlot, CraftInfoDBUtil.GetNumCraftableRecipeString(recipeString)), numFromSlot
+end
+
+---Gets the first thing which prevents a recipe from being crafted right now.
+---@param recipeString string The recipe string
+---@param salvageSlotId? number The slot ID of the item to salvage
+---@return EnumValue?
+function Crafting.GetCraftBlocker(recipeString, salvageSlotId)
+	local craftString = CraftString.FromRecipeString(recipeString)
+	local numCraftable = nil
+	if not Profession.HasCraftString(craftString) then
+		return Crafting.CRAFT_BLOCKER.NOT_IN_PROFESSION
+	elseif Profession.NeededTools(craftString) then
+		return Crafting.CRAFT_BLOCKER.TOOLS
+	elseif Profession.GetRemainingCooldown(craftString) then
+		return Crafting.CRAFT_BLOCKER.COOLDOWN
+	elseif not Profession.IsSalvage(craftString) then
+		numCraftable = CraftInfoDBUtil.GetNumCraftableRecipeString(recipeString)
+	elseif salvageSlotId then
+		numCraftable = Crafting.GetNumSalvageCraftable(recipeString, salvageSlotId)
+	else
+		numCraftable = 0
+	end
+	return numCraftable == 0 and Crafting.CRAFT_BLOCKER.MATS or nil
+end
+
 ---Gets the number which can be crafted based on inventory tracking data.
 ---@param craftString string The craft string
 ---@return number
@@ -351,37 +413,42 @@ end
 ---@return string
 function Crafting.GetCheapestRecipeString(craftString)
 	local mats = TempTable.Acquire()
-	local qualityMats = TempTable.Acquire()
 	local slotMats = TempTable.Acquire()
 	CraftInfoDB.NewMatQuery()
 		:Equal("craftString", craftString)
 		:AsTable(mats, "matString", "quantity")
 		:Release()
-	local canCraft, concentration = Quality.GetMats(craftString, mats, qualityMats)
-	if not canCraft then
-		wipe(qualityMats)
-		concentration = nil
-	end
-	for matString, quantity in pairs(mats) do
-		if MatString.GetType(matString) == MatString.TYPE.QUALITY then
-			slotMats[MatString.GetSlotId(matString)] = Table.KeyByValue(qualityMats, matString) or MatQuantityString.GetForSingleItem(MatString.GetQualityItem(matString, 1), quantity)
-		end
-	end
+	local concentration = private.FillDefaultSlotMats(craftString, mats, slotMats)
 	local recipeString = RecipeString.FromCraftString(craftString, slotMats, concentration)
 	TempTable.Release(mats)
-	TempTable.Release(qualityMats)
 	TempTable.Release(slotMats)
 	return recipeString
 end
 
----Gets the quality mats for a given craft quality.
+---Gets the default recipe string for a craft in the open profession, keeping the valid optional mats of a previous recipe string.
 ---@param craftString string The craft string
----@param mats table<string,number> The base materials being used
----@param qualityMats table<string,string> The resulting quality mats (key is the matQuantityString, value is the matString)
----@return boolean canCraft
----@return number? concentration
-function Crafting.GetQualityMats(craftString, mats, qualityMats)
-	return Quality.GetMats(craftString, mats, qualityMats)
+---@param prevRecipeString? string The previous recipe string to keep the optional mats of
+---@param useConcentration boolean Whether or not to use concentration
+---@return string
+function Crafting.GetDefaultRecipeString(craftString, prevRecipeString, useConcentration)
+	local mats = TempTable.Acquire()
+	local slotMats = TempTable.Acquire()
+	if prevRecipeString then
+		-- Ensure the existing optional mats are valid for the selected recipe and can be used with the selected craft level
+		for _, slotId, matQuantityString in RecipeString.OptionalMatIterator(prevRecipeString) do
+			if Profession.IsValidOptionalMat(craftString, slotId, matQuantityString) then
+				slotMats[slotId] = matQuantityString
+			end
+		end
+	end
+	for _, matString, quantity in Profession.MatIterator(craftString) do
+		mats[matString] = quantity
+	end
+	private.FillDefaultSlotMats(craftString, mats, slotMats)
+	local recipeString = RecipeString.FromCraftString(craftString, slotMats, useConcentration and 1 or nil)
+	TempTable.Release(mats)
+	TempTable.Release(slotMats)
+	return recipeString
 end
 
 ---Prepares to start a craft.
@@ -544,6 +611,28 @@ end
 
 function private.GetMatCost(itemString)
 	return CustomString.GetSourceValue("MatPrice", itemString) or Math.GetNan()
+end
+
+function private.FillDefaultSlotMats(craftString, mats, slotMats)
+	local qualityMats = TempTable.Acquire()
+	local canCraft, concentration = Quality.GetMats(craftString, mats, qualityMats)
+	if not canCraft then
+		wipe(qualityMats)
+		concentration = nil
+	end
+	local isSalvage = Profession.HasCraftString(craftString) and Profession.IsSalvage(craftString)
+	for matString, quantity in pairs(mats) do
+		local matType = MatString.GetType(matString)
+		if matType == MatString.TYPE.QUALITY then
+			local slotId = MatString.GetSlotId(matString)
+			slotMats[slotId] = slotMats[slotId] or Table.KeyByValue(qualityMats, matString) or MatQuantityString.GetForSingleItem(MatString.GetQualityItem(matString, 1), quantity)
+		elseif matType == MatString.TYPE.REQUIRED and not isSalvage then
+			local slotId = MatString.GetSlotId(matString)
+			slotMats[slotId] = slotMats[slotId] or MatQuantityString.GetForSingleItem(MatString.GetRequiredItem(matString, 1), quantity)
+		end
+	end
+	TempTable.Release(qualityMats)
+	return concentration
 end
 
 function private.ProfitPctVirtualField(craftString)

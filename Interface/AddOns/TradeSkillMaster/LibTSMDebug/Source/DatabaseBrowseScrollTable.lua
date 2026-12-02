@@ -34,7 +34,6 @@ local DatabaseBrowseScrollTable = UIElements.Define("DatabaseBrowseScrollTable",
 function DatabaseBrowseScrollTable:__init()
 	self.__super:__init({})
 	self._db = nil ---@type DatabaseTable!
-	self._query = nil ---@type DatabaseQuery!
 	self._fieldQuery = nil
 	self._rawSettings = {
 		cols = {},
@@ -148,7 +147,7 @@ function DatabaseBrowseScrollTable.__protected:_GetSettingsDefaultReadOnly()
 	return self._defaultSettings
 end
 
-function DatabaseBrowseScrollTable.__private:_HandleQueryUpdate()
+function DatabaseBrowseScrollTable.__protected:_HandleQueryUpdate()
 	-- TODO: Optimize this using diffs
 	for _, tbl in pairs(self._data) do
 		wipe(tbl)

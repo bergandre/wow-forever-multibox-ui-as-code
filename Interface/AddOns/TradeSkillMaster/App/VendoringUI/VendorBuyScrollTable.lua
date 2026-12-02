@@ -62,33 +62,15 @@ local VendorBuyScrollTable = UIElements.Define("VendorBuyScrollTable", "ScrollTa
 function VendorBuyScrollTable:__init()
 	self.__super:__init(COL_INFO)
 	self._customSourceItemStringDataCol = "item_tooltip"
-	self._query = nil ---@type DatabaseQuery!
-end
-
-function VendorBuyScrollTable:Release()
-	local query = self._query
-	self._query = nil
-	self.__super:Release()
-	if query then
-		query:Release()
-	end
 end
 
 ---Sets the query used to populate the table.
 ---@param query DatabaseQuery The query object
 ---@return self
 function VendorBuyScrollTable:SetQuery(query)
-	assert(self._settings)
-	assert(not self._query)
-	self._query = query
-	query
-		:ResetFilters()
+	query:ResetFilters()
 		:NotEqual("numAvailable", 0)
-		:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_DrawSortFlag()
-	self:_AddQueryUpdatePublisher(query, self:__closure("_HandleQueryUpdate"))
-	return self
+	return self:_SetSortedQuery(query, true)
 end
 
 ---Sets the filter.
@@ -115,7 +97,7 @@ end
 -- Protected/Private Class Methods
 -- ============================================================================
 
-function VendorBuyScrollTable.__private:_HandleQueryUpdate()
+function VendorBuyScrollTable.__protected:_HandleQueryUpdate()
 	-- TODO: Optimize this using diffs
 	for _, tbl in pairs(self._data) do
 		wipe(tbl)
@@ -170,13 +152,4 @@ end
 
 function VendorBuyScrollTable.__protected:_HandleRowLeave()
 	SetCursor(nil)
-end
-
-function VendorBuyScrollTable.__protected:_HandleHeaderCellClick(button, mouseButton)
-	if not self.__super:_HandleHeaderCellClick(button, mouseButton) then
-		return
-	end
-	self._query:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_HandleQueryUpdate()
 end

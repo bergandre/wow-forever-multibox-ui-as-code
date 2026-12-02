@@ -1,10 +1,6 @@
 
 CliqueDB = nil
 CliqueDB3 = {
-["profileKeys"] = {
-["Hypr Land"] = "Hypr Land",
-["Karums Priest"] = "Karums Priest",
-},
 ["global"] = {
 ["lastSeenChangelogVersion"] = "5.1.5",
 ["profileBackups"] = {
@@ -20,14 +16,18 @@ CliqueDB3 = {
 },
 },
 },
+["profileKeys"] = {
+["Hypr Land"] = "Hypr Land",
+["Karums Priest"] = "Karums Priest",
+},
 ["profiles"] = {
 ["Hypr Land"] = {
 ["bindings"] = {
 {
+["type"] = "target",
 ["sets"] = {
 ["default"] = true,
 },
-["type"] = "target",
 ["key"] = "BUTTON1",
 ["unit"] = "mouseover",
 },
@@ -43,10 +43,10 @@ CliqueDB3 = {
 ["Karums Priest"] = {
 ["bindings"] = {
 {
-["type"] = "target",
 ["sets"] = {
 ["default"] = true,
 },
+["type"] = "target",
 ["key"] = "BUTTON1",
 ["unit"] = "mouseover",
 },

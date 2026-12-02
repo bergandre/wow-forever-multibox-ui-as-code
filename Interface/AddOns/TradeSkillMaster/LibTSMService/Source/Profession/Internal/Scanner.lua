@@ -53,7 +53,9 @@ local private = {
 }
 -- Don't want to scan a bunch of times when the profession first loads so add a 10 frame debounce to update events
 local SCAN_DEBOUNCE_FRAMES = 10
+local MAX_CRAFT_RANK = 3
 local MAX_CRAFT_LEVEL = 4
+local MAX_CRAFT_QUALITY = 5
 local MAT_STRING_OPTIONAL_MATCH_STR = {
 	[MatString.TYPE.OPTIONAL] = "^o:",
 	[MatString.TYPE.FINISHING] = "^f:",
@@ -260,6 +262,38 @@ end
 ---@return boolean
 function Scanner.HasCraftString(craftString)
 	return private.dbPopulated and private.db:HasUniqueRow("craftString", craftString)
+end
+
+---Gets the craft string for the known rank, highest unlocked level or lowest craftable quality of a spell.
+---@param spellId number The spell ID
+---@return string
+function Scanner.GetDefaultCraftString(spellId)
+	assert((not LibTSMService.IsRetail() and not LibTSMService.IsForever()) or private.dbPopulated)
+	for rank = 1, MAX_CRAFT_RANK do
+		local craftString = CraftString.Get(spellId, rank)
+		if private.db:HasUniqueRow("craftString", craftString) then
+			return craftString
+		end
+	end
+	local numLevels = 0
+	while numLevels < MAX_CRAFT_LEVEL and private.db:HasUniqueRow("craftString", CraftString.Get(spellId, nil, numLevels + 1)) do
+		numLevels = numLevels + 1
+	end
+	if numLevels > 0 then
+		return CraftString.Get(spellId, nil, numLevels)
+	end
+	local _, qualityCraftString = private.QualityIteratorHelper(spellId, 0)
+	return qualityCraftString or CraftString.Get(spellId)
+end
+
+---Iterates over the craftable qualities of a spell.
+---@param spellId number The spell ID
+---@return fun(): number, string @Iterator with fields: `quality`, `craftString`
+---@return number
+---@return number
+function Scanner.QualityIterator(spellId)
+	assert((not LibTSMService.IsRetail() and not LibTSMService.IsForever()) or private.dbPopulated)
+	return private.QualityIteratorHelper, spellId, 0
 end
 
 ---Iterates over the mats for a craft.
@@ -898,4 +932,14 @@ function private.GetDBField(craftString, field)
 		return
 	end
 	return private.db:GetRowFields(private.db:GetUniqueRow("craftString", craftString), field)
+end
+
+function private.QualityIteratorHelper(spellId, quality)
+	while quality < MAX_CRAFT_QUALITY do
+		quality = quality + 1
+		local craftString = CraftString.Get(spellId, nil, nil, quality)
+		if private.db:HasUniqueRow("craftString", craftString) then
+			return quality, craftString
+		end
+	end
 end

@@ -44,7 +44,6 @@ function DestroyingScrollTable:__init()
 	self.__super:__init(COL_INFO)
 	self._customSourceItemStringDataCol = "item_tooltip"
 	self._data.slotId = {}
-	self._query = nil ---@type DatabaseQuery!
 	self._selectionItemString = nil
 	self._selectionSlotId = nil
 end
@@ -55,7 +54,6 @@ function DestroyingScrollTable:Acquire()
 end
 
 function DestroyingScrollTable:Release()
-	self._query = nil
 	self._selectionItemString = nil
 	self._selectionSlotId = nil
 	self.__super:Release()
@@ -122,7 +120,7 @@ function DestroyingScrollTable.__private:_SetSelectedSlot(slotId)
 	return self
 end
 
-function DestroyingScrollTable.__private:_HandleQueryUpdate()
+function DestroyingScrollTable.__protected:_HandleQueryUpdate()
 	-- TODO: Optimize this using diffs
 	for _, tbl in pairs(self._data) do
 		wipe(tbl)

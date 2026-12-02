@@ -60,16 +60,6 @@ MatsScrollTable:_AddActionScripts("OnRowClick")
 function MatsScrollTable:__init()
 	self.__super:__init(COL_INFO)
 	self._customSourceItemStringDataCol = "name_tooltip"
-	self._query = nil ---@type DatabaseQuery!
-end
-
-function MatsScrollTable:Release()
-	local query = self._query
-	self._query = nil
-	self.__super:Release()
-	if query then
-		query:Release()
-	end
 end
 
 ---Sets the settings view and key.
@@ -80,14 +70,9 @@ function MatsScrollTable:SetSettings(settings, key)
 	assert(not self._settings and not self._query)
 	self.__super:SetSettings(settings, key)
 	-- Set up the query now that we have the settings set
-	self._query = Crafting.CreateMatItemQuery()
+	local query = Crafting.CreateMatItemQuery()
 		:VirtualField("professionsStr", "string", private.ProfessionsString, "professions")
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_DrawSortFlag()
-	self:AddCancellable(self._query:Publisher()
-		:CallFunction(self:__closure("_HandleQueryUpdate"))
-	)
-	return self
+	return self:_SetSortedQuery(query, true)
 end
 
 ---Sets the filters.
@@ -116,7 +101,7 @@ end
 -- Protected/Private Class Methods
 -- ============================================================================
 
-function MatsScrollTable.__private:_HandleQueryUpdate()
+function MatsScrollTable.__protected:_HandleQueryUpdate()
 	-- TODO: Optimize this using diffs
 	for _, tbl in pairs(self._data) do
 		wipe(tbl)
@@ -144,15 +129,6 @@ function MatsScrollTable.__protected:_HandleRowClick(row)
 	local dataIndex = row:GetDataIndex()
 	local itemString = self._query:GetNthResult(dataIndex, "itemString")
 	self:_SendActionScript("OnRowClick", itemString)
-end
-
-function MatsScrollTable.__protected:_HandleHeaderCellClick(button, mouseButton)
-	if not self.__super:_HandleHeaderCellClick(button, mouseButton) then
-		return
-	end
-	self._query:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_HandleQueryUpdate()
 end
 
 

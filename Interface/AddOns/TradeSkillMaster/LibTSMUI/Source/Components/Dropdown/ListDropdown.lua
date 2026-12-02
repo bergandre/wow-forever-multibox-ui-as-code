@@ -134,21 +134,6 @@ function ListDropdown:MirrorSelectedItemIndexState(state, key)
 	return self
 end
 
----Sets the setting info to have the value of the dropdown automatically correspond with the value of a field in a settings table.
----@param tbl table The table which the field to set belongs to
----@param key string The key into the table to be set based on the dropdown state
----@return self
-function ListDropdown:SetSettingInfo(tbl, key)
-	if not self._items[tbl[key]] then
-		tbl[key] = nil
-	end
-	self:SetSelectedItemByIndex(tbl[key])
-	self._state:Publisher("selectedItem")
-		:Map(self._itemIndexLookup)
-		:AssignToTableKey(tbl, key)
-	return self
-end
-
 
 
 -- ============================================================================

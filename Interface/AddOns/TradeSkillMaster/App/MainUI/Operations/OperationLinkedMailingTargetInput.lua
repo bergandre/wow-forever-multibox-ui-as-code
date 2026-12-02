@@ -29,7 +29,6 @@ OperationLinkedMailingTargetInput._STATE_SCHEMA = OperationLinkedMailingTargetIn
 
 function OperationLinkedMailingTargetInput:Acquire()
 	self.__super:Acquire()
-	self:SetHeight(46)
 	self:SetLabel(L["Target character"])
 	for _ in self._state:WithAutoStorePaused() do
 		self:AddChild(UIElements.New("BaseFrame", "content")

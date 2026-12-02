@@ -1,13 +1,14 @@
 
 SilverDragon3DB = {
 ["profileKeys"] = {
-["Invited Friend"] = "Default",
-["Cooking Altchar"] = "Default",
-["Tailoring Altchar"] = "Default",
-["Skinning Altchar"] = "Default",
+["Herbalism Altchair"] = "Default",
 ["Karums Warrior"] = "Default",
 ["Mining Altchar"] = "Default",
-["Herbalism Altchair"] = "Default",
+["Scarcemats Altchar"] = "Default",
+["Cooking Altchar"] = "Default",
+["Invited Friend"] = "Default",
+["Skinning Altchar"] = "Default",
+["Tailoring Altchar"] = "Default",
 ["Invited Undead"] = "Default",
 },
 ["namespaces"] = {

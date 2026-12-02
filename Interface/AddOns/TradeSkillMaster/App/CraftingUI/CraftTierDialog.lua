@@ -7,7 +7,6 @@
 local App = select(2, ...).App
 local L = App.Locale.GetTable()
 local CraftString = App:From("LibTSMTypes"):Include("Crafting.CraftString")
-local TradeSkill = App:From("LibTSMWoW"):Include("API.TradeSkill")
 local Profession = App:From("LibTSMService"):Include("Profession")
 local Crafting = App:From("LibTSMService"):Include("Crafting")
 local UIElements = App:From("LibTSMUI"):Include("UIElements")
@@ -58,23 +57,19 @@ function CraftTierDialog:SetCraftString(craftString)
 	local selectedQuality = CraftString.GetQuality(craftString)
 	local foundSelectedQuality = false
 	local numOptions = 0
-	local maxQuality = TradeSkill.GetMaxQualityForRecipe(CraftString.GetSpellId(craftString)) or 0
-	for quality = 1, maxQuality do
-		local qualityCraftString = CraftString.SetQuality(craftString, quality)
-		if Profession.GetIndexByCraftString(qualityCraftString) then
-			local isSelected = quality == selectedQuality
-			foundSelectedQuality = foundSelectedQuality or isSelected
-			local cost, _, profit, concentration = Crafting.GetCostsByCraftString(qualityCraftString)
-			self._state.innerFrame:AddChild(UIElements.New("CraftTierButton", "button_"..quality)
-				:SetSize(120, 80)
-				:SetMargin(0, 4, 0, 0)
-				:SetCraftString(qualityCraftString, concentration or 0)
-				:SetPrices(cost, profit)
-				:SetSelected(isSelected)
-				:SetAction("OnClick", "ACTION_UPDATE_QUALITY")
-			)
-			numOptions = numOptions + 1
-		end
+	for quality, qualityCraftString in Profession.QualityIterator(CraftString.GetSpellId(craftString)) do
+		local isSelected = quality == selectedQuality
+		foundSelectedQuality = foundSelectedQuality or isSelected
+		local cost, _, profit, concentration = Crafting.GetCostsByCraftString(qualityCraftString)
+		self._state.innerFrame:AddChild(UIElements.New("CraftTierButton", "button_"..quality)
+			:SetSize(120, 80)
+			:SetMargin(0, 4, 0, 0)
+			:SetCraftString(qualityCraftString, concentration or 0)
+			:SetPrices(cost, profit)
+			:SetSelected(isSelected)
+			:SetAction("OnClick", "ACTION_UPDATE_QUALITY")
+		)
+		numOptions = numOptions + 1
 	end
 	self:SetWidth(max(numOptions, 2) * 124 + 20)
 	return self

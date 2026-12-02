@@ -20,14 +20,14 @@ WT_Crafting = {
 },
 },
 ["settings"] = {
-["showOtherFactionRecipes"] = false,
 ["showMerchantsFavorRecipes"] = false,
+["showOtherFactionRecipes"] = false,
 ["showReputationRecipes"] = false,
 },
 ["selectedProfessions"] = {
-[185] = true,
-[393] = true,
 [182] = true,
+[393] = true,
+[185] = true,
 },
 ["selectedSources"] = {
 ["world_object"] = false,

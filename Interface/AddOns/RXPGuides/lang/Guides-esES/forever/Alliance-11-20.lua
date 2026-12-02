@@ -2642,7 +2642,7 @@ step << skip --logout skip
     #label MushroomLS
     #completewith CavetoAuber
     .goto 1439/1,-658.48,6825.26--c:1439,54.964,34.536
-    .goto 1439/1,209.99,6739.19,20 >>|cRXP_WARN_Salta en la cima de la roca en el piso superior dentro de la cueva. Posiciona tu personaje hasta que parezca que está flotando, luego realiza un Logout Skip desconectando y volviendo a entrar|r--c:1439,41.705,36.507
+    .goto 1439/1,209.99,6739.19,20 >>|cRXP_WARN_Salta encima de la roca en el piso superior dentro de la cueva. Posiciona tu personaje hasta que parezca que está flotando, luego realiza un "Logout Skip" desconectando y volviendo a entrar|r--c:1439,41.705,36.507
 step
     #completewith CavetoAuber
     >>Mata |cRXP_ENEMY_Volantones zancudo del bosque|r. Despójalos para obtener su |cRXP_LOOT_Carne de zancudo|r
@@ -2797,7 +2797,16 @@ step << Druid
     .xp 16 >> Mata enemigos hasta subir al nivel 16
     .mob Blackwood Pathfinder
     .mob Blackwood Windtalker
-step << Druid
+step << Skyborne Druid
+    .goto 1439/1,766.22,6591.78--c:1439,33.213,39.883
+    .zone Teldrassil >> Toma el barco hacia Darnassus
+    .zoneskip Darnassus
+step << Skyborne Druid
+    .goto 1438/1,841.56,8640.79
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Vesprystus|r
+    .fp Teldrassil >> Consigue la ruta de vuelo de Teldrassil
+    .target Vesprystus
+step << NightElf Druid
     #optional
     #completewith DruidLesson
     .goto 1439/1,561.66,6343.27
@@ -2974,6 +2983,11 @@ step << Hunter
     .trainer >> Entrena los hechizos de tu mascota
     .target Karrina Mekenda
 step
+    .goto StormwindClassic,51.757,12.091
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Grimand Elmore|r
+    .accept 353 >> Acepta la misión Una entrega a Pico Tormenta
+    .target Grimand Elmore
+step
     #label DeeprunEnter
     #completewith next
     .goto 1453/0,562.300,-8385.300,20,0
@@ -3015,7 +3029,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Gryth Thurden|r
     .fp Ironforge >> Consigue la ruta de vuelo de Forjaz
     .target Gryth Thurden
-step Warrior
+step << Warrior
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Bilban Cálculo|r
     .goto 1455/0,-1234.65,-5035.67
     .trainer >> Aprende tus hechizos de clase
@@ -3217,6 +3231,7 @@ step
     .goto 1432/0,-2676.82,-4825.93
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con el |cRXP_FRIENDLY_Montaraz Pico Tormenta|r dentro del búnker
     .turnin 1339 >> Entrega la misión La tarea del montaraz Pico Tormenta
+    .turnin 353 >> Entrega la misión Una entrega a Pico Tormenta
     .accept 307 >> Acepta la misión Zarpas asquerosas
     .target Mountaineer Stormpike
 step
@@ -4952,7 +4967,7 @@ step << !Shaman
     .goto 1453/0,1193.100,-8328.900
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Manifest Clerk Philmor::268511|r
     .target Manifest Clerk Philmor::268511
-    .accept 97220 >>Acepta la misión Philmor's Favor
+    .accept 97220 >>Acepta la misión Favor de Philmor
 step << Mage
     #completewith next
     .goto 1453/0,874.32,-9014.67,10 >> Viaja a la Torre de los Magos
@@ -5334,7 +5349,7 @@ step
     .goto 1433/0,-2508.20,-9620.68,45,0
     .goto 1433/0,-2246.61,-9764.90,45,0
 	>>Mata a los |cRXP_ENEMY_Bastardos de Crestagrana|r y a los |cRXP_ENEMY_Furtivos de Crestagrana|r
-    >>Mata a los |cRXP_ENEMY_Redridge Thrashers|r. Despójalos para obtener sus |cRXP_LOOT_Spiked Collars|r
+    >>Mata a los |cRXP_ENEMY_Descarnadores de Crestagrana|r. Despójalos para obtener sus |cRXP_LOOT_Colleras con pinchos|r
     .complete 246,1 --Redridge Mongrel (10)
     .mob +Redridge Mongrel
     .complete 246,2 --Redridge Poacher (6)
@@ -6150,7 +6165,7 @@ RXPGuides.RegisterGuide([[
 #subgroup Guía de subida rápida de nivel (Speedrun) 1-20
 --#groupid RXP-SRGCE-A1
 #name 19-21 Costa Oscura/Vallefresno
-#next RestedXP Guía Forever (A)\21-23 Vallefresno/Stonetalon
+#next RestedXP Guía Forever (A)\21-23 Vallefresno/Sierra Espolón
 
 step
     #optional

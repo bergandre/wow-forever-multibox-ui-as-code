@@ -82,7 +82,6 @@ MyAuctionsScrollTable._STATE_SCHEMA = MyAuctionsScrollTable._STATE_SCHEMA:Extend
 function MyAuctionsScrollTable:__init()
 	self.__super:__init(COL_INFO)
 	self._customSourceItemStringDataCol = "item_tooltip"
-	self._query = nil ---@type DatabaseQuery!
 	self._data.auctionId = {}
 	self._selectionSortValue = nil
 end
@@ -144,9 +143,11 @@ function MyAuctionsScrollTable:SetFilters(name, duration, groupsStr, hasBid, sol
 			if duration == 1 then
 				self._query:LessThan("duration", App.GetTime() + (30 * SECONDS_PER_MIN))
 			elseif duration == 2 then
-				self._query:LessThan("duration", App.GetTime() + (2 * SECONDS_PER_HOUR))
+				self._query:GreaterThanOrEqual("duration", App.GetTime() + (30 * SECONDS_PER_MIN))
+					:LessThan("duration", App.GetTime() + (2 * SECONDS_PER_HOUR))
 			elseif duration == 3 then
-				self._query:LessThanOrEqual("duration", App.GetTime() + (12 * SECONDS_PER_HOUR))
+				self._query:GreaterThanOrEqual("duration", App.GetTime() + (2 * SECONDS_PER_HOUR))
+					:LessThanOrEqual("duration", App.GetTime() + (12 * SECONDS_PER_HOUR))
 			else
 				self._query:GreaterThan("duration", App.GetTime() + (12 * SECONDS_PER_HOUR))
 			end
@@ -233,7 +234,7 @@ end
 -- Protected/Private Class Methods
 -- ============================================================================
 
-function MyAuctionsScrollTable.__private:_HandleQueryUpdate()
+function MyAuctionsScrollTable.__protected:_HandleQueryUpdate()
 	-- TODO: Optimize this using diffs
 	for _, tbl in pairs(self._data) do
 		wipe(tbl)
@@ -279,7 +280,7 @@ function MyAuctionsScrollTable.__private:_HandleQueryUpdate()
 				timeLeftColor = "accent/main"
 			elseif timeLeft <= 2 * SECONDS_PER_HOUR then
 				timeLeftColor = "error/main"
-			elseif timeLeft <= ((App.IsVanillaClassic() or App.IsBCClassic()) and 8 or 24) * SECONDS_PER_HOUR then
+			elseif timeLeft <= ((App.IsVanillaClassic() or App.IsBCClassic() or App.IsForever()) and 8 or 24) * SECONDS_PER_HOUR then
 				timeLeftColor = "accent/main"
 			else
 				timeLeftColor = "positive/main"

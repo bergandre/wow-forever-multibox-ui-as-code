@@ -108,7 +108,6 @@ AddonSettings.RegisterOnLoad(CraftingProfession, function(db)
 		:AddKey("global", "craftingUIContext", "professionDividedContainer")
 		:AddKey("global", "craftingUIContext", "professionDividedContainerBottom")
 		:AddKey("char", "craftingUIContext", "groupTree")
-		:AddKey("factionrealm", "internalData", "isCraftFavorite")
 		:Commit()
 
 	-- Create the state / manager
@@ -241,7 +240,7 @@ function private.GetCraftingFrame(state)
 				)
 				:AddChild(UIElements.New("ListContainer", "content")
 					:AddChild(UIElements.New("ProfessionScrollTable", "recipeList")
-						:SetSettings(private.settings, "professionScrollingTable", private.settings.isCraftFavorite)
+						:SetSettings(private.settings, "professionScrollingTable")
 						:BindElement(state, "recipeList")
 						:SetAction("OnSelectionChanged", "ACTION_RECIPE_SELECTION_CHANGED")
 					)
@@ -454,12 +453,11 @@ function private.ActionHandler(manager, state, action, ...)
 			return
 		end
 		local recipeString, num = state.queueList:GetNextCraft()
-		local craftString = recipeString and CraftString.FromRecipeString(recipeString)
-		if recipeString and craftString and (not Profession.HasCraftString(craftString) or CraftingService.GetNumCraftableRecipeString(recipeString) == 0) then
+		if recipeString and CraftingService.GetCraftBlocker(recipeString) then
 			recipeString = nil
 		end
 		state.queueCanCraftNext = recipeString and true or false
-		if recipeString and craftString and num then
+		if recipeString and num then
 			CraftingService.PrepareCraft(recipeString, num)
 		end
 	elseif action == "ACTION_PREPARE_TO_CRAFT" then
@@ -468,8 +466,7 @@ function private.ActionHandler(manager, state, action, ...)
 		CraftingService.PrepareCraft(recipeString, quantity, salvageSlotId)
 	elseif action == "ACTION_START_CRAFT" then
 		local recipeString, quantity, craftingSource, salvageSlotId = ...
-		local craftString = CraftString.FromRecipeString(recipeString)
-		if state.craftingRecipeString or Profession.NeededTools(craftString) or (not salvageSlotId and CraftingService.GetNumCraftableRecipeString(recipeString) == 0) or Profession.GetRemainingCooldown(craftString) then
+		if state.craftingRecipeString or CraftingService.GetCraftBlocker(recipeString, salvageSlotId) then
 			return
 		end
 		state.craftingSource = craftingSource
@@ -604,15 +601,6 @@ function private.UpdateProfessionsDropdown(state)
 	wipe(private.professionSpells)
 	if currentProfession and state.professionType and state.professionType ~= TradeSkill.TYPE.PLAYER then
 		assert(not App.IsVanillaClassic() and not App.IsBCClassic())
-		local playerName = nil
-		if state.professionType == TradeSkill.TYPE.LINKED then
-			playerName = TradeSkill.GetLinkedPlayer() or "?"
-		elseif state.professionType == TradeSkill.TYPE.NPC then
-			playerName = L["NPC"]
-		elseif state.professionType == TradeSkill.TYPE.GUILD then
-			playerName = L["Guild"]
-		end
-		assert(playerName)
 		tinsert(private.professions, currentProfession)
 		local key = currentProfession
 		tinsert(private.professionsKeys, key)

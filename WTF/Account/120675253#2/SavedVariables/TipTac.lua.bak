@@ -2,11 +2,11 @@
 TipTac_Config = {
 ["profileKeys"] = {
 ["Karums - PvP"] = "Default",
-["Karums Warrior"] = "Default",
+["Opikol - PvP"] = "Default",
 ["Gniloe Forever"] = "Default",
 ["Karums Priest"] = "Default",
-["Opikol - PvP"] = "Default",
 ["Hypr Land"] = "Default",
+["Karums Warrior"] = "Default",
 },
 ["profiles"] = {
 ["Default"] = {

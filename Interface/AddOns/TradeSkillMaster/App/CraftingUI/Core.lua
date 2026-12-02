@@ -21,6 +21,7 @@ local Move = App:From("LibTSMWoW"):Include("Service.Move")
 local Profession = App:From("LibTSMService"):Include("Profession")
 local Lifecycle = App:From("LibTSMService"):Include("Util.Lifecycle")
 local ChatMessage = App:From("LibTSMService"):Include("UI.ChatMessage")
+local Theme = App:From("LibTSMService"):Include("UI.Theme")
 local UIElements = App:From("LibTSMUI"):Include("UIElements")
 local UIUtils = App:From("LibTSMUI"):Include("Util.UIUtils")
 local AddonSettings = App:From("LibTSMApp"):Include("Service.AddonSettings")
@@ -41,6 +42,7 @@ local MIN_FRAME_SIZE = { width = 650, height = 587 }
 local STATE_SCHEMA = Reactive.CreateStateSchema("CraftingUIState")
 	:AddOptionalUIElementField("frame", "LargeApplicationFrame")
 	:AddOptionalUIElementField("defaultUISwitchBtn", "SwitchButton")
+	:AddBooleanField("addedDefaultUITab", false)
 	:AddEnumField("frameState", FRAME_STATE, FRAME_STATE.CLOSED)
 	:AddBooleanField("craftOpen", false)
 	:AddBooleanField("tradeSkillOpen", false)
@@ -223,7 +225,6 @@ function private.ActionHandler(manager, state, action, ...)
 		if state.craftOpen then
 			manager:ProcessAction("ACTION_UPDATE_DEFAULT_CRAFT_BUTTON")
 		end
-		state.defaultUISwitchBtn = state.defaultUISwitchBtn or private.CreateDefaultUISwitchButton(state)
 		local visibleFrame = TradeSkill.GetVisibleDefaultFrame(state.craftOpen)
 		Move.RestoreDefaultUI(visibleFrame)
 		if App.IsVanillaClassic() or App.IsBCClassic() then
@@ -232,12 +233,22 @@ function private.ActionHandler(manager, state, action, ...)
 				Move.RestoreDefaultUI(otherFrame)
 			end
 		end
-		state.defaultUISwitchBtn:SetDefaultUIParentFrame(visibleFrame)
 		state.defaultUIIgnored = isIgnored and true or false
+		if not App.IsRetail() then
+			state.defaultUISwitchBtn = state.defaultUISwitchBtn or private.CreateDefaultUISwitchButton(state)
+			state.defaultUISwitchBtn:SetDefaultUIParentFrame(visibleFrame)
+			if not isIgnored then
+				state.defaultUISwitchBtn:Draw()
+			end
+		elseif not state.addedDefaultUITab then
+			state.addedDefaultUITab = true
+			TradeSkill.AddDefaultUITab(Theme.GetColor("accent/main"):ColorText("TSM"), manager:CallbackToProcessAction("ACTION_SWITCH"))
+			manager:AddCancellable(state:Publisher([[not defaultUIIgnored]])
+				:CallFunction(TradeSkill.SetDefaultUITabShown)
+			)
+		end
 		if isIgnored then
 			Profession.SetScannerDisabled(true)
-		else
-			state.defaultUISwitchBtn:Draw()
 		end
 	elseif action == "ACTION_UPDATE_DEFAULT_CRAFT_BUTTON" then
 		if state.craftOpen then

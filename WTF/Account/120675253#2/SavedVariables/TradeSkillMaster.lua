@@ -29,7 +29,7 @@ TradeSkillMasterDB = {
 },
 },
 ["r@PvP@internalData@csvCancelled"] = "itemString,stackSize,quantity,player,time",
-["s@Invited Undead - Horde - PvP@internalData@money"] = 10055,
+["s@Invited Undead - Horde - PvP@internalData@money"] = 8603,
 ["g@ @auctionUIContext@auctioningSelectionVerticalDividedContainer"] = {
 ["leftWidth"] = 220,
 },
@@ -42,16 +42,17 @@ TradeSkillMasterDB = {
 ["unselected"] = {
 },
 },
-["s@Invited Undead - Horde - PvP@internalData@goldLogLastUpdate"] = 1795523826,
+["s@Invited Undead - Horde - PvP@internalData@goldLogLastUpdate"] = 1796071117,
 ["s@Invited Friend - Horde - PvP@internalData@money"] = 312,
 ["c@Karums Priest - PvP@internalData@craftingCooldowns"] = {
 },
-["r@PvP@internalData@saveTimeSales"] = "1794113434,1794231156,1794248363,1794248363,1794204777,1794248363,1794113434,1794113434,1794113434,1794113434,1794113434,1794069488,1794231156,1794113434,1794178493,1794178493,1794178493,1794171845,1794171845,1794171845,1794171845,1794171845,1794168961,1794168961,1794167678,1794125713,1794114527,1794114527,1794114527,1794250383,1794231156,1794046360,1794046360,1794046360,1794046360,1794046360,1794046360,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794064443,1794064443,1794064443,1794064443,1794064443,1794064443,1794064443,1794064443,1794066430,1794066430,1794069488,1794069488,1794069488,1794069488,1794069488,1794069488,1794069488,1794069488,1794069488,1794069488,1794069488,1794250383,1794250383,1794250383,1794248363,1794311640,1794307238,1794307238,1794307238,1794307238,1794307238,1794307238,1794307238,1794307238,1794307238,1794307238,1794311640,1794311640,1794311640,1794311640,1794311640,1794358195,1794358195,1794358195,1794358195,1794358195,1794358195,1794362337,1794362337,1794362337,1794381356,1794391413,1794391413,1794393165,1794391413,1794391413,1794405215,1794405215,1794418194,1794418194,1794420578,1794458399,1794458399,1794458399,1794458399,1794538800,1794538800,1794538800,1794538800,1794538800,1794538800,1794538800,1794538800,1794538800,1794538800,1794538800,1794538800,1794670344,1794785534,1794785534,1794785534,1794785534,1794785534,1794785534,1794785534,1794785534,1794785534,1794785534,1794785534,1795238945,1795238945,1795238945,1795238945,1795238945,1795193043,1795238945,1795239060,1795246452,1795239060,1795239060,1795239414,1795239414,1795239414,1795239414,1795239414,1795239002,1795239002,1795239002,1795239002,1795239002,1795239002,1795239002,1795239002,1795239002,1795239002,1795238812,1795238812,1795238812,1795238945,1795193043,1795193043,1795193043,1795193043,1795238945,1795238945,1795238945,1795239060,1795239060,1795239060,1795239060,1795246452,1795246452,1795246452,1795246452,1795246452,1795246452,1795239060,1795239060,1795239002,1795239002,1795239002,1795239002,1795239002,1795238904,1795238904,1795238904,1795238904,1795238904,1795238904,1795238904,1795238904,1795238904,1795238904,1795238945,1795238945,1795238945,1795238945,1795238945,1795258127,1795258127,1795246452,1795246452,1795246452,1795246452,1795246452,1795246452,1795246452,1795246452,1795246452,1795246297,1795371174,1795371206,1795371206,1795371174,1795371206,1795288635,1795258069,1795258069,1795258069,1795246692,1795246297,1795246297,1795246297,1795246297,1795246297,1795246297,1795246297,1795246297,1795371174,1795371174,1795371174,1795371174,1795371174,1795371174,1795371174,1795371206,1795371174,1795371174,1795360826,1795360826,1795360826,1795360826,1795371252,1795371252,1795371252,1795371284,1795371284,1795371284,1795371284,1795371284,1795371284,1795371357,1795371357,1795377709,1795377709,1795377709,1795377709,1795371321,1795371321,1795371321,1795371321,1795371321,1795371321,1795371321,1795426369,1795523831,1795523831,1795523831,1795523831,1795523831,1795523831,1795523831,1795523831,1795523831,1795523894,1795523894,1795523894,1795523894,1795523894,1795523894,1795523894,1795523894,1795523894,1795523894,1795238812,1795238812,1795268426,1795268426,1795268426,1795268426,1795283824,1795283824,1795283824,1795283824,1795283824,1795283824,1795283824,1795283824,1795294033",
+["r@PvP@internalData@saveTimeSales"] = "1794113434,1794231156,1794248363,1794248363,1794204777,1794248363,1794113434,1794113434,1794113434,1794113434,1794113434,1794069488,1794231156,1794113434,1794178493,1794178493,1794178493,1794171845,1794171845,1794171845,1794171845,1794171845,1794168961,1794168961,1794167678,1794125713,1794114527,1794114527,1794114527,1794250383,1794231156,1794046360,1794046360,1794046360,1794046360,1794046360,1794046360,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794060451,1794064443,1794064443,1794064443,1794064443,1794064443,1794064443,1794064443,1794064443,1794066430,1794066430,1794069488,1794069488,1794069488,1794069488,1794069488,1794069488,1794069488,1794069488,1794069488,1794069488,1794069488,1794250383,1794250383,1794250383,1794248363,1794311640,1794307238,1794307238,1794307238,1794307238,1794307238,1794307238,1794307238,1794307238,1794307238,1794307238,1794311640,1794311640,1794311640,1794311640,1794311640,1794358195,1794358195,1794358195,1794358195,1794358195,1794358195,1794362337,1794362337,1794362337,1794381356,1794391413,1794391413,1794393165,1794391413,1794391413,1794405215,1794405215,1794418194,1794418194,1794420578,1794458399,1794458399,1794458399,1794458399,1794538800,1794538800,1794538800,1794538800,1794538800,1794538800,1794538800,1794538800,1794538800,1794538800,1794538800,1794538800,1794670344,1794785534,1794785534,1794785534,1794785534,1794785534,1794785534,1794785534,1794785534,1794785534,1794785534,1794785534,1795238945,1795238945,1795238945,1795238945,1795238945,1795193043,1795238945,1795239060,1795246452,1795239060,1795239060,1795239414,1795239414,1795239414,1795239414,1795239414,1795239002,1795239002,1795239002,1795239002,1795239002,1795239002,1795239002,1795239002,1795239002,1795239002,1795238812,1795238812,1795238812,1795238945,1795193043,1795193043,1795193043,1795193043,1795238945,1795238945,1795238945,1795239060,1795239060,1795239060,1795239060,1795246452,1795246452,1795246452,1795246452,1795246452,1795246452,1795239060,1795239060,1795239002,1795239002,1795239002,1795239002,1795239002,1795238904,1795238904,1795238904,1795238904,1795238904,1795238904,1795238904,1795238904,1795238904,1795238904,1795238945,1795238945,1795238945,1795238945,1795238945,1795258127,1795258127,1795246452,1795246452,1795246452,1795246452,1795246452,1795246452,1795246452,1795246452,1795246452,1795246297,1795371174,1795371206,1795371206,1795371174,1795371206,1795288635,1795258069,1795258069,1795258069,1795246692,1795246297,1795246297,1795246297,1795246297,1795246297,1795246297,1795246297,1795246297,1795371174,1795371174,1795371174,1795371174,1795371174,1795371174,1795371174,1795371206,1795371174,1795371174,1795360826,1795360826,1795360826,1795360826,1795371252,1795371252,1795371252,1795371284,1795371284,1795371284,1795371284,1795371284,1795371284,1795371357,1795371357,1795377709,1795377709,1795377709,1795377709,1795371321,1795371321,1795371321,1795371321,1795371321,1795371321,1795371321,1795426369,1795523831,1795523831,1795523831,1795523831,1795523831,1795523831,1795523831,1795523831,1795523831,1795523894,1795523894,1795523894,1795523894,1795523894,1795523894,1795523894,1795523894,1795523894,1795523894,1795524017,1795523949,1795523949,1795523949,1795523949,1795523949,1795523949,1795523949,1795523949,1795523949,1795524017,1795524017,1795524017,1795885011,1795885011,1795885011,1795983270,1795983270,1795983270,1795983270,1795983270,1795885011,1795983270,1795983270,1795885011,1795885011,1795885011,1795983270,1795983270,1795983270,1795983270,1795983270,1795983270,1795983270,1795898001,1795899997,1795885011,1795885011,1795885011,1795294033,1795283824,1795283824,1795283824,1795283824,1795283824,1795283824,1795283824,1795283824,1795238812,1795238812,1795268426,1795268426,1795268426,1795268426",
 ["g@ @mailingUIContext@showDefault"] = false,
 ["s@Karums Warrior - Horde - PvP@internalData@mailQuantity"] = {
 },
 ["g@ @auctionUIContext@myAuctionsScrollingTable"] = {
 ["sortAscending"] = true,
+["sortCol"] = "item",
 ["cols"] = {
 {
 ["id"] = "item",
@@ -78,7 +79,6 @@ TradeSkillMasterDB = {
 ["width"] = 100,
 },
 },
-["sortCol"] = "item",
 },
 ["g@ @coreOptions@protectAuctionHouse"] = false,
 ["g@ @craftingUIContext@professionDividedContainer"] = {
@@ -86,24 +86,25 @@ TradeSkillMasterDB = {
 },
 ["g@ @bankingUIContext@isOpen"] = true,
 ["g@ @destroyingUIContext@frame"] = {
-["centerX"] = 0,
+["width"] = 296,
 ["height"] = 442,
 ["centerY"] = 0,
 ["scale"] = 1,
-["width"] = 296,
+["centerX"] = 0,
 },
 ["s@Hypr Land - Horde - PvP@internalData@classKey"] = "PRIEST",
 ["g@ @coreOptions@chatFrame"] = "general",
 ["g@ @craftingUIContext@frame"] = {
-["centerX"] = -200,
-["height"] = 587,
+["width"] = 820,
 ["scale"] = 1,
+["height"] = 587,
 ["centerY"] = 0.6499999761581421,
 ["page"] = 1,
-["width"] = 820,
+["centerX"] = -200,
 },
 ["g@ @auctionUIContext@shoppingAuctionScrollingTable"] = {
 ["sortAscending"] = true,
+["sortCol"] = "pct",
 ["cols"] = {
 {
 ["id"] = "item",
@@ -153,7 +154,6 @@ TradeSkillMasterDB = {
 ["width"] = 40,
 },
 },
-["sortCol"] = "pct",
 },
 ["g@ @mainUIContext@importExportDividedContainer"] = {
 ["leftWidth"] = 300,
@@ -169,6 +169,7 @@ TradeSkillMasterDB = {
 ["s@Herbalism Altchair - Horde - PvP@internalData@goldLog"] = "minute,copper\n29914058,0\n29914090,10000\n29919995,30000\n29919996,20000\n29920649,10000\n29920679,0\n29922684,10000\n29922854,30000\n29922861,0\n29925064,10000\n29925398,30000\n29925399,10000",
 ["g@ @auctionUIContext@auctioningPostLogScrollingTable"] = {
 ["sortAscending"] = false,
+["sortCol"] = "index",
 ["cols"] = {
 {
 ["id"] = "index",
@@ -198,7 +199,6 @@ TradeSkillMasterDB = {
 ["width"] = 234,
 },
 },
-["sortCol"] = "index",
 },
 ["g@ @craftingOptions@ignoreCharacters"] = {
 },
@@ -221,6 +221,8 @@ TradeSkillMasterDB = {
 },
 ["i:21071"] = {
 },
+["i:10620"] = {
+},
 ["i:3486"] = {
 },
 ["i:3731"] = {
@@ -229,9 +231,15 @@ TradeSkillMasterDB = {
 },
 ["i:2678"] = {
 },
+["i:12365"] = {
+},
 ["i:3730"] = {
 },
 ["i:2842"] = {
+},
+["i:1708"] = {
+},
+["i:7911"] = {
 },
 ["i:5504"] = {
 },
@@ -261,6 +269,10 @@ TradeSkillMasterDB = {
 },
 ["i:2319"] = {
 },
+["i:3818"] = {
+},
+["i:12359"] = {
+},
 ["i:2692"] = {
 },
 ["i:3575"] = {
@@ -275,7 +287,19 @@ TradeSkillMasterDB = {
 },
 ["i:12184"] = {
 },
+["i:7910"] = {
+},
+["i:7909"] = {
+},
+["i:11184"] = {
+},
+["i:3864"] = {
+},
+["i:8170"] = {
+},
 ["i:2677"] = {
+},
+["i:8365"] = {
 },
 ["i:6361"] = {
 },
@@ -283,29 +307,33 @@ TradeSkillMasterDB = {
 },
 ["i:2770"] = {
 },
-["i:21153"] = {
-},
 ["i:7966"] = {
 },
-["i:2840"] = {
+["i:774"] = {
 },
 ["i:7912"] = {
 },
-["i:2880"] = {
+["i:769"] = {
+},
+["i:7082"] = {
+},
+["i:2320"] = {
+},
+["i:21153"] = {
 },
 ["i:4338"] = {
 },
-["i:4234"] = {
+["i:10938"] = {
 },
 ["i:3470"] = {
 },
-["i:3860"] = {
+["i:7079"] = {
 },
 ["i:4536"] = {
 },
 ["i:1705"] = {
 },
-["i:3859"] = {
+["i:3860"] = {
 },
 ["i:6037"] = {
 },
@@ -315,41 +343,41 @@ TradeSkillMasterDB = {
 },
 ["i:2776"] = {
 },
-["i:2605"] = {
-},
-["i:3576"] = {
+["i:3859"] = {
 },
 ["i:3685"] = {
 },
-["i:2835"] = {
+["i:3576"] = {
+},
+["i:2841"] = {
 },
 ["i:6362"] = {
 },
 ["i:2775"] = {
 },
-["i:2841"] = {
+["i:2835"] = {
 },
 ["i:3466"] = {
 },
-["i:10938"] = {
+["i:2605"] = {
 },
 ["i:3857"] = {
 },
-["i:2320"] = {
+["i:4234"] = {
 },
 ["i:2673"] = {
 },
 ["i:3478"] = {
 },
-["i:769"] = {
+["i:2880"] = {
 },
 ["i:2836"] = {
 },
-["i:774"] = {
+["i:2840"] = {
 },
 ["i:5469"] = {
 },
-["i:8365"] = {
+["i:4304"] = {
 },
 },
 ["c@Hypr Land - PvP@bankingUIContext@warehousingGroupTree"] = {
@@ -358,14 +386,15 @@ TradeSkillMasterDB = {
 ["unselected"] = {
 },
 },
-["r@PvP@internalData@saveTimeBuys"] = "1794844523,1795294038,1794670344,1794056151,1794949937,1794852646,1795294038,1795294038,1795371368,1794046360,1795294038,1794391413,1794852646,1795371368,1794311640,1794947703,1795508524,1794178493,1795332585,1794178493,1794947703,1794391413,1795438764,1795364486,1794964232,1794949937,1795364486,1795508524,1794852646,1794056151,1795510262,1794852646,1794867511,1794670344,1795436721,1795583823,1795332585,1794867448,1795508524,1794178493,1794966841,1794046360,1794046360,1794391413,1794966841,1794391413,1795510260,1794966841,1794178493,1795294038,1794541266,1795443835,1794046360,1794391413,1795332585,1794046360,1795283825,1795438764,1794670344,1795286514,1795286514,1795286514",
+["r@PvP@internalData@saveTimeBuys"] = "1794046360,1795877546,1795877546,1795877546,1794852646,1795899997,1795877546,1795899997,1795898001,1795898001,1795885011,1795877546,1795877546,1795877546,1795877546,1795877546,1795877546,1795877546,1794670344,1795294038,1794966841,1795877546,1795364486,1795294038,1794852646,1794964232,1794046360,1794391413,1796022597,1796022597,1796022597,1795510260,1794391413,1794966841,1795364486,1795443835,1795332585,1795872068,1795872068,1795872068,1795585464,1794178493,1795286514,1795872068,1794056151,1795332585,1795371368,1795332585,1794966841,1794852646,1795508524,1794178493,1794670344,1795438764,1795283825,1795877546,1795508524,1795885011,1795877546,1795877546,1795877546,1795877546,1795510262,1795438764,1794947703,1794178493,1794391413,1795294038,1794046360,1794178493,1794867511,1794949937,1794949937,1794056151,1794391413,1794947703,1795286514,1795286514,1794541266,1795436721,1795294038,1794046360,1795294038,1795371368,1795983267,1795508524,1794046360,1794670344,1794391413,1794311640,1794852646,1794844523,1794867448",
 ["c@Gniloe Forever - PvP@mainUIContext@groupsManagementGroupTree"] = {
 ["collapsed"] = {
 },
 },
-["s@Tailoring Altchar - Horde - PvP@internalData@money"] = 5125,
+["s@Tailoring Altchar - Horde - PvP@internalData@money"] = 5005,
 ["g@ @craftingUIContext@craftsScrollingTable"] = {
 ["sortAscending"] = true,
+["sortCol"] = "craftName",
 ["cols"] = {
 {
 ["id"] = "queued",
@@ -409,10 +438,9 @@ TradeSkillMasterDB = {
 ["width"] = 32,
 },
 },
-["sortCol"] = "craftName",
 },
-["r@PvP@internalData@csvSales"] = "itemString,stackSize,quantity,price,otherPlayer,player,time,source\ni:2140,1,2,323,Merchant,Karums Priest,1793957589,Vendor\ni:211786,1,1,15,Merchant,Karums Priest,1793957589,Vendor\ni:4948,1,1,326,Merchant,Karums Priest,1793957589,Vendor\ni:2934,17,17,7,Merchant,Karums Priest,1793957589,Vendor\ni:8178,1,1,306,Merchant,Karums Priest,1793957590,Vendor\ni:4879,5,5,7,Merchant,Karums Priest,1793957590,Vendor\ni:3299,1,1,48,Merchant,Karums Priest,1794011381,Vendor\ni:2934,8,8,7,Merchant,Karums Priest,1794011381,Vendor\ni:11287,1,1,110,Merchant,Karums Priest,1794017940,Vendor\ni:3455,1,1,188,Merchant,Karums Priest,1794017940,Vendor\ni:2934,15,15,7,Merchant,Karums Priest,1794017940,Vendor\ni:2447,8,8,10,Merchant,Karums Priest,1794019417,Vendor\ni:2318,9,9,15,Merchant,Karums Priest,1794019417,Vendor\ni:2449,5,5,20,Merchant,Karums Priest,1794019417,Vendor\ni:2318,20,40,15,Merchant,Karums Priest,1794019417,Vendor\ni:211780,1,1,15,Merchant,Karums Priest,1794019417,Vendor\ni:2449,20,20,20,Merchant,Karums Priest,1794019417,Vendor\ni:2447,19,19,10,Merchant,Karums Priest,1794019417,Vendor\ni:281274,1,1,374,Merchant,Karums Priest,1794019608,Vendor\ni:117,1,1,1,Merchant,Karums Priest,1794019691,Vendor\ni:4938,1,1,236,Merchant,Karums Priest,1794020522,Vendor\ni:2318,2,2,15,Merchant,Karums Priest,1794020522,Vendor\ni:2934,1,1,7,Merchant,Karums Priest,1794020522,Vendor\ni:765,20,40,10,Merchant,Karums Priest,1794020522,Vendor\ni:2447,5,5,10,Merchant,Karums Priest,1794020522,Vendor\ni:2318,5,5,15,Merchant,Karums Priest,1794022122,Vendor\ni:3167,8,8,68,Merchant,Karums Priest,1794022122,Vendor\ni:3454,1,1,105,Merchant,Karums Priest,1794022127,Vendor\ni:2979,1,1,157,Merchant,Karums Priest,1794027578,Vendor\ni:765,5,5,10,Merchant,Karums Priest,1794034613,Vendor\ni:2934,18,18,7,Merchant,Karums Priest,1794034613,Vendor\ni:2318,17,17,15,Merchant,Karums Priest,1794034613,Vendor\ni:3170,2,2,47,Merchant,Karums Priest,1794034613,Vendor\ni:2447,3,3,10,Merchant,Karums Priest,1794034613,Vendor\ni:6296,1,1,28,Merchant,Karums Priest,1794034613,Vendor\ni:3299,1,1,48,Merchant,Karums Priest,1794034613,Vendor\ni:3169,1,1,18,Merchant,Karums Priest,1794034613,Vendor\ni:2318,20,20,15,Merchant,Karums Priest,1794034613,Vendor\ni:2449,2,2,20,Merchant,Karums Priest,1794034613,Vendor\ni:2934,2,2,7,Merchant,Karums Priest,1794038387,Vendor\ni:2318,3,3,15,Merchant,Karums Priest,1794038387,Vendor\ni:2449,3,3,20,Merchant,Karums Priest,1794038387,Vendor\ni:4597,1,1,250,Merchant,Karums Priest,1794044838,Vendor\ni:3453,1,1,46,Merchant,Karums Priest,1794044838,Vendor\ni:2287,2,2,6,Merchant,Karums Priest,1794044838,Vendor\ni:6268,1,1,234,Merchant,Karums Priest,1794044838,Vendor\ni:4936,1,1,23,Merchant,Karums Priest,1794044838,Vendor\ni:1179,2,2,6,Merchant,Karums Warrior,1794165799,Vendor\ni:2075,1,1,386,Merchant,Karums Warrior,1793950292,Vendor\ni:281267,1,1,79,Merchant,Karums Warrior,1793950292,Vendor\ni:15473,1,1,65,Merchant,Karums Warrior,1793950292,Vendor\ni:4540,4,4,1,Merchant,Karums Warrior,1793957528,Vendor\ni:4776,1,1,41,Merchant,Karums Warrior,1793957528,Vendor\ni:4879,1,1,7,Merchant,Karums Warrior,1793957528,Vendor\ni:117,2,2,1,Merchant,Karums Warrior,1793957528,Vendor\ni:3111,1,1,8,Merchant,Karums Warrior,1793957529,Vendor\ni:4880,3,3,86,Merchant,Karums Warrior,1793957529,Vendor\ni:14110,1,1,84,Merchant,Karums Warrior,1793957529,Vendor\ni:14086,1,1,45,Merchant,Karums Warrior,1793957529,Vendor\ni:4879,5,10,7,Merchant,Karums Warrior,1793957529,Vendor\ni:2681,10,10,6,Merchant,Karums Warrior,1793957529,Vendor\ni:4947,1,1,325,Merchant,Karums Warrior,1793957533,Vendor\ni:211787,1,1,15,Merchant,Karums Warrior,1793957535,Vendor\ni:211785,1,1,15,Merchant,Karums Warrior,1793957535,Vendor\ni:3448,20,20,6,Merchant,Karums Priest,1794054283,Vendor\ni:5771,1,1,380,Neihlanda Talu,Invited Undead,1794070382,Auction\ni:3010,2,2,101,Merchant,Karums Warrior,1794165758,Vendor\ni:5118,1,1,71,Merchant,Karums Warrior,1794165758,Vendor\ni:211787,1,1,15,Merchant,Karums Warrior,1794158054,Vendor\ni:4776,2,2,41,Merchant,Karums Warrior,1794158054,Vendor\ni:5123,1,1,117,Merchant,Karums Warrior,1794158054,Vendor\ni:5115,1,1,101,Merchant,Karums Warrior,1794158054,Vendor\ni:2447,3,3,10,Merchant,Karums Priest,1794066596,Vendor\ni:5123,1,1,117,Merchant,Karums Priest,1794066596,Vendor\ni:4775,2,2,28,Merchant,Karums Priest,1794066596,Vendor\ni:2318,6,6,15,Merchant,Karums Priest,1794066596,Vendor\ni:2934,3,3,7,Merchant,Karums Priest,1794066595,Vendor\ni:6217,1,9,24,Merchant,Invited Friend,1793956998,Vendor\ni:5771,1,1,380,Autistimus Prime,Invited Undead,1794227236,Auction\ni:5771,1,1,380,Diplobank One,Invited Undead,1794239584,Auction\ni:5771,1,1,380,Rophelia Festerwood,Invited Undead,1794245647,Auction\ni:5771,1,1,380,Valthor Ashveil,Invited Undead,1794198937,Auction\ni:211853,1,1,95,Net Mani,Invited Undead,1794245661,Auction\ni:5771,1,1,380,Átok Fajzat,Invited Undead,1794071437,Auction\ni:5771,1,1,380,Zee Bulba,Invited Undead,1794071295,Auction\ni:5771,1,1,380,Crimzon Monarch,Invited Undead,1794070583,Auction\ni:2862,10,10,3,Merchant,Karums Warrior,1794174436,Vendor\ni:2965,1,1,189,Merchant,Karums Warrior,1794174435,Vendor\ni:3311,1,1,152,Merchant,Karums Warrior,1794172328,Vendor\ni:3470,2,2,5,Merchant,Karums Warrior,1794172328,Vendor\ni:4496,1,1,125,Merchant,Karums Warrior,1794172328,Vendor\ni:1817,1,1,501,Merchant,Karums Warrior,1794171720,Vendor\ni:5328,1,1,205,Merchant,Karums Warrior,1794171719,Vendor\ni:5114,1,1,96,Merchant,Karums Warrior,1794169777,Vendor\ni:5469,4,4,9,Merchant,Karums Warrior,1794169777,Vendor\ni:4776,1,1,41,Merchant,Karums Warrior,1794169777,Vendor\ni:5115,2,2,101,Merchant,Karums Warrior,1794169777,Vendor\ni:3036,1,1,515,Merchant,Karums Warrior,1794169777,Vendor\ni:14099,1,1,47,Merchant,Karums Warrior,1794165837,Vendor\ni:2632,1,1,605,Merchant,Karums Warrior,1794165837,Vendor\ni:5420,1,1,227,Merchant,Karums Warrior,1794165837,Vendor\ni:3301,1,1,102,Merchant,Karums Warrior,1794165758,Vendor\ni:5469,9,9,9,Merchant,Karums Warrior,1794158546,Vendor\ni:4537,1,1,6,Merchant,Karums Warrior,1794158546,Vendor\ni:15476,1,1,44,Merchant,Karums Warrior,1794158546,Vendor\ni:5134,2,2,92,Merchant,Karums Warrior,1794158546,Vendor\ni:4689,1,1,106,Merchant,Karums Warrior,1794158546,Vendor\ni:3299,5,5,48,Merchant,Karums Warrior,1794011371,Vendor\ni:3455,1,1,188,Merchant,Karums Warrior,1794011371,Vendor\ni:3300,1,1,9,Merchant,Karums Warrior,1794011371,Vendor\ni:1513,1,1,293,Merchant,Karums Warrior,1794011371,Vendor\ni:1509,1,1,59,Merchant,Karums Warrior,1794011371,Vendor\ni:1730,1,1,48,Merchant,Karums Warrior,1794011371,Vendor\ni:4938,1,1,236,Merchant,Karums Warrior,1794017934,Vendor\ni:727,1,1,244,Merchant,Karums Warrior,1794017934,Vendor\ni:9744,1,1,44,Merchant,Karums Warrior,1794017935,Vendor\ni:283361,1,1,797,Merchant,Karums Warrior,1794019422,Vendor\ni:211787,1,1,15,Merchant,Karums Warrior,1794019422,Vendor\ni:2979,1,1,157,Merchant,Karums Warrior,1794019422,Vendor\ni:6289,3,3,1,Merchant,Karums Warrior,1794019422,Vendor\ni:2449,1,1,20,Merchant,Karums Warrior,1794019422,Vendor\ni:1179,3,3,6,Merchant,Karums Warrior,1794019427,Vendor\ni:3169,1,1,18,Merchant,Karums Warrior,1794020519,Vendor\ni:6296,1,1,28,Merchant,Karums Warrior,1794020519,Vendor\ni:3167,5,5,68,Merchant,Karums Warrior,1794022117,Vendor\ni:3454,1,1,105,Merchant,Karums Warrior,1794034608,Vendor\ni:6296,1,1,28,Merchant,Karums Warrior,1794034608,Vendor\ni:4597,1,1,250,Merchant,Karums Warrior,1794035607,Vendor\ni:2287,1,1,6,Merchant,Karums Warrior,1794035607,Vendor\ni:3583,1,1,57,Merchant,Karums Warrior,1794035607,Vendor\ni:2287,1,1,6,Merchant,Karums Warrior,1794038381,Vendor\ni:3472,1,11,71,Merchant,Karums Warrior,1794053679,Vendor\ni:3488,1,1,480,Merchant,Karums Warrior,1794053679,Vendor\ni:2852,1,5,67,Merchant,Karums Warrior,1794053680,Vendor\ni:281271,1,1,61,Merchant,Karums Warrior,1794053684,Vendor\ni:4775,1,1,28,Merchant,Karums Warrior,1794066590,Vendor\ni:2318,3,3,15,Merchant,Karums Priest,1794158058,Vendor\ni:2934,12,12,7,Merchant,Karums Priest,1794158058,Vendor\ni:5115,1,1,101,Merchant,Karums Priest,1794158059,Vendor\ni:3676,1,1,106,Merchant,Karums Priest,1794158059,Vendor\ni:5741,1,1,111,Merchant,Karums Priest,1794158059,Vendor\ni:4775,2,2,28,Merchant,Karums Priest,1794158059,Vendor\ni:5114,3,3,96,Merchant,Karums Priest,1794158059,Vendor\ni:4784,1,1,360,Merchant,Karums Priest,1794158059,Vendor\ni:2318,20,20,15,Merchant,Karums Priest,1794158059,Vendor\ni:3374,1,2,45,Merchant,Karums Priest,1794158059,Vendor\ni:1499,1,1,51,Merchant,Karums Priest,1794158059,Vendor\ni:1510,1,1,150,Merchant,Karums Priest,1794158059,Vendor\ni:2318,3,3,15,Merchant,Karums Priest,1794165903,Vendor\ni:286728,1,1,83,Merchant,Karums Priest,1794165903,Vendor\ni:4681,1,1,109,Merchant,Karums Priest,1794165903,Vendor\ni:11845,1,1,62,Merchant,Karums Priest,1794165904,Vendor\ni:6508,1,1,34,Merchant,Karums Priest,1794165904,Vendor\ni:4562,1,1,298,Merchant,Karums Priest,1794165904,Vendor\ni:9786,1,1,234,Merchant,Karums Priest,1794165904,Vendor\ni:2934,3,3,7,Merchant,Karums Priest,1794165904,Vendor\ni:16606,1,1,17,Merchant,Karums Priest,1794165904,Vendor\ni:2447,1,1,10,Merchant,Karums Priest,1794165904,Vendor\ni:2449,5,5,20,Merchant,Karums Priest,1794165904,Vendor\ni:2318,5,5,15,Merchant,Karums Priest,1794169779,Vendor\ni:2934,17,17,7,Merchant,Karums Priest,1794169780,Vendor\ni:2318,20,20,15,Merchant,Karums Priest,1794169780,Vendor\ni:4776,2,2,41,Merchant,Karums Priest,1794169780,Vendor\ni:5114,2,2,96,Merchant,Karums Priest,1794169780,Vendor\ni:5115,1,1,101,Merchant,Karums Priest,1794169780,Vendor\ni:5118,6,6,71,Merchant,Karums Priest,1794169780,Vendor\ni:5119,1,1,118,Merchant,Karums Priest,1794169780,Vendor\ni:5123,1,1,117,Merchant,Karums Priest,1794169780,Vendor\ni:2934,10,10,7,Merchant,Karums Priest,1794171737,Vendor\ni:2318,6,6,15,Merchant,Karums Priest,1794171737,Vendor\ni:1794,1,1,277,Merchant,Karums Priest,1794171737,Vendor\ni:3301,3,3,102,Merchant,Karums Priest,1794171737,Vendor\ni:2318,20,20,15,Merchant,Karums Priest,1794171738,Vendor\ni:10637,1,1,139,Merchant,Karums Priest,1794172529,Vendor\ni:6663,1,1,150,Merchant,Karums Priest,1794172529,Vendor\ni:4496,1,1,125,Merchant,Karums Priest,1794172529,Vendor\ni:5071,1,1,443,Merchant,Karums Priest,1794172732,Vendor\ni:5328,1,1,205,Merchant,Karums Priest,1794172732,Vendor\ni:5134,5,5,92,Merchant,Karums Priest,1794172732,Vendor\ni:3291,1,1,202,Merchant,Karums Priest,1794211444,Vendor\ni:2318,6,6,15,Merchant,Karums Priest,1794211444,Vendor\ni:3167,1,1,68,Merchant,Karums Priest,1794211444,Vendor\ni:15445,1,1,1291,Merchant,Karums Priest,1794211444,Vendor\ni:5420,1,1,227,Merchant,Karums Priest,1794211444,Vendor\ni:2971,1,1,108,Merchant,Karums Priest,1794211444,Vendor\ni:3308,1,1,144,Merchant,Karums Priest,1794211444,Vendor\ni:272996,1,1,1342,Merchant,Karums Priest,1794211444,Vendor\ni:765,3,3,10,Merchant,Karums Priest,1794211445,Vendor\ni:1504,1,1,32,Merchant,Karums Priest,1794211445,Vendor\ni:1511,1,1,193,Merchant,Karums Priest,1794211445,Vendor\ni:281269,1,1,48,Merchant,Karums Priest,1794211454,Vendor\ni:273005,1,1,376,Merchant,Karums Priest,1794227198,Vendor\ni:277113,1,1,6,Merchant,Karums Priest,1794227199,Vendor\ni:279874,1,1,2366,Merchant,Karums Priest,1794227209,Vendor\ni:2934,7,7,7,Merchant,Karums Priest,1794234942,Vendor\ni:2318,19,19,15,Merchant,Karums Priest,1794234942,Vendor\ni:5128,1,1,202,Merchant,Karums Priest,1794234942,Vendor\ni:2318,2,2,15,Merchant,Karums Priest,1794234942,Vendor\ni:2214,1,1,182,Merchant,Karums Priest,1794234943,Vendor\ni:2318,20,60,15,Merchant,Karums Priest,1794234943,Vendor\ni:5124,8,8,117,Merchant,Karums Priest,1794234943,Vendor\ni:1768,1,1,217,Merchant,Karums Priest,1794234943,Vendor\ni:5134,1,1,92,Merchant,Karums Priest,1794234943,Vendor\ni:3301,2,2,102,Merchant,Karums Priest,1794234943,Vendor\ni:1516,1,1,237,Merchant,Karums Priest,1794234943,Vendor\ni:2287,2,2,6,Merchant,Karums Priest,1794235908,Vendor\ni:5326,1,1,776,Merchant,Karums Priest,1794235908,Vendor\ni:211780,1,1,15,Merchant,Karums Priest,1794235908,Vendor\ni:5324,1,1,776,Merchant,Karums Priest,1794235908,Vendor\ni:765,3,3,10,Merchant,Karums Priest,1794235908,Vendor\ni:1811,1,2,451,Merchant,Karums Priest,1794245482,Vendor\ni:2318,20,20,15,Merchant,Karums Priest,1794245482,Vendor\ni:3301,2,2,102,Merchant,Karums Priest,1794245482,Vendor\ni:1815,1,1,366,Merchant,Karums Priest,1794245482,Vendor\ni:3308,1,1,144,Merchant,Karums Priest,1794245482,Vendor\ni:5128,1,1,202,Merchant,Karums Priest,1794245482,Vendor\ni:5122,1,1,287,Merchant,Karums Priest,1794245482,Vendor\ni:4776,1,1,41,Merchant,Karums Priest,1794245483,Vendor\ni:1816,1,1,486,Merchant,Karums Priest,1794245483,Vendor\ni:1739,1,1,255,Merchant,Karums Priest,1794245483,Vendor\ni:5125,2,2,155,Merchant,Karums Priest,1794245483,Vendor\ni:1744,1,1,260,Merchant,Karums Priest,1794245483,Vendor\ni:1812,1,1,452,Merchant,Karums Priest,1794245483,Vendor\ni:14123,1,1,287,Merchant,Karums Priest,1794245491,Vendor\ni:2318,8,8,15,Merchant,Karums Priest,1794245491,Vendor\ni:2934,1,1,7,Merchant,Karums Priest,1794245491,Vendor\ni:2862,10,10,3,Merchant,Karums Priest,1794247414,Vendor\ni:2287,1,1,6,Merchant,Karums Priest,1794247414,Vendor\ni:2694,1,1,539,Merchant,Karums Priest,1794247414,Vendor\ni:2318,6,6,15,Merchant,Karums Priest,1794247414,Vendor\ni:2934,2,2,7,Merchant,Karums Priest,1794247414,Vendor\ni:4555,2,2,155,Merchant,Karums Priest,1794247414,Vendor\ni:6557,1,1,302,Merchant,Karums Priest,1794247414,Vendor\ni:4571,1,1,979,Merchant,Karums Priest,1794247414,Vendor\ni:14117,1,1,163,Merchant,Karums Priest,1794247414,Vendor\ni:3375,1,1,30,Merchant,Karums Priest,1794247415,Vendor\ni:2447,1,1,10,Merchant,Karums Priest,1794247445,Vendor\ni:765,2,2,10,Merchant,Karums Priest,1794247445,Vendor\ni:15508,1,1,365,Merchant,Karums Priest,1794247445,Vendor\ni:5771,1,1,380,Waldek Kuglarz,Invited Undead,1794070422,Auction\ni:5771,1,1,380,Worry Felfire,Invited Undead,1794070333,Auction\ni:785,5,5,48,Multiple Buyers,Invited Undead,1794069385,Auction\ni:5771,1,1,380,Pitipiw Piwwiwwiw,Invited Undead,1794228196,Auction\ni:5771,1,1,380,Vampyras Yin,Invited Undead,1794070552,Auction\ni:5134,1,1,92,Merchant,Karums Warrior,1794171720,Vendor\ni:2974,1,1,392,Merchant,Karums Warrior,1794171720,Vendor\ni:5123,1,1,117,Merchant,Karums Warrior,1794171720,Vendor\ni:2287,3,3,6,Merchant,Karums Warrior,1794171720,Vendor\ni:14365,1,1,214,Merchant,Karums Warrior,1794171720,Vendor\ni:3290,1,1,48,Merchant,Karums Warrior,1794171720,Vendor\ni:3192,1,1,495,Merchant,Karums Warrior,1794171719,Vendor\ni:3448,20,20,6,Merchant,Karums Warrior,1794165836,Vendor\ni:785,4,4,46,Rottekongen Niceuzi,Invited Undead,1794176943,Auction\ni:2835,27,27,9,Jersis Skyborne,Invited Undead,1794176687,Auction\ni:5771,1,1,380,Lil Beca,Invited Undead,1794174973,Auction\ni:3652,1,1,364,Merchant,Invited Undead,1794172956,Vendor\ni:2078,1,1,1070,Merchant,Invited Undead,1794172956,Vendor\ni:5771,1,1,380,Восемьдобрых Котлет,Invited Undead,1794169848,Auction\ni:5771,1,1,380,Dyvi Glacier,Invited Undead,1794169784,Auction\ni:5771,1,2,380,Heffeklump Jr,Invited Undead,1794169101,Auction\ni:5771,1,2,380,Heesche Forever,Invited Undead,1794168965,Auction\ni:5771,1,1,380,Morlara Chakramajik,Invited Undead,1794168863,Auction\ni:5771,1,1,380,Zaarlok Zaxjin,Invited Undead,1794168613,Auction\ni:5771,1,1,380,Быкон Бикмакович,Invited Undead,1794168589,Auction\ni:5771,1,1,380,Razul Thok,Invited Undead,1794165243,Auction\ni:785,5,5,44,Pain Stevendx,Invited Undead,1794123878,Auction\ni:5771,1,1,380,Shrekson Biggums,Invited Undead,1794112621,Auction\ni:5771,1,1,380,Shisel Gloombringer,Invited Undead,1794112255,Auction\ni:5771,1,1,380,Farsh Machine,Invited Undead,1794112001,Auction\ni:858,3,3,95,Dolphin Drunk,Invited Undead,1794249277,Auction\ni:5771,1,1,380,Krispe Duck,Invited Undead,1794227374,Auction\ni:2450,7,7,111,Multiple Buyers,Invited Undead,1794043027,Auction\ni:2770,5,5,132,Multiple Buyers,Invited Undead,1794043027,Auction\ni:2452,2,2,455,Multiple Buyers,Invited Undead,1794043027,Auction\ni:2770,5,5,131,Multiple Buyers,Invited Undead,1794043028,Auction\ni:2835,10,10,11,Multiple Buyers,Invited Undead,1794043028,Auction\ni:785,10,10,95,Multiple Buyers,Invited Undead,1794043028,Auction\ni:4471,1,1,33,Merchant,Invited Undead,1794053648,Vendor\ni:268415,1,1,10,Merchant,Invited Undead,1794053648,Vendor\ni:1475,1,1,82,Merchant,Invited Undead,1794053648,Vendor\ni:3174,1,1,16,Merchant,Invited Undead,1794053648,Vendor\ni:5465,7,7,3,Merchant,Invited Undead,1794053648,Vendor\ni:5465,20,40,3,Merchant,Invited Undead,1794053648,Vendor\ni:6217,1,1,24,Merchant,Invited Undead,1794053648,Vendor\ni:730,2,2,16,Merchant,Invited Undead,1794053649,Vendor\ni:3174,10,10,16,Merchant,Invited Undead,1794053649,Vendor\ni:5498,2,2,390,Multiple Buyers,Invited Undead,1794058166,Auction\ni:2318,10,10,26,Multiple Buyers,Invited Undead,1794058166,Auction\ni:783,9,9,103,Multiple Buyers,Invited Undead,1794058166,Auction\ni:2672,3,3,190,Multiple Buyers,Invited Undead,1794058166,Auction\ni:2318,5,5,30,Multiple Buyers,Invited Undead,1794058166,Auction\ni:785,10,10,62,Multiple Buyers,Invited Undead,1794058166,Auction\ni:2452,7,7,400,Multiple Buyers,Invited Undead,1794058166,Auction\ni:785,5,5,66,Multiple Buyers,Invited Undead,1794058166,Auction\ni:2318,5,5,29,Multiple Buyers,Invited Undead,1794058166,Auction\ni:858,1,1,37,Multiple Buyers,Invited Undead,1794058167,Auction\ni:118,5,5,9,Эйфоретик Чистый,Invited Undead,1794058167,Auction\ni:248685,1,1,220,Multiple Buyers,Invited Undead,1794058167,Auction\ni:2452,5,5,394,Multiple Buyers,Invited Undead,1794058167,Auction\ni:6217,1,1,24,Merchant,Invited Undead,1794061773,Vendor\ni:5771,1,1,380,Lyntak Hexxer,Invited Undead,1794062095,Auction\ni:5771,1,1,380,Pepperino Akh,Invited Undead,1794062139,Auction\ni:5771,1,1,380,Hope Lastbreath,Invited Undead,1794062229,Auction\ni:5771,1,1,380,Skildir Monk,Invited Undead,1794062331,Auction\ni:785,3,3,47,Multiple Buyers,Invited Undead,1794062944,Auction\ni:2840,5,5,89,Multiple Buyers,Invited Undead,1794062944,Auction\ni:2840,3,3,95,Defill Phage,Invited Undead,1794062944,Auction\ni:5771,1,1,380,Magic Micky,Invited Undead,1794063121,Auction\ni:5771,1,1,380,Rhéa Osfeu,Invited Undead,1794063793,Auction\ni:5771,1,1,380,Tortl Shelle,Invited Undead,1794063889,Auction\ni:5771,1,1,380,Dominik Ciepelko,Invited Undead,1794065483,Auction\ni:5771,1,1,380,Panthracus Pulmón,Invited Undead,1794066056,Auction\ni:5771,1,1,380,Majøreon Codes,Invited Undead,1794066141,Auction\ni:5771,1,1,380,Ret Hard,Invited Undead,1794066173,Auction\ni:5771,1,1,380,Åtropos Sinister,Invited Undead,1794067022,Auction\ni:5771,1,1,380,Rickk Sanches,Invited Undead,1794067234,Auction\ni:5771,1,1,380,Rockn Tróll,Invited Undead,1794067243,Auction\ni:5771,1,1,380,Merssellix Xawari,Invited Undead,1794067257,Auction\ni:5771,1,1,380,Caiphus Shadowforge,Invited Undead,1794067599,Auction\ni:5771,1,1,380,Figulia Soulscream,Invited Undead,1794067653,Auction\ni:5771,1,1,380,Tyler Dernul,Invited Undead,1794068098,Auction\ni:5771,1,1,380,Mruton Evilgod,Invited Undead,1794249755,Auction\ni:5771,1,1,380,Isumi Stab,Invited Undead,1794249728,Auction\ni:211784,1,1,190,Amshedar Namevless,Invited Undead,1794247464,Auction\ni:211855,1,1,190,Namder Gank,Invited Undead,1794245695,Auction\ni:3487,1,1,1135,Merchant,Karums Warrior,1794211412,Vendor\ni:3473,1,1,299,Merchant,Karums Warrior,1794211412,Vendor\ni:5123,1,1,117,Merchant,Karums Warrior,1794211412,Vendor\ni:3931,3,3,185,Merchant,Karums Warrior,1794211412,Vendor\ni:2216,1,1,210,Merchant,Karums Warrior,1794211412,Vendor\ni:1792,1,1,208,Merchant,Karums Warrior,1794211412,Vendor\ni:2866,1,1,601,Merchant,Karums Warrior,1794211412,Vendor\ni:3167,3,3,68,Merchant,Karums Warrior,1794211412,Vendor\ni:10638,1,1,210,Merchant,Karums Warrior,1794211412,Vendor\ni:2854,1,1,225,Merchant,Karums Warrior,1794211412,Vendor\ni:15424,1,1,1614,Merchant,Karums Warrior,1794211412,Vendor\ni:15453,1,1,271,Merchant,Karums Warrior,1794214962,Vendor\ni:279875,1,1,614,Merchant,Karums Warrior,1794234949,Vendor\ni:2287,1,1,6,Merchant,Karums Warrior,1794234949,Vendor\ni:3299,2,2,48,Merchant,Karums Warrior,1794234949,Vendor\ni:2857,1,1,198,Merchant,Karums Warrior,1794234949,Vendor\ni:1816,1,1,486,Merchant,Karums Warrior,1794234949,Vendor\ni:5115,1,1,101,Merchant,Karums Warrior,1794234949,Vendor\ni:5635,1,1,45,Merchant,Karums Warrior,1794234949,Vendor\ni:4776,1,1,41,Merchant,Karums Warrior,1794234950,Vendor\ni:14722,1,1,424,Merchant,Karums Warrior,1794234950,Vendor\ni:5325,1,1,498,Merchant,Karums Warrior,1794235857,Vendor\ni:4566,1,1,631,Merchant,Karums Warrior,1794235857,Vendor\ni:3313,1,1,519,Merchant,Karums Warrior,1794235857,Vendor\ni:3283,1,1,295,Merchant,Karums Warrior,1794235857,Vendor\ni:15451,1,1,645,Merchant,Karums Warrior,1794235857,Vendor\ni:277332,1,1,375,Merchant,Karums Warrior,1794235857,Vendor\ni:11845,1,1,62,Merchant,Karums Warrior,1794235857,Vendor\ni:2694,1,1,539,Merchant,Karums Warrior,1794245478,Vendor\ni:5120,1,1,193,Merchant,Karums Warrior,1794245478,Vendor\ni:1813,1,1,522,Merchant,Karums Warrior,1794245478,Vendor\ni:1811,1,1,451,Merchant,Karums Warrior,1794245478,Vendor\ni:3299,1,1,48,Merchant,Karums Warrior,1794245478,Vendor\ni:3301,1,1,102,Merchant,Karums Warrior,1794245478,Vendor\ni:4555,3,3,155,Merchant,Karums Warrior,1794247411,Vendor\ni:5124,1,1,117,Merchant,Karums Warrior,1794247411,Vendor\ni:5320,1,1,372,Merchant,Karums Warrior,1794248530,Vendor\ni:3198::1:12733,1,1,2741,Merchant,Karums Warrior,1794248530,Vendor\ni:5567,1,1,196,Merchant,Karums Warrior,1794248531,Vendor\ni:5343,1,1,462,Merchant,Karums Warrior,1794248531,Vendor\ni:4701,1,1,252,Merchant,Karums Warrior,1794248531,Vendor\ni:5302,1,1,929,Merchant,Karums Warrior,1794252529,Vendor\ni:3472,1,1,71,Merchant,Karums Warrior,1794252529,Vendor\ni:5133,1,1,300,Merchant,Karums Warrior,1794252529,Vendor\ni:5128,1,1,202,Merchant,Karums Warrior,1794252529,Vendor\ni:15306::1:12722,1,1,208,Merchant,Karums Priest,1794257740,Vendor\ni:5314,1,1,528,Merchant,Karums Priest,1794257740,Vendor\ni:5320,1,1,372,Merchant,Karums Priest,1794257740,Vendor\ni:15305::1:12724,1,1,412,Merchant,Karums Priest,1794257740,Vendor\ni:2318,12,12,15,Merchant,Karums Priest,1794257740,Vendor\ni:5343,1,1,462,Merchant,Karums Priest,1794257740,Vendor\ni:6444,2,2,228,Merchant,Karums Priest,1794257740,Vendor\ni:4571::1:12731,1,1,979,Merchant,Karums Priest,1794293104,Vendor\ni:2318,17,17,15,Merchant,Karums Priest,1794293104,Vendor\ni:15508::1:12759,1,1,365,Merchant,Karums Priest,1794293104,Vendor\ni:2318,20,60,15,Merchant,Karums Priest,1794293104,Vendor\ni:2449,3,3,20,Merchant,Karums Priest,1794293105,Vendor\ni:2447,5,5,10,Merchant,Karums Priest,1794293105,Vendor\ni:3040,1,1,940,Merchant,Karums Priest,1794293217,Vendor\ni:8071,1,1,1594,Merchant,Karums Priest,1794293217,Vendor\ni:6531,1,1,417,Merchant,Karums Priest,1794293217,Vendor\ni:14131::1:12719,1,1,242,Merchant,Karums Priest,1794293217,Vendor\ni:9766::1:12729,1,1,361,Merchant,Karums Priest,1794293217,Vendor\ni:15308::1:12729,1,1,241,Merchant,Karums Priest,1794293217,Vendor\ni:273084,1,1,674,Merchant,Karums Priest,1794293217,Vendor\ni:15333::1:12740,1,1,537,Merchant,Karums Priest,1794293217,Vendor\ni:6562::1:12730,1,1,508,Merchant,Karums Priest,1794293217,Vendor\ni:15497::1:12744,1,1,387,Merchant,Karums Priest,1794293223,Vendor\ni:14560,1,1,484,Merchant,Karums Priest,1794293223,Vendor\ni:14164::1:12745,1,1,312,Merchant,Karums Priest,1794293223,Vendor\ni:6480,1,1,713,Merchant,Karums Priest,1794293223,Vendor\ni:5345,1,1,705,Merchant,Karums Priest,1794293232,Vendor\ni:5340,1,1,919,Merchant,Karums Priest,1794293232,Vendor\ni:15248::1:12919,1,1,1791,Merchant,Karums Priest,1794293232,Vendor\ni:15893,1,1,1082,Merchant,Karums Priest,1794293232,Vendor\ni:5306,1,1,1710,Merchant,Karums Priest,1794293272,Vendor\ni:5355,1,1,947,Merchant,Karums Priest,1794306925,Vendor\ni:5516,1,1,317,Merchant,Karums Priest,1794306925,Vendor\ni:276887,1,1,3080,Merchant,Karums Priest,1794306925,Vendor\ni:1501,1,1,80,Merchant,Karums Priest,1794306925,Vendor\ni:765,3,3,10,Merchant,Karums Priest,1794306925,Vendor\ni:2447,2,2,10,Merchant,Karums Priest,1794306925,Vendor\ni:2447,3,3,10,Merchant,Karums Priest,1794352714,Vendor\ni:1792,1,1,208,Merchant,Karums Priest,1794352714,Vendor\ni:4428,1,1,331,Merchant,Karums Priest,1794352714,Vendor\ni:5771,1,1,380,Flexo Lol,Invited Undead,1794310446,Auction\ni:211784,1,1,95,Faléä Ithilden,Invited Undead,1794293456,Auction\ni:5771,1,1,380,Mata Porgusto,Invited Undead,1794293855,Auction\ni:5771,1,1,380,Zikry Bre,Invited Undead,1794293973,Auction\ni:5771,1,1,380,Petur Tudjarov,Invited Undead,1794302117,Auction\ni:2319,40,40,84,Dixiéé Hughoofé,Invited Undead,1794303894,Auction\ni:2589,17,17,22,Multiple Buyers,Invited Undead,1794303894,Auction\ni:785,20,20,57,Multiple Buyers,Invited Undead,1794303894,Auction\ni:783,20,20,131,Multiple Buyers,Invited Undead,1794303894,Auction\ni:5771,1,1,380,Justmeløl Mage,Invited Undead,1794303931,Auction\ni:5762,1,1,380,Омский Бекон,Invited Undead,1794304212,Auction\ni:5771,1,1,380,Elzira Prime,Invited Undead,1794308501,Auction\ni:5771,1,1,380,Lil Chip,Invited Undead,1794309136,Auction\ni:5771,1,1,380,Gunnar Gråhud,Invited Undead,1794309582,Auction\ni:5771,1,1,380,Weird Duck,Invited Undead,1794310174,Auction\ni:5771,1,1,380,Fluffy Magic,Invited Undead,1794310333,Auction\ni:285339,1,1,431,Merchant,Karums Warrior,1794293097,Vendor\ni:1817,1,1,501,Merchant,Karums Warrior,1794293097,Vendor\ni:3181,5,15,23,Merchant,Karums Warrior,1794293097,Vendor\ni:3401,5,15,81,Merchant,Karums Warrior,1794293097,Vendor\ni:3180,5,5,168,Merchant,Karums Warrior,1794293098,Vendor\ni:3669,4,4,195,Merchant,Karums Warrior,1794293098,Vendor\ni:3676,3,3,106,Merchant,Karums Warrior,1794293098,Vendor\ni:5124,10,20,117,Merchant,Karums Warrior,1794293098,Vendor\ni:6444,5,10,228,Merchant,Karums Warrior,1794293101,Vendor\ni:6445,5,5,88,Merchant,Karums Warrior,1794293101,Vendor\ni:1787,1,1,102,Merchant,Karums Warrior,1794293101,Vendor\ni:1812,1,1,452,Merchant,Karums Warrior,1794293101,Vendor\ni:1816,1,1,486,Merchant,Karums Warrior,1794293101,Vendor\ni:5314,1,1,528,Merchant,Karums Warrior,1794293356,Vendor\ni:14364,1,1,324,Merchant,Karums Warrior,1794293356,Vendor\ni:6480,1,1,713,Merchant,Karums Warrior,1794293356,Vendor\ni:5299,1,1,359,Merchant,Karums Warrior,1794293356,Vendor\ni:14162::1:12718,1,1,445,Merchant,Karums Warrior,1794293356,Vendor\ni:3310,1,1,442,Merchant,Karums Warrior,1794293356,Vendor\ni:6447,1,1,1256,Merchant,Karums Warrior,1794293356,Vendor\ni:5340,1,1,919,Merchant,Karums Warrior,1794293356,Vendor\ni:5345,1,1,705,Merchant,Karums Warrior,1794293356,Vendor\ni:13245,1,1,1632,Merchant,Karums Warrior,1794293356,Vendor\ni:9775::1:12721,1,1,315,Merchant,Karums Warrior,1794293594,Vendor\ni:3199::1:12730,1,1,2262,Merchant,Karums Warrior,1794293594,Vendor\ni:5357,1,1,2221,Merchant,Karums Warrior,1794306968,Vendor\ni:270009,1,1,613,Merchant,Karums Warrior,1794306968,Vendor\ni:276887,1,1,3080,Merchant,Karums Warrior,1794306968,Vendor\ni:6505,1,1,3604,Merchant,Karums Warrior,1794306968,Vendor\ni:5355,1,1,947,Merchant,Karums Warrior,1794306968,Vendor\ni:10657,1,1,920,Merchant,Karums Warrior,1794306968,Vendor\ni:2868,1,12,507,Merchant,Karums Warrior,1794310918,Vendor\ni:2865,1,16,577,Merchant,Karums Warrior,1794310918,Vendor\ni:3470,20,20,5,Merchant,Karums Warrior,1794310918,Vendor\ni:2865,1,1,577,Merchant,Karums Warrior,1794352709,Vendor\ni:2940,1,1,43,Merchant,Karums Warrior,1794352709,Vendor\ni:5635,1,1,45,Merchant,Karums Warrior,1794352709,Vendor\ni:11406,1,1,168,Merchant,Karums Warrior,1794352709,Vendor\ni:2780,1,2,374,Merchant,Karums Warrior,1794352709,Vendor\ni:2318,19,19,15,Merchant,Karums Priest,1794358628,Vendor\ni:5136,3,3,177,Merchant,Karums Priest,1794358628,Vendor\ni:2940,2,2,43,Merchant,Karums Priest,1794358628,Vendor\ni:3702,1,1,498,Merchant,Karums Priest,1794358628,Vendor\ni:11406,5,5,168,Merchant,Karums Priest,1794358628,Vendor\ni:11406,4,4,168,Merchant,Karums Priest,1794378512,Vendor\ni:1772,1,1,247,Merchant,Karums Priest,1794378512,Vendor\ni:5136,5,5,177,Merchant,Karums Priest,1794378512,Vendor\ni:1746,1,1,332,Merchant,Karums Priest,1794378512,Vendor\ni:6482,1,1,728,Merchant,Karums Priest,1794378512,Vendor\ni:3702,2,2,498,Merchant,Karums Priest,1794378512,Vendor\ni:4428,1,1,331,Merchant,Karums Priest,1794378512,Vendor\ni:5135,3,3,142,Merchant,Karums Priest,1794378512,Vendor\ni:15449,1,1,430,Merchant,Karums Priest,1794378511,Vendor\ni:2318,20,20,15,Merchant,Karums Priest,1794378511,Vendor\ni:2318,11,11,15,Merchant,Karums Priest,1794378511,Vendor\ni:251486,1,1,458,Merchant,Karums Priest,1794378511,Vendor\ni:4709,1,1,982,Merchant,Karums Priest,1794378511,Vendor\ni:3752,1,1,745,Merchant,Karums Priest,1794378511,Vendor\ni:3732,1,1,801,Merchant,Karums Priest,1794378517,Vendor\ni:11407,2,2,108,Merchant,Karums Priest,1794378662,Vendor\ni:6470,10,10,20,Merchant,Karums Priest,1794378662,Vendor\ni:277332,1,1,375,Merchant,Karums Priest,1794378662,Vendor\ni:5356,1,1,2594,Merchant,Karums Priest,1794378662,Vendor\ni:2318,18,18,15,Merchant,Karums Priest,1794386198,Vendor\ni:3301,2,2,102,Merchant,Karums Priest,1794386198,Vendor\ni:3402,1,1,602,Merchant,Karums Priest,1794386198,Vendor\ni:3324,1,1,1012,Merchant,Karums Priest,1794386198,Vendor\ni:1747,1,1,302,Merchant,Karums Priest,1794386198,Vendor\ni:270030,1,1,711,Merchant,Karums Priest,1794386198,Vendor\ni:279867,1,1,815,Merchant,Karums Priest,1794386198,Vendor\ni:4695,1,1,327,Merchant,Karums Priest,1794386214,Vendor\ni:5252,1,1,1175,Merchant,Karums Priest,1794386214,Vendor\ni:10657,1,1,920,Merchant,Karums Priest,1794386214,Vendor\ni:3235,1,1,412,Merchant,Karums Priest,1794386215,Vendor\ni:2862,20,20,3,Merchant,Invited Friend,1794307356,Vendor\ni:765,20,20,10,Merchant,Invited Friend,1794307353,Vendor\ni:6217,1,4,24,Merchant,Invited Friend,1794307342,Vendor\ni:5268,5,5,218,Merchant,Karums Priest,1794418082,Vendor\ni:3735,1,1,450,Merchant,Karums Priest,1794391310,Vendor\ni:3734,1,1,400,Merchant,Karums Priest,1794391310,Vendor\ni:1081,2,2,50,Merchant,Karums Priest,1794391310,Vendor\ni:4538,1,1,25,Merchant,Karums Priest,1794391310,Vendor\ni:2219,1,1,457,Merchant,Karums Priest,1794418081,Vendor\ni:15224::1:12732,1,1,2695,Merchant,Karums Priest,1794418081,Vendor\ni:281673,1,1,1413,Merchant,Karums Priest,1794418081,Vendor\ni:271214,1,1,831,Merchant,Karums Priest,1794418081,Vendor\ni:15515::1:12724,1,1,844,Merchant,Karums Priest,1794418081,Vendor\ni:279391,1,1,999,Merchant,Karums Priest,1794418081,Vendor\ni:15223::1:12727,1,1,2376,Merchant,Karums Priest,1794418081,Vendor\ni:2318,17,17,15,Merchant,Karums Priest,1794418081,Vendor\ni:2449,4,4,20,Merchant,Karums Priest,1794418081,Vendor\ni:5268,4,4,218,Merchant,Karums Priest,1794418081,Vendor\ni:5133,1,1,300,Merchant,Karums Priest,1794418081,Vendor\ni:3402,2,2,602,Merchant,Karums Priest,1794418081,Vendor\ni:5269,5,10,95,Merchant,Karums Priest,1794418081,Vendor\ni:5269,4,4,95,Merchant,Karums Priest,1794418081,Vendor\ni:6826,1,1,548,Merchant,Karums Priest,1794418082,Vendor\ni:2940,2,2,43,Merchant,Karums Warrior,1794497872,Vendor\ni:11406,4,4,168,Merchant,Karums Warrior,1794497872,Vendor\ni:5635,1,1,45,Merchant,Karums Warrior,1794497872,Vendor\ni:2251,1,1,12,Merchant,Karums Warrior,1794497872,Vendor\ni:14374,1,1,699,Merchant,Karums Warrior,1794508048,Vendor\ni:5316,1,1,1355,Merchant,Karums Warrior,1794508048,Vendor\ni:16741,1,1,1178,Merchant,Karums Warrior,1794508048,Vendor\ni:1751,1,1,676,Merchant,Karums Warrior,1794507272,Vendor\ni:16889,1,1,3093,Merchant,Karums Warrior,1794507272,Vendor\ni:1821,1,2,988,Merchant,Karums Warrior,1794507272,Vendor\ni:5446,3,3,13,Merchant,Karums Warrior,1794497872,Vendor\ni:2765,1,1,811,Merchant,Karums Warrior,1794497872,Vendor\ni:3676,1,1,106,Merchant,Karums Warrior,1794497872,Vendor\ni:5447,3,3,20,Merchant,Karums Warrior,1794497872,Vendor\ni:5566,1,1,105,Merchant,Karums Warrior,1794497872,Vendor\ni:14165::1:12745,1,1,1041,Merchant,Karums Priest,1794545341,Vendor\ni:6911,1,1,1358,Merchant,Karums Priest,1794545341,Vendor\ni:1753,1,1,439,Merchant,Karums Priest,1794545340,Vendor\ni:6908,1,1,810,Merchant,Karums Priest,1794545340,Vendor\ni:14374,1,1,699,Merchant,Karums Priest,1794545340,Vendor\ni:2318,1,1,15,Merchant,Karums Priest,1794545340,Vendor\ni:6378,1,1,292,Merchant,Karums Priest,1794545340,Vendor\ni:16658,1,1,1649,Merchant,Karums Priest,1794545340,Vendor\ni:14161::1:12727,1,1,337,Merchant,Karums Priest,1794545340,Vendor\ni:1741,1,1,112,Merchant,Karums Priest,1794545340,Vendor\ni:4556,1,1,903,Merchant,Karums Priest,1794545341,Vendor\ni:7071,4,4,100,Merchant,Invited Undead,1794458388,Vendor\ni:3726,19,19,125,Merchant,Invited Undead,1794509549,Vendor\ni:1081,2,2,50,Merchant,Karums Priest,1794507278,Vendor\ni:2318,9,9,15,Merchant,Karums Priest,1794507278,Vendor\ni:281660,1,1,2531,Merchant,Karums Priest,1794507277,Vendor\ni:5317,1,1,1360,Merchant,Karums Priest,1794507277,Vendor\ni:2678,20,40,1,Merchant,Karums Priest,1794507277,Vendor\ni:2287,3,3,6,Merchant,Karums Priest,1794507277,Vendor\ni:5323,1,1,1632,Merchant,Karums Priest,1794507277,Vendor\ni:6503,1,1,762,Merchant,Karums Priest,1794507277,Vendor\ni:858,1,1,25,Merchant,Karums Priest,1794508042,Vendor\ni:16740,1,1,942,Merchant,Karums Priest,1794508042,Vendor\ni:16889,1,1,3093,Merchant,Karums Priest,1794508042,Vendor\ni:11098,1,1,500,Merchant,Karums Priest,1794508042,Vendor\ni:277289,1,1,614,Merchant,Karums Priest,1794508042,Vendor\ni:14574,1,1,1568,Merchant,Karums Priest,1794508042,Vendor\ni:211784,1,1,95,Мейги Бамборо,Invited Undead,1794356008,Auction\ni:22250,1,1,1140,Nap Shoxx,Invited Undead,1794356009,Auction\ni:22250,1,1,1140,Норрин Радд,Invited Undead,1794356052,Auction\ni:22250,1,1,1140,Fizzy Cat,Invited Undead,1794356119,Auction\ni:5771,1,2,380,Theoth Grimbank,Invited Undead,1794356180,Auction\ni:5771,1,1,380,Miganje Ken,Invited Undead,1794356584,Auction\ni:2835,29,29,5,Multiple Buyers,Invited Undead,1794360495,Auction\ni:2319,20,40,86,Forever Delayed,Invited Undead,1794360495,Auction\ni:2450,20,20,73,Multiple Buyers,Invited Undead,1794360495,Auction\ni:2835,11,11,5,Lescadir Narith,Invited Undead,1794361063,Auction\ni:5771,1,1,380,Derktar Margera,Invited Undead,1794382905,Auction\ni:5771,1,1,380,Guardianek Police,Invited Undead,1794383711,Auction\ni:5771,1,1,380,Puffyy Bear,Invited Undead,1794384027,Auction\ni:248689,1,2,76,Multiple Buyers,Invited Undead,1794385551,Auction\ni:2319,51,51,86,Multiple Buyers,Invited Undead,1794385551,Auction\ni:5771,1,2,380,Przeklety Dziadyga,Invited Undead,1794399570,Auction\ni:5771,1,1,380,Meladie Pond,Invited Undead,1794399635,Auction\ni:5771,1,1,380,Shy Mage,Invited Undead,1794400488,Auction\ni:5771,1,1,380,Xa Jinping,Invited Undead,1794400610,Auction\ni:5771,1,1,380,Doktor Bibba,Invited Undead,1794414367,Auction\ni:5771,1,1,380,Moon Darkmend,Invited Undead,1794431261,Auction\ni:5771,1,1,380,Böser Bube,Invited Undead,1794431661,Auction\ni:5771,1,1,380,Toby Trollkarl,Invited Undead,1794431754,Auction\ni:5771,1,1,380,Adeptus Derpicus,Invited Undead,1794432236,Auction\ni:3201::1:12751,1,1,4496,Merchant,Invited Undead,1794509549,Vendor\ni:4542,2,2,25,Merchant,Karums Priest,1794590065,Vendor\ni:9802::1:12722,1,1,1204,Merchant,Karums Priest,1794590065,Vendor\ni:4606,2,2,25,Merchant,Karums Priest,1794590065,Vendor\ni:5137,3,3,217,Merchant,Karums Priest,1794590028,Vendor\ni:1830,1,1,1783,Merchant,Karums Priest,1794590028,Vendor\ni:5133,1,1,300,Merchant,Karums Priest,1794590028,Vendor\ni:16661,1,1,965,Merchant,Karums Priest,1794590065,Vendor\ni:6289,5,5,1,Merchant,Karums Warrior,1794546051,Vendor\ni:6303,5,5,1,Merchant,Karums Warrior,1794546051,Vendor\ni:5136,2,2,177,Merchant,Karums Warrior,1794590024,Vendor\ni:6826,2,2,548,Merchant,Karums Warrior,1794590024,Vendor\ni:4998,1,1,837,Merchant,Karums Warrior,1794590024,Vendor\ni:285191,1,1,2593,Merchant,Karums Warrior,1794590024,Vendor\ni:5569,1,1,203,Merchant,Karums Warrior,1794545347,Vendor\ni:4555,1,1,155,Merchant,Karums Warrior,1794545347,Vendor\ni:4556,1,1,903,Merchant,Karums Warrior,1794545347,Vendor\ni:14571,1,1,496,Merchant,Karums Warrior,1794539355,Vendor\ni:16660,1,1,2200,Merchant,Karums Warrior,1794545347,Vendor\ni:1823,1,1,779,Merchant,Karums Warrior,1794545347,Vendor\ni:1776,1,1,257,Merchant,Karums Warrior,1794545347,Vendor\ni:2783,1,1,590,Merchant,Karums Warrior,1794558907,Vendor\ni:1829,1,1,1563,Merchant,Karums Warrior,1794558907,Vendor\ni:5137,1,1,217,Merchant,Karums Warrior,1794558907,Vendor\ni:5136,1,1,177,Merchant,Karums Warrior,1794558907,Vendor\ni:6444,1,1,228,Merchant,Karums Warrior,1794558907,Vendor\ni:1818,1,1,1221,Merchant,Karums Warrior,1794558907,Vendor\ni:4784,1,1,360,Merchant,Karums Warrior,1794558908,Vendor\ni:5741,3,3,111,Merchant,Karums Warrior,1794558908,Vendor\ni:3402,2,2,602,Merchant,Karums Warrior,1794558908,Vendor\ni:5137,5,5,217,Merchant,Karums Warrior,1794558908,Vendor\ni:3402,1,1,602,Merchant,Karums Warrior,1794590024,Vendor\ni:5635,4,4,45,Merchant,Karums Warrior,1794590024,Vendor\ni:5137,3,3,217,Merchant,Karums Warrior,1794590024,Vendor\ni:5137,5,10,217,Merchant,Karums Warrior,1794590024,Vendor\ni:5116,1,1,303,Merchant,Karums Warrior,1794590103,Vendor\ni:15461,1,1,841,Merchant,Karums Warrior,1794591539,Vendor\ni:15467,1,1,8630,Merchant,Karums Warrior,1794593759,Vendor\ni:273137,1,1,875,Merchant,Karums Priest,1794590027,Vendor\ni:6739,1,1,2991,Merchant,Karums Priest,1794590028,Vendor\ni:11098,1,1,500,Merchant,Karums Priest,1794590028,Vendor\ni:3301,1,1,102,Merchant,Karums Priest,1794590028,Vendor\ni:5137,5,10,217,Merchant,Karums Priest,1794590028,Vendor\ni:285347,1,1,3028,Merchant,Karums Priest,1794593764,Vendor\ni:5117,2,2,825,Merchant,Karums Priest,1794593764,Vendor\ni:14159::1:12729,1,1,570,Merchant,Karums Priest,1794591543,Vendor\ni:6414,1,1,1960,Merchant,Karums Priest,1794591542,Vendor\ni:3403,1,1,321,Merchant,Karums Priest,1794666837,Vendor\ni:11391,1,1,205,Merchant,Karums Priest,1794666837,Vendor\ni:4784,1,1,360,Merchant,Karums Priest,1794666837,Vendor\ni:6444,1,1,228,Merchant,Karums Priest,1794666836,Vendor\ni:5741,1,1,111,Merchant,Karums Priest,1794666836,Vendor\ni:6826,1,1,548,Merchant,Karums Priest,1794666836,Vendor\ni:14574,1,1,1568,Merchant,Karums Warrior,1794682412,Vendor\ni:2816,1,1,7175,Merchant,Karums Warrior,1794682412,Vendor\ni:281660,1,1,2531,Merchant,Karums Warrior,1794682412,Vendor\ni:15259::1:12723,1,1,3306,Merchant,Karums Warrior,1794682412,Vendor\ni:8183,1,1,2426,Merchant,Karums Warrior,1794682411,Vendor\ni:3385,1,1,30,Merchant,Karums Warrior,1794682411,Vendor\ni:3770,2,2,25,Merchant,Karums Warrior,1794682411,Vendor\ni:211784,1,1,15,Merchant,Karums Warrior,1794682411,Vendor\ni:11392,1,1,403,Merchant,Karums Warrior,1794681875,Vendor\ni:1784,1,1,546,Merchant,Karums Warrior,1794681875,Vendor\ni:1755,1,1,597,Merchant,Karums Warrior,1794681875,Vendor\ni:2766,1,1,1564,Merchant,Karums Warrior,1794681875,Vendor\ni:2295,1,1,70,Merchant,Karums Warrior,1794681875,Vendor\ni:11391,1,1,205,Merchant,Karums Warrior,1794681875,Vendor\ni:11394,4,4,580,Merchant,Karums Warrior,1794681875,Vendor\ni:273645,1,1,1082,Merchant,Karums Warrior,1794681875,Vendor\ni:1829,1,1,1563,Merchant,Karums Warrior,1794681875,Vendor\ni:274161,1,1,4836,Merchant,Karums Warrior,1794681875,Vendor\ni:281673,1,1,1413,Merchant,Karums Warrior,1794666793,Vendor\ni:15468,1,1,1207,Merchant,Karums Warrior,1794666791,Vendor\ni:15458,1,1,1423,Merchant,Karums Warrior,1794666788,Vendor\ni:5137,2,2,217,Merchant,Karums Priest,1794632415,Vendor\ni:15464,1,1,4504,Merchant,Karums Priest,1794632415,Vendor\ni:4538,1,1,25,Merchant,Karums Priest,1794666837,Vendor\ni:2318,11,11,15,Merchant,Karums Priest,1794666837,Vendor\ni:10423,1,1,2366,Merchant,Karums Warrior,1794666785,Vendor\ni:15334::1:12733,1,1,828,Merchant,Karums Warrior,1794666780,Vendor\ni:286981,1,1,585,Merchant,Karums Warrior,1794666777,Vendor\ni:15351::1:12749,1,1,1090,Merchant,Karums Warrior,1794666775,Vendor\ni:250502,1,1,1274,Merchant,Karums Warrior,1794682412,Vendor\ni:6679,1,1,5104,Merchant,Karums Warrior,1794686136,Vendor\ni:6741,1,1,3014,Merchant,Karums Priest,1794682623,Vendor\ni:6679,1,1,5104,Merchant,Karums Priest,1794682623,Vendor\ni:3198::1:12724,1,1,2741,Merchant,Karums Priest,1794682623,Vendor\ni:6691,1,1,8681,Merchant,Karums Priest,1794682623,Vendor\ni:15974::1:12722,1,1,1461,Merchant,Karums Priest,1794682624,Vendor\ni:6686,1,1,3567,Merchant,Karums Priest,1794682624,Vendor\ni:271206,1,1,687,Merchant,Karums Priest,1794682624,Vendor\ni:274155,1,1,2025,Merchant,Karums Priest,1794682624,Vendor\ni:15545::1:12735,1,1,1348,Merchant,Karums Priest,1794682624,Vendor\ni:6613::1:12729,1,1,744,Merchant,Karums Priest,1794682624,Vendor\ni:14403,1,1,1017,Merchant,Karums Priest,1794682624,Vendor\ni:14209::1:12759,1,1,1196,Merchant,Karums Priest,1794682624,Vendor\ni:274161,1,1,4836,Merchant,Karums Priest,1794682626,Vendor\ni:6690,1,1,3946,Merchant,Karums Priest,1794682626,Vendor\ni:14399,1,1,1465,Merchant,Karums Priest,1794682627,Vendor\ni:15470,1,1,2432,Merchant,Karums Priest,1794682627,Vendor\ni:15468,1,1,1207,Merchant,Karums Priest,1794682627,Vendor\ni:15458,1,1,1423,Merchant,Karums Priest,1794682627,Vendor\ni:15467,1,1,8630,Merchant,Karums Priest,1794682627,Vendor\ni:13005,1,1,1331,Merchant,Karums Priest,1794682627,Vendor\ni:2319,5,5,50,Merchant,Karums Priest,1794682627,Vendor\ni:2319,20,20,50,Merchant,Karums Priest,1794682627,Vendor\ni:5974,1,1,350,Merchant,Karums Priest,1794682627,Vendor\ni:253980,1,1,250,Merchant,Karums Priest,1794682627,Vendor\ni:5137,2,2,217,Merchant,Karums Warrior,1794632411,Vendor\ni:5136,1,1,177,Merchant,Karums Warrior,1794632411,Vendor\ni:1830,1,1,1783,Merchant,Karums Warrior,1794632411,Vendor\ni:3402,2,2,602,Merchant,Karums Warrior,1794632411,Vendor\ni:5635,1,1,45,Merchant,Karums Warrior,1794632411,Vendor\ni:6444,2,2,228,Merchant,Karums Warrior,1794632411,Vendor\ni:4538,1,1,25,Merchant,Karums Warrior,1794666763,Vendor\ni:1775,1,1,212,Merchant,Karums Warrior,1794666763,Vendor\ni:11394,1,1,580,Merchant,Karums Warrior,1794666763,Vendor\ni:6826,1,1,548,Merchant,Karums Warrior,1794666763,Vendor\ni:11393,2,2,780,Merchant,Karums Warrior,1794666763,Vendor\ni:11391,2,2,205,Merchant,Karums Warrior,1794666763,Vendor\ni:3402,1,1,602,Merchant,Karums Warrior,1794666763,Vendor\ni:3380,1,1,365,Merchant,Karums Warrior,1794666763,Vendor\ni:6741,1,1,3014,Merchant,Karums Warrior,1794666763,Vendor\ni:3403,2,2,321,Merchant,Karums Warrior,1794666764,Vendor\ni:2295,2,2,70,Merchant,Karums Warrior,1794666764,Vendor\ni:15464,1,1,4504,Merchant,Karums Warrior,1794666772,Vendor\ni:6694,1,1,5556,Merchant,Karums Warrior,1794776662,Vendor\ni:2786,1,1,1173,Merchant,Karums Warrior,1794776661,Vendor\ni:11983::1:12721,1,1,1130,Merchant,Karums Warrior,1794776661,Vendor\ni:6756,1,1,1375,Merchant,Karums Warrior,1794776660,Vendor\ni:14756,1,1,1860,Merchant,Karums Warrior,1794776660,Vendor\ni:6594::1:12725,1,1,1120,Merchant,Karums Warrior,1794776660,Vendor\ni:4714,1,1,681,Merchant,Karums Warrior,1794776660,Vendor\ni:15515::1:12723,1,1,844,Merchant,Karums Warrior,1794776660,Vendor\ni:15518::1:12722,1,1,2825,Merchant,Karums Warrior,1794776660,Vendor\ni:14181::1:12718,1,1,775,Merchant,Karums Warrior,1794776660,Vendor\ni:15527::1:12754,1,1,1020,Merchant,Karums Warrior,1794776660,Vendor\ni:3206::1:12733,1,1,4582,Merchant,Karums Warrior,1794776660,Vendor\ni:3201::1:12733,1,1,4496,Merchant,Karums Warrior,1794776660,Vendor\ni:1831,1,1,1790,Merchant,Karums Warrior,1794776421,Vendor\ni:1825,1,1,1548,Merchant,Karums Warrior,1794776421,Vendor\ni:1829,1,1,1563,Merchant,Karums Warrior,1794776421,Vendor\ni:1827,1,1,1282,Merchant,Karums Warrior,1794776421,Vendor\ni:1752,1,1,286,Merchant,Karums Warrior,1794776421,Vendor\ni:8747,1,1,1036,Merchant,Karums Warrior,1794776421,Vendor\ni:11392,2,2,403,Merchant,Karums Warrior,1794776421,Vendor\ni:11394,5,5,580,Merchant,Karums Warrior,1794776421,Vendor\ni:11391,1,1,205,Merchant,Karums Warrior,1794776421,Vendor\ni:5635,1,1,45,Merchant,Karums Warrior,1794776421,Vendor\ni:3770,1,1,25,Merchant,Karums Warrior,1794776420,Vendor\ni:4538,6,6,25,Merchant,Karums Warrior,1794776420,Vendor\ni:5313,1,1,650,Merchant,Karums Priest,1794776484,Vendor\ni:251352,1,1,500,Merchant,Karums Priest,1794776484,Vendor\ni:15341::1:12719,1,1,1697,Merchant,Karums Priest,1794776483,Vendor\ni:14582,1,1,1088,Merchant,Karums Priest,1794776483,Vendor\ni:9771::1:12730,1,1,532,Merchant,Karums Priest,1794776483,Vendor\ni:6568::1:12745,1,1,920,Merchant,Karums Priest,1794776483,Vendor\ni:11392,1,1,403,Merchant,Karums Priest,1794776427,Vendor\ni:11394,1,1,580,Merchant,Karums Priest,1794776427,Vendor\ni:11393,2,2,780,Merchant,Karums Priest,1794776427,Vendor\ni:11391,2,2,205,Merchant,Karums Priest,1794776427,Vendor\ni:2319,10,10,50,Merchant,Karums Priest,1794776427,Vendor\ni:249399,5,5,2063,Multiple Buyers,Invited Undead,1794538741,Auction\ni:3356,40,40,64,Multiple Buyers,Invited Undead,1794538741,Auction\ni:3731,22,22,92,Multiple Buyers,Invited Undead,1794538741,Auction\ni:2453,18,18,72,Multiple Buyers,Invited Undead,1794538741,Auction\ni:248684,2,2,507,Multiple Buyers,Invited Undead,1794538741,Auction\ni:2452,20,20,626,Multiple Buyers,Invited Undead,1794538741,Auction\ni:785,20,20,46,Multiple Buyers,Invited Undead,1794538742,Auction\ni:6890,10,10,35,Multiple Buyers,Invited Undead,1794538742,Auction\ni:2835,40,40,6,Multiple Buyers,Invited Undead,1794538742,Auction\ni:3820,20,20,285,Multiple Buyers,Invited Undead,1794538742,Auction\ni:2319,40,40,79,Multiple Buyers,Invited Undead,1794538742,Auction\ni:2459,1,1,728,Multiple Buyers,Invited Undead,1794538742,Auction\ni:13010,1,1,10070,Doho Dyaga,Invited Undead,1794541842,Auction\ni:1825,1,1,1548,Merchant,Karums Priest,1794776427,Vendor\ni:3748,1,1,1336,Merchant,Karums Priest,1794776427,Vendor\ni:1806,1,1,466,Merchant,Karums Priest,1794776427,Vendor\ni:271216,1,1,2188,Merchant,Karums Priest,1794776427,Vendor\ni:1757,1,1,728,Merchant,Karums Priest,1794776427,Vendor\ni:4232,18,18,258,Multiple Buyers,Invited Undead,1794784703,Auction\ni:3356,20,20,93,Multiple Buyers,Invited Undead,1794784703,Auction\ni:5471,2,2,180,Multiple Buyers,Invited Undead,1794784703,Auction\ni:2319,46,46,90,Multiple Buyers,Invited Undead,1794784703,Auction\ni:5051,2,2,314,Multiple Buyers,Invited Undead,1794784703,Auction\ni:17057,6,6,17,Linden Huber,Invited Undead,1794784703,Auction\ni:1488,1,1,33250,Conglom Oh,Invited Undead,1794780391,Auction\ni:4354,1,1,9405,Eador Iceveins,Invited Undead,1794779752,Auction\ni:253978,1,1,846,Sarhat Ivanovich,Invited Undead,1794776970,Auction\ni:2549,1,1,11780,Bezoar Dou,Invited Undead,1794776937,Auction\ni:273103,1,1,15200,Snåsa Kallen,Invited Undead,1794776852,Auction\ni:9793::1:12718,1,1,550,Merchant,Karums Priest,1794818051,Vendor\ni:15522::1:12745,1,1,2516,Merchant,Karums Priest,1794818051,Vendor\ni:1755,1,1,597,Merchant,Karums Priest,1794817942,Vendor\ni:2786,1,1,1173,Merchant,Karums Priest,1794817942,Vendor\ni:1827,1,1,1282,Merchant,Karums Priest,1794817942,Vendor\ni:1828,1,1,1609,Merchant,Karums Priest,1794817942,Vendor\ni:11392,1,1,403,Merchant,Karums Priest,1794817942,Vendor\ni:11394,1,1,580,Merchant,Karums Priest,1794817942,Vendor\ni:2319,1,1,50,Merchant,Karums Priest,1794817942,Vendor\ni:3206::1:12719,1,1,4582,Merchant,Karums Priest,1794818051,Vendor\ni:2319,9,9,50,Merchant,Karums Priest,1794865922,Vendor\ni:1800,1,1,479,Merchant,Karums Priest,1794865923,Vendor\ni:9308,6,6,38,Merchant,Karums Priest,1794865923,Vendor\ni:4538,2,2,25,Merchant,Karums Priest,1794865923,Vendor\ni:765,6,6,10,Merchant,Karums Priest,1794862334,Vendor\ni:2319,6,6,50,Merchant,Karums Priest,1794914108,Vendor\ni:3807,1,1,1162,Merchant,Karums Priest,1794914108,Vendor\ni:1081,7,7,50,Merchant,Karums Priest,1794914108,Vendor\ni:5113,2,2,250,Merchant,Karums Priest,1794914108,Vendor\ni:11416,1,1,328,Merchant,Karums Priest,1794914108,Vendor\ni:1074,2,2,491,Merchant,Karums Priest,1794914108,Vendor\ni:5829,1,1,804,Merchant,Karums Priest,1794914108,Vendor\ni:4585,1,1,583,Merchant,Karums Priest,1794914108,Vendor\ni:286979,1,1,445,Merchant,Karums Priest,1794925849,Vendor\ni:2319,6,6,50,Merchant,Karums Priest,1794925849,Vendor\ni:5116,1,1,303,Merchant,Karums Priest,1794944707,Vendor\ni:1081,2,2,50,Merchant,Karums Priest,1794944704,Vendor\ni:1464,1,1,71,Merchant,Karums Priest,1794944704,Vendor\ni:1074,3,3,491,Merchant,Karums Priest,1794944704,Vendor\ni:16887,1,1,2609,Merchant,Karums Priest,1794926901,Vendor\ni:14197::1:12730,1,1,925,Merchant,Karums Priest,1794926901,Vendor\ni:4049,1,1,888,Merchant,Karums Priest,1794926901,Vendor\ni:5116,2,2,303,Merchant,Karums Priest,1794926906,Vendor\ni:4461,4,4,208,Merchant,Karums Priest,1794926906,Vendor\ni:422,3,3,25,Merchant,Karums Priest,1794926906,Vendor\ni:4553,4,4,411,Merchant,Karums Priest,1794948149,Vendor\ni:4784,5,5,360,Merchant,Karums Priest,1794948149,Vendor\ni:4784,2,2,360,Merchant,Karums Priest,1794948149,Vendor\ni:2319,2,2,50,Merchant,Karums Priest,1794948149,Vendor\ni:5741,1,1,111,Merchant,Karums Priest,1794948149,Vendor\ni:276160,1,1,450,Merchant,Karums Priest,1794958473,Vendor\ni:4553,1,1,411,Merchant,Karums Priest,1794958473,Vendor\ni:2785,1,1,1062,Merchant,Karums Priest,1794958473,Vendor\ni:9830::1:12753,1,1,3489,Merchant,Karums Warrior,1794914093,Vendor\ni:4585,3,3,583,Merchant,Karums Warrior,1794914093,Vendor\ni:3739,1,1,1250,Merchant,Karums Warrior,1794914093,Vendor\ni:6398,1,1,989,Merchant,Karums Warrior,1794914093,Vendor\ni:1074,5,5,491,Merchant,Karums Warrior,1794914093,Vendor\ni:1081,9,9,50,Merchant,Karums Warrior,1794914093,Vendor\ni:878,5,5,56,Merchant,Karums Warrior,1794914093,Vendor\ni:2251,8,8,12,Merchant,Karums Warrior,1794914093,Vendor\ni:9824::1:12731,1,1,1599,Merchant,Karums Warrior,1794914093,Vendor\ni:5113,5,10,250,Merchant,Karums Warrior,1794914093,Vendor\ni:6986,5,5,50,Merchant,Karums Warrior,1794914093,Vendor\ni:3780,1,1,1877,Merchant,Karums Warrior,1794914094,Vendor\ni:5113,1,1,250,Merchant,Karums Warrior,1794914100,Vendor\ni:3785,1,1,3650,Merchant,Karums Warrior,1794914100,Vendor\ni:2766,1,1,1564,Merchant,Karums Warrior,1794926264,Vendor\ni:770,5,5,316,Merchant,Karums Warrior,1794926264,Vendor\ni:1697,2,2,445,Merchant,Karums Warrior,1794926264,Vendor\ni:2251,4,4,12,Merchant,Karums Warrior,1794926264,Vendor\ni:3385,1,1,30,Merchant,Karums Warrior,1794926264,Vendor\ni:3781,1,1,3125,Merchant,Karums Warrior,1794926264,Vendor\ni:11416,2,2,328,Merchant,Karums Warrior,1794926264,Vendor\ni:3793,1,1,648,Merchant,Karums Warrior,1794926264,Vendor\ni:9815::1:12722,1,1,1664,Merchant,Karums Warrior,1794926268,Vendor\ni:4461,4,4,208,Merchant,Karums Warrior,1794926268,Vendor\ni:15869,2,2,50,Merchant,Karums Warrior,1794926268,Vendor\ni:3751,1,1,2661,Merchant,Karums Warrior,1794944713,Vendor\ni:4585,3,3,583,Merchant,Karums Warrior,1794944713,Vendor\ni:11416,2,2,328,Merchant,Karums Warrior,1794944713,Vendor\ni:5636,1,1,75,Merchant,Karums Warrior,1794944714,Vendor\ni:5829,1,1,804,Merchant,Karums Warrior,1794944714,Vendor\ni:4586,1,1,713,Merchant,Karums Warrior,1794944714,Vendor\ni:878,3,3,56,Merchant,Karums Warrior,1794944714,Vendor\ni:1074,2,2,491,Merchant,Karums Warrior,1794944714,Vendor\ni:4784,5,5,360,Merchant,Karums Warrior,1794948143,Vendor\ni:1687,1,1,243,Merchant,Karums Warrior,1794948143,Vendor\ni:4722,1,1,2118,Merchant,Karums Warrior,1794948143,Vendor\ni:1686,2,2,733,Merchant,Karums Warrior,1794948143,Vendor\ni:5741,6,6,111,Merchant,Karums Warrior,1794948143,Vendor\ni:4553,5,5,411,Merchant,Karums Warrior,1794948143,Vendor\ni:4784,2,2,360,Merchant,Karums Warrior,1794948143,Vendor\ni:271732,1,1,1521,Merchant,Karums Warrior,1794948143,Vendor\ni:9807::1:12751,1,1,1255,Merchant,Karums Warrior,1794948143,Vendor\ni:279845,1,1,10000,Merchant,Karums Warrior,1794959800,Vendor\ni:273046,1,1,8993,Merchant,Karums Warrior,1794959800,Vendor\ni:4784,1,1,360,Merchant,Karums Warrior,1794959800,Vendor\ni:6613::1:12730,1,1,744,Merchant,Karums Warrior,1794959800,Vendor\ni:1829,1,1,1563,Merchant,Karums Warrior,1794959800,Vendor\ni:1825,1,1,1548,Merchant,Karums Warrior,1794959800,Vendor\ni:3385,1,1,30,Merchant,Karums Warrior,1794959800,Vendor\ni:6439,1,1,237,Merchant,Karums Warrior,1794959801,Vendor\ni:4443,1,1,3472,Merchant,Karums Warrior,1794959801,Vendor\ni:251963,1,1,2991,Merchant,Karums Warrior,1794959801,Vendor\ni:273041,1,1,1732,Merchant,Karums Warrior,1794959802,Vendor\ni:3761,1,1,3306,Merchant,Karums Warrior,1794965368,Vendor\ni:3760,1,1,1500,Merchant,Karums Warrior,1794965368,Vendor\ni:279848,1,1,2298,Merchant,Karums Warrior,1794965368,Vendor\ni:2319,2,2,50,Merchant,Karums Priest,1795111080,Vendor\ni:15461,1,1,841,Merchant,Karums Priest,1795111080,Vendor\ni:273036,1,1,1232,Merchant,Karums Priest,1795111080,Vendor\ni:2319,20,40,50,Merchant,Karums Priest,1795111080,Vendor\ni:6693,1,1,3472,Merchant,Karums Priest,1795111080,Vendor\ni:1701,1,1,376,Merchant,Karums Priest,1795111080,Vendor\ni:3727,19,19,125,Merchant,Karums Priest,1795111083,Vendor\ni:279847,1,1,5725,Merchant,Karums Priest,1795111083,Vendor\ni:15542::1:12749,1,1,2365,Merchant,Karums Priest,1795111160,Vendor\ni:273051,1,1,2659,Merchant,Karums Priest,1795111160,Vendor\ni:270046,1,1,1371,Merchant,Karums Priest,1795111161,Vendor\ni:2032,1,1,1665,Merchant,Karums Priest,1795111164,Vendor\ni:3760,1,1,1500,Merchant,Karums Priest,1795111183,Vendor\ni:251963,1,1,2991,Merchant,Karums Priest,1795111186,Vendor\ni:6282,1,1,2243,Merchant,Karums Priest,1795111201,Vendor\ni:14419,1,1,1919,Merchant,Karums Priest,1795111212,Vendor\ni:765,3,3,10,Merchant,Karums Priest,1795113363,Vendor\ni:250077,5,5,9,Merchant,Karums Priest,1795117880,Vendor\ni:280766,1,1,2489,Merchant,Karums Priest,1795117880,Vendor\ni:5116,3,3,303,Merchant,Karums Priest,1795124436,Vendor\ni:1687,1,1,243,Merchant,Karums Priest,1795124427,Vendor\ni:6685,1,1,1956,Merchant,Karums Priest,1795124427,Vendor\ni:274084,1,1,7207,Merchant,Karums Priest,1795124427,Vendor\ni:770,1,1,316,Merchant,Karums Priest,1795124427,Vendor\ni:1686,5,5,733,Merchant,Karums Priest,1795124427,Vendor\ni:2816,1,1,7175,Merchant,Karums Priest,1795124427,Vendor\ni:6737,1,1,2805,Merchant,Karums Priest,1795118408,Vendor\ni:6720,1,1,3218,Merchant,Karums Priest,1795118408,Vendor\ni:1708,7,7,50,Merchant,Karums Priest,1795118408,Vendor\ni:3771,2,2,50,Merchant,Karums Priest,1795130586,Vendor\ni:1696,1,1,606,Merchant,Karums Priest,1795130586,Vendor\ni:3805,1,1,1049,Merchant,Karums Priest,1795130586,Vendor\ni:268417,1,1,90,Merchant,Karums Priest,1795130588,Vendor\ni:4555,5,5,155,Merchant,Karums Warrior,1795111065,Vendor\ni:4556,2,2,903,Merchant,Karums Warrior,1795111065,Vendor\ni:11416,8,8,328,Merchant,Karums Warrior,1795111065,Vendor\ni:4556,5,5,903,Merchant,Karums Warrior,1795111065,Vendor\ni:1701,2,2,376,Merchant,Karums Warrior,1795111065,Vendor\ni:19938,3,3,580,Merchant,Karums Warrior,1795111065,Vendor\ni:1702,5,5,320,Merchant,Karums Warrior,1795111065,Vendor\ni:6302,3,3,628,Merchant,Karums Warrior,1795111065,Vendor\ni:19937,2,2,780,Merchant,Karums Warrior,1795111065,Vendor\ni:211784,1,1,15,Merchant,Karums Warrior,1795111065,Vendor\ni:6300,4,4,443,Merchant,Karums Warrior,1795111065,Vendor\ni:11385,2,2,145,Merchant,Karums Warrior,1795111066,Vendor\ni:1702,2,2,320,Merchant,Karums Warrior,1795111070,Vendor\ni:5114,4,4,96,Merchant,Karums Warrior,1795111070,Vendor\ni:14193::1:12745,1,1,2006,Merchant,Karums Warrior,1795111074,Vendor\ni:15339::1:12734,1,1,2466,Merchant,Karums Warrior,1795111074,Vendor\ni:3727,19,19,125,Merchant,Karums Warrior,1795111074,Vendor\ni:2871,3,3,40,Merchant,Karums Warrior,1795111074,Vendor\ni:9451,12,12,25,Merchant,Karums Warrior,1795117856,Vendor\ni:6720,1,1,3218,Merchant,Karums Warrior,1795117856,Vendor\ni:16658,1,1,1649,Merchant,Karums Warrior,1795117856,Vendor\ni:274084,1,1,7207,Merchant,Karums Warrior,1795117856,Vendor\ni:250077,5,5,9,Merchant,Karums Warrior,1795117859,Vendor\ni:280805,1,1,6199,Merchant,Karums Warrior,1795117859,Vendor\ni:770,5,5,316,Merchant,Karums Warrior,1795124429,Vendor\ni:1686,2,2,733,Merchant,Karums Warrior,1795124429,Vendor\ni:1687,1,1,243,Merchant,Karums Warrior,1795124429,Vendor\ni:3800,1,1,1068,Merchant,Karums Warrior,1795124429,Vendor\ni:5116,3,3,303,Merchant,Karums Warrior,1795124432,Vendor\ni:3778,1,1,1541,Merchant,Karums Warrior,1795130581,Vendor\ni:3783,1,1,3048,Merchant,Karums Warrior,1795130581,Vendor\ni:770,1,1,316,Merchant,Karums Warrior,1795130581,Vendor\ni:3784,1,1,4208,Merchant,Karums Warrior,1795130581,Vendor\ni:1696,1,1,606,Merchant,Karums Warrior,1795130581,Vendor\ni:2750,1,1,375,Merchant,Karums Warrior,1795130648,Vendor\ni:2751,1,1,375,Merchant,Karums Warrior,1795130648,Vendor\ni:2732,1,1,375,Merchant,Karums Warrior,1795130649,Vendor\ni:2734,1,1,375,Merchant,Karums Warrior,1795130649,Vendor\ni:2748,1,1,375,Merchant,Karums Warrior,1795130649,Vendor\ni:2725,1,1,375,Merchant,Karums Warrior,1795130649,Vendor\ni:6481,1,1,637,Merchant,Karums Warrior,1795130653,Vendor\ni:4048,1,1,1767,Merchant,Karums Warrior,1795130655,Vendor\ni:4074,1,1,4785,Merchant,Karums Warrior,1795130655,Vendor\ni:6738,1,1,7040,Merchant,Karums Warrior,1795130656,Vendor\ni:2751,1,1,375,Merchant,Karums Priest,1795130672,Vendor\ni:2750,1,1,375,Merchant,Karums Priest,1795130672,Vendor\ni:2748,1,1,375,Merchant,Karums Priest,1795130672,Vendor\ni:2745,1,1,375,Merchant,Karums Priest,1795130673,Vendor\ni:1696,1,1,606,Merchant,Karums Priest,1795137777,Vendor\ni:2745,1,1,375,Merchant,Karums Priest,1795137778,Vendor\ni:2749,1,1,375,Merchant,Karums Priest,1795137778,Vendor\ni:1701,1,1,376,Merchant,Karums Priest,1795137778,Vendor\ni:2735,1,1,375,Merchant,Karums Priest,1795137778,Vendor\ni:1687,1,1,243,Merchant,Karums Priest,1795137778,Vendor\ni:1703,1,1,81,Merchant,Karums Priest,1795137779,Vendor\ni:3771,1,1,50,Merchant,Karums Priest,1795167307,Vendor\ni:2751,1,1,375,Merchant,Karums Priest,1795167307,Vendor\ni:2735,2,2,375,Merchant,Karums Priest,1795167307,Vendor\ni:1702,3,3,320,Merchant,Karums Priest,1795167307,Vendor\ni:4093,1,1,713,Merchant,Karums Priest,1795167307,Vendor\ni:1701,3,3,376,Merchant,Karums Priest,1795167307,Vendor\ni:3780,1,1,1877,Merchant,Karums Priest,1795167307,Vendor\ni:770,1,1,316,Merchant,Karums Priest,1795167307,Vendor\ni:3816,1,1,2102,Merchant,Karums Priest,1795167307,Vendor\ni:1703,1,1,81,Merchant,Karums Priest,1795167308,Vendor\ni:3732,1,1,801,Merchant,Karums Priest,1795176116,Vendor\ni:273027,1,1,2324,Merchant,Karums Priest,1795176116,Vendor\ni:4732,1,1,2632,Merchant,Karums Priest,1795176117,Vendor\ni:6402,1,1,4699,Merchant,Karums Priest,1795176117,Vendor\ni:9851::1:12747,1,1,3524,Merchant,Karums Priest,1795176117,Vendor\ni:279889,1,1,3196,Merchant,Karums Priest,1795176117,Vendor\ni:279884,1,1,4043,Merchant,Karums Priest,1795176117,Vendor\ni:9535,1,1,1630,Merchant,Karums Priest,1795176117,Vendor\ni:4133,1,1,1794,Merchant,Karums Priest,1795176117,Vendor\ni:2589,4,4,13,Merchant,Tailoring Altchar,1795198881,Vendor\ni:1688,1,1,806,Merchant,Karums Priest,1795189030,Vendor\ni:1688,5,5,806,Merchant,Karums Priest,1795189030,Vendor\ni:1686,3,3,733,Merchant,Karums Priest,1795189030,Vendor\ni:3771,1,1,50,Merchant,Karums Priest,1795189030,Vendor\ni:255723,1,1,400,Merchant,Karums Priest,1795189031,Vendor\ni:277232,1,1,2273,Merchant,Karums Priest,1795190062,Vendor\ni:3868,1,1,1250,Merchant,Karums Priest,1795200202,Vendor\ni:5498,1,1,200,Multiple Buyers,Invited Undead,1795238922,Auction\ni:7070,1,1,844,Multiple Buyers,Invited Undead,1795238922,Auction\ni:3827,1,1,181,Multiple Buyers,Invited Undead,1795238922,Auction\ni:5637,18,18,89,Multiple Buyers,Invited Undead,1795238922,Auction\ni:5635,10,10,84,Multiple Buyers,Invited Undead,1795238922,Auction\ni:3810,1,1,1145,Merchant,Karums Priest,1795197366,Vendor\ni:4586,1,1,713,Merchant,Karums Priest,1795197366,Vendor\ni:770,2,2,316,Merchant,Karums Priest,1795197366,Vendor\ni:4238,1,1,200,Merchant,Tailoring Altchar,1795198881,Vendor\ni:5572,1,1,250,Merchant,Tailoring Altchar,1795198880,Vendor\ni:12974,1,1,9690,Nevias Coldsteel,Invited Undead,1794945692,Auction\ni:1288,2,2,178,Soros Bank,Invited Undead,1795238921,Auction\ni:4337,2,2,709,Multiple Buyers,Tailoring Altchar,1795239036,Auction\ni:1206,2,2,694,Xeraton Bonecrusher,Mining Altchar,1795246409,Auction\ni:11996::1:12723,1,1,1713,Merchant,Karums Priest,1795239184,Vendor\ni:14423,1,1,3406,Merchant,Karums Priest,1795239184,Vendor\ni:6797,1,1,6362,Merchant,Karums Priest,1795239184,Vendor\ni:279843,1,1,2992,Merchant,Karums Priest,1795239184,Vendor\ni:17057,10,10,7,Merchant,Karums Priest,1795239184,Vendor\ni:7455::1:12729,1,1,5937,Merchant,Karums Priest,1795239184,Vendor\ni:4115,1,1,5783,Merchant,Karums Priest,1795239184,Vendor\ni:4306,377,377,181,Multiple Buyers,Tailoring Altchar,1795239037,Auction\ni:2589,320,320,27,Multiple Buyers,Tailoring Altchar,1795239037,Auction\ni:213544,1,1,357,Shaserra Shaso,Karums Priest,1795200354,Auction\ni:249424,2,2,949,Multiple Buyers,Karums Priest,1795238819,Auction\ni:929,3,3,75,Multiple Buyers,Karums Priest,1795238819,Auction\ni:249399,2,2,3743,Magifarm Thewise,Karums Priest,1795238819,Auction\ni:249428,8,8,248,Multiple Buyers,Karums Priest,1795238819,Auction\ni:3818,18,18,531,Multiple Buyers,Herbalism Altchair,1795238977,Auction\ni:3356,48,48,113,Multiple Buyers,Herbalism Altchair,1795238977,Auction\ni:2452,8,8,835,Multiple Buyers,Herbalism Altchair,1795238977,Auction\ni:3821,6,6,445,Multiple Buyers,Herbalism Altchair,1795238977,Auction\ni:2450,9,9,143,Multiple Buyers,Herbalism Altchair,1795238977,Auction\ni:785,8,8,175,Multiple Buyers,Herbalism Altchair,1795238976,Auction\ni:3820,7,7,317,Multiple Buyers,Herbalism Altchair,1795238976,Auction\ni:249424,1,1,937,Multiple Buyers,Herbalism Altchair,1795238976,Auction\ni:2450,19,19,124,Multiple Buyers,Herbalism Altchair,1795238976,Auction\ni:2449,4,4,291,Multiple Buyers,Herbalism Altchair,1795238976,Auction\ni:213546,1,1,380,Chris Willson,Karums Warrior,1795206368,Auction\ni:211855,1,1,350,Bone Baguette,Karums Warrior,1795200577,Auction\ni:252817,1,1,1330,Малар Уральский,Karums Warrior,1795200551,Auction\ni:2730,1,1,375,Merchant,Karums Warrior,1795200538,Vendor\ni:2728,1,1,375,Merchant,Karums Warrior,1795200538,Vendor\ni:2738,1,1,375,Merchant,Karums Warrior,1795200538,Vendor\ni:9866::1:12724,1,1,5605,Merchant,Karums Warrior,1795200538,Vendor\ni:9294,1,1,2000,Merchant,Karums Warrior,1795200538,Vendor\ni:4300,1,1,700,Merchant,Karums Warrior,1795200538,Vendor\ni:4115,1,1,5783,Merchant,Karums Warrior,1795200537,Vendor\ni:9519,1,1,2288,Merchant,Karums Warrior,1795197345,Vendor\ni:6798,1,1,6386,Merchant,Karums Warrior,1795197345,Vendor\ni:3802,1,1,627,Merchant,Karums Warrior,1795197345,Vendor\ni:4586,1,1,713,Merchant,Karums Warrior,1795197344,Vendor\ni:4585,1,1,583,Merchant,Karums Warrior,1795197344,Vendor\ni:5009,1,1,1696,Merchant,Invited Undead,1795200130,Vendor\ni:5762,1,1,352,Dark Host,Invited Undead,1795200081,Auction\ni:248683,1,1,228,Olle Ockult,Invited Undead,1795193028,Auction\ni:248705,1,1,3800,Multiple Buyers,Invited Undead,1795193028,Auction\ni:248707,1,1,1805,Multiple Buyers,Invited Undead,1795193028,Auction\ni:248688,1,1,1235,Multiple Buyers,Invited Undead,1795193028,Auction\ni:249427,14,14,285,Multiple Buyers,Invited Undead,1795238921,Auction\ni:8146,4,4,474,Multiple Buyers,Invited Undead,1795238921,Auction\ni:7067,3,3,3137,Multiple Buyers,Invited Undead,1795238921,Auction\ni:7443::1:12746,1,1,2243,Merchant,Karums Priest,1795239185,Vendor\ni:3182,5,5,1235,Multiple Buyers,Tailoring Altchar,1795239036,Auction\ni:249399,5,5,3893,Multiple Buyers,Tailoring Altchar,1795239036,Auction\ni:4338,15,30,371,Multiple Buyers,Tailoring Altchar,1795239036,Auction\ni:2592,96,96,219,Multiple Buyers,Tailoring Altchar,1795239036,Auction\ni:4306,22,22,186,Multiple Buyers,Mining Altchar,1795246407,Auction\ni:4234,36,36,213,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:2775,20,20,485,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:1705,2,2,570,Multiple Buyers,Mining Altchar,1795246407,Auction\ni:818,13,13,100,Multiple Buyers,Mining Altchar,1795246407,Auction\ni:2842,3,3,402,Multiple Buyers,Mining Altchar,1795246407,Auction\ni:2592,256,256,218,Multiple Buyers,Tailoring Altchar,1795239037,Auction\ni:4306,149,149,188,Multiple Buyers,Tailoring Altchar,1795239035,Auction\ni:1520,1,1,71,Merchant,Karums Warrior,1795137769,Vendor\ni:3796,1,1,493,Merchant,Karums Warrior,1795137769,Vendor\ni:4586,1,1,713,Merchant,Karums Warrior,1795137769,Vendor\ni:11386,2,2,676,Merchant,Karums Warrior,1795137769,Vendor\ni:1701,4,4,376,Merchant,Karums Warrior,1795137769,Vendor\ni:1702,5,5,320,Merchant,Karums Warrior,1795137769,Vendor\ni:2732,1,1,375,Merchant,Karums Warrior,1795137769,Vendor\ni:2749,1,1,375,Merchant,Karums Warrior,1795137769,Vendor\ni:2744,1,1,375,Merchant,Karums Warrior,1795137769,Vendor\ni:3793,1,1,648,Merchant,Karums Warrior,1795137774,Vendor\ni:3771,1,1,50,Merchant,Karums Warrior,1795137774,Vendor\ni:1703,2,2,81,Merchant,Karums Warrior,1795137774,Vendor\ni:1702,4,4,320,Merchant,Karums Warrior,1795167301,Vendor\ni:5569,1,1,203,Merchant,Karums Warrior,1795167301,Vendor\ni:279046,2,2,390,Merchant,Karums Warrior,1795167301,Vendor\ni:3010,1,1,101,Merchant,Karums Warrior,1795167301,Vendor\ni:3787,1,1,4289,Merchant,Karums Warrior,1795167301,Vendor\ni:3784,1,2,4208,Merchant,Karums Warrior,1795167301,Vendor\ni:3781,1,1,3125,Merchant,Karums Warrior,1795167301,Vendor\ni:2750,1,1,375,Merchant,Karums Warrior,1795167302,Vendor\ni:2745,1,1,375,Merchant,Karums Warrior,1795167302,Vendor\ni:1701,5,10,376,Merchant,Karums Warrior,1795167302,Vendor\ni:1701,2,2,376,Merchant,Karums Warrior,1795167302,Vendor\ni:1703,6,6,81,Merchant,Karums Warrior,1795167306,Vendor\ni:4135,1,1,1130,Merchant,Karums Warrior,1795167356,Vendor\ni:279888,1,1,5307,Merchant,Karums Warrior,1795167909,Vendor\ni:9535,1,1,1630,Merchant,Karums Warrior,1795167909,Vendor\ni:279884,1,1,4043,Merchant,Karums Warrior,1795176065,Vendor\ni:279930,1,1,4817,Merchant,Karums Warrior,1795176065,Vendor\ni:7421::1:12753,1,1,1778,Merchant,Karums Warrior,1795189018,Vendor\ni:2745,1,1,375,Merchant,Karums Warrior,1795189018,Vendor\ni:3037,1,1,4814,Merchant,Karums Warrior,1795189018,Vendor\ni:15545::1:12727,1,1,1348,Merchant,Karums Warrior,1795189018,Vendor\ni:256037,2,2,117,Merchant,Karums Warrior,1795189018,Vendor\ni:2749,2,2,375,Merchant,Karums Warrior,1795189018,Vendor\ni:1708,5,5,50,Merchant,Karums Warrior,1795189019,Vendor\ni:1686,1,1,733,Merchant,Karums Warrior,1795189019,Vendor\ni:1688,5,10,806,Merchant,Karums Warrior,1795189019,Vendor\ni:1630,2,2,66,Merchant,Karums Warrior,1795189019,Vendor\ni:770,8,8,316,Merchant,Karums Warrior,1795189019,Vendor\ni:255723,1,1,400,Merchant,Karums Warrior,1795189023,Vendor\ni:7421::1:12733,1,1,1778,Merchant,Karums Warrior,1795190661,Vendor\ni:277232,1,1,2273,Merchant,Karums Warrior,1795190661,Vendor\ni:249399,1,1,3895,Multiple Buyers,Herbalism Altchair,1795238975,Auction\ni:3358,24,24,418,Multiple Buyers,Herbalism Altchair,1795238975,Auction\ni:3357,25,50,219,Multiple Buyers,Herbalism Altchair,1795238975,Auction\ni:3355,37,37,93,Multiple Buyers,Herbalism Altchair,1795238975,Auction\ni:2453,15,15,93,Multiple Buyers,Herbalism Altchair,1795238976,Auction\ni:4234,73,73,214,Multiple Buyers,Skinning Altchar,1795238871,Auction\ni:4234,30,30,201,Multiple Buyers,Skinning Altchar,1795238871,Auction\ni:5785,4,4,475,Multiple Buyers,Skinning Altchar,1795238871,Auction\ni:4235,13,26,1387,Multiple Buyers,Skinning Altchar,1795238872,Auction\ni:6471,6,6,1046,Multiple Buyers,Skinning Altchar,1795238872,Auction\ni:4232,11,11,304,Multiple Buyers,Skinning Altchar,1795238872,Auction\ni:4461,27,27,210,Multiple Buyers,Skinning Altchar,1795238872,Auction\ni:7428,3,3,238,Multiple Buyers,Skinning Altchar,1795238872,Auction\ni:2319,87,87,114,Kaljaman Sandels,Skinning Altchar,1795238872,Auction\ni:783,7,7,76,Multiple Buyers,Skinning Altchar,1795238873,Auction\ni:929,5,5,75,Multiple Buyers,Invited Undead,1795238920,Auction\ni:8150,5,5,289,Multiple Buyers,Invited Undead,1795238920,Auction\ni:248686,1,1,1710,Multiple Buyers,Invited Undead,1795238920,Auction\ni:4377,2,2,339,Multiple Buyers,Invited Undead,1795238921,Auction\ni:3385,5,5,30,Multiple Buyers,Invited Undead,1795238921,Auction\ni:770,1,1,316,Merchant,Karums Priest,1795360598,Vendor\ni:3809,1,1,962,Merchant,Karums Priest,1795360598,Vendor\ni:3671,1,1,201,Merchant,Karums Priest,1795360598,Vendor\ni:2775,8,8,485,Jagannath Spiritmane,Mining Altchar,1795258110,Auction\ni:2838,20,20,304,Multiple Buyers,Mining Altchar,1795258110,Auction\ni:774,12,12,13,Multiple Buyers,Mining Altchar,1795246409,Auction\ni:249391,25,25,471,Multiple Buyers,Mining Altchar,1795246409,Auction\ni:2835,57,57,8,Multiple Buyers,Mining Altchar,1795246409,Auction\ni:1210,13,13,341,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:2840,41,41,242,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:2770,8,8,228,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:2836,13,13,55,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:2771,23,23,130,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:5500,2,2,1079,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:1288,2,2,185,Merchant,Karums Priest,1795283402,Vendor\ni:1707,1,1,62,Merchant,Karums Priest,1795283396,Vendor\ni:3804,1,1,765,Merchant,Karums Priest,1795283396,Vendor\ni:9784::1:12731,1,1,533,Merchant,Karums Priest,1795283396,Vendor\ni:7111,1,1,3329,Merchant,Karums Priest,1795283396,Vendor\ni:3780,1,1,1877,Merchant,Karums Priest,1795283396,Vendor\ni:10333,1,1,2864,Merchant,Karums Priest,1795283396,Vendor\ni:252846,1,1,1125,Merchant,Karums Priest,1795283396,Vendor\ni:7713,1,1,15316,Merchant,Karums Priest,1795283395,Vendor\ni:3792,1,1,521,Merchant,Karums Priest,1795283395,Vendor\ni:9849::1:12731,1,1,2385,Merchant,Karums Priest,1795283395,Vendor\ni:2780,1,1,374,Merchant,Karums Priest,1795283395,Vendor\ni:7997,1,1,81,Merchant,Karums Priest,1795283395,Vendor\ni:3786,1,1,3957,Merchant,Karums Priest,1795283395,Vendor\ni:3402,1,1,602,Merchant,Karums Priest,1795283395,Vendor\ni:3730,5,5,128,Multiple Buyers,Cooking Altchar,1795246270,Auction\ni:7749,1,1,5293,Merchant,Karums Priest,1795288249,Vendor\ni:15260::1:12752,1,1,11556,Merchant,Karums Priest,1795293820,Vendor\ni:17057,2,2,7,Merchant,Karums Priest,1795293820,Vendor\ni:5569,2,2,203,Merchant,Karums Priest,1795293820,Vendor\ni:3010,1,1,101,Merchant,Karums Priest,1795293820,Vendor\ni:11416,5,5,328,Merchant,Karums Priest,1795328858,Vendor\ni:11418,1,1,604,Merchant,Karums Priest,1795328858,Vendor\ni:5636,2,2,75,Merchant,Karums Priest,1795328858,Vendor\ni:1464,1,1,71,Merchant,Karums Priest,1795328858,Vendor\ni:5829,2,2,804,Merchant,Karums Priest,1795328858,Vendor\ni:6444,2,2,228,Merchant,Karums Priest,1795328858,Vendor\ni:11418,5,5,604,Merchant,Karums Priest,1795328858,Vendor\ni:1464,5,5,71,Merchant,Karums Priest,1795328858,Vendor\ni:6826,1,1,548,Merchant,Karums Priest,1795333984,Vendor\ni:6444,3,3,228,Merchant,Karums Priest,1795333984,Vendor\ni:252774,1,1,350,Merchant,Karums Priest,1795333984,Vendor\ni:1688,1,1,806,Merchant,Karums Priest,1795333984,Vendor\ni:1688,5,5,806,Merchant,Karums Priest,1795333984,Vendor\ni:3671,1,1,201,Merchant,Karums Priest,1795347996,Vendor\ni:4583,1,1,812,Merchant,Karums Priest,1795347996,Vendor\ni:3402,2,2,602,Merchant,Karums Priest,1795360598,Vendor\ni:4460,1,1,175,Merchant,Karums Priest,1795360598,Vendor\ni:20763,2,2,312,Merchant,Karums Priest,1795360598,Vendor\ni:1708,20,20,171,Multiple Buyers,Cooking Altchar,1795371166,Auction\ni:3809,1,1,962,Merchant,Karums Priest,1795339677,Vendor\ni:20763,5,5,312,Merchant,Karums Priest,1795360598,Vendor\ni:7458::1:12722,1,1,3983,Merchant,Karums Priest,1795360598,Vendor\ni:4234,87,87,225,Multiple Buyers,Skinning Altchar,1795371201,Auction\ni:4304,32,32,614,Multiple Buyers,Skinning Altchar,1795371201,Auction\ni:3713,2,2,150,Multiple Buyers,Cooking Altchar,1795371166,Auction\ni:4022,1,1,12059,Merchant,Karums Priest,1795360598,Vendor\ni:249428,3,6,246,Lortig Are,Skinning Altchar,1795371201,Auction\ni:274946,1,1,4407,Merchant,Karums Priest,1795361410,Vendor\ni:729,6,6,16,Zraler Shamy,Cooking Altchar,1795286002,Auction\ni:3174,5,5,26,Multiple Buyers,Cooking Altchar,1795257818,Auction\ni:3667,28,28,111,Multiple Buyers,Cooking Altchar,1795257818,Auction\ni:2924,12,12,26,Belyst Il,Cooking Altchar,1795257818,Auction\ni:4603,14,14,62,White Undead,Cooking Altchar,1795246675,Auction\ni:12184,13,13,285,Multiple Buyers,Cooking Altchar,1795246271,Auction\ni:2251,11,11,20,Multiple Buyers,Cooking Altchar,1795246271,Auction\ni:2677,4,4,162,Multiple Buyers,Cooking Altchar,1795246271,Auction\ni:12205,1,1,190,Multiple Buyers,Cooking Altchar,1795246271,Auction\ni:3404,5,5,285,Multiple Buyers,Cooking Altchar,1795246271,Auction\ni:12202,1,1,637,Multiple Buyers,Cooking Altchar,1795246271,Auction\ni:1081,5,5,47,Zharack Bank,Cooking Altchar,1795246270,Auction\ni:730,2,2,256,Multiple Buyers,Cooking Altchar,1795246270,Auction\ni:9868::1:12728,1,1,2160,Merchant,Karums Priest,1795368485,Vendor\ni:9866::1:12718,1,1,5605,Merchant,Karums Priest,1795368485,Vendor\ni:6418,1,1,1697,Merchant,Karums Priest,1795368485,Vendor\ni:3817,1,1,1585,Merchant,Karums Priest,1795368485,Vendor\ni:5567,1,1,196,Merchant,Karums Priest,1795368485,Vendor\ni:3792,1,1,521,Merchant,Karums Priest,1795368484,Vendor\ni:863::1:12728,1,1,8964,Merchant,Karums Priest,1795371101,Vendor\ni:271740,1,1,1242,Merchant,Karums Priest,1795371101,Vendor\ni:274926,1,1,1000,Merchant,Karums Priest,1795371101,Vendor\ni:7084,1,1,350,Merchant,Karums Priest,1795371101,Vendor\ni:279885,1,1,18358,Merchant,Karums Priest,1795371101,Vendor\ni:12184,20,20,313,Multiple Buyers,Cooking Altchar,1795371166,Auction\ni:3404,12,12,309,Multiple Buyers,Cooking Altchar,1795371166,Auction\ni:12205,1,1,202,Multiple Buyers,Cooking Altchar,1795371165,Auction\ni:12206,8,8,564,Multiple Buyers,Cooking Altchar,1795371165,Auction\ni:769,2,4,188,Multiple Buyers,Cooking Altchar,1795371165,Auction\ni:12037,20,20,333,Multiple Buyers,Cooking Altchar,1795371165,Auction\ni:12203,1,1,237,Multiple Buyers,Cooking Altchar,1795371165,Auction\ni:4235,3,3,1548,Multiple Buyers,Skinning Altchar,1795371202,Auction\ni:3785,1,1,3650,Merchant,Karums Warrior,1795328777,Vendor\ni:6826,3,3,548,Merchant,Karums Warrior,1795328777,Vendor\ni:6444,5,5,228,Merchant,Karums Warrior,1795328777,Vendor\ni:11416,3,3,328,Merchant,Karums Warrior,1795328777,Vendor\ni:1464,3,3,71,Merchant,Karums Warrior,1795328777,Vendor\ni:1688,3,3,806,Merchant,Karums Warrior,1795328778,Vendor\ni:5636,1,1,75,Merchant,Karums Warrior,1795328778,Vendor\ni:11418,3,3,604,Merchant,Karums Warrior,1795328778,Vendor\ni:11416,1,1,328,Merchant,Karums Warrior,1795332271,Vendor\ni:6826,5,5,548,Merchant,Karums Warrior,1795332271,Vendor\ni:6444,2,2,228,Merchant,Karums Warrior,1795332271,Vendor\ni:1688,5,5,806,Merchant,Karums Warrior,1795332271,Vendor\ni:274962,1,1,6330,Merchant,Karums Warrior,1795339667,Vendor\ni:3816,1,1,2102,Merchant,Karums Warrior,1795339667,Vendor\ni:4636,1,1,110,Merchant,Karums Warrior,1795339667,Vendor\ni:1074,1,1,491,Merchant,Karums Warrior,1795339667,Vendor\ni:4585,1,1,583,Merchant,Karums Warrior,1795339667,Vendor\ni:3797,1,1,1692,Merchant,Karums Warrior,1795339667,Vendor\ni:5128,1,1,202,Merchant,Karums Warrior,1795339667,Vendor\ni:6438,2,2,362,Merchant,Karums Warrior,1795347993,Vendor\ni:15233::1:12728,1,1,10476,Merchant,Karums Warrior,1795347993,Vendor\ni:3671,1,1,201,Merchant,Karums Warrior,1795347993,Vendor\ni:5431,2,2,155,Merchant,Karums Warrior,1795347993,Vendor\ni:5429,3,3,137,Merchant,Karums Warrior,1795347993,Vendor\ni:770,1,1,316,Merchant,Karums Warrior,1795347993,Vendor\ni:8746,1,1,682,Merchant,Karums Warrior,1795347993,Vendor\ni:4460,9,9,175,Merchant,Karums Warrior,1795360590,Vendor\ni:281650,1,1,11105,Merchant,Karums Warrior,1795360590,Vendor\ni:3402,1,1,602,Merchant,Karums Warrior,1795360590,Vendor\ni:770,3,3,316,Merchant,Karums Warrior,1795360590,Vendor\ni:5429,1,1,137,Merchant,Karums Warrior,1795360590,Vendor\ni:5431,2,2,155,Merchant,Karums Warrior,1795360590,Vendor\ni:3671,2,2,201,Merchant,Karums Warrior,1795360590,Vendor\ni:3806,1,1,1271,Merchant,Karums Warrior,1795360590,Vendor\ni:20763,4,4,312,Merchant,Karums Warrior,1795360590,Vendor\ni:6444,4,4,228,Merchant,Karums Warrior,1795360590,Vendor\ni:274944,1,1,13672,Merchant,Karums Warrior,1795360591,Vendor\ni:1625::1:12751,1,1,14754,Merchant,Karums Warrior,1795360591,Vendor\ni:9875::1:12745,1,1,2139,Merchant,Karums Warrior,1795360591,Vendor\ni:4044,1,1,4584,Merchant,Karums Warrior,1795360591,Vendor\ni:274614,1,1,5859,Merchant,Karums Warrior,1795368433,Vendor\ni:3804,1,1,765,Merchant,Karums Warrior,1795368433,Vendor\ni:7481::1:12726,1,1,4908,Merchant,Karums Warrior,1795368433,Vendor\ni:3787,1,1,4289,Merchant,Karums Warrior,1795368433,Vendor\ni:5567,1,1,196,Merchant,Karums Warrior,1795368433,Vendor\ni:274160,1,1,7162,Merchant,Karums Warrior,1795368884,Vendor\ni:274926,1,1,1000,Merchant,Karums Warrior,1795368899,Vendor\ni:279885,1,1,18358,Merchant,Karums Warrior,1795371098,Vendor\ni:1465,1,1,9824,Merchant,Karums Warrior,1795371489,Vendor\ni:12037,27,54,84,Multiple Buyers,Cooking Altchar,1795371164,Auction\ni:5504,14,14,61,Multiple Buyers,Cooking Altchar,1795371164,Auction\ni:213545,1,1,567,Leme Mage,Invited Undead,1795333930,Auction\ni:5498,1,1,224,Multiple Buyers,Invited Undead,1795360797,Auction\ni:1288,2,2,215,Foxdonut Bank,Invited Undead,1795360798,Auction\ni:2605,9,9,124,Multiple Buyers,Invited Undead,1795360798,Auction\ni:213546,1,2,380,Cooldown Synonym,Invited Undead,1795361145,Auction\ni:5637,2,2,95,Multiple Buyers,Invited Undead,1795371228,Auction\ni:249391,2,2,314,Zùll Briseãme,Invited Undead,1795371228,Auction\ni:3665,10,10,150,Merchant,Invited Undead,1795371617,Vendor\ni:2871,15,15,40,Merchant,Invited Undead,1795371617,Vendor\ni:5500,1,1,750,Merchant,Invited Undead,1795371618,Vendor\ni:213544,1,1,15,Merchant,Invited Undead,1795371619,Vendor\ni:3358,4,4,432,Multiple Buyers,Herbalism Altchair,1795371279,Auction\ni:3820,2,2,350,Multiple Buyers,Herbalism Altchair,1795371279,Auction\ni:3357,7,7,254,Multiple Buyers,Herbalism Altchair,1795371280,Auction\ni:3821,24,24,599,Multiple Buyers,Herbalism Altchair,1795371280,Auction\ni:3355,3,3,86,Commerzbank De,Herbalism Altchair,1795371280,Auction\ni:3356,20,20,116,Multiple Buyers,Herbalism Altchair,1795371280,Auction\ni:4338,21,21,332,Multiple Buyers,Tailoring Altchar,1795371353,Auction\ni:4306,295,295,162,Multiple Buyers,Tailoring Altchar,1795371353,Auction\ni:3577,11,11,936,Multiple Buyers,Mining Altchar,1795375488,Auction\ni:2776,7,14,946,Multiple Buyers,Mining Altchar,1795375488,Auction\ni:3478,15,15,180,Multiple Buyers,Mining Altchar,1795375487,Auction\ni:1529,3,3,929,Gricus Beerbear,Mining Altchar,1795375487,Auction\ni:1705,2,2,570,Mini Franger,Mining Altchar,1795371316,Auction\ni:2838,44,44,285,Multiple Buyers,Mining Altchar,1795371316,Auction\ni:2770,13,13,233,Multiple Buyers,Mining Altchar,1795371315,Auction\ni:3864,2,2,847,Multiple Buyers,Mining Altchar,1795371315,Auction\ni:2772,58,58,245,Multiple Buyers,Mining Altchar,1795371315,Auction\ni:2771,18,18,135,Multiple Buyers,Mining Altchar,1795371315,Auction\ni:2836,11,11,65,Multiple Buyers,Mining Altchar,1795371315,Auction\ni:4587,2,2,807,Merchant,Karums Priest,1795416158,Vendor\ni:4026,1,1,4362,Merchant,Karums Priest,1795416157,Vendor\ni:17057,9,9,7,Merchant,Karums Priest,1795416157,Vendor\ni:4586,5,5,713,Merchant,Karums Priest,1795416157,Vendor\ni:15233::1:12727,1,1,10476,Merchant,Karums Priest,1795416257,Vendor\ni:7495::1:12731,1,1,9558,Merchant,Karums Priest,1795416256,Vendor\ni:15261::1:12726,1,1,13530,Merchant,Karums Priest,1795424768,Vendor\ni:3771,1,1,50,Merchant,Karums Priest,1795424768,Vendor\ni:3962,1,1,3079,Merchant,Karums Priest,1795424768,Vendor\ni:1520,5,20,71,Merchant,Karums Priest,1795424768,Vendor\ni:11203,1,1,1100,Merchant,Karums Priest,1795418236,Vendor\ni:4137,1,1,4010,Merchant,Karums Priest,1795424768,Vendor\ni:5250,1,1,2646,Merchant,Karums Priest,1795425125,Vendor\ni:279930,1,1,4817,Merchant,Karums Priest,1795425125,Vendor\ni:4020,1,1,11189,Merchant,Karums Priest,1795504955,Vendor\ni:9706,1,1,9212,Merchant,Karums Priest,1795504955,Vendor\ni:14245::1:12720,1,1,2346,Merchant,Karums Priest,1795504955,Vendor\ni:14776,1,1,6326,Merchant,Karums Priest,1795504955,Vendor\ni:3172,5,5,17,Gõzan Gõketsu,Cooking Altchar,1795426362,Auction\ni:1613::1:12718,1,1,19139,Merchant,Karums Priest,1795466253,Vendor\ni:9703,1,1,4272,Merchant,Karums Priest,1795466253,Vendor\ni:10702,1,1,5379,Merchant,Karums Priest,1795466253,Vendor\ni:1520,5,10,71,Merchant,Karums Warrior,1795416149,Vendor\ni:3940,1,1,1630,Merchant,Karums Warrior,1795416150,Vendor\ni:1630,5,15,66,Merchant,Karums Warrior,1795416150,Vendor\ni:1630,1,1,66,Merchant,Karums Warrior,1795416150,Vendor\ni:770,1,1,316,Merchant,Karums Warrior,1795416150,Vendor\ni:1688,2,2,806,Merchant,Karums Warrior,1795416150,Vendor\ni:4587,3,3,807,Merchant,Karums Warrior,1795416150,Vendor\ni:4586,5,5,713,Merchant,Karums Warrior,1795416150,Vendor\ni:15251::1:12741,1,1,17685,Merchant,Karums Warrior,1795416150,Vendor\ni:9900::1:12734,1,1,3195,Merchant,Karums Warrior,1795416150,Vendor\ni:2799,2,2,67,Merchant,Karums Warrior,1795418163,Vendor\ni:4097,1,1,305,Merchant,Karums Warrior,1795424763,Vendor\ni:8751,1,1,2618,Merchant,Karums Warrior,1795424763,Vendor\ni:4026,1,1,4362,Merchant,Karums Warrior,1795424763,Vendor\ni:2749,1,1,375,Merchant,Karums Warrior,1795424763,Vendor\ni:9294,1,1,2000,Merchant,Karums Warrior,1795424763,Vendor\ni:770,1,1,316,Merchant,Karums Warrior,1795424763,Vendor\ni:1520,2,2,71,Merchant,Karums Warrior,1795424763,Vendor\ni:2738,1,1,375,Merchant,Karums Warrior,1795424763,Vendor\ni:1520,5,10,71,Merchant,Karums Warrior,1795424763,Vendor\ni:273646,1,1,1801,Merchant,Karums Warrior,1795425115,Vendor\ni:4128,1,1,14587,Merchant,Karums Warrior,1795425115,Vendor\ni:4109,1,1,4393,Merchant,Karums Warrior,1795441160,Vendor\ni:270087,1,1,4303,Merchant,Karums Warrior,1795466248,Vendor\ni:15376::1:12719,1,1,8653,Merchant,Karums Warrior,1795466248,Vendor\ni:770,6,6,316,Merchant,Karums Warrior,1795466248,Vendor\ni:4460,10,10,175,Merchant,Karums Warrior,1795466248,Vendor\ni:4586,3,3,713,Merchant,Karums Warrior,1795466248,Vendor\ni:9703,1,1,4272,Merchant,Karums Warrior,1795466248,Vendor\ni:4079,1,1,6753,Merchant,Karums Priest,1795545334,Vendor\ni:5429,1,1,137,Merchant,Karums Priest,1795545334,Vendor\ni:17058,19,19,7,Merchant,Karums Priest,1795527735,Vendor\ni:268416,1,1,25,Merchant,Karums Priest,1795527738,Vendor\ni:4402,5,5,1033,Multiple Buyers,Invited Undead,1795523765,Auction\ni:8146,7,7,475,Multiple Buyers,Invited Undead,1795523765,Auction\ni:249391,1,1,798,Multiple Buyers,Invited Undead,1795523765,Auction\ni:3928,5,5,379,Multiple Buyers,Invited Undead,1795523765,Auction\ni:3827,12,12,143,Multiple Buyers,Invited Undead,1795523765,Auction\ni:8151,8,8,237,Multiple Buyers,Invited Undead,1795523765,Auction\ni:5637,5,5,655,Multiple Buyers,Invited Undead,1795523766,Auction\ni:1710,3,3,281,Lucky Big,Invited Undead,1795523766,Auction\ni:4402,3,3,1036,Multiple Buyers,Invited Undead,1795523766,Auction\ni:4017,1,1,6910,Merchant,Karums Warrior,1795504685,Vendor\ni:3986,1,1,5332,Merchant,Karums Warrior,1795504685,Vendor\ni:2799,1,1,67,Merchant,Karums Warrior,1795504713,Vendor\ni:8364,1,1,6,Merchant,Karums Warrior,1795504720,Vendor\ni:249511,1,1,2000,Merchant,Karums Warrior,1795504921,Vendor\ni:15569::1:12742,1,1,7162,Merchant,Karums Warrior,1795504921,Vendor\ni:7919,1,5,2476,Merchant,Karums Warrior,1795507742,Vendor\ni:9706,1,1,9212,Merchant,Karums Warrior,1795507742,Vendor\ni:7919,1,7,2476,Merchant,Karums Warrior,1795509887,Vendor\ni:8750,1,1,1863,Merchant,Karums Warrior,1795545330,Vendor\ni:5431,2,2,155,Merchant,Karums Warrior,1795545330,Vendor\ni:10299::1:12725,1,1,3778,Merchant,Karums Warrior,1795545331,Vendor\ni:4023,1,1,6215,Merchant,Karums Warrior,1795545331,Vendor\ni:6438,1,1,362,Merchant,Karums Warrior,1795545331,Vendor\ni:3806,1,1,1271,Merchant,Karums Warrior,1795545331,Vendor\ni:3941,1,1,2598,Merchant,Karums Warrior,1795545331,Vendor\ni:5429,1,1,137,Merchant,Karums Warrior,1795545331,Vendor\ni:271646,1,1,7,Merchant,Karums Priest,1795545367,Vendor\ni:2295,3,3,70,Merchant,Karums Priest,1795567806,Vendor\ni:3403,2,2,321,Merchant,Karums Priest,1795567806,Vendor\ni:271893,2,2,1,Merchant,Karums Priest,1795567806,Vendor\ni:4583,1,1,812,Merchant,Karums Warrior,1795567800,Vendor\ni:276105,1,1,5006,Merchant,Karums Warrior,1795567800,Vendor\ni:2295,5,5,70,Merchant,Karums Warrior,1795567800,Vendor\ni:3805,1,1,1049,Merchant,Karums Warrior,1795567800,Vendor\ni:770,1,1,316,Merchant,Karums Warrior,1795567800,Vendor\ni:271893,1,1,1,Merchant,Karums Warrior,1795567800,Vendor\ni:3779,1,1,2835,Merchant,Karums Warrior,1795567800,Vendor\ni:3403,4,4,321,Merchant,Karums Warrior,1795567800,Vendor\ni:3963,1,1,1402,Merchant,Karums Warrior,1795567800,Vendor\ni:5116,7,7,285,Multiple Buyers,Skinning Altchar,1795523880,Auction\ni:4461,28,28,219,Multiple Buyers,Skinning Altchar,1795523880,Auction\ni:7428,1,1,238,Multiple Buyers,Skinning Altchar,1795523880,Auction\ni:4304,73,73,663,Multiple Buyers,Skinning Altchar,1795523880,Auction\ni:8165,2,2,475,Multiple Buyers,Skinning Altchar,1795523880,Auction\ni:4235,7,7,1392,Multiple Buyers,Skinning Altchar,1795523880,Auction\ni:4234,116,116,260,Multiple Buyers,Skinning Altchar,1795523881,Auction\ni:4461,4,4,216,Multiple Buyers,Skinning Altchar,1795523881,Auction\ni:8169,6,6,516,Multiple Buyers,Skinning Altchar,1795523881,Auction\ni:4304,10,10,532,Multiple Buyers,Skinning Altchar,1795523881,Auction\ni:2940,1,1,43,Merchant,Karums Warrior,1794358619,Vendor\ni:5135,3,3,142,Merchant,Karums Warrior,1794358619,Vendor\ni:5136,2,2,177,Merchant,Karums Warrior,1794358619,Vendor\ni:3702,1,1,498,Merchant,Karums Warrior,1794358620,Vendor\ni:11406,3,3,168,Merchant,Karums Warrior,1794358620,Vendor\ni:4428,1,1,331,Merchant,Karums Warrior,1794378458,Vendor\ni:3733,1,1,1269,Merchant,Karums Warrior,1794378458,Vendor\ni:5136,3,3,177,Merchant,Karums Warrior,1794378458,Vendor\ni:5135,5,5,142,Merchant,Karums Warrior,1794378458,Vendor\ni:11406,5,5,168,Merchant,Karums Warrior,1794378458,Vendor\ni:5136,5,5,177,Merchant,Karums Warrior,1794378458,Vendor\ni:1485,1,1,1410,Merchant,Karums Warrior,1794378458,Vendor\ni:1748,1,1,232,Merchant,Karums Warrior,1794378458,Vendor\ni:3743,1,1,2451,Merchant,Karums Warrior,1794378720,Vendor\ni:9812::1:12726,1,1,570,Merchant,Karums Warrior,1794378720,Vendor\ni:12006::1:12730,1,1,1064,Merchant,Karums Warrior,1794378720,Vendor\ni:11407,1,1,108,Merchant,Karums Warrior,1794378720,Vendor\ni:4694,1,1,515,Merchant,Karums Warrior,1794378720,Vendor\ni:1751,1,1,676,Merchant,Karums Warrior,1794381412,Vendor\ni:250620,1,1,203,Merchant,Karums Warrior,1794381412,Vendor\ni:1766,1,1,131,Merchant,Karums Warrior,1794386162,Vendor\ni:1802,1,1,337,Merchant,Karums Warrior,1794386162,Vendor\ni:2287,2,2,6,Merchant,Karums Warrior,1794386162,Vendor\ni:2216,1,1,210,Merchant,Karums Warrior,1794386162,Vendor\ni:3402,1,1,602,Merchant,Karums Warrior,1794386162,Vendor\ni:3301,2,2,102,Merchant,Karums Warrior,1794386162,Vendor\ni:270023,1,1,1309,Merchant,Karums Warrior,1794386162,Vendor\ni:1787,1,1,102,Merchant,Karums Warrior,1794386162,Vendor\ni:2780,1,2,374,Merchant,Karums Warrior,1794386162,Vendor\ni:5252,1,1,1175,Merchant,Karums Warrior,1794386162,Vendor\ni:5351,1,1,403,Merchant,Karums Warrior,1794386162,Vendor\ni:3483,1,1,965,Merchant,Karums Warrior,1794387494,Vendor\ni:3741,1,1,922,Merchant,Karums Warrior,1794387494,Vendor\ni:3732,1,1,801,Merchant,Karums Warrior,1794387494,Vendor\ni:3194,1,1,2454,Merchant,Karums Warrior,1794387494,Vendor\ni:15488::1:12727,1,1,967,Merchant,Karums Warrior,1794387494,Vendor\ni:6335,1,1,1395,Merchant,Karums Warrior,1794387494,Vendor\ni:3482,1,1,918,Merchant,Karums Warrior,1794387494,Vendor\ni:15269::1:12725,1,1,3036,Merchant,Karums Warrior,1794390389,Vendor\ni:4542,1,1,25,Merchant,Karums Warrior,1794391043,Vendor\ni:4538,1,1,25,Merchant,Karums Warrior,1794391043,Vendor\ni:5525,16,16,20,Merchant,Karums Warrior,1794391043,Vendor\ni:414,1,1,6,Merchant,Karums Warrior,1794391043,Vendor\ni:5473,3,3,10,Merchant,Karums Warrior,1794391043,Vendor\ni:4536,10,10,1,Merchant,Karums Warrior,1794391044,Vendor\ni:159,4,4,1,Merchant,Karums Warrior,1794391044,Vendor\ni:5327,1,1,519,Merchant,Karums Warrior,1794391044,Vendor\ni:6470,3,3,20,Merchant,Karums Warrior,1794391044,Vendor\ni:5504,1,1,22,Merchant,Karums Warrior,1794391228,Vendor\ni:2251,2,2,12,Merchant,Karums Warrior,1794391228,Vendor\ni:1081,4,4,50,Merchant,Karums Warrior,1794391228,Vendor\ni:1015,3,3,24,Merchant,Karums Warrior,1794391306,Vendor\ni:422,9,9,25,Merchant,Karums Warrior,1794397716,Vendor\ni:6217,1,1,24,Merchant,Karums Warrior,1794398541,Vendor\ni:9803::1:12745,1,1,729,Merchant,Karums Warrior,1794418077,Vendor\ni:7120,1,1,895,Merchant,Karums Warrior,1794418077,Vendor\ni:287060,1,1,257,Merchant,Karums Warrior,1794418077,Vendor\ni:2782,1,1,751,Merchant,Karums Warrior,1794418078,Vendor\ni:3402,2,2,602,Merchant,Karums Warrior,1794418078,Vendor\ni:1808,1,1,856,Merchant,Karums Warrior,1794418078,Vendor\ni:1753,1,1,439,Merchant,Karums Warrior,1794418078,Vendor\ni:1778,1,1,337,Merchant,Karums Warrior,1794418078,Vendor\ni:14373,1,1,524,Merchant,Karums Warrior,1794418078,Vendor\ni:15330::1:12724,1,1,1059,Merchant,Karums Warrior,1794418078,Vendor\ni:5313,1,1,650,Merchant,Karums Warrior,1794418078,Vendor\ni:3301,1,1,102,Merchant,Karums Warrior,1794418078,Vendor\ni:1830,1,1,1783,Merchant,Karums Warrior,1794418118,Vendor\ni:4536,10,10,1,Merchant,Karums Warrior,1794418894,Vendor\ni:6502,1,1,1140,Merchant,Karums Warrior,1794418894,Vendor\ni:3334,1,1,68,Merchant,Karums Warrior,1794422121,Vendor\ni:287064,1,1,1594,Merchant,Karums Warrior,1794422123,Vendor\ni:3465,200,200,9,Merchant,Karums Warrior,1794422123,Vendor\ni:3464,200,200,8,Merchant,Karums Warrior,1794422123,Vendor\ni:5322,1,1,4016,Merchant,Karums Warrior,1794423660,Vendor\ni:878,1,1,56,Merchant,Karums Warrior,1794423660,Vendor\ni:277288,1,1,2039,Merchant,Karums Warrior,1794423660,Vendor\ni:2251,1,1,12,Merchant,Karums Warrior,1794423660,Vendor\ni:1081,1,1,50,Merchant,Karums Warrior,1794423660,Vendor\ni:6679,1,2,5104,Merchant,Karums Warrior,1794817931,Vendor\ni:3381,1,1,303,Merchant,Karums Warrior,1794817931,Vendor\ni:11394,2,2,580,Merchant,Karums Warrior,1794817931,Vendor\ni:274161,1,1,4836,Merchant,Karums Warrior,1794817931,Vendor\ni:4538,1,1,25,Merchant,Karums Warrior,1794817931,Vendor\ni:422,1,1,25,Merchant,Karums Warrior,1794817931,Vendor\ni:1756,1,1,438,Merchant,Karums Warrior,1794817931,Vendor\ni:11392,1,1,403,Merchant,Karums Warrior,1794817931,Vendor\ni:2295,1,1,70,Merchant,Karums Warrior,1794817931,Vendor\ni:2786,1,1,1173,Merchant,Karums Warrior,1794817932,Vendor\ni:3480,1,1,532,Merchant,Karums Warrior,1794830672,Vendor\ni:6682,1,1,2371,Merchant,Karums Warrior,1794830672,Vendor\ni:6739,1,1,2991,Merchant,Karums Warrior,1794838599,Vendor\ni:16886,1,1,6522,Merchant,Karums Warrior,1794838599,Vendor\ni:2850,1,12,1136,Merchant,Karums Warrior,1794845278,Vendor\ni:7956,1,10,1544,Merchant,Karums Warrior,1794845279,Vendor\ni:277115,1,1,6,Merchant,Karums Warrior,1794845697,Vendor\ni:2901,1,1,2,Merchant,Karums Warrior,1794846587,Vendor\ni:3835,1,21,1106,Merchant,Karums Warrior,1794849660,Vendor\ni:3484,1,3,1767,Merchant,Karums Warrior,1794849660,Vendor\ni:6460,1,1,677,Merchant,Karums Warrior,1794849661,Vendor\ni:14758,1,1,2267,Merchant,Karums Warrior,1794862318,Vendor\ni:3048,1,1,1919,Merchant,Karums Warrior,1794862318,Vendor\ni:422,1,1,25,Merchant,Karums Warrior,1794865809,Vendor\ni:17058,18,18,19,Multiple Buyers,Karums Warrior,1795238807,Auction\ni:17057,13,13,7,Mataes Old,Karums Warrior,1795238808,Auction\ni:6694,1,1,5556,Merchant,Karums Warrior,1795242485,Vendor\ni:286977,1,1,3037,Merchant,Karums Warrior,1795242485,Vendor\ni:2835,8,8,2,Merchant,Karums Warrior,1795259526,Vendor\ni:17056,2,2,7,Merchant,Karums Warrior,1795259572,Vendor\ni:2692,19,19,10,Merchant,Karums Warrior,1795259582,Vendor\ni:5504,17,17,48,Multiple Buyers,Karums Warrior,1795267318,Auction\ni:4593,9,9,9,Depra Obscura,Karums Warrior,1795267319,Auction\ni:1816,1,2,486,Merchant,Karums Warrior,1795267329,Vendor\ni:1813,1,1,522,Merchant,Karums Warrior,1795267329,Vendor\ni:1791,1,1,90,Merchant,Karums Warrior,1795267329,Vendor\ni:3040,1,1,940,Merchant,Karums Warrior,1795267330,Vendor\ni:6552::1:12732,1,1,601,Merchant,Karums Warrior,1795267338,Vendor\ni:3712,35,35,236,Tommy Twotoes,Karums Warrior,1795268229,Auction\ni:818,2,2,104,Multiple Buyers,Karums Warrior,1795268229,Auction\ni:3814,1,1,1891,Merchant,Karums Warrior,1795283364,Vendor\ni:6692,1,1,8681,Merchant,Karums Warrior,1795283364,Vendor\ni:3786,1,1,3957,Merchant,Karums Warrior,1795283364,Vendor\ni:3782,1,2,3451,Merchant,Karums Warrior,1795283364,Vendor\ni:3797,1,1,1692,Merchant,Karums Warrior,1795283364,Vendor\ni:7441::1:12756,1,1,3514,Merchant,Karums Warrior,1795283364,Vendor\ni:15233::1:12730,1,1,10476,Merchant,Karums Warrior,1795283365,Vendor\ni:1830,1,1,1783,Merchant,Karums Warrior,1795283365,Vendor\ni:6686,1,1,3567,Merchant,Karums Warrior,1795283365,Vendor\ni:4077,1,1,3298,Merchant,Karums Warrior,1795283365,Vendor\ni:279842,1,1,4378,Merchant,Karums Warrior,1795283371,Vendor\ni:3778,1,1,1541,Merchant,Karums Warrior,1795283371,Vendor\ni:215375,1,2,1257,Merchant,Karums Warrior,1795283371,Vendor\ni:6749,1,1,2174,Merchant,Karums Warrior,1795283371,Vendor\ni:3792,1,1,521,Merchant,Karums Warrior,1795283371,Vendor\ni:3802,1,1,627,Merchant,Karums Warrior,1795283371,Vendor\ni:3817,1,1,1585,Merchant,Karums Warrior,1795283372,Vendor\ni:7454::1:12740,1,1,5915,Merchant,Karums Warrior,1795283373,Vendor\ni:15232::1:12741,1,1,6112,Merchant,Karums Warrior,1795283373,Vendor\ni:2770,1,1,227,Multiple Buyers,Karums Warrior,1795283512,Auction\ni:2836,2,2,50,Multiple Buyers,Karums Warrior,1795283512,Auction\ni:2589,4,4,27,Zug Thul,Karums Warrior,1795283512,Auction\ni:8959,5,5,152,Multiple Buyers,Karums Warrior,1795283512,Auction\ni:2592,11,11,212,Multiple Buyers,Karums Warrior,1795283513,Auction\ni:4594,20,20,10,Multiple Buyers,Karums Warrior,1795283513,Auction\ni:3665,3,3,143,Multiple Buyers,Karums Warrior,1795283513,Auction\ni:2771,4,4,142,Multiple Buyers,Karums Warrior,1795283513,Auction\ni:215374,1,1,1257,Merchant,Karums Warrior,1795283959,Vendor\ni:15226::1:12742,1,1,8755,Merchant,Karums Warrior,1795283959,Vendor\ni:215376,1,1,1257,Merchant,Karums Warrior,1795283959,Vendor\ni:13048,1,1,7648,Bergalth Zarzaluna,Karums Warrior,1795284144,Auction\ni:6725,1,1,6111,Merchant,Karums Warrior,1795285494,Vendor\ni:19509,1,1,6976,Merchant,Karums Warrior,1795285976,Vendor\ni:3835,1,8,1106,Merchant,Karums Warrior,1795287144,Vendor\ni:7721,1,1,18003,Merchant,Karums Warrior,1795288076,Vendor\ni:6040,1,13,1315,Merchant,Karums Warrior,1795288077,Vendor\ni:7919,1,1,2476,Merchant,Karums Warrior,1795288079,Vendor\ni:7919,1,4,2476,Merchant,Karums Warrior,1795288465,Vendor\ni:2633,3,3,25,Merchant,Karums Warrior,1795288525,Vendor\ni:2605,12,12,25,Merchant,Karums Warrior,1795288525,Vendor\ni:5569,5,5,203,Merchant,Karums Warrior,1795293796,Vendor\ni:274963,1,1,15886,Merchant,Karums Warrior,1795293796,Vendor\ni:3010,2,2,101,Merchant,Karums Warrior,1795293796,Vendor\ni:1207::1:12719,1,1,9892,Merchant,Karums Warrior,1795293796,Vendor\ni:274955,1,1,5311,Merchant,Karums Priest,1795723391,Vendor\ni:19937,1,1,780,Merchant,Karums Priest,1795723391,Vendor\ni:19938,2,2,580,Merchant,Karums Priest,1795723391,Vendor\ni:3942,1,1,2636,Merchant,Karums Priest,1795723391,Vendor\ni:5829,1,1,804,Merchant,Karums Priest,1795723391,Vendor\ni:1464,1,1,71,Merchant,Karums Priest,1795723391,Vendor\ni:4601,1,1,100,Merchant,Karums Priest,1795723392,Vendor\ni:270074,1,1,6422,Merchant,Karums Priest,1795723392,Vendor\ni:270074,1,1,6422,Merchant,Karums Warrior,1795723388,Vendor\ni:7491::1:12728,1,1,6158,Merchant,Karums Warrior,1795723388,Vendor\ni:274948,1,1,12947,Merchant,Karums Warrior,1795723388,Vendor\ni:3986,1,1,5332,Merchant,Karums Warrior,1795723388,Vendor\ni:19937,2,2,780,Merchant,Karums Warrior,1795723388,Vendor\ni:3961,1,1,1503,Merchant,Karums Warrior,1795725726,Vendor\ni:6302,1,1,628,Merchant,Karums Warrior,1795725726,Vendor\ni:8749,1,1,1603,Merchant,Karums Priest,1795725733,Vendor\ni:1520,1,1,71,Merchant,Karums Priest,1795725733,Vendor\ni:4583,1,1,812,Merchant,Karums Priest,1795725733,Vendor",
-["s@Cooking Altchar - Horde - PvP@internalData@goldLogLastUpdate"] = 1795504270,
+["r@PvP@internalData@csvSales"] = "itemString,stackSize,quantity,price,otherPlayer,player,time,source\ni:2140,1,2,323,Merchant,Karums Priest,1793957589,Vendor\ni:211786,1,1,15,Merchant,Karums Priest,1793957589,Vendor\ni:4948,1,1,326,Merchant,Karums Priest,1793957589,Vendor\ni:2934,17,17,7,Merchant,Karums Priest,1793957589,Vendor\ni:8178,1,1,306,Merchant,Karums Priest,1793957590,Vendor\ni:4879,5,5,7,Merchant,Karums Priest,1793957590,Vendor\ni:3299,1,1,48,Merchant,Karums Priest,1794011381,Vendor\ni:2934,8,8,7,Merchant,Karums Priest,1794011381,Vendor\ni:11287,1,1,110,Merchant,Karums Priest,1794017940,Vendor\ni:3455,1,1,188,Merchant,Karums Priest,1794017940,Vendor\ni:2934,15,15,7,Merchant,Karums Priest,1794017940,Vendor\ni:2447,8,8,10,Merchant,Karums Priest,1794019417,Vendor\ni:2318,9,9,15,Merchant,Karums Priest,1794019417,Vendor\ni:2449,5,5,20,Merchant,Karums Priest,1794019417,Vendor\ni:2318,20,40,15,Merchant,Karums Priest,1794019417,Vendor\ni:211780,1,1,15,Merchant,Karums Priest,1794019417,Vendor\ni:2449,20,20,20,Merchant,Karums Priest,1794019417,Vendor\ni:2447,19,19,10,Merchant,Karums Priest,1794019417,Vendor\ni:281274,1,1,374,Merchant,Karums Priest,1794019608,Vendor\ni:117,1,1,1,Merchant,Karums Priest,1794019691,Vendor\ni:4938,1,1,236,Merchant,Karums Priest,1794020522,Vendor\ni:2318,2,2,15,Merchant,Karums Priest,1794020522,Vendor\ni:2934,1,1,7,Merchant,Karums Priest,1794020522,Vendor\ni:765,20,40,10,Merchant,Karums Priest,1794020522,Vendor\ni:2447,5,5,10,Merchant,Karums Priest,1794020522,Vendor\ni:2318,5,5,15,Merchant,Karums Priest,1794022122,Vendor\ni:3167,8,8,68,Merchant,Karums Priest,1794022122,Vendor\ni:3454,1,1,105,Merchant,Karums Priest,1794022127,Vendor\ni:2979,1,1,157,Merchant,Karums Priest,1794027578,Vendor\ni:765,5,5,10,Merchant,Karums Priest,1794034613,Vendor\ni:2934,18,18,7,Merchant,Karums Priest,1794034613,Vendor\ni:2318,17,17,15,Merchant,Karums Priest,1794034613,Vendor\ni:3170,2,2,47,Merchant,Karums Priest,1794034613,Vendor\ni:2447,3,3,10,Merchant,Karums Priest,1794034613,Vendor\ni:6296,1,1,28,Merchant,Karums Priest,1794034613,Vendor\ni:3299,1,1,48,Merchant,Karums Priest,1794034613,Vendor\ni:3169,1,1,18,Merchant,Karums Priest,1794034613,Vendor\ni:2318,20,20,15,Merchant,Karums Priest,1794034613,Vendor\ni:2449,2,2,20,Merchant,Karums Priest,1794034613,Vendor\ni:2934,2,2,7,Merchant,Karums Priest,1794038387,Vendor\ni:2318,3,3,15,Merchant,Karums Priest,1794038387,Vendor\ni:2449,3,3,20,Merchant,Karums Priest,1794038387,Vendor\ni:4597,1,1,250,Merchant,Karums Priest,1794044838,Vendor\ni:3453,1,1,46,Merchant,Karums Priest,1794044838,Vendor\ni:2287,2,2,6,Merchant,Karums Priest,1794044838,Vendor\ni:6268,1,1,234,Merchant,Karums Priest,1794044838,Vendor\ni:4936,1,1,23,Merchant,Karums Priest,1794044838,Vendor\ni:1179,2,2,6,Merchant,Karums Warrior,1794165799,Vendor\ni:2075,1,1,386,Merchant,Karums Warrior,1793950292,Vendor\ni:281267,1,1,79,Merchant,Karums Warrior,1793950292,Vendor\ni:15473,1,1,65,Merchant,Karums Warrior,1793950292,Vendor\ni:4540,4,4,1,Merchant,Karums Warrior,1793957528,Vendor\ni:4776,1,1,41,Merchant,Karums Warrior,1793957528,Vendor\ni:4879,1,1,7,Merchant,Karums Warrior,1793957528,Vendor\ni:117,2,2,1,Merchant,Karums Warrior,1793957528,Vendor\ni:3111,1,1,8,Merchant,Karums Warrior,1793957529,Vendor\ni:4880,3,3,86,Merchant,Karums Warrior,1793957529,Vendor\ni:14110,1,1,84,Merchant,Karums Warrior,1793957529,Vendor\ni:14086,1,1,45,Merchant,Karums Warrior,1793957529,Vendor\ni:4879,5,10,7,Merchant,Karums Warrior,1793957529,Vendor\ni:2681,10,10,6,Merchant,Karums Warrior,1793957529,Vendor\ni:4947,1,1,325,Merchant,Karums Warrior,1793957533,Vendor\ni:211787,1,1,15,Merchant,Karums Warrior,1793957535,Vendor\ni:211785,1,1,15,Merchant,Karums Warrior,1793957535,Vendor\ni:3448,20,20,6,Merchant,Karums Priest,1794054283,Vendor\ni:5771,1,1,380,Neihlanda Talu,Invited Undead,1794070382,Auction\ni:3010,2,2,101,Merchant,Karums Warrior,1794165758,Vendor\ni:5118,1,1,71,Merchant,Karums Warrior,1794165758,Vendor\ni:211787,1,1,15,Merchant,Karums Warrior,1794158054,Vendor\ni:4776,2,2,41,Merchant,Karums Warrior,1794158054,Vendor\ni:5123,1,1,117,Merchant,Karums Warrior,1794158054,Vendor\ni:5115,1,1,101,Merchant,Karums Warrior,1794158054,Vendor\ni:2447,3,3,10,Merchant,Karums Priest,1794066596,Vendor\ni:5123,1,1,117,Merchant,Karums Priest,1794066596,Vendor\ni:4775,2,2,28,Merchant,Karums Priest,1794066596,Vendor\ni:2318,6,6,15,Merchant,Karums Priest,1794066596,Vendor\ni:2934,3,3,7,Merchant,Karums Priest,1794066595,Vendor\ni:6217,1,9,24,Merchant,Invited Friend,1793956998,Vendor\ni:5771,1,1,380,Autistimus Prime,Invited Undead,1794227236,Auction\ni:5771,1,1,380,Diplobank One,Invited Undead,1794239584,Auction\ni:5771,1,1,380,Rophelia Festerwood,Invited Undead,1794245647,Auction\ni:5771,1,1,380,Valthor Ashveil,Invited Undead,1794198937,Auction\ni:211853,1,1,95,Net Mani,Invited Undead,1794245661,Auction\ni:5771,1,1,380,Átok Fajzat,Invited Undead,1794071437,Auction\ni:5771,1,1,380,Zee Bulba,Invited Undead,1794071295,Auction\ni:5771,1,1,380,Crimzon Monarch,Invited Undead,1794070583,Auction\ni:2862,10,10,3,Merchant,Karums Warrior,1794174436,Vendor\ni:2965,1,1,189,Merchant,Karums Warrior,1794174435,Vendor\ni:3311,1,1,152,Merchant,Karums Warrior,1794172328,Vendor\ni:3470,2,2,5,Merchant,Karums Warrior,1794172328,Vendor\ni:4496,1,1,125,Merchant,Karums Warrior,1794172328,Vendor\ni:1817,1,1,501,Merchant,Karums Warrior,1794171720,Vendor\ni:5328,1,1,205,Merchant,Karums Warrior,1794171719,Vendor\ni:5114,1,1,96,Merchant,Karums Warrior,1794169777,Vendor\ni:5469,4,4,9,Merchant,Karums Warrior,1794169777,Vendor\ni:4776,1,1,41,Merchant,Karums Warrior,1794169777,Vendor\ni:5115,2,2,101,Merchant,Karums Warrior,1794169777,Vendor\ni:3036,1,1,515,Merchant,Karums Warrior,1794169777,Vendor\ni:14099,1,1,47,Merchant,Karums Warrior,1794165837,Vendor\ni:2632,1,1,605,Merchant,Karums Warrior,1794165837,Vendor\ni:5420,1,1,227,Merchant,Karums Warrior,1794165837,Vendor\ni:3301,1,1,102,Merchant,Karums Warrior,1794165758,Vendor\ni:5469,9,9,9,Merchant,Karums Warrior,1794158546,Vendor\ni:4537,1,1,6,Merchant,Karums Warrior,1794158546,Vendor\ni:15476,1,1,44,Merchant,Karums Warrior,1794158546,Vendor\ni:5134,2,2,92,Merchant,Karums Warrior,1794158546,Vendor\ni:4689,1,1,106,Merchant,Karums Warrior,1794158546,Vendor\ni:3299,5,5,48,Merchant,Karums Warrior,1794011371,Vendor\ni:3455,1,1,188,Merchant,Karums Warrior,1794011371,Vendor\ni:3300,1,1,9,Merchant,Karums Warrior,1794011371,Vendor\ni:1513,1,1,293,Merchant,Karums Warrior,1794011371,Vendor\ni:1509,1,1,59,Merchant,Karums Warrior,1794011371,Vendor\ni:1730,1,1,48,Merchant,Karums Warrior,1794011371,Vendor\ni:4938,1,1,236,Merchant,Karums Warrior,1794017934,Vendor\ni:727,1,1,244,Merchant,Karums Warrior,1794017934,Vendor\ni:9744,1,1,44,Merchant,Karums Warrior,1794017935,Vendor\ni:283361,1,1,797,Merchant,Karums Warrior,1794019422,Vendor\ni:211787,1,1,15,Merchant,Karums Warrior,1794019422,Vendor\ni:2979,1,1,157,Merchant,Karums Warrior,1794019422,Vendor\ni:6289,3,3,1,Merchant,Karums Warrior,1794019422,Vendor\ni:2449,1,1,20,Merchant,Karums Warrior,1794019422,Vendor\ni:1179,3,3,6,Merchant,Karums Warrior,1794019427,Vendor\ni:3169,1,1,18,Merchant,Karums Warrior,1794020519,Vendor\ni:6296,1,1,28,Merchant,Karums Warrior,1794020519,Vendor\ni:3167,5,5,68,Merchant,Karums Warrior,1794022117,Vendor\ni:3454,1,1,105,Merchant,Karums Warrior,1794034608,Vendor\ni:6296,1,1,28,Merchant,Karums Warrior,1794034608,Vendor\ni:4597,1,1,250,Merchant,Karums Warrior,1794035607,Vendor\ni:2287,1,1,6,Merchant,Karums Warrior,1794035607,Vendor\ni:3583,1,1,57,Merchant,Karums Warrior,1794035607,Vendor\ni:2287,1,1,6,Merchant,Karums Warrior,1794038381,Vendor\ni:3472,1,11,71,Merchant,Karums Warrior,1794053679,Vendor\ni:3488,1,1,480,Merchant,Karums Warrior,1794053679,Vendor\ni:2852,1,5,67,Merchant,Karums Warrior,1794053680,Vendor\ni:281271,1,1,61,Merchant,Karums Warrior,1794053684,Vendor\ni:4775,1,1,28,Merchant,Karums Warrior,1794066590,Vendor\ni:2318,3,3,15,Merchant,Karums Priest,1794158058,Vendor\ni:2934,12,12,7,Merchant,Karums Priest,1794158058,Vendor\ni:5115,1,1,101,Merchant,Karums Priest,1794158059,Vendor\ni:3676,1,1,106,Merchant,Karums Priest,1794158059,Vendor\ni:5741,1,1,111,Merchant,Karums Priest,1794158059,Vendor\ni:4775,2,2,28,Merchant,Karums Priest,1794158059,Vendor\ni:5114,3,3,96,Merchant,Karums Priest,1794158059,Vendor\ni:4784,1,1,360,Merchant,Karums Priest,1794158059,Vendor\ni:2318,20,20,15,Merchant,Karums Priest,1794158059,Vendor\ni:3374,1,2,45,Merchant,Karums Priest,1794158059,Vendor\ni:1499,1,1,51,Merchant,Karums Priest,1794158059,Vendor\ni:1510,1,1,150,Merchant,Karums Priest,1794158059,Vendor\ni:2318,3,3,15,Merchant,Karums Priest,1794165903,Vendor\ni:286728,1,1,83,Merchant,Karums Priest,1794165903,Vendor\ni:4681,1,1,109,Merchant,Karums Priest,1794165903,Vendor\ni:11845,1,1,62,Merchant,Karums Priest,1794165904,Vendor\ni:6508,1,1,34,Merchant,Karums Priest,1794165904,Vendor\ni:4562,1,1,298,Merchant,Karums Priest,1794165904,Vendor\ni:9786,1,1,234,Merchant,Karums Priest,1794165904,Vendor\ni:2934,3,3,7,Merchant,Karums Priest,1794165904,Vendor\ni:16606,1,1,17,Merchant,Karums Priest,1794165904,Vendor\ni:2447,1,1,10,Merchant,Karums Priest,1794165904,Vendor\ni:2449,5,5,20,Merchant,Karums Priest,1794165904,Vendor\ni:2318,5,5,15,Merchant,Karums Priest,1794169779,Vendor\ni:2934,17,17,7,Merchant,Karums Priest,1794169780,Vendor\ni:2318,20,20,15,Merchant,Karums Priest,1794169780,Vendor\ni:4776,2,2,41,Merchant,Karums Priest,1794169780,Vendor\ni:5114,2,2,96,Merchant,Karums Priest,1794169780,Vendor\ni:5115,1,1,101,Merchant,Karums Priest,1794169780,Vendor\ni:5118,6,6,71,Merchant,Karums Priest,1794169780,Vendor\ni:5119,1,1,118,Merchant,Karums Priest,1794169780,Vendor\ni:5123,1,1,117,Merchant,Karums Priest,1794169780,Vendor\ni:2934,10,10,7,Merchant,Karums Priest,1794171737,Vendor\ni:2318,6,6,15,Merchant,Karums Priest,1794171737,Vendor\ni:1794,1,1,277,Merchant,Karums Priest,1794171737,Vendor\ni:3301,3,3,102,Merchant,Karums Priest,1794171737,Vendor\ni:2318,20,20,15,Merchant,Karums Priest,1794171738,Vendor\ni:10637,1,1,139,Merchant,Karums Priest,1794172529,Vendor\ni:6663,1,1,150,Merchant,Karums Priest,1794172529,Vendor\ni:4496,1,1,125,Merchant,Karums Priest,1794172529,Vendor\ni:5071,1,1,443,Merchant,Karums Priest,1794172732,Vendor\ni:5328,1,1,205,Merchant,Karums Priest,1794172732,Vendor\ni:5134,5,5,92,Merchant,Karums Priest,1794172732,Vendor\ni:3291,1,1,202,Merchant,Karums Priest,1794211444,Vendor\ni:2318,6,6,15,Merchant,Karums Priest,1794211444,Vendor\ni:3167,1,1,68,Merchant,Karums Priest,1794211444,Vendor\ni:15445,1,1,1291,Merchant,Karums Priest,1794211444,Vendor\ni:5420,1,1,227,Merchant,Karums Priest,1794211444,Vendor\ni:2971,1,1,108,Merchant,Karums Priest,1794211444,Vendor\ni:3308,1,1,144,Merchant,Karums Priest,1794211444,Vendor\ni:272996,1,1,1342,Merchant,Karums Priest,1794211444,Vendor\ni:765,3,3,10,Merchant,Karums Priest,1794211445,Vendor\ni:1504,1,1,32,Merchant,Karums Priest,1794211445,Vendor\ni:1511,1,1,193,Merchant,Karums Priest,1794211445,Vendor\ni:281269,1,1,48,Merchant,Karums Priest,1794211454,Vendor\ni:273005,1,1,376,Merchant,Karums Priest,1794227198,Vendor\ni:277113,1,1,6,Merchant,Karums Priest,1794227199,Vendor\ni:279874,1,1,2366,Merchant,Karums Priest,1794227209,Vendor\ni:2934,7,7,7,Merchant,Karums Priest,1794234942,Vendor\ni:2318,19,19,15,Merchant,Karums Priest,1794234942,Vendor\ni:5128,1,1,202,Merchant,Karums Priest,1794234942,Vendor\ni:2318,2,2,15,Merchant,Karums Priest,1794234942,Vendor\ni:2214,1,1,182,Merchant,Karums Priest,1794234943,Vendor\ni:2318,20,60,15,Merchant,Karums Priest,1794234943,Vendor\ni:5124,8,8,117,Merchant,Karums Priest,1794234943,Vendor\ni:1768,1,1,217,Merchant,Karums Priest,1794234943,Vendor\ni:5134,1,1,92,Merchant,Karums Priest,1794234943,Vendor\ni:3301,2,2,102,Merchant,Karums Priest,1794234943,Vendor\ni:1516,1,1,237,Merchant,Karums Priest,1794234943,Vendor\ni:2287,2,2,6,Merchant,Karums Priest,1794235908,Vendor\ni:5326,1,1,776,Merchant,Karums Priest,1794235908,Vendor\ni:211780,1,1,15,Merchant,Karums Priest,1794235908,Vendor\ni:5324,1,1,776,Merchant,Karums Priest,1794235908,Vendor\ni:765,3,3,10,Merchant,Karums Priest,1794235908,Vendor\ni:1811,1,2,451,Merchant,Karums Priest,1794245482,Vendor\ni:2318,20,20,15,Merchant,Karums Priest,1794245482,Vendor\ni:3301,2,2,102,Merchant,Karums Priest,1794245482,Vendor\ni:1815,1,1,366,Merchant,Karums Priest,1794245482,Vendor\ni:3308,1,1,144,Merchant,Karums Priest,1794245482,Vendor\ni:5128,1,1,202,Merchant,Karums Priest,1794245482,Vendor\ni:5122,1,1,287,Merchant,Karums Priest,1794245482,Vendor\ni:4776,1,1,41,Merchant,Karums Priest,1794245483,Vendor\ni:1816,1,1,486,Merchant,Karums Priest,1794245483,Vendor\ni:1739,1,1,255,Merchant,Karums Priest,1794245483,Vendor\ni:5125,2,2,155,Merchant,Karums Priest,1794245483,Vendor\ni:1744,1,1,260,Merchant,Karums Priest,1794245483,Vendor\ni:1812,1,1,452,Merchant,Karums Priest,1794245483,Vendor\ni:14123,1,1,287,Merchant,Karums Priest,1794245491,Vendor\ni:2318,8,8,15,Merchant,Karums Priest,1794245491,Vendor\ni:2934,1,1,7,Merchant,Karums Priest,1794245491,Vendor\ni:2862,10,10,3,Merchant,Karums Priest,1794247414,Vendor\ni:2287,1,1,6,Merchant,Karums Priest,1794247414,Vendor\ni:2694,1,1,539,Merchant,Karums Priest,1794247414,Vendor\ni:2318,6,6,15,Merchant,Karums Priest,1794247414,Vendor\ni:2934,2,2,7,Merchant,Karums Priest,1794247414,Vendor\ni:4555,2,2,155,Merchant,Karums Priest,1794247414,Vendor\ni:6557,1,1,302,Merchant,Karums Priest,1794247414,Vendor\ni:4571,1,1,979,Merchant,Karums Priest,1794247414,Vendor\ni:14117,1,1,163,Merchant,Karums Priest,1794247414,Vendor\ni:3375,1,1,30,Merchant,Karums Priest,1794247415,Vendor\ni:2447,1,1,10,Merchant,Karums Priest,1794247445,Vendor\ni:765,2,2,10,Merchant,Karums Priest,1794247445,Vendor\ni:15508,1,1,365,Merchant,Karums Priest,1794247445,Vendor\ni:5771,1,1,380,Waldek Kuglarz,Invited Undead,1794070422,Auction\ni:5771,1,1,380,Worry Felfire,Invited Undead,1794070333,Auction\ni:785,5,5,48,Multiple Buyers,Invited Undead,1794069385,Auction\ni:5771,1,1,380,Pitipiw Piwwiwwiw,Invited Undead,1794228196,Auction\ni:5771,1,1,380,Vampyras Yin,Invited Undead,1794070552,Auction\ni:5134,1,1,92,Merchant,Karums Warrior,1794171720,Vendor\ni:2974,1,1,392,Merchant,Karums Warrior,1794171720,Vendor\ni:5123,1,1,117,Merchant,Karums Warrior,1794171720,Vendor\ni:2287,3,3,6,Merchant,Karums Warrior,1794171720,Vendor\ni:14365,1,1,214,Merchant,Karums Warrior,1794171720,Vendor\ni:3290,1,1,48,Merchant,Karums Warrior,1794171720,Vendor\ni:3192,1,1,495,Merchant,Karums Warrior,1794171719,Vendor\ni:3448,20,20,6,Merchant,Karums Warrior,1794165836,Vendor\ni:785,4,4,46,Rottekongen Niceuzi,Invited Undead,1794176943,Auction\ni:2835,27,27,9,Jersis Skyborne,Invited Undead,1794176687,Auction\ni:5771,1,1,380,Lil Beca,Invited Undead,1794174973,Auction\ni:3652,1,1,364,Merchant,Invited Undead,1794172956,Vendor\ni:2078,1,1,1070,Merchant,Invited Undead,1794172956,Vendor\ni:5771,1,1,380,Восемьдобрых Котлет,Invited Undead,1794169848,Auction\ni:5771,1,1,380,Dyvi Glacier,Invited Undead,1794169784,Auction\ni:5771,1,2,380,Heffeklump Jr,Invited Undead,1794169101,Auction\ni:5771,1,2,380,Heesche Forever,Invited Undead,1794168965,Auction\ni:5771,1,1,380,Morlara Chakramajik,Invited Undead,1794168863,Auction\ni:5771,1,1,380,Zaarlok Zaxjin,Invited Undead,1794168613,Auction\ni:5771,1,1,380,Быкон Бикмакович,Invited Undead,1794168589,Auction\ni:5771,1,1,380,Razul Thok,Invited Undead,1794165243,Auction\ni:785,5,5,44,Pain Stevendx,Invited Undead,1794123878,Auction\ni:5771,1,1,380,Shrekson Biggums,Invited Undead,1794112621,Auction\ni:5771,1,1,380,Shisel Gloombringer,Invited Undead,1794112255,Auction\ni:5771,1,1,380,Farsh Machine,Invited Undead,1794112001,Auction\ni:858,3,3,95,Dolphin Drunk,Invited Undead,1794249277,Auction\ni:5771,1,1,380,Krispe Duck,Invited Undead,1794227374,Auction\ni:2450,7,7,111,Multiple Buyers,Invited Undead,1794043027,Auction\ni:2770,5,5,132,Multiple Buyers,Invited Undead,1794043027,Auction\ni:2452,2,2,455,Multiple Buyers,Invited Undead,1794043027,Auction\ni:2770,5,5,131,Multiple Buyers,Invited Undead,1794043028,Auction\ni:2835,10,10,11,Multiple Buyers,Invited Undead,1794043028,Auction\ni:785,10,10,95,Multiple Buyers,Invited Undead,1794043028,Auction\ni:4471,1,1,33,Merchant,Invited Undead,1794053648,Vendor\ni:268415,1,1,10,Merchant,Invited Undead,1794053648,Vendor\ni:1475,1,1,82,Merchant,Invited Undead,1794053648,Vendor\ni:3174,1,1,16,Merchant,Invited Undead,1794053648,Vendor\ni:5465,7,7,3,Merchant,Invited Undead,1794053648,Vendor\ni:5465,20,40,3,Merchant,Invited Undead,1794053648,Vendor\ni:6217,1,1,24,Merchant,Invited Undead,1794053648,Vendor\ni:730,2,2,16,Merchant,Invited Undead,1794053649,Vendor\ni:3174,10,10,16,Merchant,Invited Undead,1794053649,Vendor\ni:5498,2,2,390,Multiple Buyers,Invited Undead,1794058166,Auction\ni:2318,10,10,26,Multiple Buyers,Invited Undead,1794058166,Auction\ni:783,9,9,103,Multiple Buyers,Invited Undead,1794058166,Auction\ni:2672,3,3,190,Multiple Buyers,Invited Undead,1794058166,Auction\ni:2318,5,5,30,Multiple Buyers,Invited Undead,1794058166,Auction\ni:785,10,10,62,Multiple Buyers,Invited Undead,1794058166,Auction\ni:2452,7,7,400,Multiple Buyers,Invited Undead,1794058166,Auction\ni:785,5,5,66,Multiple Buyers,Invited Undead,1794058166,Auction\ni:2318,5,5,29,Multiple Buyers,Invited Undead,1794058166,Auction\ni:858,1,1,37,Multiple Buyers,Invited Undead,1794058167,Auction\ni:118,5,5,9,Эйфоретик Чистый,Invited Undead,1794058167,Auction\ni:248685,1,1,220,Multiple Buyers,Invited Undead,1794058167,Auction\ni:2452,5,5,394,Multiple Buyers,Invited Undead,1794058167,Auction\ni:6217,1,1,24,Merchant,Invited Undead,1794061773,Vendor\ni:5771,1,1,380,Lyntak Hexxer,Invited Undead,1794062095,Auction\ni:5771,1,1,380,Pepperino Akh,Invited Undead,1794062139,Auction\ni:5771,1,1,380,Hope Lastbreath,Invited Undead,1794062229,Auction\ni:5771,1,1,380,Skildir Monk,Invited Undead,1794062331,Auction\ni:785,3,3,47,Multiple Buyers,Invited Undead,1794062944,Auction\ni:2840,5,5,89,Multiple Buyers,Invited Undead,1794062944,Auction\ni:2840,3,3,95,Defill Phage,Invited Undead,1794062944,Auction\ni:5771,1,1,380,Magic Micky,Invited Undead,1794063121,Auction\ni:5771,1,1,380,Rhéa Osfeu,Invited Undead,1794063793,Auction\ni:5771,1,1,380,Tortl Shelle,Invited Undead,1794063889,Auction\ni:5771,1,1,380,Dominik Ciepelko,Invited Undead,1794065483,Auction\ni:5771,1,1,380,Panthracus Pulmón,Invited Undead,1794066056,Auction\ni:5771,1,1,380,Majøreon Codes,Invited Undead,1794066141,Auction\ni:5771,1,1,380,Ret Hard,Invited Undead,1794066173,Auction\ni:5771,1,1,380,Åtropos Sinister,Invited Undead,1794067022,Auction\ni:5771,1,1,380,Rickk Sanches,Invited Undead,1794067234,Auction\ni:5771,1,1,380,Rockn Tróll,Invited Undead,1794067243,Auction\ni:5771,1,1,380,Merssellix Xawari,Invited Undead,1794067257,Auction\ni:5771,1,1,380,Caiphus Shadowforge,Invited Undead,1794067599,Auction\ni:5771,1,1,380,Figulia Soulscream,Invited Undead,1794067653,Auction\ni:5771,1,1,380,Tyler Dernul,Invited Undead,1794068098,Auction\ni:5771,1,1,380,Mruton Evilgod,Invited Undead,1794249755,Auction\ni:5771,1,1,380,Isumi Stab,Invited Undead,1794249728,Auction\ni:211784,1,1,190,Amshedar Namevless,Invited Undead,1794247464,Auction\ni:211855,1,1,190,Namder Gank,Invited Undead,1794245695,Auction\ni:3487,1,1,1135,Merchant,Karums Warrior,1794211412,Vendor\ni:3473,1,1,299,Merchant,Karums Warrior,1794211412,Vendor\ni:5123,1,1,117,Merchant,Karums Warrior,1794211412,Vendor\ni:3931,3,3,185,Merchant,Karums Warrior,1794211412,Vendor\ni:2216,1,1,210,Merchant,Karums Warrior,1794211412,Vendor\ni:1792,1,1,208,Merchant,Karums Warrior,1794211412,Vendor\ni:2866,1,1,601,Merchant,Karums Warrior,1794211412,Vendor\ni:3167,3,3,68,Merchant,Karums Warrior,1794211412,Vendor\ni:10638,1,1,210,Merchant,Karums Warrior,1794211412,Vendor\ni:2854,1,1,225,Merchant,Karums Warrior,1794211412,Vendor\ni:15424,1,1,1614,Merchant,Karums Warrior,1794211412,Vendor\ni:15453,1,1,271,Merchant,Karums Warrior,1794214962,Vendor\ni:279875,1,1,614,Merchant,Karums Warrior,1794234949,Vendor\ni:2287,1,1,6,Merchant,Karums Warrior,1794234949,Vendor\ni:3299,2,2,48,Merchant,Karums Warrior,1794234949,Vendor\ni:2857,1,1,198,Merchant,Karums Warrior,1794234949,Vendor\ni:1816,1,1,486,Merchant,Karums Warrior,1794234949,Vendor\ni:5115,1,1,101,Merchant,Karums Warrior,1794234949,Vendor\ni:5635,1,1,45,Merchant,Karums Warrior,1794234949,Vendor\ni:4776,1,1,41,Merchant,Karums Warrior,1794234950,Vendor\ni:14722,1,1,424,Merchant,Karums Warrior,1794234950,Vendor\ni:5325,1,1,498,Merchant,Karums Warrior,1794235857,Vendor\ni:4566,1,1,631,Merchant,Karums Warrior,1794235857,Vendor\ni:3313,1,1,519,Merchant,Karums Warrior,1794235857,Vendor\ni:3283,1,1,295,Merchant,Karums Warrior,1794235857,Vendor\ni:15451,1,1,645,Merchant,Karums Warrior,1794235857,Vendor\ni:277332,1,1,375,Merchant,Karums Warrior,1794235857,Vendor\ni:11845,1,1,62,Merchant,Karums Warrior,1794235857,Vendor\ni:2694,1,1,539,Merchant,Karums Warrior,1794245478,Vendor\ni:5120,1,1,193,Merchant,Karums Warrior,1794245478,Vendor\ni:1813,1,1,522,Merchant,Karums Warrior,1794245478,Vendor\ni:1811,1,1,451,Merchant,Karums Warrior,1794245478,Vendor\ni:3299,1,1,48,Merchant,Karums Warrior,1794245478,Vendor\ni:3301,1,1,102,Merchant,Karums Warrior,1794245478,Vendor\ni:4555,3,3,155,Merchant,Karums Warrior,1794247411,Vendor\ni:5124,1,1,117,Merchant,Karums Warrior,1794247411,Vendor\ni:5320,1,1,372,Merchant,Karums Warrior,1794248530,Vendor\ni:3198::1:12733,1,1,2741,Merchant,Karums Warrior,1794248530,Vendor\ni:5567,1,1,196,Merchant,Karums Warrior,1794248531,Vendor\ni:5343,1,1,462,Merchant,Karums Warrior,1794248531,Vendor\ni:4701,1,1,252,Merchant,Karums Warrior,1794248531,Vendor\ni:5302,1,1,929,Merchant,Karums Warrior,1794252529,Vendor\ni:3472,1,1,71,Merchant,Karums Warrior,1794252529,Vendor\ni:5133,1,1,300,Merchant,Karums Warrior,1794252529,Vendor\ni:5128,1,1,202,Merchant,Karums Warrior,1794252529,Vendor\ni:15306::1:12722,1,1,208,Merchant,Karums Priest,1794257740,Vendor\ni:5314,1,1,528,Merchant,Karums Priest,1794257740,Vendor\ni:5320,1,1,372,Merchant,Karums Priest,1794257740,Vendor\ni:15305::1:12724,1,1,412,Merchant,Karums Priest,1794257740,Vendor\ni:2318,12,12,15,Merchant,Karums Priest,1794257740,Vendor\ni:5343,1,1,462,Merchant,Karums Priest,1794257740,Vendor\ni:6444,2,2,228,Merchant,Karums Priest,1794257740,Vendor\ni:4571::1:12731,1,1,979,Merchant,Karums Priest,1794293104,Vendor\ni:2318,17,17,15,Merchant,Karums Priest,1794293104,Vendor\ni:15508::1:12759,1,1,365,Merchant,Karums Priest,1794293104,Vendor\ni:2318,20,60,15,Merchant,Karums Priest,1794293104,Vendor\ni:2449,3,3,20,Merchant,Karums Priest,1794293105,Vendor\ni:2447,5,5,10,Merchant,Karums Priest,1794293105,Vendor\ni:3040,1,1,940,Merchant,Karums Priest,1794293217,Vendor\ni:8071,1,1,1594,Merchant,Karums Priest,1794293217,Vendor\ni:6531,1,1,417,Merchant,Karums Priest,1794293217,Vendor\ni:14131::1:12719,1,1,242,Merchant,Karums Priest,1794293217,Vendor\ni:9766::1:12729,1,1,361,Merchant,Karums Priest,1794293217,Vendor\ni:15308::1:12729,1,1,241,Merchant,Karums Priest,1794293217,Vendor\ni:273084,1,1,674,Merchant,Karums Priest,1794293217,Vendor\ni:15333::1:12740,1,1,537,Merchant,Karums Priest,1794293217,Vendor\ni:6562::1:12730,1,1,508,Merchant,Karums Priest,1794293217,Vendor\ni:15497::1:12744,1,1,387,Merchant,Karums Priest,1794293223,Vendor\ni:14560,1,1,484,Merchant,Karums Priest,1794293223,Vendor\ni:14164::1:12745,1,1,312,Merchant,Karums Priest,1794293223,Vendor\ni:6480,1,1,713,Merchant,Karums Priest,1794293223,Vendor\ni:5345,1,1,705,Merchant,Karums Priest,1794293232,Vendor\ni:5340,1,1,919,Merchant,Karums Priest,1794293232,Vendor\ni:15248::1:12919,1,1,1791,Merchant,Karums Priest,1794293232,Vendor\ni:15893,1,1,1082,Merchant,Karums Priest,1794293232,Vendor\ni:5306,1,1,1710,Merchant,Karums Priest,1794293272,Vendor\ni:5355,1,1,947,Merchant,Karums Priest,1794306925,Vendor\ni:5516,1,1,317,Merchant,Karums Priest,1794306925,Vendor\ni:276887,1,1,3080,Merchant,Karums Priest,1794306925,Vendor\ni:1501,1,1,80,Merchant,Karums Priest,1794306925,Vendor\ni:765,3,3,10,Merchant,Karums Priest,1794306925,Vendor\ni:2447,2,2,10,Merchant,Karums Priest,1794306925,Vendor\ni:2447,3,3,10,Merchant,Karums Priest,1794352714,Vendor\ni:1792,1,1,208,Merchant,Karums Priest,1794352714,Vendor\ni:4428,1,1,331,Merchant,Karums Priest,1794352714,Vendor\ni:5771,1,1,380,Flexo Lol,Invited Undead,1794310446,Auction\ni:211784,1,1,95,Faléä Ithilden,Invited Undead,1794293456,Auction\ni:5771,1,1,380,Mata Porgusto,Invited Undead,1794293855,Auction\ni:5771,1,1,380,Zikry Bre,Invited Undead,1794293973,Auction\ni:5771,1,1,380,Petur Tudjarov,Invited Undead,1794302117,Auction\ni:2319,40,40,84,Dixiéé Hughoofé,Invited Undead,1794303894,Auction\ni:2589,17,17,22,Multiple Buyers,Invited Undead,1794303894,Auction\ni:785,20,20,57,Multiple Buyers,Invited Undead,1794303894,Auction\ni:783,20,20,131,Multiple Buyers,Invited Undead,1794303894,Auction\ni:5771,1,1,380,Justmeløl Mage,Invited Undead,1794303931,Auction\ni:5762,1,1,380,Омский Бекон,Invited Undead,1794304212,Auction\ni:5771,1,1,380,Elzira Prime,Invited Undead,1794308501,Auction\ni:5771,1,1,380,Lil Chip,Invited Undead,1794309136,Auction\ni:5771,1,1,380,Gunnar Gråhud,Invited Undead,1794309582,Auction\ni:5771,1,1,380,Weird Duck,Invited Undead,1794310174,Auction\ni:5771,1,1,380,Fluffy Magic,Invited Undead,1794310333,Auction\ni:285339,1,1,431,Merchant,Karums Warrior,1794293097,Vendor\ni:1817,1,1,501,Merchant,Karums Warrior,1794293097,Vendor\ni:3181,5,15,23,Merchant,Karums Warrior,1794293097,Vendor\ni:3401,5,15,81,Merchant,Karums Warrior,1794293097,Vendor\ni:3180,5,5,168,Merchant,Karums Warrior,1794293098,Vendor\ni:3669,4,4,195,Merchant,Karums Warrior,1794293098,Vendor\ni:3676,3,3,106,Merchant,Karums Warrior,1794293098,Vendor\ni:5124,10,20,117,Merchant,Karums Warrior,1794293098,Vendor\ni:6444,5,10,228,Merchant,Karums Warrior,1794293101,Vendor\ni:6445,5,5,88,Merchant,Karums Warrior,1794293101,Vendor\ni:1787,1,1,102,Merchant,Karums Warrior,1794293101,Vendor\ni:1812,1,1,452,Merchant,Karums Warrior,1794293101,Vendor\ni:1816,1,1,486,Merchant,Karums Warrior,1794293101,Vendor\ni:5314,1,1,528,Merchant,Karums Warrior,1794293356,Vendor\ni:14364,1,1,324,Merchant,Karums Warrior,1794293356,Vendor\ni:6480,1,1,713,Merchant,Karums Warrior,1794293356,Vendor\ni:5299,1,1,359,Merchant,Karums Warrior,1794293356,Vendor\ni:14162::1:12718,1,1,445,Merchant,Karums Warrior,1794293356,Vendor\ni:3310,1,1,442,Merchant,Karums Warrior,1794293356,Vendor\ni:6447,1,1,1256,Merchant,Karums Warrior,1794293356,Vendor\ni:5340,1,1,919,Merchant,Karums Warrior,1794293356,Vendor\ni:5345,1,1,705,Merchant,Karums Warrior,1794293356,Vendor\ni:13245,1,1,1632,Merchant,Karums Warrior,1794293356,Vendor\ni:9775::1:12721,1,1,315,Merchant,Karums Warrior,1794293594,Vendor\ni:3199::1:12730,1,1,2262,Merchant,Karums Warrior,1794293594,Vendor\ni:5357,1,1,2221,Merchant,Karums Warrior,1794306968,Vendor\ni:270009,1,1,613,Merchant,Karums Warrior,1794306968,Vendor\ni:276887,1,1,3080,Merchant,Karums Warrior,1794306968,Vendor\ni:6505,1,1,3604,Merchant,Karums Warrior,1794306968,Vendor\ni:5355,1,1,947,Merchant,Karums Warrior,1794306968,Vendor\ni:10657,1,1,920,Merchant,Karums Warrior,1794306968,Vendor\ni:2868,1,12,507,Merchant,Karums Warrior,1794310918,Vendor\ni:2865,1,16,577,Merchant,Karums Warrior,1794310918,Vendor\ni:3470,20,20,5,Merchant,Karums Warrior,1794310918,Vendor\ni:2865,1,1,577,Merchant,Karums Warrior,1794352709,Vendor\ni:2940,1,1,43,Merchant,Karums Warrior,1794352709,Vendor\ni:5635,1,1,45,Merchant,Karums Warrior,1794352709,Vendor\ni:11406,1,1,168,Merchant,Karums Warrior,1794352709,Vendor\ni:2780,1,2,374,Merchant,Karums Warrior,1794352709,Vendor\ni:2318,19,19,15,Merchant,Karums Priest,1794358628,Vendor\ni:5136,3,3,177,Merchant,Karums Priest,1794358628,Vendor\ni:2940,2,2,43,Merchant,Karums Priest,1794358628,Vendor\ni:3702,1,1,498,Merchant,Karums Priest,1794358628,Vendor\ni:11406,5,5,168,Merchant,Karums Priest,1794358628,Vendor\ni:11406,4,4,168,Merchant,Karums Priest,1794378512,Vendor\ni:1772,1,1,247,Merchant,Karums Priest,1794378512,Vendor\ni:5136,5,5,177,Merchant,Karums Priest,1794378512,Vendor\ni:1746,1,1,332,Merchant,Karums Priest,1794378512,Vendor\ni:6482,1,1,728,Merchant,Karums Priest,1794378512,Vendor\ni:3702,2,2,498,Merchant,Karums Priest,1794378512,Vendor\ni:4428,1,1,331,Merchant,Karums Priest,1794378512,Vendor\ni:5135,3,3,142,Merchant,Karums Priest,1794378512,Vendor\ni:15449,1,1,430,Merchant,Karums Priest,1794378511,Vendor\ni:2318,20,20,15,Merchant,Karums Priest,1794378511,Vendor\ni:2318,11,11,15,Merchant,Karums Priest,1794378511,Vendor\ni:251486,1,1,458,Merchant,Karums Priest,1794378511,Vendor\ni:4709,1,1,982,Merchant,Karums Priest,1794378511,Vendor\ni:3752,1,1,745,Merchant,Karums Priest,1794378511,Vendor\ni:3732,1,1,801,Merchant,Karums Priest,1794378517,Vendor\ni:11407,2,2,108,Merchant,Karums Priest,1794378662,Vendor\ni:6470,10,10,20,Merchant,Karums Priest,1794378662,Vendor\ni:277332,1,1,375,Merchant,Karums Priest,1794378662,Vendor\ni:5356,1,1,2594,Merchant,Karums Priest,1794378662,Vendor\ni:2318,18,18,15,Merchant,Karums Priest,1794386198,Vendor\ni:3301,2,2,102,Merchant,Karums Priest,1794386198,Vendor\ni:3402,1,1,602,Merchant,Karums Priest,1794386198,Vendor\ni:3324,1,1,1012,Merchant,Karums Priest,1794386198,Vendor\ni:1747,1,1,302,Merchant,Karums Priest,1794386198,Vendor\ni:270030,1,1,711,Merchant,Karums Priest,1794386198,Vendor\ni:279867,1,1,815,Merchant,Karums Priest,1794386198,Vendor\ni:4695,1,1,327,Merchant,Karums Priest,1794386214,Vendor\ni:5252,1,1,1175,Merchant,Karums Priest,1794386214,Vendor\ni:10657,1,1,920,Merchant,Karums Priest,1794386214,Vendor\ni:3235,1,1,412,Merchant,Karums Priest,1794386215,Vendor\ni:2862,20,20,3,Merchant,Invited Friend,1794307356,Vendor\ni:765,20,20,10,Merchant,Invited Friend,1794307353,Vendor\ni:6217,1,4,24,Merchant,Invited Friend,1794307342,Vendor\ni:5268,5,5,218,Merchant,Karums Priest,1794418082,Vendor\ni:3735,1,1,450,Merchant,Karums Priest,1794391310,Vendor\ni:3734,1,1,400,Merchant,Karums Priest,1794391310,Vendor\ni:1081,2,2,50,Merchant,Karums Priest,1794391310,Vendor\ni:4538,1,1,25,Merchant,Karums Priest,1794391310,Vendor\ni:2219,1,1,457,Merchant,Karums Priest,1794418081,Vendor\ni:15224::1:12732,1,1,2695,Merchant,Karums Priest,1794418081,Vendor\ni:281673,1,1,1413,Merchant,Karums Priest,1794418081,Vendor\ni:271214,1,1,831,Merchant,Karums Priest,1794418081,Vendor\ni:15515::1:12724,1,1,844,Merchant,Karums Priest,1794418081,Vendor\ni:279391,1,1,999,Merchant,Karums Priest,1794418081,Vendor\ni:15223::1:12727,1,1,2376,Merchant,Karums Priest,1794418081,Vendor\ni:2318,17,17,15,Merchant,Karums Priest,1794418081,Vendor\ni:2449,4,4,20,Merchant,Karums Priest,1794418081,Vendor\ni:5268,4,4,218,Merchant,Karums Priest,1794418081,Vendor\ni:5133,1,1,300,Merchant,Karums Priest,1794418081,Vendor\ni:3402,2,2,602,Merchant,Karums Priest,1794418081,Vendor\ni:5269,5,10,95,Merchant,Karums Priest,1794418081,Vendor\ni:5269,4,4,95,Merchant,Karums Priest,1794418081,Vendor\ni:6826,1,1,548,Merchant,Karums Priest,1794418082,Vendor\ni:2940,2,2,43,Merchant,Karums Warrior,1794497872,Vendor\ni:11406,4,4,168,Merchant,Karums Warrior,1794497872,Vendor\ni:5635,1,1,45,Merchant,Karums Warrior,1794497872,Vendor\ni:2251,1,1,12,Merchant,Karums Warrior,1794497872,Vendor\ni:14374,1,1,699,Merchant,Karums Warrior,1794508048,Vendor\ni:5316,1,1,1355,Merchant,Karums Warrior,1794508048,Vendor\ni:16741,1,1,1178,Merchant,Karums Warrior,1794508048,Vendor\ni:1751,1,1,676,Merchant,Karums Warrior,1794507272,Vendor\ni:16889,1,1,3093,Merchant,Karums Warrior,1794507272,Vendor\ni:1821,1,2,988,Merchant,Karums Warrior,1794507272,Vendor\ni:5446,3,3,13,Merchant,Karums Warrior,1794497872,Vendor\ni:2765,1,1,811,Merchant,Karums Warrior,1794497872,Vendor\ni:3676,1,1,106,Merchant,Karums Warrior,1794497872,Vendor\ni:5447,3,3,20,Merchant,Karums Warrior,1794497872,Vendor\ni:5566,1,1,105,Merchant,Karums Warrior,1794497872,Vendor\ni:14165::1:12745,1,1,1041,Merchant,Karums Priest,1794545341,Vendor\ni:6911,1,1,1358,Merchant,Karums Priest,1794545341,Vendor\ni:1753,1,1,439,Merchant,Karums Priest,1794545340,Vendor\ni:6908,1,1,810,Merchant,Karums Priest,1794545340,Vendor\ni:14374,1,1,699,Merchant,Karums Priest,1794545340,Vendor\ni:2318,1,1,15,Merchant,Karums Priest,1794545340,Vendor\ni:6378,1,1,292,Merchant,Karums Priest,1794545340,Vendor\ni:16658,1,1,1649,Merchant,Karums Priest,1794545340,Vendor\ni:14161::1:12727,1,1,337,Merchant,Karums Priest,1794545340,Vendor\ni:1741,1,1,112,Merchant,Karums Priest,1794545340,Vendor\ni:4556,1,1,903,Merchant,Karums Priest,1794545341,Vendor\ni:7071,4,4,100,Merchant,Invited Undead,1794458388,Vendor\ni:3726,19,19,125,Merchant,Invited Undead,1794509549,Vendor\ni:1081,2,2,50,Merchant,Karums Priest,1794507278,Vendor\ni:2318,9,9,15,Merchant,Karums Priest,1794507278,Vendor\ni:281660,1,1,2531,Merchant,Karums Priest,1794507277,Vendor\ni:5317,1,1,1360,Merchant,Karums Priest,1794507277,Vendor\ni:2678,20,40,1,Merchant,Karums Priest,1794507277,Vendor\ni:2287,3,3,6,Merchant,Karums Priest,1794507277,Vendor\ni:5323,1,1,1632,Merchant,Karums Priest,1794507277,Vendor\ni:6503,1,1,762,Merchant,Karums Priest,1794507277,Vendor\ni:858,1,1,25,Merchant,Karums Priest,1794508042,Vendor\ni:16740,1,1,942,Merchant,Karums Priest,1794508042,Vendor\ni:16889,1,1,3093,Merchant,Karums Priest,1794508042,Vendor\ni:11098,1,1,500,Merchant,Karums Priest,1794508042,Vendor\ni:277289,1,1,614,Merchant,Karums Priest,1794508042,Vendor\ni:14574,1,1,1568,Merchant,Karums Priest,1794508042,Vendor\ni:211784,1,1,95,Мейги Бамборо,Invited Undead,1794356008,Auction\ni:22250,1,1,1140,Nap Shoxx,Invited Undead,1794356009,Auction\ni:22250,1,1,1140,Норрин Радд,Invited Undead,1794356052,Auction\ni:22250,1,1,1140,Fizzy Cat,Invited Undead,1794356119,Auction\ni:5771,1,2,380,Theoth Grimbank,Invited Undead,1794356180,Auction\ni:5771,1,1,380,Miganje Ken,Invited Undead,1794356584,Auction\ni:2835,29,29,5,Multiple Buyers,Invited Undead,1794360495,Auction\ni:2319,20,40,86,Forever Delayed,Invited Undead,1794360495,Auction\ni:2450,20,20,73,Multiple Buyers,Invited Undead,1794360495,Auction\ni:2835,11,11,5,Lescadir Narith,Invited Undead,1794361063,Auction\ni:5771,1,1,380,Derktar Margera,Invited Undead,1794382905,Auction\ni:5771,1,1,380,Guardianek Police,Invited Undead,1794383711,Auction\ni:5771,1,1,380,Puffyy Bear,Invited Undead,1794384027,Auction\ni:248689,1,2,76,Multiple Buyers,Invited Undead,1794385551,Auction\ni:2319,51,51,86,Multiple Buyers,Invited Undead,1794385551,Auction\ni:5771,1,2,380,Przeklety Dziadyga,Invited Undead,1794399570,Auction\ni:5771,1,1,380,Meladie Pond,Invited Undead,1794399635,Auction\ni:5771,1,1,380,Shy Mage,Invited Undead,1794400488,Auction\ni:5771,1,1,380,Xa Jinping,Invited Undead,1794400610,Auction\ni:5771,1,1,380,Doktor Bibba,Invited Undead,1794414367,Auction\ni:5771,1,1,380,Moon Darkmend,Invited Undead,1794431261,Auction\ni:5771,1,1,380,Böser Bube,Invited Undead,1794431661,Auction\ni:5771,1,1,380,Toby Trollkarl,Invited Undead,1794431754,Auction\ni:5771,1,1,380,Adeptus Derpicus,Invited Undead,1794432236,Auction\ni:3201::1:12751,1,1,4496,Merchant,Invited Undead,1794509549,Vendor\ni:4542,2,2,25,Merchant,Karums Priest,1794590065,Vendor\ni:9802::1:12722,1,1,1204,Merchant,Karums Priest,1794590065,Vendor\ni:4606,2,2,25,Merchant,Karums Priest,1794590065,Vendor\ni:5137,3,3,217,Merchant,Karums Priest,1794590028,Vendor\ni:1830,1,1,1783,Merchant,Karums Priest,1794590028,Vendor\ni:5133,1,1,300,Merchant,Karums Priest,1794590028,Vendor\ni:16661,1,1,965,Merchant,Karums Priest,1794590065,Vendor\ni:6289,5,5,1,Merchant,Karums Warrior,1794546051,Vendor\ni:6303,5,5,1,Merchant,Karums Warrior,1794546051,Vendor\ni:5136,2,2,177,Merchant,Karums Warrior,1794590024,Vendor\ni:6826,2,2,548,Merchant,Karums Warrior,1794590024,Vendor\ni:4998,1,1,837,Merchant,Karums Warrior,1794590024,Vendor\ni:285191,1,1,2593,Merchant,Karums Warrior,1794590024,Vendor\ni:5569,1,1,203,Merchant,Karums Warrior,1794545347,Vendor\ni:4555,1,1,155,Merchant,Karums Warrior,1794545347,Vendor\ni:4556,1,1,903,Merchant,Karums Warrior,1794545347,Vendor\ni:14571,1,1,496,Merchant,Karums Warrior,1794539355,Vendor\ni:16660,1,1,2200,Merchant,Karums Warrior,1794545347,Vendor\ni:1823,1,1,779,Merchant,Karums Warrior,1794545347,Vendor\ni:1776,1,1,257,Merchant,Karums Warrior,1794545347,Vendor\ni:2783,1,1,590,Merchant,Karums Warrior,1794558907,Vendor\ni:1829,1,1,1563,Merchant,Karums Warrior,1794558907,Vendor\ni:5137,1,1,217,Merchant,Karums Warrior,1794558907,Vendor\ni:5136,1,1,177,Merchant,Karums Warrior,1794558907,Vendor\ni:6444,1,1,228,Merchant,Karums Warrior,1794558907,Vendor\ni:1818,1,1,1221,Merchant,Karums Warrior,1794558907,Vendor\ni:4784,1,1,360,Merchant,Karums Warrior,1794558908,Vendor\ni:5741,3,3,111,Merchant,Karums Warrior,1794558908,Vendor\ni:3402,2,2,602,Merchant,Karums Warrior,1794558908,Vendor\ni:5137,5,5,217,Merchant,Karums Warrior,1794558908,Vendor\ni:3402,1,1,602,Merchant,Karums Warrior,1794590024,Vendor\ni:5635,4,4,45,Merchant,Karums Warrior,1794590024,Vendor\ni:5137,3,3,217,Merchant,Karums Warrior,1794590024,Vendor\ni:5137,5,10,217,Merchant,Karums Warrior,1794590024,Vendor\ni:5116,1,1,303,Merchant,Karums Warrior,1794590103,Vendor\ni:15461,1,1,841,Merchant,Karums Warrior,1794591539,Vendor\ni:15467,1,1,8630,Merchant,Karums Warrior,1794593759,Vendor\ni:273137,1,1,875,Merchant,Karums Priest,1794590027,Vendor\ni:6739,1,1,2991,Merchant,Karums Priest,1794590028,Vendor\ni:11098,1,1,500,Merchant,Karums Priest,1794590028,Vendor\ni:3301,1,1,102,Merchant,Karums Priest,1794590028,Vendor\ni:5137,5,10,217,Merchant,Karums Priest,1794590028,Vendor\ni:285347,1,1,3028,Merchant,Karums Priest,1794593764,Vendor\ni:5117,2,2,825,Merchant,Karums Priest,1794593764,Vendor\ni:14159::1:12729,1,1,570,Merchant,Karums Priest,1794591543,Vendor\ni:6414,1,1,1960,Merchant,Karums Priest,1794591542,Vendor\ni:3403,1,1,321,Merchant,Karums Priest,1794666837,Vendor\ni:11391,1,1,205,Merchant,Karums Priest,1794666837,Vendor\ni:4784,1,1,360,Merchant,Karums Priest,1794666837,Vendor\ni:6444,1,1,228,Merchant,Karums Priest,1794666836,Vendor\ni:5741,1,1,111,Merchant,Karums Priest,1794666836,Vendor\ni:6826,1,1,548,Merchant,Karums Priest,1794666836,Vendor\ni:14574,1,1,1568,Merchant,Karums Warrior,1794682412,Vendor\ni:2816,1,1,7175,Merchant,Karums Warrior,1794682412,Vendor\ni:281660,1,1,2531,Merchant,Karums Warrior,1794682412,Vendor\ni:15259::1:12723,1,1,3306,Merchant,Karums Warrior,1794682412,Vendor\ni:8183,1,1,2426,Merchant,Karums Warrior,1794682411,Vendor\ni:3385,1,1,30,Merchant,Karums Warrior,1794682411,Vendor\ni:3770,2,2,25,Merchant,Karums Warrior,1794682411,Vendor\ni:211784,1,1,15,Merchant,Karums Warrior,1794682411,Vendor\ni:11392,1,1,403,Merchant,Karums Warrior,1794681875,Vendor\ni:1784,1,1,546,Merchant,Karums Warrior,1794681875,Vendor\ni:1755,1,1,597,Merchant,Karums Warrior,1794681875,Vendor\ni:2766,1,1,1564,Merchant,Karums Warrior,1794681875,Vendor\ni:2295,1,1,70,Merchant,Karums Warrior,1794681875,Vendor\ni:11391,1,1,205,Merchant,Karums Warrior,1794681875,Vendor\ni:11394,4,4,580,Merchant,Karums Warrior,1794681875,Vendor\ni:273645,1,1,1082,Merchant,Karums Warrior,1794681875,Vendor\ni:1829,1,1,1563,Merchant,Karums Warrior,1794681875,Vendor\ni:274161,1,1,4836,Merchant,Karums Warrior,1794681875,Vendor\ni:281673,1,1,1413,Merchant,Karums Warrior,1794666793,Vendor\ni:15468,1,1,1207,Merchant,Karums Warrior,1794666791,Vendor\ni:15458,1,1,1423,Merchant,Karums Warrior,1794666788,Vendor\ni:5137,2,2,217,Merchant,Karums Priest,1794632415,Vendor\ni:15464,1,1,4504,Merchant,Karums Priest,1794632415,Vendor\ni:4538,1,1,25,Merchant,Karums Priest,1794666837,Vendor\ni:2318,11,11,15,Merchant,Karums Priest,1794666837,Vendor\ni:10423,1,1,2366,Merchant,Karums Warrior,1794666785,Vendor\ni:15334::1:12733,1,1,828,Merchant,Karums Warrior,1794666780,Vendor\ni:286981,1,1,585,Merchant,Karums Warrior,1794666777,Vendor\ni:15351::1:12749,1,1,1090,Merchant,Karums Warrior,1794666775,Vendor\ni:250502,1,1,1274,Merchant,Karums Warrior,1794682412,Vendor\ni:6679,1,1,5104,Merchant,Karums Warrior,1794686136,Vendor\ni:6741,1,1,3014,Merchant,Karums Priest,1794682623,Vendor\ni:6679,1,1,5104,Merchant,Karums Priest,1794682623,Vendor\ni:3198::1:12724,1,1,2741,Merchant,Karums Priest,1794682623,Vendor\ni:6691,1,1,8681,Merchant,Karums Priest,1794682623,Vendor\ni:15974::1:12722,1,1,1461,Merchant,Karums Priest,1794682624,Vendor\ni:6686,1,1,3567,Merchant,Karums Priest,1794682624,Vendor\ni:271206,1,1,687,Merchant,Karums Priest,1794682624,Vendor\ni:274155,1,1,2025,Merchant,Karums Priest,1794682624,Vendor\ni:15545::1:12735,1,1,1348,Merchant,Karums Priest,1794682624,Vendor\ni:6613::1:12729,1,1,744,Merchant,Karums Priest,1794682624,Vendor\ni:14403,1,1,1017,Merchant,Karums Priest,1794682624,Vendor\ni:14209::1:12759,1,1,1196,Merchant,Karums Priest,1794682624,Vendor\ni:274161,1,1,4836,Merchant,Karums Priest,1794682626,Vendor\ni:6690,1,1,3946,Merchant,Karums Priest,1794682626,Vendor\ni:14399,1,1,1465,Merchant,Karums Priest,1794682627,Vendor\ni:15470,1,1,2432,Merchant,Karums Priest,1794682627,Vendor\ni:15468,1,1,1207,Merchant,Karums Priest,1794682627,Vendor\ni:15458,1,1,1423,Merchant,Karums Priest,1794682627,Vendor\ni:15467,1,1,8630,Merchant,Karums Priest,1794682627,Vendor\ni:13005,1,1,1331,Merchant,Karums Priest,1794682627,Vendor\ni:2319,5,5,50,Merchant,Karums Priest,1794682627,Vendor\ni:2319,20,20,50,Merchant,Karums Priest,1794682627,Vendor\ni:5974,1,1,350,Merchant,Karums Priest,1794682627,Vendor\ni:253980,1,1,250,Merchant,Karums Priest,1794682627,Vendor\ni:5137,2,2,217,Merchant,Karums Warrior,1794632411,Vendor\ni:5136,1,1,177,Merchant,Karums Warrior,1794632411,Vendor\ni:1830,1,1,1783,Merchant,Karums Warrior,1794632411,Vendor\ni:3402,2,2,602,Merchant,Karums Warrior,1794632411,Vendor\ni:5635,1,1,45,Merchant,Karums Warrior,1794632411,Vendor\ni:6444,2,2,228,Merchant,Karums Warrior,1794632411,Vendor\ni:4538,1,1,25,Merchant,Karums Warrior,1794666763,Vendor\ni:1775,1,1,212,Merchant,Karums Warrior,1794666763,Vendor\ni:11394,1,1,580,Merchant,Karums Warrior,1794666763,Vendor\ni:6826,1,1,548,Merchant,Karums Warrior,1794666763,Vendor\ni:11393,2,2,780,Merchant,Karums Warrior,1794666763,Vendor\ni:11391,2,2,205,Merchant,Karums Warrior,1794666763,Vendor\ni:3402,1,1,602,Merchant,Karums Warrior,1794666763,Vendor\ni:3380,1,1,365,Merchant,Karums Warrior,1794666763,Vendor\ni:6741,1,1,3014,Merchant,Karums Warrior,1794666763,Vendor\ni:3403,2,2,321,Merchant,Karums Warrior,1794666764,Vendor\ni:2295,2,2,70,Merchant,Karums Warrior,1794666764,Vendor\ni:15464,1,1,4504,Merchant,Karums Warrior,1794666772,Vendor\ni:6694,1,1,5556,Merchant,Karums Warrior,1794776662,Vendor\ni:2786,1,1,1173,Merchant,Karums Warrior,1794776661,Vendor\ni:11983::1:12721,1,1,1130,Merchant,Karums Warrior,1794776661,Vendor\ni:6756,1,1,1375,Merchant,Karums Warrior,1794776660,Vendor\ni:14756,1,1,1860,Merchant,Karums Warrior,1794776660,Vendor\ni:6594::1:12725,1,1,1120,Merchant,Karums Warrior,1794776660,Vendor\ni:4714,1,1,681,Merchant,Karums Warrior,1794776660,Vendor\ni:15515::1:12723,1,1,844,Merchant,Karums Warrior,1794776660,Vendor\ni:15518::1:12722,1,1,2825,Merchant,Karums Warrior,1794776660,Vendor\ni:14181::1:12718,1,1,775,Merchant,Karums Warrior,1794776660,Vendor\ni:15527::1:12754,1,1,1020,Merchant,Karums Warrior,1794776660,Vendor\ni:3206::1:12733,1,1,4582,Merchant,Karums Warrior,1794776660,Vendor\ni:3201::1:12733,1,1,4496,Merchant,Karums Warrior,1794776660,Vendor\ni:1831,1,1,1790,Merchant,Karums Warrior,1794776421,Vendor\ni:1825,1,1,1548,Merchant,Karums Warrior,1794776421,Vendor\ni:1829,1,1,1563,Merchant,Karums Warrior,1794776421,Vendor\ni:1827,1,1,1282,Merchant,Karums Warrior,1794776421,Vendor\ni:1752,1,1,286,Merchant,Karums Warrior,1794776421,Vendor\ni:8747,1,1,1036,Merchant,Karums Warrior,1794776421,Vendor\ni:11392,2,2,403,Merchant,Karums Warrior,1794776421,Vendor\ni:11394,5,5,580,Merchant,Karums Warrior,1794776421,Vendor\ni:11391,1,1,205,Merchant,Karums Warrior,1794776421,Vendor\ni:5635,1,1,45,Merchant,Karums Warrior,1794776421,Vendor\ni:3770,1,1,25,Merchant,Karums Warrior,1794776420,Vendor\ni:4538,6,6,25,Merchant,Karums Warrior,1794776420,Vendor\ni:5313,1,1,650,Merchant,Karums Priest,1794776484,Vendor\ni:251352,1,1,500,Merchant,Karums Priest,1794776484,Vendor\ni:15341::1:12719,1,1,1697,Merchant,Karums Priest,1794776483,Vendor\ni:14582,1,1,1088,Merchant,Karums Priest,1794776483,Vendor\ni:9771::1:12730,1,1,532,Merchant,Karums Priest,1794776483,Vendor\ni:6568::1:12745,1,1,920,Merchant,Karums Priest,1794776483,Vendor\ni:11392,1,1,403,Merchant,Karums Priest,1794776427,Vendor\ni:11394,1,1,580,Merchant,Karums Priest,1794776427,Vendor\ni:11393,2,2,780,Merchant,Karums Priest,1794776427,Vendor\ni:11391,2,2,205,Merchant,Karums Priest,1794776427,Vendor\ni:2319,10,10,50,Merchant,Karums Priest,1794776427,Vendor\ni:249399,5,5,2063,Multiple Buyers,Invited Undead,1794538741,Auction\ni:3356,40,40,64,Multiple Buyers,Invited Undead,1794538741,Auction\ni:3731,22,22,92,Multiple Buyers,Invited Undead,1794538741,Auction\ni:2453,18,18,72,Multiple Buyers,Invited Undead,1794538741,Auction\ni:248684,2,2,507,Multiple Buyers,Invited Undead,1794538741,Auction\ni:2452,20,20,626,Multiple Buyers,Invited Undead,1794538741,Auction\ni:785,20,20,46,Multiple Buyers,Invited Undead,1794538742,Auction\ni:6890,10,10,35,Multiple Buyers,Invited Undead,1794538742,Auction\ni:2835,40,40,6,Multiple Buyers,Invited Undead,1794538742,Auction\ni:3820,20,20,285,Multiple Buyers,Invited Undead,1794538742,Auction\ni:2319,40,40,79,Multiple Buyers,Invited Undead,1794538742,Auction\ni:2459,1,1,728,Multiple Buyers,Invited Undead,1794538742,Auction\ni:13010,1,1,10070,Doho Dyaga,Invited Undead,1794541842,Auction\ni:1825,1,1,1548,Merchant,Karums Priest,1794776427,Vendor\ni:3748,1,1,1336,Merchant,Karums Priest,1794776427,Vendor\ni:1806,1,1,466,Merchant,Karums Priest,1794776427,Vendor\ni:271216,1,1,2188,Merchant,Karums Priest,1794776427,Vendor\ni:1757,1,1,728,Merchant,Karums Priest,1794776427,Vendor\ni:4232,18,18,258,Multiple Buyers,Invited Undead,1794784703,Auction\ni:3356,20,20,93,Multiple Buyers,Invited Undead,1794784703,Auction\ni:5471,2,2,180,Multiple Buyers,Invited Undead,1794784703,Auction\ni:2319,46,46,90,Multiple Buyers,Invited Undead,1794784703,Auction\ni:5051,2,2,314,Multiple Buyers,Invited Undead,1794784703,Auction\ni:17057,6,6,17,Linden Huber,Invited Undead,1794784703,Auction\ni:1488,1,1,33250,Conglom Oh,Invited Undead,1794780391,Auction\ni:4354,1,1,9405,Eador Iceveins,Invited Undead,1794779752,Auction\ni:253978,1,1,846,Sarhat Ivanovich,Invited Undead,1794776970,Auction\ni:2549,1,1,11780,Bezoar Dou,Invited Undead,1794776937,Auction\ni:273103,1,1,15200,Snåsa Kallen,Invited Undead,1794776852,Auction\ni:9793::1:12718,1,1,550,Merchant,Karums Priest,1794818051,Vendor\ni:15522::1:12745,1,1,2516,Merchant,Karums Priest,1794818051,Vendor\ni:1755,1,1,597,Merchant,Karums Priest,1794817942,Vendor\ni:2786,1,1,1173,Merchant,Karums Priest,1794817942,Vendor\ni:1827,1,1,1282,Merchant,Karums Priest,1794817942,Vendor\ni:1828,1,1,1609,Merchant,Karums Priest,1794817942,Vendor\ni:11392,1,1,403,Merchant,Karums Priest,1794817942,Vendor\ni:11394,1,1,580,Merchant,Karums Priest,1794817942,Vendor\ni:2319,1,1,50,Merchant,Karums Priest,1794817942,Vendor\ni:3206::1:12719,1,1,4582,Merchant,Karums Priest,1794818051,Vendor\ni:2319,9,9,50,Merchant,Karums Priest,1794865922,Vendor\ni:1800,1,1,479,Merchant,Karums Priest,1794865923,Vendor\ni:9308,6,6,38,Merchant,Karums Priest,1794865923,Vendor\ni:4538,2,2,25,Merchant,Karums Priest,1794865923,Vendor\ni:765,6,6,10,Merchant,Karums Priest,1794862334,Vendor\ni:2319,6,6,50,Merchant,Karums Priest,1794914108,Vendor\ni:3807,1,1,1162,Merchant,Karums Priest,1794914108,Vendor\ni:1081,7,7,50,Merchant,Karums Priest,1794914108,Vendor\ni:5113,2,2,250,Merchant,Karums Priest,1794914108,Vendor\ni:11416,1,1,328,Merchant,Karums Priest,1794914108,Vendor\ni:1074,2,2,491,Merchant,Karums Priest,1794914108,Vendor\ni:5829,1,1,804,Merchant,Karums Priest,1794914108,Vendor\ni:4585,1,1,583,Merchant,Karums Priest,1794914108,Vendor\ni:286979,1,1,445,Merchant,Karums Priest,1794925849,Vendor\ni:2319,6,6,50,Merchant,Karums Priest,1794925849,Vendor\ni:5116,1,1,303,Merchant,Karums Priest,1794944707,Vendor\ni:1081,2,2,50,Merchant,Karums Priest,1794944704,Vendor\ni:1464,1,1,71,Merchant,Karums Priest,1794944704,Vendor\ni:1074,3,3,491,Merchant,Karums Priest,1794944704,Vendor\ni:16887,1,1,2609,Merchant,Karums Priest,1794926901,Vendor\ni:14197::1:12730,1,1,925,Merchant,Karums Priest,1794926901,Vendor\ni:4049,1,1,888,Merchant,Karums Priest,1794926901,Vendor\ni:5116,2,2,303,Merchant,Karums Priest,1794926906,Vendor\ni:4461,4,4,208,Merchant,Karums Priest,1794926906,Vendor\ni:422,3,3,25,Merchant,Karums Priest,1794926906,Vendor\ni:4553,4,4,411,Merchant,Karums Priest,1794948149,Vendor\ni:4784,5,5,360,Merchant,Karums Priest,1794948149,Vendor\ni:4784,2,2,360,Merchant,Karums Priest,1794948149,Vendor\ni:2319,2,2,50,Merchant,Karums Priest,1794948149,Vendor\ni:5741,1,1,111,Merchant,Karums Priest,1794948149,Vendor\ni:276160,1,1,450,Merchant,Karums Priest,1794958473,Vendor\ni:4553,1,1,411,Merchant,Karums Priest,1794958473,Vendor\ni:2785,1,1,1062,Merchant,Karums Priest,1794958473,Vendor\ni:9830::1:12753,1,1,3489,Merchant,Karums Warrior,1794914093,Vendor\ni:4585,3,3,583,Merchant,Karums Warrior,1794914093,Vendor\ni:3739,1,1,1250,Merchant,Karums Warrior,1794914093,Vendor\ni:6398,1,1,989,Merchant,Karums Warrior,1794914093,Vendor\ni:1074,5,5,491,Merchant,Karums Warrior,1794914093,Vendor\ni:1081,9,9,50,Merchant,Karums Warrior,1794914093,Vendor\ni:878,5,5,56,Merchant,Karums Warrior,1794914093,Vendor\ni:2251,8,8,12,Merchant,Karums Warrior,1794914093,Vendor\ni:9824::1:12731,1,1,1599,Merchant,Karums Warrior,1794914093,Vendor\ni:5113,5,10,250,Merchant,Karums Warrior,1794914093,Vendor\ni:6986,5,5,50,Merchant,Karums Warrior,1794914093,Vendor\ni:3780,1,1,1877,Merchant,Karums Warrior,1794914094,Vendor\ni:5113,1,1,250,Merchant,Karums Warrior,1794914100,Vendor\ni:3785,1,1,3650,Merchant,Karums Warrior,1794914100,Vendor\ni:2766,1,1,1564,Merchant,Karums Warrior,1794926264,Vendor\ni:770,5,5,316,Merchant,Karums Warrior,1794926264,Vendor\ni:1697,2,2,445,Merchant,Karums Warrior,1794926264,Vendor\ni:2251,4,4,12,Merchant,Karums Warrior,1794926264,Vendor\ni:3385,1,1,30,Merchant,Karums Warrior,1794926264,Vendor\ni:3781,1,1,3125,Merchant,Karums Warrior,1794926264,Vendor\ni:11416,2,2,328,Merchant,Karums Warrior,1794926264,Vendor\ni:3793,1,1,648,Merchant,Karums Warrior,1794926264,Vendor\ni:9815::1:12722,1,1,1664,Merchant,Karums Warrior,1794926268,Vendor\ni:4461,4,4,208,Merchant,Karums Warrior,1794926268,Vendor\ni:15869,2,2,50,Merchant,Karums Warrior,1794926268,Vendor\ni:3751,1,1,2661,Merchant,Karums Warrior,1794944713,Vendor\ni:4585,3,3,583,Merchant,Karums Warrior,1794944713,Vendor\ni:11416,2,2,328,Merchant,Karums Warrior,1794944713,Vendor\ni:5636,1,1,75,Merchant,Karums Warrior,1794944714,Vendor\ni:5829,1,1,804,Merchant,Karums Warrior,1794944714,Vendor\ni:4586,1,1,713,Merchant,Karums Warrior,1794944714,Vendor\ni:878,3,3,56,Merchant,Karums Warrior,1794944714,Vendor\ni:1074,2,2,491,Merchant,Karums Warrior,1794944714,Vendor\ni:4784,5,5,360,Merchant,Karums Warrior,1794948143,Vendor\ni:1687,1,1,243,Merchant,Karums Warrior,1794948143,Vendor\ni:4722,1,1,2118,Merchant,Karums Warrior,1794948143,Vendor\ni:1686,2,2,733,Merchant,Karums Warrior,1794948143,Vendor\ni:5741,6,6,111,Merchant,Karums Warrior,1794948143,Vendor\ni:4553,5,5,411,Merchant,Karums Warrior,1794948143,Vendor\ni:4784,2,2,360,Merchant,Karums Warrior,1794948143,Vendor\ni:271732,1,1,1521,Merchant,Karums Warrior,1794948143,Vendor\ni:9807::1:12751,1,1,1255,Merchant,Karums Warrior,1794948143,Vendor\ni:279845,1,1,10000,Merchant,Karums Warrior,1794959800,Vendor\ni:273046,1,1,8993,Merchant,Karums Warrior,1794959800,Vendor\ni:4784,1,1,360,Merchant,Karums Warrior,1794959800,Vendor\ni:6613::1:12730,1,1,744,Merchant,Karums Warrior,1794959800,Vendor\ni:1829,1,1,1563,Merchant,Karums Warrior,1794959800,Vendor\ni:1825,1,1,1548,Merchant,Karums Warrior,1794959800,Vendor\ni:3385,1,1,30,Merchant,Karums Warrior,1794959800,Vendor\ni:6439,1,1,237,Merchant,Karums Warrior,1794959801,Vendor\ni:4443,1,1,3472,Merchant,Karums Warrior,1794959801,Vendor\ni:251963,1,1,2991,Merchant,Karums Warrior,1794959801,Vendor\ni:273041,1,1,1732,Merchant,Karums Warrior,1794959802,Vendor\ni:3761,1,1,3306,Merchant,Karums Warrior,1794965368,Vendor\ni:3760,1,1,1500,Merchant,Karums Warrior,1794965368,Vendor\ni:279848,1,1,2298,Merchant,Karums Warrior,1794965368,Vendor\ni:2319,2,2,50,Merchant,Karums Priest,1795111080,Vendor\ni:15461,1,1,841,Merchant,Karums Priest,1795111080,Vendor\ni:273036,1,1,1232,Merchant,Karums Priest,1795111080,Vendor\ni:2319,20,40,50,Merchant,Karums Priest,1795111080,Vendor\ni:6693,1,1,3472,Merchant,Karums Priest,1795111080,Vendor\ni:1701,1,1,376,Merchant,Karums Priest,1795111080,Vendor\ni:3727,19,19,125,Merchant,Karums Priest,1795111083,Vendor\ni:279847,1,1,5725,Merchant,Karums Priest,1795111083,Vendor\ni:15542::1:12749,1,1,2365,Merchant,Karums Priest,1795111160,Vendor\ni:273051,1,1,2659,Merchant,Karums Priest,1795111160,Vendor\ni:270046,1,1,1371,Merchant,Karums Priest,1795111161,Vendor\ni:2032,1,1,1665,Merchant,Karums Priest,1795111164,Vendor\ni:3760,1,1,1500,Merchant,Karums Priest,1795111183,Vendor\ni:251963,1,1,2991,Merchant,Karums Priest,1795111186,Vendor\ni:6282,1,1,2243,Merchant,Karums Priest,1795111201,Vendor\ni:14419,1,1,1919,Merchant,Karums Priest,1795111212,Vendor\ni:765,3,3,10,Merchant,Karums Priest,1795113363,Vendor\ni:250077,5,5,9,Merchant,Karums Priest,1795117880,Vendor\ni:280766,1,1,2489,Merchant,Karums Priest,1795117880,Vendor\ni:5116,3,3,303,Merchant,Karums Priest,1795124436,Vendor\ni:1687,1,1,243,Merchant,Karums Priest,1795124427,Vendor\ni:6685,1,1,1956,Merchant,Karums Priest,1795124427,Vendor\ni:274084,1,1,7207,Merchant,Karums Priest,1795124427,Vendor\ni:770,1,1,316,Merchant,Karums Priest,1795124427,Vendor\ni:1686,5,5,733,Merchant,Karums Priest,1795124427,Vendor\ni:2816,1,1,7175,Merchant,Karums Priest,1795124427,Vendor\ni:6737,1,1,2805,Merchant,Karums Priest,1795118408,Vendor\ni:6720,1,1,3218,Merchant,Karums Priest,1795118408,Vendor\ni:1708,7,7,50,Merchant,Karums Priest,1795118408,Vendor\ni:3771,2,2,50,Merchant,Karums Priest,1795130586,Vendor\ni:1696,1,1,606,Merchant,Karums Priest,1795130586,Vendor\ni:3805,1,1,1049,Merchant,Karums Priest,1795130586,Vendor\ni:268417,1,1,90,Merchant,Karums Priest,1795130588,Vendor\ni:4555,5,5,155,Merchant,Karums Warrior,1795111065,Vendor\ni:4556,2,2,903,Merchant,Karums Warrior,1795111065,Vendor\ni:11416,8,8,328,Merchant,Karums Warrior,1795111065,Vendor\ni:4556,5,5,903,Merchant,Karums Warrior,1795111065,Vendor\ni:1701,2,2,376,Merchant,Karums Warrior,1795111065,Vendor\ni:19938,3,3,580,Merchant,Karums Warrior,1795111065,Vendor\ni:1702,5,5,320,Merchant,Karums Warrior,1795111065,Vendor\ni:6302,3,3,628,Merchant,Karums Warrior,1795111065,Vendor\ni:19937,2,2,780,Merchant,Karums Warrior,1795111065,Vendor\ni:211784,1,1,15,Merchant,Karums Warrior,1795111065,Vendor\ni:6300,4,4,443,Merchant,Karums Warrior,1795111065,Vendor\ni:11385,2,2,145,Merchant,Karums Warrior,1795111066,Vendor\ni:1702,2,2,320,Merchant,Karums Warrior,1795111070,Vendor\ni:5114,4,4,96,Merchant,Karums Warrior,1795111070,Vendor\ni:14193::1:12745,1,1,2006,Merchant,Karums Warrior,1795111074,Vendor\ni:15339::1:12734,1,1,2466,Merchant,Karums Warrior,1795111074,Vendor\ni:3727,19,19,125,Merchant,Karums Warrior,1795111074,Vendor\ni:2871,3,3,40,Merchant,Karums Warrior,1795111074,Vendor\ni:9451,12,12,25,Merchant,Karums Warrior,1795117856,Vendor\ni:6720,1,1,3218,Merchant,Karums Warrior,1795117856,Vendor\ni:16658,1,1,1649,Merchant,Karums Warrior,1795117856,Vendor\ni:274084,1,1,7207,Merchant,Karums Warrior,1795117856,Vendor\ni:250077,5,5,9,Merchant,Karums Warrior,1795117859,Vendor\ni:280805,1,1,6199,Merchant,Karums Warrior,1795117859,Vendor\ni:770,5,5,316,Merchant,Karums Warrior,1795124429,Vendor\ni:1686,2,2,733,Merchant,Karums Warrior,1795124429,Vendor\ni:1687,1,1,243,Merchant,Karums Warrior,1795124429,Vendor\ni:3800,1,1,1068,Merchant,Karums Warrior,1795124429,Vendor\ni:5116,3,3,303,Merchant,Karums Warrior,1795124432,Vendor\ni:3778,1,1,1541,Merchant,Karums Warrior,1795130581,Vendor\ni:3783,1,1,3048,Merchant,Karums Warrior,1795130581,Vendor\ni:770,1,1,316,Merchant,Karums Warrior,1795130581,Vendor\ni:3784,1,1,4208,Merchant,Karums Warrior,1795130581,Vendor\ni:1696,1,1,606,Merchant,Karums Warrior,1795130581,Vendor\ni:2750,1,1,375,Merchant,Karums Warrior,1795130648,Vendor\ni:2751,1,1,375,Merchant,Karums Warrior,1795130648,Vendor\ni:2732,1,1,375,Merchant,Karums Warrior,1795130649,Vendor\ni:2734,1,1,375,Merchant,Karums Warrior,1795130649,Vendor\ni:2748,1,1,375,Merchant,Karums Warrior,1795130649,Vendor\ni:2725,1,1,375,Merchant,Karums Warrior,1795130649,Vendor\ni:6481,1,1,637,Merchant,Karums Warrior,1795130653,Vendor\ni:4048,1,1,1767,Merchant,Karums Warrior,1795130655,Vendor\ni:4074,1,1,4785,Merchant,Karums Warrior,1795130655,Vendor\ni:6738,1,1,7040,Merchant,Karums Warrior,1795130656,Vendor\ni:2751,1,1,375,Merchant,Karums Priest,1795130672,Vendor\ni:2750,1,1,375,Merchant,Karums Priest,1795130672,Vendor\ni:2748,1,1,375,Merchant,Karums Priest,1795130672,Vendor\ni:2745,1,1,375,Merchant,Karums Priest,1795130673,Vendor\ni:1696,1,1,606,Merchant,Karums Priest,1795137777,Vendor\ni:2745,1,1,375,Merchant,Karums Priest,1795137778,Vendor\ni:2749,1,1,375,Merchant,Karums Priest,1795137778,Vendor\ni:1701,1,1,376,Merchant,Karums Priest,1795137778,Vendor\ni:2735,1,1,375,Merchant,Karums Priest,1795137778,Vendor\ni:1687,1,1,243,Merchant,Karums Priest,1795137778,Vendor\ni:1703,1,1,81,Merchant,Karums Priest,1795137779,Vendor\ni:3771,1,1,50,Merchant,Karums Priest,1795167307,Vendor\ni:2751,1,1,375,Merchant,Karums Priest,1795167307,Vendor\ni:2735,2,2,375,Merchant,Karums Priest,1795167307,Vendor\ni:1702,3,3,320,Merchant,Karums Priest,1795167307,Vendor\ni:4093,1,1,713,Merchant,Karums Priest,1795167307,Vendor\ni:1701,3,3,376,Merchant,Karums Priest,1795167307,Vendor\ni:3780,1,1,1877,Merchant,Karums Priest,1795167307,Vendor\ni:770,1,1,316,Merchant,Karums Priest,1795167307,Vendor\ni:3816,1,1,2102,Merchant,Karums Priest,1795167307,Vendor\ni:1703,1,1,81,Merchant,Karums Priest,1795167308,Vendor\ni:3732,1,1,801,Merchant,Karums Priest,1795176116,Vendor\ni:273027,1,1,2324,Merchant,Karums Priest,1795176116,Vendor\ni:4732,1,1,2632,Merchant,Karums Priest,1795176117,Vendor\ni:6402,1,1,4699,Merchant,Karums Priest,1795176117,Vendor\ni:9851::1:12747,1,1,3524,Merchant,Karums Priest,1795176117,Vendor\ni:279889,1,1,3196,Merchant,Karums Priest,1795176117,Vendor\ni:279884,1,1,4043,Merchant,Karums Priest,1795176117,Vendor\ni:9535,1,1,1630,Merchant,Karums Priest,1795176117,Vendor\ni:4133,1,1,1794,Merchant,Karums Priest,1795176117,Vendor\ni:2589,4,4,13,Merchant,Tailoring Altchar,1795198881,Vendor\ni:1688,1,1,806,Merchant,Karums Priest,1795189030,Vendor\ni:1688,5,5,806,Merchant,Karums Priest,1795189030,Vendor\ni:1686,3,3,733,Merchant,Karums Priest,1795189030,Vendor\ni:3771,1,1,50,Merchant,Karums Priest,1795189030,Vendor\ni:255723,1,1,400,Merchant,Karums Priest,1795189031,Vendor\ni:277232,1,1,2273,Merchant,Karums Priest,1795190062,Vendor\ni:3868,1,1,1250,Merchant,Karums Priest,1795200202,Vendor\ni:5498,1,1,200,Multiple Buyers,Invited Undead,1795238922,Auction\ni:7070,1,1,844,Multiple Buyers,Invited Undead,1795238922,Auction\ni:3827,1,1,181,Multiple Buyers,Invited Undead,1795238922,Auction\ni:5637,18,18,89,Multiple Buyers,Invited Undead,1795238922,Auction\ni:5635,10,10,84,Multiple Buyers,Invited Undead,1795238922,Auction\ni:3810,1,1,1145,Merchant,Karums Priest,1795197366,Vendor\ni:4586,1,1,713,Merchant,Karums Priest,1795197366,Vendor\ni:770,2,2,316,Merchant,Karums Priest,1795197366,Vendor\ni:4238,1,1,200,Merchant,Tailoring Altchar,1795198881,Vendor\ni:5572,1,1,250,Merchant,Tailoring Altchar,1795198880,Vendor\ni:12974,1,1,9690,Nevias Coldsteel,Invited Undead,1794945692,Auction\ni:1288,2,2,178,Soros Bank,Invited Undead,1795238921,Auction\ni:4337,2,2,709,Multiple Buyers,Tailoring Altchar,1795239036,Auction\ni:1206,2,2,694,Xeraton Bonecrusher,Mining Altchar,1795246409,Auction\ni:11996::1:12723,1,1,1713,Merchant,Karums Priest,1795239184,Vendor\ni:14423,1,1,3406,Merchant,Karums Priest,1795239184,Vendor\ni:6797,1,1,6362,Merchant,Karums Priest,1795239184,Vendor\ni:279843,1,1,2992,Merchant,Karums Priest,1795239184,Vendor\ni:17057,10,10,7,Merchant,Karums Priest,1795239184,Vendor\ni:7455::1:12729,1,1,5937,Merchant,Karums Priest,1795239184,Vendor\ni:4115,1,1,5783,Merchant,Karums Priest,1795239184,Vendor\ni:4306,377,377,181,Multiple Buyers,Tailoring Altchar,1795239037,Auction\ni:2589,320,320,27,Multiple Buyers,Tailoring Altchar,1795239037,Auction\ni:213544,1,1,357,Shaserra Shaso,Karums Priest,1795200354,Auction\ni:249424,2,2,949,Multiple Buyers,Karums Priest,1795238819,Auction\ni:929,3,3,75,Multiple Buyers,Karums Priest,1795238819,Auction\ni:249399,2,2,3743,Magifarm Thewise,Karums Priest,1795238819,Auction\ni:249428,8,8,248,Multiple Buyers,Karums Priest,1795238819,Auction\ni:3818,18,18,531,Multiple Buyers,Herbalism Altchair,1795238977,Auction\ni:3356,48,48,113,Multiple Buyers,Herbalism Altchair,1795238977,Auction\ni:2452,8,8,835,Multiple Buyers,Herbalism Altchair,1795238977,Auction\ni:3821,6,6,445,Multiple Buyers,Herbalism Altchair,1795238977,Auction\ni:2450,9,9,143,Multiple Buyers,Herbalism Altchair,1795238977,Auction\ni:785,8,8,175,Multiple Buyers,Herbalism Altchair,1795238976,Auction\ni:3820,7,7,317,Multiple Buyers,Herbalism Altchair,1795238976,Auction\ni:249424,1,1,937,Multiple Buyers,Herbalism Altchair,1795238976,Auction\ni:2450,19,19,124,Multiple Buyers,Herbalism Altchair,1795238976,Auction\ni:2449,4,4,291,Multiple Buyers,Herbalism Altchair,1795238976,Auction\ni:213546,1,1,380,Chris Willson,Karums Warrior,1795206368,Auction\ni:211855,1,1,350,Bone Baguette,Karums Warrior,1795200577,Auction\ni:252817,1,1,1330,Малар Уральский,Karums Warrior,1795200551,Auction\ni:2730,1,1,375,Merchant,Karums Warrior,1795200538,Vendor\ni:2728,1,1,375,Merchant,Karums Warrior,1795200538,Vendor\ni:2738,1,1,375,Merchant,Karums Warrior,1795200538,Vendor\ni:9866::1:12724,1,1,5605,Merchant,Karums Warrior,1795200538,Vendor\ni:9294,1,1,2000,Merchant,Karums Warrior,1795200538,Vendor\ni:4300,1,1,700,Merchant,Karums Warrior,1795200538,Vendor\ni:4115,1,1,5783,Merchant,Karums Warrior,1795200537,Vendor\ni:9519,1,1,2288,Merchant,Karums Warrior,1795197345,Vendor\ni:6798,1,1,6386,Merchant,Karums Warrior,1795197345,Vendor\ni:3802,1,1,627,Merchant,Karums Warrior,1795197345,Vendor\ni:4586,1,1,713,Merchant,Karums Warrior,1795197344,Vendor\ni:4585,1,1,583,Merchant,Karums Warrior,1795197344,Vendor\ni:5009,1,1,1696,Merchant,Invited Undead,1795200130,Vendor\ni:5762,1,1,352,Dark Host,Invited Undead,1795200081,Auction\ni:248683,1,1,228,Olle Ockult,Invited Undead,1795193028,Auction\ni:248705,1,1,3800,Multiple Buyers,Invited Undead,1795193028,Auction\ni:248707,1,1,1805,Multiple Buyers,Invited Undead,1795193028,Auction\ni:248688,1,1,1235,Multiple Buyers,Invited Undead,1795193028,Auction\ni:249427,14,14,285,Multiple Buyers,Invited Undead,1795238921,Auction\ni:8146,4,4,474,Multiple Buyers,Invited Undead,1795238921,Auction\ni:7067,3,3,3137,Multiple Buyers,Invited Undead,1795238921,Auction\ni:7443::1:12746,1,1,2243,Merchant,Karums Priest,1795239185,Vendor\ni:3182,5,5,1235,Multiple Buyers,Tailoring Altchar,1795239036,Auction\ni:249399,5,5,3893,Multiple Buyers,Tailoring Altchar,1795239036,Auction\ni:4338,15,30,371,Multiple Buyers,Tailoring Altchar,1795239036,Auction\ni:2592,96,96,219,Multiple Buyers,Tailoring Altchar,1795239036,Auction\ni:4306,22,22,186,Multiple Buyers,Mining Altchar,1795246407,Auction\ni:4234,36,36,213,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:2775,20,20,485,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:1705,2,2,570,Multiple Buyers,Mining Altchar,1795246407,Auction\ni:818,13,13,100,Multiple Buyers,Mining Altchar,1795246407,Auction\ni:2842,3,3,402,Multiple Buyers,Mining Altchar,1795246407,Auction\ni:2592,256,256,218,Multiple Buyers,Tailoring Altchar,1795239037,Auction\ni:4306,149,149,188,Multiple Buyers,Tailoring Altchar,1795239035,Auction\ni:1520,1,1,71,Merchant,Karums Warrior,1795137769,Vendor\ni:3796,1,1,493,Merchant,Karums Warrior,1795137769,Vendor\ni:4586,1,1,713,Merchant,Karums Warrior,1795137769,Vendor\ni:11386,2,2,676,Merchant,Karums Warrior,1795137769,Vendor\ni:1701,4,4,376,Merchant,Karums Warrior,1795137769,Vendor\ni:1702,5,5,320,Merchant,Karums Warrior,1795137769,Vendor\ni:2732,1,1,375,Merchant,Karums Warrior,1795137769,Vendor\ni:2749,1,1,375,Merchant,Karums Warrior,1795137769,Vendor\ni:2744,1,1,375,Merchant,Karums Warrior,1795137769,Vendor\ni:3793,1,1,648,Merchant,Karums Warrior,1795137774,Vendor\ni:3771,1,1,50,Merchant,Karums Warrior,1795137774,Vendor\ni:1703,2,2,81,Merchant,Karums Warrior,1795137774,Vendor\ni:1702,4,4,320,Merchant,Karums Warrior,1795167301,Vendor\ni:5569,1,1,203,Merchant,Karums Warrior,1795167301,Vendor\ni:279046,2,2,390,Merchant,Karums Warrior,1795167301,Vendor\ni:3010,1,1,101,Merchant,Karums Warrior,1795167301,Vendor\ni:3787,1,1,4289,Merchant,Karums Warrior,1795167301,Vendor\ni:3784,1,2,4208,Merchant,Karums Warrior,1795167301,Vendor\ni:3781,1,1,3125,Merchant,Karums Warrior,1795167301,Vendor\ni:2750,1,1,375,Merchant,Karums Warrior,1795167302,Vendor\ni:2745,1,1,375,Merchant,Karums Warrior,1795167302,Vendor\ni:1701,5,10,376,Merchant,Karums Warrior,1795167302,Vendor\ni:1701,2,2,376,Merchant,Karums Warrior,1795167302,Vendor\ni:1703,6,6,81,Merchant,Karums Warrior,1795167306,Vendor\ni:4135,1,1,1130,Merchant,Karums Warrior,1795167356,Vendor\ni:279888,1,1,5307,Merchant,Karums Warrior,1795167909,Vendor\ni:9535,1,1,1630,Merchant,Karums Warrior,1795167909,Vendor\ni:279884,1,1,4043,Merchant,Karums Warrior,1795176065,Vendor\ni:279930,1,1,4817,Merchant,Karums Warrior,1795176065,Vendor\ni:7421::1:12753,1,1,1778,Merchant,Karums Warrior,1795189018,Vendor\ni:2745,1,1,375,Merchant,Karums Warrior,1795189018,Vendor\ni:3037,1,1,4814,Merchant,Karums Warrior,1795189018,Vendor\ni:15545::1:12727,1,1,1348,Merchant,Karums Warrior,1795189018,Vendor\ni:256037,2,2,117,Merchant,Karums Warrior,1795189018,Vendor\ni:2749,2,2,375,Merchant,Karums Warrior,1795189018,Vendor\ni:1708,5,5,50,Merchant,Karums Warrior,1795189019,Vendor\ni:1686,1,1,733,Merchant,Karums Warrior,1795189019,Vendor\ni:1688,5,10,806,Merchant,Karums Warrior,1795189019,Vendor\ni:1630,2,2,66,Merchant,Karums Warrior,1795189019,Vendor\ni:770,8,8,316,Merchant,Karums Warrior,1795189019,Vendor\ni:255723,1,1,400,Merchant,Karums Warrior,1795189023,Vendor\ni:7421::1:12733,1,1,1778,Merchant,Karums Warrior,1795190661,Vendor\ni:277232,1,1,2273,Merchant,Karums Warrior,1795190661,Vendor\ni:249399,1,1,3895,Multiple Buyers,Herbalism Altchair,1795238975,Auction\ni:3358,24,24,418,Multiple Buyers,Herbalism Altchair,1795238975,Auction\ni:3357,25,50,219,Multiple Buyers,Herbalism Altchair,1795238975,Auction\ni:3355,37,37,93,Multiple Buyers,Herbalism Altchair,1795238975,Auction\ni:2453,15,15,93,Multiple Buyers,Herbalism Altchair,1795238976,Auction\ni:4234,73,73,214,Multiple Buyers,Skinning Altchar,1795238871,Auction\ni:4234,30,30,201,Multiple Buyers,Skinning Altchar,1795238871,Auction\ni:5785,4,4,475,Multiple Buyers,Skinning Altchar,1795238871,Auction\ni:4235,13,26,1387,Multiple Buyers,Skinning Altchar,1795238872,Auction\ni:6471,6,6,1046,Multiple Buyers,Skinning Altchar,1795238872,Auction\ni:4232,11,11,304,Multiple Buyers,Skinning Altchar,1795238872,Auction\ni:4461,27,27,210,Multiple Buyers,Skinning Altchar,1795238872,Auction\ni:7428,3,3,238,Multiple Buyers,Skinning Altchar,1795238872,Auction\ni:2319,87,87,114,Kaljaman Sandels,Skinning Altchar,1795238872,Auction\ni:783,7,7,76,Multiple Buyers,Skinning Altchar,1795238873,Auction\ni:929,5,5,75,Multiple Buyers,Invited Undead,1795238920,Auction\ni:8150,5,5,289,Multiple Buyers,Invited Undead,1795238920,Auction\ni:248686,1,1,1710,Multiple Buyers,Invited Undead,1795238920,Auction\ni:4377,2,2,339,Multiple Buyers,Invited Undead,1795238921,Auction\ni:3385,5,5,30,Multiple Buyers,Invited Undead,1795238921,Auction\ni:770,1,1,316,Merchant,Karums Priest,1795360598,Vendor\ni:3809,1,1,962,Merchant,Karums Priest,1795360598,Vendor\ni:3671,1,1,201,Merchant,Karums Priest,1795360598,Vendor\ni:2775,8,8,485,Jagannath Spiritmane,Mining Altchar,1795258110,Auction\ni:2838,20,20,304,Multiple Buyers,Mining Altchar,1795258110,Auction\ni:774,12,12,13,Multiple Buyers,Mining Altchar,1795246409,Auction\ni:249391,25,25,471,Multiple Buyers,Mining Altchar,1795246409,Auction\ni:2835,57,57,8,Multiple Buyers,Mining Altchar,1795246409,Auction\ni:1210,13,13,341,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:2840,41,41,242,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:2770,8,8,228,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:2836,13,13,55,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:2771,23,23,130,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:5500,2,2,1079,Multiple Buyers,Mining Altchar,1795246408,Auction\ni:1288,2,2,185,Merchant,Karums Priest,1795283402,Vendor\ni:1707,1,1,62,Merchant,Karums Priest,1795283396,Vendor\ni:3804,1,1,765,Merchant,Karums Priest,1795283396,Vendor\ni:9784::1:12731,1,1,533,Merchant,Karums Priest,1795283396,Vendor\ni:7111,1,1,3329,Merchant,Karums Priest,1795283396,Vendor\ni:3780,1,1,1877,Merchant,Karums Priest,1795283396,Vendor\ni:10333,1,1,2864,Merchant,Karums Priest,1795283396,Vendor\ni:252846,1,1,1125,Merchant,Karums Priest,1795283396,Vendor\ni:7713,1,1,15316,Merchant,Karums Priest,1795283395,Vendor\ni:3792,1,1,521,Merchant,Karums Priest,1795283395,Vendor\ni:9849::1:12731,1,1,2385,Merchant,Karums Priest,1795283395,Vendor\ni:2780,1,1,374,Merchant,Karums Priest,1795283395,Vendor\ni:7997,1,1,81,Merchant,Karums Priest,1795283395,Vendor\ni:3786,1,1,3957,Merchant,Karums Priest,1795283395,Vendor\ni:3402,1,1,602,Merchant,Karums Priest,1795283395,Vendor\ni:3730,5,5,128,Multiple Buyers,Cooking Altchar,1795246270,Auction\ni:7749,1,1,5293,Merchant,Karums Priest,1795288249,Vendor\ni:15260::1:12752,1,1,11556,Merchant,Karums Priest,1795293820,Vendor\ni:17057,2,2,7,Merchant,Karums Priest,1795293820,Vendor\ni:5569,2,2,203,Merchant,Karums Priest,1795293820,Vendor\ni:3010,1,1,101,Merchant,Karums Priest,1795293820,Vendor\ni:11416,5,5,328,Merchant,Karums Priest,1795328858,Vendor\ni:11418,1,1,604,Merchant,Karums Priest,1795328858,Vendor\ni:5636,2,2,75,Merchant,Karums Priest,1795328858,Vendor\ni:1464,1,1,71,Merchant,Karums Priest,1795328858,Vendor\ni:5829,2,2,804,Merchant,Karums Priest,1795328858,Vendor\ni:6444,2,2,228,Merchant,Karums Priest,1795328858,Vendor\ni:11418,5,5,604,Merchant,Karums Priest,1795328858,Vendor\ni:1464,5,5,71,Merchant,Karums Priest,1795328858,Vendor\ni:6826,1,1,548,Merchant,Karums Priest,1795333984,Vendor\ni:6444,3,3,228,Merchant,Karums Priest,1795333984,Vendor\ni:252774,1,1,350,Merchant,Karums Priest,1795333984,Vendor\ni:1688,1,1,806,Merchant,Karums Priest,1795333984,Vendor\ni:1688,5,5,806,Merchant,Karums Priest,1795333984,Vendor\ni:3671,1,1,201,Merchant,Karums Priest,1795347996,Vendor\ni:4583,1,1,812,Merchant,Karums Priest,1795347996,Vendor\ni:3402,2,2,602,Merchant,Karums Priest,1795360598,Vendor\ni:4460,1,1,175,Merchant,Karums Priest,1795360598,Vendor\ni:20763,2,2,312,Merchant,Karums Priest,1795360598,Vendor\ni:1708,20,20,171,Multiple Buyers,Cooking Altchar,1795371166,Auction\ni:3809,1,1,962,Merchant,Karums Priest,1795339677,Vendor\ni:20763,5,5,312,Merchant,Karums Priest,1795360598,Vendor\ni:7458::1:12722,1,1,3983,Merchant,Karums Priest,1795360598,Vendor\ni:4234,87,87,225,Multiple Buyers,Skinning Altchar,1795371201,Auction\ni:4304,32,32,614,Multiple Buyers,Skinning Altchar,1795371201,Auction\ni:3713,2,2,150,Multiple Buyers,Cooking Altchar,1795371166,Auction\ni:4022,1,1,12059,Merchant,Karums Priest,1795360598,Vendor\ni:249428,3,6,246,Lortig Are,Skinning Altchar,1795371201,Auction\ni:274946,1,1,4407,Merchant,Karums Priest,1795361410,Vendor\ni:729,6,6,16,Zraler Shamy,Cooking Altchar,1795286002,Auction\ni:3174,5,5,26,Multiple Buyers,Cooking Altchar,1795257818,Auction\ni:3667,28,28,111,Multiple Buyers,Cooking Altchar,1795257818,Auction\ni:2924,12,12,26,Belyst Il,Cooking Altchar,1795257818,Auction\ni:4603,14,14,62,White Undead,Cooking Altchar,1795246675,Auction\ni:12184,13,13,285,Multiple Buyers,Cooking Altchar,1795246271,Auction\ni:2251,11,11,20,Multiple Buyers,Cooking Altchar,1795246271,Auction\ni:2677,4,4,162,Multiple Buyers,Cooking Altchar,1795246271,Auction\ni:12205,1,1,190,Multiple Buyers,Cooking Altchar,1795246271,Auction\ni:3404,5,5,285,Multiple Buyers,Cooking Altchar,1795246271,Auction\ni:12202,1,1,637,Multiple Buyers,Cooking Altchar,1795246271,Auction\ni:1081,5,5,47,Zharack Bank,Cooking Altchar,1795246270,Auction\ni:730,2,2,256,Multiple Buyers,Cooking Altchar,1795246270,Auction\ni:9868::1:12728,1,1,2160,Merchant,Karums Priest,1795368485,Vendor\ni:9866::1:12718,1,1,5605,Merchant,Karums Priest,1795368485,Vendor\ni:6418,1,1,1697,Merchant,Karums Priest,1795368485,Vendor\ni:3817,1,1,1585,Merchant,Karums Priest,1795368485,Vendor\ni:5567,1,1,196,Merchant,Karums Priest,1795368485,Vendor\ni:3792,1,1,521,Merchant,Karums Priest,1795368484,Vendor\ni:863::1:12728,1,1,8964,Merchant,Karums Priest,1795371101,Vendor\ni:271740,1,1,1242,Merchant,Karums Priest,1795371101,Vendor\ni:274926,1,1,1000,Merchant,Karums Priest,1795371101,Vendor\ni:7084,1,1,350,Merchant,Karums Priest,1795371101,Vendor\ni:279885,1,1,18358,Merchant,Karums Priest,1795371101,Vendor\ni:12184,20,20,313,Multiple Buyers,Cooking Altchar,1795371166,Auction\ni:3404,12,12,309,Multiple Buyers,Cooking Altchar,1795371166,Auction\ni:12205,1,1,202,Multiple Buyers,Cooking Altchar,1795371165,Auction\ni:12206,8,8,564,Multiple Buyers,Cooking Altchar,1795371165,Auction\ni:769,2,4,188,Multiple Buyers,Cooking Altchar,1795371165,Auction\ni:12037,20,20,333,Multiple Buyers,Cooking Altchar,1795371165,Auction\ni:12203,1,1,237,Multiple Buyers,Cooking Altchar,1795371165,Auction\ni:4235,3,3,1548,Multiple Buyers,Skinning Altchar,1795371202,Auction\ni:3785,1,1,3650,Merchant,Karums Warrior,1795328777,Vendor\ni:6826,3,3,548,Merchant,Karums Warrior,1795328777,Vendor\ni:6444,5,5,228,Merchant,Karums Warrior,1795328777,Vendor\ni:11416,3,3,328,Merchant,Karums Warrior,1795328777,Vendor\ni:1464,3,3,71,Merchant,Karums Warrior,1795328777,Vendor\ni:1688,3,3,806,Merchant,Karums Warrior,1795328778,Vendor\ni:5636,1,1,75,Merchant,Karums Warrior,1795328778,Vendor\ni:11418,3,3,604,Merchant,Karums Warrior,1795328778,Vendor\ni:11416,1,1,328,Merchant,Karums Warrior,1795332271,Vendor\ni:6826,5,5,548,Merchant,Karums Warrior,1795332271,Vendor\ni:6444,2,2,228,Merchant,Karums Warrior,1795332271,Vendor\ni:1688,5,5,806,Merchant,Karums Warrior,1795332271,Vendor\ni:274962,1,1,6330,Merchant,Karums Warrior,1795339667,Vendor\ni:3816,1,1,2102,Merchant,Karums Warrior,1795339667,Vendor\ni:4636,1,1,110,Merchant,Karums Warrior,1795339667,Vendor\ni:1074,1,1,491,Merchant,Karums Warrior,1795339667,Vendor\ni:4585,1,1,583,Merchant,Karums Warrior,1795339667,Vendor\ni:3797,1,1,1692,Merchant,Karums Warrior,1795339667,Vendor\ni:5128,1,1,202,Merchant,Karums Warrior,1795339667,Vendor\ni:6438,2,2,362,Merchant,Karums Warrior,1795347993,Vendor\ni:15233::1:12728,1,1,10476,Merchant,Karums Warrior,1795347993,Vendor\ni:3671,1,1,201,Merchant,Karums Warrior,1795347993,Vendor\ni:5431,2,2,155,Merchant,Karums Warrior,1795347993,Vendor\ni:5429,3,3,137,Merchant,Karums Warrior,1795347993,Vendor\ni:770,1,1,316,Merchant,Karums Warrior,1795347993,Vendor\ni:8746,1,1,682,Merchant,Karums Warrior,1795347993,Vendor\ni:4460,9,9,175,Merchant,Karums Warrior,1795360590,Vendor\ni:281650,1,1,11105,Merchant,Karums Warrior,1795360590,Vendor\ni:3402,1,1,602,Merchant,Karums Warrior,1795360590,Vendor\ni:770,3,3,316,Merchant,Karums Warrior,1795360590,Vendor\ni:5429,1,1,137,Merchant,Karums Warrior,1795360590,Vendor\ni:5431,2,2,155,Merchant,Karums Warrior,1795360590,Vendor\ni:3671,2,2,201,Merchant,Karums Warrior,1795360590,Vendor\ni:3806,1,1,1271,Merchant,Karums Warrior,1795360590,Vendor\ni:20763,4,4,312,Merchant,Karums Warrior,1795360590,Vendor\ni:6444,4,4,228,Merchant,Karums Warrior,1795360590,Vendor\ni:274944,1,1,13672,Merchant,Karums Warrior,1795360591,Vendor\ni:1625::1:12751,1,1,14754,Merchant,Karums Warrior,1795360591,Vendor\ni:9875::1:12745,1,1,2139,Merchant,Karums Warrior,1795360591,Vendor\ni:4044,1,1,4584,Merchant,Karums Warrior,1795360591,Vendor\ni:274614,1,1,5859,Merchant,Karums Warrior,1795368433,Vendor\ni:3804,1,1,765,Merchant,Karums Warrior,1795368433,Vendor\ni:7481::1:12726,1,1,4908,Merchant,Karums Warrior,1795368433,Vendor\ni:3787,1,1,4289,Merchant,Karums Warrior,1795368433,Vendor\ni:5567,1,1,196,Merchant,Karums Warrior,1795368433,Vendor\ni:274160,1,1,7162,Merchant,Karums Warrior,1795368884,Vendor\ni:274926,1,1,1000,Merchant,Karums Warrior,1795368899,Vendor\ni:279885,1,1,18358,Merchant,Karums Warrior,1795371098,Vendor\ni:1465,1,1,9824,Merchant,Karums Warrior,1795371489,Vendor\ni:12037,27,54,84,Multiple Buyers,Cooking Altchar,1795371164,Auction\ni:5504,14,14,61,Multiple Buyers,Cooking Altchar,1795371164,Auction\ni:213545,1,1,567,Leme Mage,Invited Undead,1795333930,Auction\ni:5498,1,1,224,Multiple Buyers,Invited Undead,1795360797,Auction\ni:1288,2,2,215,Foxdonut Bank,Invited Undead,1795360798,Auction\ni:2605,9,9,124,Multiple Buyers,Invited Undead,1795360798,Auction\ni:213546,1,2,380,Cooldown Synonym,Invited Undead,1795361145,Auction\ni:5637,2,2,95,Multiple Buyers,Invited Undead,1795371228,Auction\ni:249391,2,2,314,Zùll Briseãme,Invited Undead,1795371228,Auction\ni:3665,10,10,150,Merchant,Invited Undead,1795371617,Vendor\ni:2871,15,15,40,Merchant,Invited Undead,1795371617,Vendor\ni:5500,1,1,750,Merchant,Invited Undead,1795371618,Vendor\ni:213544,1,1,15,Merchant,Invited Undead,1795371619,Vendor\ni:3358,4,4,432,Multiple Buyers,Herbalism Altchair,1795371279,Auction\ni:3820,2,2,350,Multiple Buyers,Herbalism Altchair,1795371279,Auction\ni:3357,7,7,254,Multiple Buyers,Herbalism Altchair,1795371280,Auction\ni:3821,24,24,599,Multiple Buyers,Herbalism Altchair,1795371280,Auction\ni:3355,3,3,86,Commerzbank De,Herbalism Altchair,1795371280,Auction\ni:3356,20,20,116,Multiple Buyers,Herbalism Altchair,1795371280,Auction\ni:4338,21,21,332,Multiple Buyers,Tailoring Altchar,1795371353,Auction\ni:4306,295,295,162,Multiple Buyers,Tailoring Altchar,1795371353,Auction\ni:3577,11,11,936,Multiple Buyers,Mining Altchar,1795375488,Auction\ni:2776,7,14,946,Multiple Buyers,Mining Altchar,1795375488,Auction\ni:3478,15,15,180,Multiple Buyers,Mining Altchar,1795375487,Auction\ni:1529,3,3,929,Gricus Beerbear,Mining Altchar,1795375487,Auction\ni:1705,2,2,570,Mini Franger,Mining Altchar,1795371316,Auction\ni:2838,44,44,285,Multiple Buyers,Mining Altchar,1795371316,Auction\ni:2770,13,13,233,Multiple Buyers,Mining Altchar,1795371315,Auction\ni:3864,2,2,847,Multiple Buyers,Mining Altchar,1795371315,Auction\ni:2772,58,58,245,Multiple Buyers,Mining Altchar,1795371315,Auction\ni:2771,18,18,135,Multiple Buyers,Mining Altchar,1795371315,Auction\ni:2836,11,11,65,Multiple Buyers,Mining Altchar,1795371315,Auction\ni:4587,2,2,807,Merchant,Karums Priest,1795416158,Vendor\ni:4026,1,1,4362,Merchant,Karums Priest,1795416157,Vendor\ni:17057,9,9,7,Merchant,Karums Priest,1795416157,Vendor\ni:4586,5,5,713,Merchant,Karums Priest,1795416157,Vendor\ni:15233::1:12727,1,1,10476,Merchant,Karums Priest,1795416257,Vendor\ni:7495::1:12731,1,1,9558,Merchant,Karums Priest,1795416256,Vendor\ni:15261::1:12726,1,1,13530,Merchant,Karums Priest,1795424768,Vendor\ni:3771,1,1,50,Merchant,Karums Priest,1795424768,Vendor\ni:3962,1,1,3079,Merchant,Karums Priest,1795424768,Vendor\ni:1520,5,20,71,Merchant,Karums Priest,1795424768,Vendor\ni:11203,1,1,1100,Merchant,Karums Priest,1795418236,Vendor\ni:4137,1,1,4010,Merchant,Karums Priest,1795424768,Vendor\ni:5250,1,1,2646,Merchant,Karums Priest,1795425125,Vendor\ni:279930,1,1,4817,Merchant,Karums Priest,1795425125,Vendor\ni:4020,1,1,11189,Merchant,Karums Priest,1795504955,Vendor\ni:9706,1,1,9212,Merchant,Karums Priest,1795504955,Vendor\ni:14245::1:12720,1,1,2346,Merchant,Karums Priest,1795504955,Vendor\ni:14776,1,1,6326,Merchant,Karums Priest,1795504955,Vendor\ni:3172,5,5,17,Gõzan Gõketsu,Cooking Altchar,1795426362,Auction\ni:1613::1:12718,1,1,19139,Merchant,Karums Priest,1795466253,Vendor\ni:9703,1,1,4272,Merchant,Karums Priest,1795466253,Vendor\ni:10702,1,1,5379,Merchant,Karums Priest,1795466253,Vendor\ni:1520,5,10,71,Merchant,Karums Warrior,1795416149,Vendor\ni:3940,1,1,1630,Merchant,Karums Warrior,1795416150,Vendor\ni:1630,5,15,66,Merchant,Karums Warrior,1795416150,Vendor\ni:1630,1,1,66,Merchant,Karums Warrior,1795416150,Vendor\ni:770,1,1,316,Merchant,Karums Warrior,1795416150,Vendor\ni:1688,2,2,806,Merchant,Karums Warrior,1795416150,Vendor\ni:4587,3,3,807,Merchant,Karums Warrior,1795416150,Vendor\ni:4586,5,5,713,Merchant,Karums Warrior,1795416150,Vendor\ni:15251::1:12741,1,1,17685,Merchant,Karums Warrior,1795416150,Vendor\ni:9900::1:12734,1,1,3195,Merchant,Karums Warrior,1795416150,Vendor\ni:2799,2,2,67,Merchant,Karums Warrior,1795418163,Vendor\ni:4097,1,1,305,Merchant,Karums Warrior,1795424763,Vendor\ni:8751,1,1,2618,Merchant,Karums Warrior,1795424763,Vendor\ni:4026,1,1,4362,Merchant,Karums Warrior,1795424763,Vendor\ni:2749,1,1,375,Merchant,Karums Warrior,1795424763,Vendor\ni:9294,1,1,2000,Merchant,Karums Warrior,1795424763,Vendor\ni:770,1,1,316,Merchant,Karums Warrior,1795424763,Vendor\ni:1520,2,2,71,Merchant,Karums Warrior,1795424763,Vendor\ni:2738,1,1,375,Merchant,Karums Warrior,1795424763,Vendor\ni:1520,5,10,71,Merchant,Karums Warrior,1795424763,Vendor\ni:273646,1,1,1801,Merchant,Karums Warrior,1795425115,Vendor\ni:4128,1,1,14587,Merchant,Karums Warrior,1795425115,Vendor\ni:4109,1,1,4393,Merchant,Karums Warrior,1795441160,Vendor\ni:270087,1,1,4303,Merchant,Karums Warrior,1795466248,Vendor\ni:15376::1:12719,1,1,8653,Merchant,Karums Warrior,1795466248,Vendor\ni:770,6,6,316,Merchant,Karums Warrior,1795466248,Vendor\ni:4460,10,10,175,Merchant,Karums Warrior,1795466248,Vendor\ni:4586,3,3,713,Merchant,Karums Warrior,1795466248,Vendor\ni:9703,1,1,4272,Merchant,Karums Warrior,1795466248,Vendor\ni:4079,1,1,6753,Merchant,Karums Priest,1795545334,Vendor\ni:5429,1,1,137,Merchant,Karums Priest,1795545334,Vendor\ni:17058,19,19,7,Merchant,Karums Priest,1795527735,Vendor\ni:268416,1,1,25,Merchant,Karums Priest,1795527738,Vendor\ni:4402,5,5,1033,Multiple Buyers,Invited Undead,1795523765,Auction\ni:8146,7,7,475,Multiple Buyers,Invited Undead,1795523765,Auction\ni:249391,1,1,798,Multiple Buyers,Invited Undead,1795523765,Auction\ni:3928,5,5,379,Multiple Buyers,Invited Undead,1795523765,Auction\ni:3827,12,12,143,Multiple Buyers,Invited Undead,1795523765,Auction\ni:8151,8,8,237,Multiple Buyers,Invited Undead,1795523765,Auction\ni:5637,5,5,655,Multiple Buyers,Invited Undead,1795523766,Auction\ni:1710,3,3,281,Lucky Big,Invited Undead,1795523766,Auction\ni:4402,3,3,1036,Multiple Buyers,Invited Undead,1795523766,Auction\ni:4017,1,1,6910,Merchant,Karums Warrior,1795504685,Vendor\ni:3986,1,1,5332,Merchant,Karums Warrior,1795504685,Vendor\ni:2799,1,1,67,Merchant,Karums Warrior,1795504713,Vendor\ni:8364,1,1,6,Merchant,Karums Warrior,1795504720,Vendor\ni:249511,1,1,2000,Merchant,Karums Warrior,1795504921,Vendor\ni:15569::1:12742,1,1,7162,Merchant,Karums Warrior,1795504921,Vendor\ni:7919,1,5,2476,Merchant,Karums Warrior,1795507742,Vendor\ni:9706,1,1,9212,Merchant,Karums Warrior,1795507742,Vendor\ni:7919,1,7,2476,Merchant,Karums Warrior,1795509887,Vendor\ni:8750,1,1,1863,Merchant,Karums Warrior,1795545330,Vendor\ni:5431,2,2,155,Merchant,Karums Warrior,1795545330,Vendor\ni:10299::1:12725,1,1,3778,Merchant,Karums Warrior,1795545331,Vendor\ni:4023,1,1,6215,Merchant,Karums Warrior,1795545331,Vendor\ni:6438,1,1,362,Merchant,Karums Warrior,1795545331,Vendor\ni:3806,1,1,1271,Merchant,Karums Warrior,1795545331,Vendor\ni:3941,1,1,2598,Merchant,Karums Warrior,1795545331,Vendor\ni:5429,1,1,137,Merchant,Karums Warrior,1795545331,Vendor\ni:271646,1,1,7,Merchant,Karums Priest,1795545367,Vendor\ni:2295,3,3,70,Merchant,Karums Priest,1795567806,Vendor\ni:3403,2,2,321,Merchant,Karums Priest,1795567806,Vendor\ni:271893,2,2,1,Merchant,Karums Priest,1795567806,Vendor\ni:4583,1,1,812,Merchant,Karums Warrior,1795567800,Vendor\ni:276105,1,1,5006,Merchant,Karums Warrior,1795567800,Vendor\ni:2295,5,5,70,Merchant,Karums Warrior,1795567800,Vendor\ni:3805,1,1,1049,Merchant,Karums Warrior,1795567800,Vendor\ni:770,1,1,316,Merchant,Karums Warrior,1795567800,Vendor\ni:271893,1,1,1,Merchant,Karums Warrior,1795567800,Vendor\ni:3779,1,1,2835,Merchant,Karums Warrior,1795567800,Vendor\ni:3403,4,4,321,Merchant,Karums Warrior,1795567800,Vendor\ni:3963,1,1,1402,Merchant,Karums Warrior,1795567800,Vendor\ni:5116,7,7,285,Multiple Buyers,Skinning Altchar,1795523880,Auction\ni:4461,28,28,219,Multiple Buyers,Skinning Altchar,1795523880,Auction\ni:7428,1,1,238,Multiple Buyers,Skinning Altchar,1795523880,Auction\ni:4304,73,73,663,Multiple Buyers,Skinning Altchar,1795523880,Auction\ni:8165,2,2,475,Multiple Buyers,Skinning Altchar,1795523880,Auction\ni:4235,7,7,1392,Multiple Buyers,Skinning Altchar,1795523880,Auction\ni:4234,116,116,260,Multiple Buyers,Skinning Altchar,1795523881,Auction\ni:4461,4,4,216,Multiple Buyers,Skinning Altchar,1795523881,Auction\ni:8169,6,6,516,Multiple Buyers,Skinning Altchar,1795523881,Auction\ni:4304,10,10,532,Multiple Buyers,Skinning Altchar,1795523881,Auction\ni:274955,1,1,5311,Merchant,Karums Priest,1795723391,Vendor\ni:19937,1,1,780,Merchant,Karums Priest,1795723391,Vendor\ni:19938,2,2,580,Merchant,Karums Priest,1795723391,Vendor\ni:3942,1,1,2636,Merchant,Karums Priest,1795723391,Vendor\ni:5829,1,1,804,Merchant,Karums Priest,1795723391,Vendor\ni:1464,1,1,71,Merchant,Karums Priest,1795723391,Vendor\ni:4601,1,1,100,Merchant,Karums Priest,1795723392,Vendor\ni:270074,1,1,6422,Merchant,Karums Priest,1795723392,Vendor\ni:270074,1,1,6422,Merchant,Karums Warrior,1795723388,Vendor\ni:7491::1:12728,1,1,6158,Merchant,Karums Warrior,1795723388,Vendor\ni:274948,1,1,12947,Merchant,Karums Warrior,1795723388,Vendor\ni:3986,1,1,5332,Merchant,Karums Warrior,1795723388,Vendor\ni:19937,2,2,780,Merchant,Karums Warrior,1795723388,Vendor\ni:3961,1,1,1503,Merchant,Karums Warrior,1795725726,Vendor\ni:6302,1,1,628,Merchant,Karums Warrior,1795725726,Vendor\ni:8749,1,1,1603,Merchant,Karums Priest,1795725733,Vendor\ni:1520,1,1,71,Merchant,Karums Priest,1795725733,Vendor\ni:4583,1,1,812,Merchant,Karums Priest,1795725733,Vendor\ni:4424,2,2,100,Merchant,Karums Warrior,1795818386,Vendor\ni:9416,1,1,28348,Merchant,Karums Warrior,1795818386,Vendor\ni:6802,1,1,18003,Merchant,Karums Warrior,1795818386,Vendor\ni:10298::1:12732,1,1,1243,Merchant,Karums Warrior,1795818387,Vendor\ni:9394,1,1,8087,Merchant,Karums Warrior,1795818387,Vendor\ni:8143,1,1,7227,Merchant,Karums Warrior,1795818387,Vendor\ni:2592,4,4,236,Awokane Xp,Tailoring Altchar,1795524004,Auction\ni:279845,1,1,10000,Merchant,Karums Priest,1795854956,Vendor\ni:274948,1,1,12947,Merchant,Karums Priest,1795854956,Vendor\ni:4002,1,1,2463,Merchant,Karums Priest,1795854956,Vendor\ni:15369::1:12733,1,1,3097,Merchant,Karums Priest,1795854956,Vendor\ni:15798,6,6,50,Merchant,Karums Priest,1795854956,Vendor\ni:15793,4,4,50,Merchant,Karums Priest,1795854956,Vendor\ni:6444,1,1,228,Merchant,Karums Priest,1795854956,Vendor\ni:4460,2,2,175,Merchant,Karums Priest,1795854956,Vendor\ni:9519,1,1,2288,Merchant,Karums Priest,1795854956,Vendor\ni:15374::1:12751,1,1,7363,Merchant,Karums Priest,1795854957,Vendor\ni:277221,1,1,7945,Merchant,Karums Priest,1795858344,Vendor\ni:4424,1,1,100,Merchant,Karums Priest,1795858658,Vendor\ni:1710,3,3,125,Merchant,Karums Priest,1795858658,Vendor\ni:9661,1,1,9051,Merchant,Karums Priest,1795858658,Vendor\ni:274977,1,1,500,Merchant,Karums Priest,1795858658,Vendor\ni:918,1,1,1250,Merchant,Karums Priest,1795871878,Vendor\ni:221498,1,1,5000,Merchant,Karums Priest,1795871878,Vendor\ni:15215::1:12718,1,1,16744,Merchant,Karums Priest,1795871878,Vendor\ni:15215::1:12731,1,1,16744,Merchant,Karums Priest,1795871878,Vendor\ni:6149,3,3,120,Merchant,Karums Priest,1795871877,Vendor\ni:6300,5,5,443,Merchant,Karums Priest,1795871094,Vendor\ni:6302,1,1,628,Merchant,Karums Priest,1795871094,Vendor\ni:11408,1,1,898,Merchant,Karums Priest,1795871094,Vendor\ni:11409,1,1,503,Merchant,Karums Priest,1795871094,Vendor\ni:6302,5,5,628,Merchant,Karums Priest,1795871094,Vendor\ni:11418,3,3,604,Merchant,Karums Priest,1795871094,Vendor\ni:11417,3,3,1204,Merchant,Karums Priest,1795871094,Vendor\ni:5829,1,1,804,Merchant,Karums Priest,1795871094,Vendor\ni:9633,1,1,5847,Merchant,Karums Priest,1795875780,Vendor\ni:19038,1,1,11145,Merchant,Karums Priest,1795875780,Vendor\ni:4625,2,2,1499,Multiple Buyers,Herbalism Altchair,1795523936,Auction\ni:3355,6,6,95,Multiple Buyers,Herbalism Altchair,1795523936,Auction\ni:8153,9,9,5,Multiple Buyers,Herbalism Altchair,1795523936,Auction\ni:3358,12,12,561,Multiple Buyers,Herbalism Altchair,1795523936,Auction\ni:3357,8,8,285,Multiple Buyers,Herbalism Altchair,1795523937,Auction\ni:3356,23,23,116,Multiple Buyers,Herbalism Altchair,1795523937,Auction\ni:8831,2,2,659,Multiple Buyers,Herbalism Altchair,1795523937,Auction\ni:2453,3,3,81,Cur Zor,Herbalism Altchair,1795523937,Auction\ni:8831,2,2,661,Multiple Buyers,Herbalism Altchair,1795523937,Auction\ni:5762,1,1,347,Beeg Banka,Tailoring Altchar,1795504720,Auction\ni:4338,74,74,322,Multiple Buyers,Tailoring Altchar,1795524003,Auction\ni:4306,107,107,187,Multiple Buyers,Tailoring Altchar,1795524004,Auction\ni:4599,1,1,100,Merchant,Karums Priest,1795881349,Vendor\ni:3936,1,1,985,Merchant,Karums Priest,1795881349,Vendor\ni:1520,4,4,71,Merchant,Karums Priest,1795881349,Vendor\ni:2735,2,2,375,Merchant,Karums Priest,1795881349,Vendor\ni:4588,1,1,900,Merchant,Karums Priest,1795881349,Vendor\ni:2745,1,1,375,Merchant,Karums Priest,1795881349,Vendor\ni:2748,1,1,375,Merchant,Karums Priest,1795881349,Vendor\ni:2751,1,1,375,Merchant,Karums Priest,1795881348,Vendor\ni:2750,1,1,375,Merchant,Karums Priest,1795881348,Vendor\ni:2749,1,1,375,Merchant,Karums Priest,1795881348,Vendor\ni:2748,1,1,375,Merchant,Karums Priest,1795881876,Vendor\ni:2751,1,1,375,Merchant,Karums Priest,1795881876,Vendor\ni:4097,4,4,305,Merchant,Karums Priest,1795886765,Vendor\ni:3936,1,1,985,Merchant,Karums Priest,1795886765,Vendor\ni:2750,1,1,375,Merchant,Karums Priest,1795886765,Vendor\ni:9930::1:12735,1,1,4287,Merchant,Karums Priest,1795891703,Vendor\ni:4478,1,1,10176,Merchant,Karums Priest,1795891702,Vendor\ni:2748,2,2,375,Merchant,Karums Priest,1795891702,Vendor\ni:4022,1,1,12059,Merchant,Karums Priest,1795891702,Vendor\ni:2735,1,1,375,Merchant,Karums Priest,1795891702,Vendor\ni:4024,1,1,9821,Merchant,Karums Priest,1795891702,Vendor\ni:4093,2,2,713,Merchant,Karums Priest,1795891702,Vendor\ni:4092,1,1,1296,Merchant,Karums Priest,1795891702,Vendor\ni:11386,2,2,676,Merchant,Karums Priest,1795891702,Vendor\ni:4018,1,1,6372,Merchant,Karums Warrior,1795881345,Vendor\ni:1520,5,5,71,Merchant,Karums Warrior,1795881345,Vendor\ni:1520,2,2,71,Merchant,Karums Warrior,1795881345,Vendor\ni:8387,1,1,1000,Merchant,Karums Warrior,1795898286,Vendor\ni:17687,1,1,9937,Merchant,Karums Warrior,1795898286,Vendor\ni:9895::1:12721,1,1,5221,Merchant,Karums Warrior,1795899510,Vendor\ni:7492::1:12725,1,1,3015,Merchant,Karums Warrior,1795899510,Vendor\ni:17058,13,13,7,Merchant,Karums Priest,1795896283,Vendor\ni:1710,3,3,125,Merchant,Karums Priest,1795896283,Vendor\ni:4117,1,1,3119,Merchant,Karums Priest,1795896521,Vendor\ni:4131,1,1,3815,Merchant,Karums Priest,1795896520,Vendor\ni:286998,1,1,2407,Merchant,Karums Priest,1795896520,Vendor\ni:7357::1:12718,1,1,1875,Merchant,Karums Priest,1795896520,Vendor\ni:270092,1,1,13979,Merchant,Karums Warrior,1795898286,Vendor\ni:5028,1,1,7559,Merchant,Karums Warrior,1795898286,Vendor\ni:4023,1,1,6215,Merchant,Karums Warrior,1795891701,Vendor\ni:4018,1,1,6372,Merchant,Karums Warrior,1795891701,Vendor\ni:9917::1:12730,1,1,5519,Merchant,Karums Warrior,1795891701,Vendor\ni:4097,5,5,305,Merchant,Karums Warrior,1795886759,Vendor\ni:5011,1,1,1912,Merchant,Karums Warrior,1795883016,Vendor\ni:9647,1,1,7962,Merchant,Karums Warrior,1795883016,Vendor\ni:4422,1,1,112,Merchant,Karums Warrior,1795883016,Vendor\ni:3964,1,1,2127,Merchant,Karums Warrior,1795882372,Vendor\ni:277256,1,1,12013,Merchant,Karums Warrior,1795881345,Vendor\ni:2744,2,2,375,Merchant,Karums Priest,1795897793,Vendor\ni:2745,1,1,375,Merchant,Karums Priest,1795897793,Vendor\ni:2742,4,4,375,Merchant,Karums Priest,1795897793,Vendor\ni:2738,1,1,375,Merchant,Karums Priest,1795897793,Vendor\ni:2740,2,2,375,Merchant,Karums Priest,1795897793,Vendor\ni:2732,1,1,375,Merchant,Karums Priest,1795897793,Vendor\ni:2734,1,1,375,Merchant,Karums Priest,1795897793,Vendor\ni:2730,2,2,375,Merchant,Karums Priest,1795897793,Vendor\ni:2725,2,2,375,Merchant,Karums Priest,1795897793,Vendor\ni:2728,3,3,375,Merchant,Karums Priest,1795897793,Vendor\ni:2735,1,1,375,Merchant,Karums Priest,1795897793,Vendor\ni:270084,1,1,5263,Merchant,Karums Priest,1795897903,Vendor\ni:8194::1:12724,1,1,13877,Merchant,Karums Priest,1795897903,Vendor\ni:6803,1,1,7201,Merchant,Karums Priest,1795897903,Vendor\ni:281265,1,1,565,Merchant,Karums Priest,1795897903,Vendor\ni:274149,1,1,1537,Merchant,Karums Priest,1795897903,Vendor\ni:2748,1,1,375,Merchant,Karums Priest,1795897903,Vendor\ni:4019,1,1,8336,Merchant,Karums Warrior,1795854952,Vendor\ni:287006,1,1,13389,Merchant,Karums Warrior,1795854952,Vendor\ni:15798,2,2,50,Merchant,Karums Warrior,1795854952,Vendor\ni:15793,2,2,50,Merchant,Karums Warrior,1795854952,Vendor\ni:3187::1:12733,1,1,14870,Merchant,Karums Warrior,1795854952,Vendor\ni:4002,1,1,2463,Merchant,Karums Warrior,1795854952,Vendor\ni:4460,3,3,175,Merchant,Karums Warrior,1795854952,Vendor\ni:6444,1,1,228,Merchant,Karums Warrior,1795854953,Vendor\ni:2870,1,1,2935,Merchant,Karums Warrior,1795858340,Vendor\ni:15978::1:12724,1,1,5385,Merchant,Karums Warrior,1795858648,Vendor\ni:15794,1,4,39,Merchant,Karums Warrior,1795858648,Vendor\ni:2740,1,1,375,Merchant,Karums Warrior,1795858648,Vendor\ni:9661,1,1,9051,Merchant,Karums Warrior,1795858648,Vendor\ni:287073,1,1,10786,Merchant,Karums Warrior,1795858648,Vendor\ni:14439,1,1,3836,Merchant,Karums Warrior,1795871033,Vendor\ni:4599,1,1,100,Merchant,Karums Warrior,1795871033,Vendor\ni:11417,2,2,1204,Merchant,Karums Warrior,1795871033,Vendor\ni:4026,1,1,4362,Merchant,Karums Warrior,1795871033,Vendor\ni:4022,1,1,12059,Merchant,Karums Warrior,1795871033,Vendor\ni:14841,1,1,4284,Merchant,Karums Warrior,1795871873,Vendor\ni:221498,1,1,5000,Merchant,Karums Warrior,1795871873,Vendor\ni:271719,1,1,2229,Merchant,Karums Warrior,1795875776,Vendor\ni:10092::1:12725,1,1,5602,Merchant,Karums Warrior,1795875776,Vendor\ni:4107,1,1,2136,Merchant,Karums Warrior,1795875776,Vendor\ni:7969,1,1,262,Multiple Buyers,Invited Undead,1795882772,Auction\ni:248690,1,1,190,Doctor Albino,Invited Undead,1795882771,Auction\ni:213543,1,2,560,Harald Halbtot,Invited Undead,1795871589,Auction\ni:3241,10,10,337,Multiple Buyers,Invited Undead,1795982784,Auction\ni:7972,2,2,380,Multiple Buyers,Invited Undead,1795982784,Auction\ni:9260,6,6,569,Multiple Buyers,Invited Undead,1795982784,Auction\ni:249391,3,3,456,Alt Baba,Invited Undead,1795982784,Auction\ni:6530,5,5,29,Multiple Buyers,Invited Undead,1795982785,Auction\ni:248692,1,1,19,Multiple Buyers,Invited Undead,1795882772,Auction\ni:8151,8,16,238,Multiple Buyers,Invited Undead,1795982784,Auction\ni:8146,1,1,474,Multiple Buyers,Invited Undead,1795982784,Auction\ni:8152,1,1,475,Multiple Buyers,Invited Undead,1795882771,Auction\ni:8150,1,2,284,Multiple Buyers,Invited Undead,1795882772,Auction\ni:4402,1,1,1824,Multiple Buyers,Invited Undead,1795882772,Auction\ni:3827,3,6,357,Multiple Buyers,Invited Undead,1795982786,Auction\ni:3928,25,25,390,Multiple Buyers,Invited Undead,1795982785,Auction\ni:5498,1,2,200,Multiple Buyers,Invited Undead,1795982785,Auction\ni:5637,2,2,94,Multiple Buyers,Invited Undead,1795982785,Auction\ni:3940,1,2,1630,Merchant,Karums Priest,1795960653,Vendor\ni:9358,1,1,228,Merchant,Karums Priest,1795960653,Vendor\ni:3927,1,1,150,Merchant,Karums Priest,1795960653,Vendor\ni:9355,1,1,376,Merchant,Karums Priest,1795960653,Vendor\ni:3937,1,1,2018,Merchant,Karums Priest,1795968136,Vendor\ni:9638,1,1,6875,Merchant,Karums Priest,1795968136,Vendor\ni:6302,5,5,628,Merchant,Karums Priest,1795968136,Vendor\ni:6302,1,1,628,Merchant,Karums Priest,1795968136,Vendor\ni:9395,1,1,1565,Merchant,Karums Priest,1795968136,Vendor\ni:6300,2,2,443,Merchant,Karums Priest,1795968136,Vendor\ni:10826,1,1,25501,Merchant,Karums Priest,1795970578,Vendor\ni:10318,1,1,1750,Merchant,Karums Priest,1795970578,Vendor\ni:11386,2,2,676,Merchant,Karums Priest,1795970578,Vendor\ni:6302,2,2,628,Merchant,Karums Priest,1795970578,Vendor\ni:4584,1,1,937,Merchant,Karums Priest,1795970578,Vendor\ni:9658,1,1,4086,Merchant,Karums Priest,1795970577,Vendor\ni:14429,1,1,2644,Merchant,Karums Priest,1795977233,Vendor\ni:4424,1,1,100,Merchant,Karums Priest,1795977233,Vendor\ni:9334,1,1,47,Merchant,Karums Priest,1795977233,Vendor\ni:9242,1,1,2421,Merchant,Karums Priest,1795977233,Vendor\ni:14262::1:12719,1,1,3156,Merchant,Karums Priest,1795977233,Vendor\ni:6300,1,1,443,Merchant,Karums Priest,1795977233,Vendor\ni:1520,3,3,71,Merchant,Karums Priest,1795977233,Vendor\ni:6149,2,2,120,Merchant,Karums Priest,1795977233,Vendor\ni:1520,5,5,71,Merchant,Karums Priest,1795977233,Vendor\ni:6302,5,5,628,Merchant,Karums Priest,1795977233,Vendor\ni:1520,1,1,71,Merchant,Karums Priest,1795979499,Vendor\ni:254040,1,1,1500,Merchant,Karums Priest,1795979499,Vendor\ni:270093,1,1,5091,Merchant,Karums Priest,1795979499,Vendor\ni:10704,1,1,13649,Merchant,Karums Priest,1795981593,Vendor\ni:10701,1,1,7536,Merchant,Karums Priest,1795981592,Vendor\ni:4587,1,1,807,Merchant,Karums Priest,1795981592,Vendor\ni:9527,1,1,25514,Merchant,Karums Priest,1795981592,Vendor\ni:9531,1,1,10695,Merchant,Karums Priest,1795981592,Vendor\ni:213546,1,2,231,Howard Blackheart,Invited Undead,1795899878,Auction\ni:213544,1,1,219,Piere Dole,Invited Undead,1795899837,Auction\ni:213543,1,2,190,Karen Slikhår,Invited Undead,1795899816,Auction\ni:8146,3,3,475,Olan Durai,Invited Undead,1795897304,Auction\ni:7437::1:12730,1,1,1805,Miss Coyons,Invited Undead,1795895743,Auction\ni:248693,1,1,218,Multiple Buyers,Invited Undead,1795882773,Auction\ni:4422,1,1,427,Multiple Buyers,Invited Undead,1795882772,Auction\ni:5637,2,2,124,Multiple Buyers,Invited Undead,1795882772,Auction\ni:8749,1,2,1603,Merchant,Karums Warrior,1795960648,Vendor\ni:4424,1,1,100,Merchant,Karums Warrior,1795960648,Vendor\ni:4026,1,1,4362,Merchant,Karums Warrior,1795960648,Vendor\ni:4422,1,1,112,Merchant,Karums Warrior,1795960648,Vendor\ni:9355,2,2,376,Merchant,Karums Warrior,1795960648,Vendor\ni:3986,1,1,5332,Merchant,Karums Warrior,1795960648,Vendor\ni:19936,1,1,830,Merchant,Karums Warrior,1795960649,Vendor\ni:9358,4,4,228,Merchant,Karums Warrior,1795960649,Vendor\ni:9357,2,2,227,Merchant,Karums Warrior,1795960649,Vendor\ni:9356,3,3,217,Merchant,Karums Warrior,1795960649,Vendor\ni:14431,1,1,2877,Merchant,Karums Warrior,1795960649,Vendor\ni:4019,1,1,8336,Merchant,Karums Warrior,1795960649,Vendor\ni:9251,1,1,62,Merchant,Karums Warrior,1795960732,Vendor\ni:10320,1,1,1750,Merchant,Karums Warrior,1795960732,Vendor\ni:4022,1,1,12059,Merchant,Karums Warrior,1795960732,Vendor\ni:9253,1,1,62,Merchant,Karums Warrior,1795960732,Vendor\ni:4019,1,2,8336,Merchant,Karums Warrior,1795967548,Vendor\ni:6302,2,2,628,Merchant,Karums Warrior,1795967548,Vendor\ni:8430,4,4,46,Merchant,Karums Warrior,1795967549,Vendor\ni:3936,1,1,985,Merchant,Karums Warrior,1795967549,Vendor\ni:20641,1,1,4829,Merchant,Karums Warrior,1795967549,Vendor\ni:9638,1,1,6875,Merchant,Karums Warrior,1795967549,Vendor\ni:4018,1,1,6372,Merchant,Karums Warrior,1795967549,Vendor\ni:4026,1,1,4362,Merchant,Karums Warrior,1795967549,Vendor\ni:6300,2,2,443,Merchant,Karums Warrior,1795967549,Vendor\ni:8429,3,3,31,Merchant,Karums Warrior,1795967549,Vendor\ni:16739,1,1,7300,Merchant,Karums Warrior,1795968232,Vendor\ni:6302,3,3,628,Merchant,Karums Warrior,1795970575,Vendor\ni:4583,2,2,812,Merchant,Karums Warrior,1795970575,Vendor\ni:19935,1,1,830,Merchant,Karums Warrior,1795970575,Vendor\ni:6300,2,2,443,Merchant,Karums Warrior,1795970575,Vendor\ni:10207::1:12752,1,1,6695,Merchant,Karums Warrior,1795970575,Vendor\ni:10826,1,1,25501,Merchant,Karums Warrior,1795970576,Vendor\ni:6302,2,2,628,Merchant,Karums Warrior,1795977226,Vendor\ni:6300,2,2,443,Merchant,Karums Warrior,1795977226,Vendor\ni:6302,5,5,628,Merchant,Karums Warrior,1795977226,Vendor\ni:1520,4,4,71,Merchant,Karums Warrior,1795977226,Vendor\ni:9335,5,5,52,Merchant,Karums Warrior,1795977226,Vendor\ni:9334,1,1,47,Merchant,Karums Warrior,1795977226,Vendor\ni:9334,10,10,47,Merchant,Karums Warrior,1795977226,Vendor\ni:9332,5,5,38,Merchant,Karums Warrior,1795977226,Vendor\ni:11387,1,1,1013,Merchant,Karums Warrior,1795977227,Vendor\ni:15370::1:12728,1,1,5439,Merchant,Karums Warrior,1795977227,Vendor\ni:9336,1,1,1288,Merchant,Karums Warrior,1795977227,Vendor\ni:3936,1,1,985,Merchant,Karums Warrior,1795977227,Vendor\ni:4017,1,1,6910,Merchant,Karums Warrior,1795977227,Vendor\ni:11972::1:12723,1,1,4649,Merchant,Karums Warrior,1795977227,Vendor\ni:4599,1,1,100,Merchant,Karums Warrior,1795977227,Vendor\ni:6431,1,1,5436,Merchant,Karums Warrior,1795977238,Vendor\ni:8397,1,1,1000,Merchant,Karums Warrior,1795977912,Vendor\ni:7480::1:12722,1,1,3019,Merchant,Karums Warrior,1795977912,Vendor\ni:274642,1,1,9607,Merchant,Karums Warrior,1795977912,Vendor\ni:9379,1,1,28042,Merchant,Karums Warrior,1795977912,Vendor\ni:9475,1,1,32760,Merchant,Karums Warrior,1795977912,Vendor\ni:4026,1,1,4362,Merchant,Karums Warrior,1795979496,Vendor\ni:1520,1,1,71,Merchant,Karums Warrior,1795979496,Vendor\ni:6727,1,1,2996,Merchant,Karums Warrior,1795979497,Vendor\ni:9527,1,1,25514,Merchant,Karums Warrior,1795981591,Vendor\ni:10703,1,1,16792,Merchant,Karums Warrior,1795981591,Vendor\ni:9531,1,1,10695,Merchant,Karums Warrior,1795981591,Vendor\ni:10701,1,1,7536,Merchant,Karums Warrior,1795981591,Vendor\ni:7471::1:12748,1,1,2455,Merchant,Karums Warrior,1796022520,Vendor\ni:7534::1:12729,1,1,4016,Merchant,Karums Warrior,1796022520,Vendor\ni:9907::1:12734,1,1,4581,Merchant,Karums Warrior,1796022520,Vendor\ni:9904::1:12751,1,1,5420,Merchant,Karums Warrior,1796022520,Vendor\ni:12408,1,5,4998,Merchant,Karums Warrior,1796022527,Vendor\ni:422,1,1,25,Merchant,Karums Warrior,1794865809,Vendor\ni:2633,3,3,25,Merchant,Karums Warrior,1795288525,Vendor\ni:7919,1,4,2476,Merchant,Karums Warrior,1795288465,Vendor\ni:7919,1,1,2476,Merchant,Karums Warrior,1795288079,Vendor\ni:6040,1,13,1315,Merchant,Karums Warrior,1795288077,Vendor\ni:7721,1,1,18003,Merchant,Karums Warrior,1795288076,Vendor\ni:6725,1,1,6111,Merchant,Karums Warrior,1795285494,Vendor\ni:13048,1,1,7648,Bergalth Zarzaluna,Karums Warrior,1795284144,Auction\ni:3665,3,3,143,Multiple Buyers,Karums Warrior,1795283513,Auction\ni:4594,20,20,10,Multiple Buyers,Karums Warrior,1795283513,Auction\ni:2592,11,11,212,Multiple Buyers,Karums Warrior,1795283513,Auction\ni:8959,5,5,152,Multiple Buyers,Karums Warrior,1795283512,Auction\ni:2836,2,2,50,Multiple Buyers,Karums Warrior,1795283512,Auction\ni:2770,1,1,227,Multiple Buyers,Karums Warrior,1795283512,Auction\ni:6749,1,1,2174,Merchant,Karums Warrior,1795283371,Vendor\ni:20763,5,15,312,Merchant,Karums Priest,1796156974,Vendor\ni:4583,1,1,812,Merchant,Karums Priest,1796156974,Vendor\ni:4556,5,10,903,Merchant,Karums Priest,1796156975,Vendor\ni:4556,3,3,903,Merchant,Karums Priest,1796156975,Vendor\ni:3671,5,5,201,Merchant,Karums Priest,1796156975,Vendor\ni:4024,1,1,9821,Merchant,Karums Priest,1796156975,Vendor\ni:3986,1,1,5332,Merchant,Karums Priest,1796156975,Vendor\ni:4584,1,1,937,Merchant,Karums Priest,1796156976,Vendor\ni:281282,1,1,20000,Merchant,Karums Priest,1796157151,Vendor\ni:11859,1,1,7135,Merchant,Karums Priest,1796157151,Vendor\ni:12044::1:12727,1,1,5145,Merchant,Karums Priest,1796157151,Vendor\ni:1608::1:12752,1,1,18940,Merchant,Karums Priest,1796157151,Vendor\ni:4556,2,2,903,Merchant,Karums Warrior,1796156972,Vendor\ni:4023,1,1,6215,Merchant,Karums Warrior,1796156972,Vendor\ni:4583,3,3,812,Merchant,Karums Warrior,1796156972,Vendor\ni:4001,1,1,3170,Merchant,Karums Warrior,1796156972,Vendor\ni:7964,6,6,40,Merchant,Karums Warrior,1796157118,Vendor\ni:281282,1,1,20000,Merchant,Karums Warrior,1796157118,Vendor\ni:9399,178,178,3,Merchant,Karums Warrior,1796157147,Vendor\ni:2940,1,1,43,Merchant,Karums Warrior,1794358619,Vendor\ni:5135,3,3,142,Merchant,Karums Warrior,1794358619,Vendor\ni:5136,2,2,177,Merchant,Karums Warrior,1794358619,Vendor\ni:3702,1,1,498,Merchant,Karums Warrior,1794358620,Vendor\ni:11406,3,3,168,Merchant,Karums Warrior,1794358620,Vendor\ni:4428,1,1,331,Merchant,Karums Warrior,1794378458,Vendor\ni:3733,1,1,1269,Merchant,Karums Warrior,1794378458,Vendor\ni:5136,3,3,177,Merchant,Karums Warrior,1794378458,Vendor\ni:5135,5,5,142,Merchant,Karums Warrior,1794378458,Vendor\ni:11406,5,5,168,Merchant,Karums Warrior,1794378458,Vendor\ni:5136,5,5,177,Merchant,Karums Warrior,1794378458,Vendor\ni:1485,1,1,1410,Merchant,Karums Warrior,1794378458,Vendor\ni:1748,1,1,232,Merchant,Karums Warrior,1794378458,Vendor\ni:3743,1,1,2451,Merchant,Karums Warrior,1794378720,Vendor\ni:9812::1:12726,1,1,570,Merchant,Karums Warrior,1794378720,Vendor\ni:12006::1:12730,1,1,1064,Merchant,Karums Warrior,1794378720,Vendor\ni:11407,1,1,108,Merchant,Karums Warrior,1794378720,Vendor\ni:4694,1,1,515,Merchant,Karums Warrior,1794378720,Vendor\ni:1751,1,1,676,Merchant,Karums Warrior,1794381412,Vendor\ni:250620,1,1,203,Merchant,Karums Warrior,1794381412,Vendor\ni:1766,1,1,131,Merchant,Karums Warrior,1794386162,Vendor\ni:1802,1,1,337,Merchant,Karums Warrior,1794386162,Vendor\ni:2287,2,2,6,Merchant,Karums Warrior,1794386162,Vendor\ni:2216,1,1,210,Merchant,Karums Warrior,1794386162,Vendor\ni:3402,1,1,602,Merchant,Karums Warrior,1794386162,Vendor\ni:3301,2,2,102,Merchant,Karums Warrior,1794386162,Vendor\ni:270023,1,1,1309,Merchant,Karums Warrior,1794386162,Vendor\ni:1787,1,1,102,Merchant,Karums Warrior,1794386162,Vendor\ni:2780,1,2,374,Merchant,Karums Warrior,1794386162,Vendor\ni:5252,1,1,1175,Merchant,Karums Warrior,1794386162,Vendor\ni:5351,1,1,403,Merchant,Karums Warrior,1794386162,Vendor\ni:3483,1,1,965,Merchant,Karums Warrior,1794387494,Vendor\ni:3741,1,1,922,Merchant,Karums Warrior,1794387494,Vendor\ni:3732,1,1,801,Merchant,Karums Warrior,1794387494,Vendor\ni:3194,1,1,2454,Merchant,Karums Warrior,1794387494,Vendor\ni:15488::1:12727,1,1,967,Merchant,Karums Warrior,1794387494,Vendor\ni:6335,1,1,1395,Merchant,Karums Warrior,1794387494,Vendor\ni:3482,1,1,918,Merchant,Karums Warrior,1794387494,Vendor\ni:15269::1:12725,1,1,3036,Merchant,Karums Warrior,1794390389,Vendor\ni:4542,1,1,25,Merchant,Karums Warrior,1794391043,Vendor\ni:4538,1,1,25,Merchant,Karums Warrior,1794391043,Vendor\ni:5525,16,16,20,Merchant,Karums Warrior,1794391043,Vendor\ni:414,1,1,6,Merchant,Karums Warrior,1794391043,Vendor\ni:5473,3,3,10,Merchant,Karums Warrior,1794391043,Vendor\ni:4536,10,10,1,Merchant,Karums Warrior,1794391044,Vendor\ni:159,4,4,1,Merchant,Karums Warrior,1794391044,Vendor\ni:5327,1,1,519,Merchant,Karums Warrior,1794391044,Vendor\ni:6470,3,3,20,Merchant,Karums Warrior,1794391044,Vendor\ni:5504,1,1,22,Merchant,Karums Warrior,1794391228,Vendor\ni:2251,2,2,12,Merchant,Karums Warrior,1794391228,Vendor\ni:1081,4,4,50,Merchant,Karums Warrior,1794391228,Vendor\ni:1015,3,3,24,Merchant,Karums Warrior,1794391306,Vendor\ni:422,9,9,25,Merchant,Karums Warrior,1794397716,Vendor\ni:6217,1,1,24,Merchant,Karums Warrior,1794398541,Vendor\ni:9803::1:12745,1,1,729,Merchant,Karums Warrior,1794418077,Vendor\ni:7120,1,1,895,Merchant,Karums Warrior,1794418077,Vendor\ni:287060,1,1,257,Merchant,Karums Warrior,1794418077,Vendor\ni:2782,1,1,751,Merchant,Karums Warrior,1794418078,Vendor\ni:3402,2,2,602,Merchant,Karums Warrior,1794418078,Vendor\ni:1808,1,1,856,Merchant,Karums Warrior,1794418078,Vendor\ni:1753,1,1,439,Merchant,Karums Warrior,1794418078,Vendor\ni:1778,1,1,337,Merchant,Karums Warrior,1794418078,Vendor\ni:14373,1,1,524,Merchant,Karums Warrior,1794418078,Vendor\ni:15330::1:12724,1,1,1059,Merchant,Karums Warrior,1794418078,Vendor\ni:5313,1,1,650,Merchant,Karums Warrior,1794418078,Vendor\ni:3301,1,1,102,Merchant,Karums Warrior,1794418078,Vendor\ni:1830,1,1,1783,Merchant,Karums Warrior,1794418118,Vendor\ni:4536,10,10,1,Merchant,Karums Warrior,1794418894,Vendor\ni:6502,1,1,1140,Merchant,Karums Warrior,1794418894,Vendor\ni:3334,1,1,68,Merchant,Karums Warrior,1794422121,Vendor\ni:287064,1,1,1594,Merchant,Karums Warrior,1794422123,Vendor\ni:3465,200,200,9,Merchant,Karums Warrior,1794422123,Vendor\ni:3464,200,200,8,Merchant,Karums Warrior,1794422123,Vendor\ni:5322,1,1,4016,Merchant,Karums Warrior,1794423660,Vendor\ni:878,1,1,56,Merchant,Karums Warrior,1794423660,Vendor\ni:277288,1,1,2039,Merchant,Karums Warrior,1794423660,Vendor\ni:2251,1,1,12,Merchant,Karums Warrior,1794423660,Vendor\ni:1081,1,1,50,Merchant,Karums Warrior,1794423660,Vendor\ni:4599,1,1,100,Merchant,Karums Priest,1796195685,Vendor\ni:1207::1:12719,1,1,9892,Merchant,Karums Warrior,1795293796,Vendor\ni:3010,2,2,101,Merchant,Karums Warrior,1795293796,Vendor\ni:274963,1,1,15886,Merchant,Karums Warrior,1795293796,Vendor\ni:5569,5,5,203,Merchant,Karums Warrior,1795293796,Vendor\ni:2605,12,12,25,Merchant,Karums Warrior,1795288525,Vendor\ni:215375,1,2,1257,Merchant,Karums Warrior,1795283371,Vendor\ni:3802,1,1,627,Merchant,Karums Warrior,1795283371,Vendor\ni:3792,1,1,521,Merchant,Karums Warrior,1795283371,Vendor\ni:7454::1:12740,1,1,5915,Merchant,Karums Warrior,1795283373,Vendor\ni:215376,1,1,1257,Merchant,Karums Warrior,1795283959,Vendor\ni:19509,1,1,6976,Merchant,Karums Warrior,1795285976,Vendor\ni:3835,1,8,1106,Merchant,Karums Warrior,1795287144,Vendor\ni:15226::1:12742,1,1,8755,Merchant,Karums Warrior,1795283959,Vendor\ni:215374,1,1,1257,Merchant,Karums Warrior,1795283959,Vendor\ni:2771,4,4,142,Multiple Buyers,Karums Warrior,1795283513,Auction\ni:2589,4,4,27,Zug Thul,Karums Warrior,1795283512,Auction\ni:15232::1:12741,1,1,6112,Merchant,Karums Warrior,1795283373,Vendor\ni:3817,1,1,1585,Merchant,Karums Warrior,1795283372,Vendor\ni:17058,18,18,19,Multiple Buyers,Karums Warrior,1795238807,Auction\ni:17057,13,13,7,Mataes Old,Karums Warrior,1795238808,Auction\ni:6694,1,1,5556,Merchant,Karums Warrior,1795242485,Vendor\ni:286977,1,1,3037,Merchant,Karums Warrior,1795242485,Vendor\ni:2835,8,8,2,Merchant,Karums Warrior,1795259526,Vendor\ni:17056,2,2,7,Merchant,Karums Warrior,1795259572,Vendor\ni:2692,19,19,10,Merchant,Karums Warrior,1795259582,Vendor\ni:5504,17,17,48,Multiple Buyers,Karums Warrior,1795267318,Auction\ni:4593,9,9,9,Depra Obscura,Karums Warrior,1795267319,Auction\ni:1816,1,2,486,Merchant,Karums Warrior,1795267329,Vendor\ni:1813,1,1,522,Merchant,Karums Warrior,1795267329,Vendor\ni:1791,1,1,90,Merchant,Karums Warrior,1795267329,Vendor\ni:3040,1,1,940,Merchant,Karums Warrior,1795267330,Vendor\ni:6552::1:12732,1,1,601,Merchant,Karums Warrior,1795267338,Vendor\ni:3712,35,35,236,Tommy Twotoes,Karums Warrior,1795268229,Auction\ni:818,2,2,104,Multiple Buyers,Karums Warrior,1795268229,Auction\ni:3814,1,1,1891,Merchant,Karums Warrior,1795283364,Vendor\ni:6692,1,1,8681,Merchant,Karums Warrior,1795283364,Vendor\ni:3786,1,1,3957,Merchant,Karums Warrior,1795283364,Vendor\ni:3782,1,2,3451,Merchant,Karums Warrior,1795283364,Vendor\ni:3797,1,1,1692,Merchant,Karums Warrior,1795283364,Vendor\ni:7441::1:12756,1,1,3514,Merchant,Karums Warrior,1795283364,Vendor\ni:15233::1:12730,1,1,10476,Merchant,Karums Warrior,1795283365,Vendor\ni:1830,1,1,1783,Merchant,Karums Warrior,1795283365,Vendor\ni:6686,1,1,3567,Merchant,Karums Warrior,1795283365,Vendor\ni:4077,1,1,3298,Merchant,Karums Warrior,1795283365,Vendor\ni:279842,1,1,4378,Merchant,Karums Warrior,1795283371,Vendor\ni:3778,1,1,1541,Merchant,Karums Warrior,1795283371,Vendor\ni:6679,1,2,5104,Merchant,Karums Warrior,1794817931,Vendor\ni:3381,1,1,303,Merchant,Karums Warrior,1794817931,Vendor\ni:11394,2,2,580,Merchant,Karums Warrior,1794817931,Vendor\ni:274161,1,1,4836,Merchant,Karums Warrior,1794817931,Vendor\ni:4538,1,1,25,Merchant,Karums Warrior,1794817931,Vendor\ni:422,1,1,25,Merchant,Karums Warrior,1794817931,Vendor\ni:1756,1,1,438,Merchant,Karums Warrior,1794817931,Vendor\ni:11392,1,1,403,Merchant,Karums Warrior,1794817931,Vendor\ni:2295,1,1,70,Merchant,Karums Warrior,1794817931,Vendor\ni:2786,1,1,1173,Merchant,Karums Warrior,1794817932,Vendor\ni:3480,1,1,532,Merchant,Karums Warrior,1794830672,Vendor\ni:6682,1,1,2371,Merchant,Karums Warrior,1794830672,Vendor\ni:6739,1,1,2991,Merchant,Karums Warrior,1794838599,Vendor\ni:16886,1,1,6522,Merchant,Karums Warrior,1794838599,Vendor\ni:2850,1,12,1136,Merchant,Karums Warrior,1794845278,Vendor\ni:7956,1,10,1544,Merchant,Karums Warrior,1794845279,Vendor\ni:277115,1,1,6,Merchant,Karums Warrior,1794845697,Vendor\ni:2901,1,1,2,Merchant,Karums Warrior,1794846587,Vendor\ni:3835,1,21,1106,Merchant,Karums Warrior,1794849660,Vendor\ni:3484,1,3,1767,Merchant,Karums Warrior,1794849660,Vendor\ni:6460,1,1,677,Merchant,Karums Warrior,1794849661,Vendor\ni:14758,1,1,2267,Merchant,Karums Warrior,1794862318,Vendor\ni:3048,1,1,1919,Merchant,Karums Warrior,1794862318,Vendor\ni:1520,1,1,71,Merchant,Karums Priest,1796224084,Vendor\ni:9936::1:12740,1,1,6403,Merchant,Karums Priest,1796224084,Vendor\ni:19120,1,1,10002,Merchant,Karums Priest,1796224084,Vendor\ni:8107,1,1,5938,Merchant,Karums Priest,1796224084,Vendor\ni:4601,2,2,100,Merchant,Karums Priest,1796224085,Vendor\ni:9648,1,1,6392,Merchant,Karums Priest,1796224084,Vendor\ni:270225,1,1,9911,Merchant,Karums Priest,1796224084,Vendor\ni:287074,1,1,16573,Merchant,Karums Priest,1796224084,Vendor\ni:3827,4,4,120,Merchant,Karums Priest,1796224084,Vendor\ni:16738,1,1,3893,Merchant,Karums Priest,1796224084,Vendor\ni:270108,1,1,28889,Merchant,Karums Priest,1796224084,Vendor\ni:3943,1,1,2244,Merchant,Karums Warrior,1796195680,Vendor\ni:11417,1,1,1204,Merchant,Karums Warrior,1796195680,Vendor\ni:4583,2,2,812,Merchant,Karums Warrior,1796195680,Vendor\ni:1520,1,1,71,Merchant,Karums Warrior,1796195680,Vendor\ni:4584,1,1,937,Merchant,Karums Warrior,1796195680,Vendor\ni:1520,5,5,71,Merchant,Karums Warrior,1796195680,Vendor\ni:4583,5,5,812,Merchant,Karums Warrior,1796195680,Vendor\ni:274955,1,1,5311,Merchant,Karums Warrior,1796223922,Vendor\ni:1520,5,10,71,Merchant,Karums Warrior,1796223922,Vendor\ni:3676,1,1,106,Merchant,Karums Warrior,1796223922,Vendor\ni:3946,1,1,2431,Merchant,Karums Warrior,1796223922,Vendor\ni:1520,4,4,71,Merchant,Karums Warrior,1796223922,Vendor\ni:270111,1,1,9894,Merchant,Karums Warrior,1796224017,Vendor\ni:11858,1,1,4768,Merchant,Karums Warrior,1796224017,Vendor\ni:274604,1,1,9807,Merchant,Karums Warrior,1796224017,Vendor\ni:9625,1,1,6303,Merchant,Karums Warrior,1796224017,Vendor\ni:4601,2,2,100,Merchant,Karums Warrior,1796224017,Vendor\ni:8199::1:12915,1,1,24661,Merchant,Karums Warrior,1796224017,Vendor",
+["s@Cooking Altchar - Horde - PvP@internalData@goldLogLastUpdate"] = 1795983111,
 ["g@ @debug@chatLoggingEnabled"] = false,
 ["g@ @appearanceOptions@showTotalMoney"] = false,
 ["c@Hypr Land - PvP@bankingUIContext@auctioningGroupTree"] = {
@@ -428,12 +456,12 @@ TradeSkillMasterDB = {
 },
 },
 ["g@ @mainUIContext@frame"] = {
-["centerX"] = 0.6499999761581421,
-["height"] = 700,
+["width"] = 900,
 ["scale"] = 1,
+["height"] = 700,
 ["centerY"] = 0.6499999761581421,
 ["page"] = 3,
-["width"] = 900,
+["centerX"] = 0.6499999761581421,
 },
 ["s@Karums Priest - Horde - PvP@internalData@mailQuantity"] = {
 },
@@ -451,26 +479,35 @@ TradeSkillMasterDB = {
 ["c@Karums Priest - PvP@internalData@auctionSaleHints"] = {
 ["Frilled Licheni:24939923939"] = 1795200358,
 ["Healing Potioni:929279"] = 1795200349,
-["Healing Potioni:929379"] = 1795200303,
-["Scroll: TOPAZ YORAKi:2135441375"] = 1795200338,
-["Pattern: Totemic Leather Armori:25277411700"] = 1795287704,
-["Pristine Hidei:2494288261"] = 1795200349,
 ["Rosecapi:2494242998"] = 1795200355,
+["Scroll: TOPAZ YORAKi:2135441375"] = 1795200338,
+["Pristine Hidei:2494288261"] = 1795200349,
+["Pattern: Totemic Leather Armori:25277411700"] = 1795287704,
+["Healing Potioni:929379"] = 1795200303,
 },
 ["s@Cooking Altchar - Horde - PvP@internalData@bagQuantity"] = {
-["i:4603"] = 1,
-["i:12184"] = 37,
+["i:12208"] = 5,
+["i:12184"] = 38,
 ["i:1468"] = 1,
+["i:3685"] = 1,
 ["i:12202"] = 20,
+["i:769"] = 20,
+["i:7974"] = 17,
 ["i:6948"] = 1,
 ["i:1645"] = 2,
-["i:769"] = 20,
-["i:12037"] = 1,
-["i:12203"] = 2,
+["i:12203"] = 5,
+["i:12037"] = 13,
+["i:3404"] = 1,
+["i:4603"] = 6,
 ["i:3667"] = 3,
 },
 ["s@Tailoring Altchar - Horde - PvP@internalData@bagQuantity"] = {
+["i:4305"] = 1,
 ["i:6948"] = 1,
+["i:4589"] = 21,
+["i:5500"] = 1,
+["i:4338"] = 418,
+["i:4306"] = 169,
 },
 ["s@Tailoring Altchar - Horde - PvP@internalData@mailQuantity"] = {
 },
@@ -499,18 +536,18 @@ TradeSkillMasterDB = {
 ["c@Hypr Land - PvP@internalData@auctionMessages"] = {
 },
 ["g@ @mailingUIContext@frame"] = {
-["centerX"] = 74.66668701171875,
-["height"] = 516,
-["scale"] = 1,
-["centerY"] = 16.41021728515625,
-["page"] = 3,
 ["width"] = 620,
+["scale"] = 1,
+["height"] = 516,
+["centerY"] = 16.41021728515625,
+["page"] = 1,
+["centerX"] = 74.66668701171875,
 },
-["s@Scarcemats Altchar - Horde - PvP@internalData@goldLogLastUpdate"] = 1795570824,
+["s@Scarcemats Altchar - Horde - PvP@internalData@goldLogLastUpdate"] = 1795983138,
 ["s@Mining Altchar - Horde - PvP@internalData@mailQuantity"] = {
 },
 ["g@ @tooltipOptions@inventoryTooltipFormat"] = "full",
-["s@Karums Warrior - Horde - PvP@internalData@goldLog"] = "minute,copper\n29899161,0\n29900368,10000\n29900876,0\n29900894,10000\n29900906,0\n29902634,10000\n29902862,20000\n29902925,10000\n29902969,20000\n29902970,10000\n29903363,20000\n29903579,10000\n29903633,20000\n29903915,30000\n29903922,20000\n29904091,30000\n29904097,20000\n29904123,30000\n29904176,0\n29904177,10000\n29904870,20000\n29904884,30000\n29904889,40000\n29904891,30000\n29904893,40000\n29905061,50000\n29905111,30000\n29905116,40000\n29905181,50000\n29905427,40000\n29905878,50000\n29905956,60000\n29906307,70000\n29906356,80000\n29906458,90000\n29906472,80000\n29906506,90000\n29906507,80000\n29906803,90000\n29906967,100000\n29907006,110000\n29907033,80000\n29907061,90000\n29908330,100000\n29908454,110000\n29908470,120000\n29908989,110000\n29908996,120000\n29909089,110000\n29909090,120000\n29909100,110000\n29909101,120000\n29909102,70000\n29909134,80000\n29909315,90000\n29909833,100000\n29909895,110000\n29910512,120000\n29911112,140000\n29911113,150000\n29911261,160000\n29911364,170000\n29911373,190000\n29911435,200000\n29911446,190000\n29911463,200000\n29912851,210000\n29912940,220000\n29912944,250000\n29913632,270000\n29913688,200000\n29913844,210000\n29913976,220000\n29913992,210000\n29914071,180000\n29914087,190000\n29914088,210000\n29914103,200000\n29914161,230000\n29914345,250000\n29914967,260000\n29915208,300000\n29915234,320000\n29915412,330000\n29915437,340000\n29915438,330000\n29915444,320000\n29915517,330000\n29915739,340000\n29915745,350000\n29915802,360000\n29915995,370000\n29915996,410000\n29916052,400000\n29916054,340000\n29916079,330000\n29916082,320000\n29916089,330000\n29918456,340000\n29918506,350000\n29918517,380000\n29918630,400000\n29918740,410000\n29918843,420000\n29918844,440000\n29918878,450000\n29918947,460000\n29918958,470000\n29918988,480000\n29919042,490000\n29919455,510000\n29919457,520000\n29919464,530000\n29919466,550000\n29919601,560000\n29919816,580000\n29919830,590000\n29919834,600000\n29919937,610000\n29919955,620000\n29919984,940000\n29919992,40000\n29920008,50000\n29920665,20000\n29920702,510000\n29920704,10000\n29920762,0\n29920778,100000\n29920973,110000\n29920983,0\n29920984,20000\n29920992,10000\n29921122,20000\n29921139,10000\n29921151,0\n29921156,10000\n29921203,20000\n29921277,30000\n29921348,40000\n29921389,110000\n29921399,120000\n29921432,130000\n29921443,120000\n29921452,100000\n29921467,140000\n29921468,150000\n29921474,160000\n29921557,170000\n29921563,200000\n29921566,190000\n29922146,200000\n29922203,190000\n29922204,200000\n29922325,210000\n29922327,220000\n29922447,230000\n29922466,250000\n29922491,260000\n29922650,270000\n29922666,280000\n29922676,340000\n29922681,330000\n29922682,320000\n29922684,310000\n29922685,300000\n29922687,290000\n29922690,270000\n29922764,280000\n29922807,290000\n29922814,300000\n29922819,310000\n29922840,320000\n29922851,340000\n29922858,350000\n29922865,410000\n29922939,420000\n29923593,430000\n29923602,460000\n29923604,450000\n29923641,460000\n29923719,470000\n29923746,480000\n29923748,490000\n29923751,510000\n29923763,500000\n29923781,50000\n29923942,40000\n29923951,50000\n29923973,40000\n29924019,30000\n29924108,40000\n29924339,50000\n29924437,70000\n29924469,80000\n29925061,30000\n29925067,90000\n29925076,80000\n29925078,90000\n29925082,100000\n29925088,50000\n29925121,40000\n29925129,50000\n29925164,70000\n29925409,230000\n29925432,90000\n29925434,20000\n29925435,10000\n29925455,0\n29925476,20000\n29925490,30000\n29925696,40000\n29925723,50000\n29925755,60000\n29925757,50000\n29925768,60000\n29926130,70000\n29926171,60000\n29926388,80000\n29926501,90000",
+["s@Karums Warrior - Horde - PvP@internalData@goldLog"] = "minute,copper\n29899161,0\n29900368,10000\n29900876,0\n29900894,10000\n29900906,0\n29902634,10000\n29902862,20000\n29902925,10000\n29902969,20000\n29902970,10000\n29903363,20000\n29903579,10000\n29903633,20000\n29903915,30000\n29903922,20000\n29904091,30000\n29904097,20000\n29904123,30000\n29904176,0\n29904177,10000\n29904870,20000\n29904884,30000\n29904889,40000\n29904891,30000\n29904893,40000\n29905061,50000\n29905111,30000\n29905116,40000\n29905181,50000\n29905427,40000\n29905878,50000\n29905956,60000\n29906307,70000\n29906356,80000\n29906458,90000\n29906472,80000\n29906506,90000\n29906507,80000\n29906803,90000\n29906967,100000\n29907006,110000\n29907033,80000\n29907061,90000\n29908330,100000\n29908454,110000\n29908470,120000\n29908989,110000\n29908996,120000\n29909089,110000\n29909090,120000\n29909100,110000\n29909101,120000\n29909102,70000\n29909134,80000\n29909315,90000\n29909833,100000\n29909895,110000\n29910512,120000\n29911112,140000\n29911113,150000\n29911261,160000\n29911364,170000\n29911373,190000\n29911435,200000\n29911446,190000\n29911463,200000\n29912851,210000\n29912940,220000\n29912944,250000\n29913632,270000\n29913688,200000\n29913844,210000\n29913976,220000\n29913992,210000\n29914071,180000\n29914087,190000\n29914088,210000\n29914103,200000\n29914161,230000\n29914345,250000\n29914967,260000\n29915208,300000\n29915234,320000\n29915412,330000\n29915437,340000\n29915438,330000\n29915444,320000\n29915517,330000\n29915739,340000\n29915745,350000\n29915802,360000\n29915995,370000\n29915996,410000\n29916052,400000\n29916054,340000\n29916079,330000\n29916082,320000\n29916089,330000\n29918456,340000\n29918506,350000\n29918517,380000\n29918630,400000\n29918740,410000\n29918843,420000\n29918844,440000\n29918878,450000\n29918947,460000\n29918958,470000\n29918988,480000\n29919042,490000\n29919455,510000\n29919457,520000\n29919464,530000\n29919466,550000\n29919601,560000\n29919816,580000\n29919830,590000\n29919834,600000\n29919937,610000\n29919955,620000\n29919984,940000\n29919992,40000\n29920008,50000\n29920665,20000\n29920702,510000\n29920704,10000\n29920762,0\n29920778,100000\n29920973,110000\n29920983,0\n29920984,20000\n29920992,10000\n29921122,20000\n29921139,10000\n29921151,0\n29921156,10000\n29921203,20000\n29921277,30000\n29921348,40000\n29921389,110000\n29921399,120000\n29921432,130000\n29921443,120000\n29921452,100000\n29921467,140000\n29921468,150000\n29921474,160000\n29921557,170000\n29921563,200000\n29921566,190000\n29922146,200000\n29922203,190000\n29922204,200000\n29922325,210000\n29922327,220000\n29922447,230000\n29922466,250000\n29922491,260000\n29922650,270000\n29922666,280000\n29922676,340000\n29922681,330000\n29922682,320000\n29922684,310000\n29922685,300000\n29922687,290000\n29922690,270000\n29922764,280000\n29922807,290000\n29922814,300000\n29922819,310000\n29922840,320000\n29922851,340000\n29922858,350000\n29922865,410000\n29922939,420000\n29923593,430000\n29923602,460000\n29923604,450000\n29923641,460000\n29923719,470000\n29923746,480000\n29923748,490000\n29923751,510000\n29923763,500000\n29923781,50000\n29923942,40000\n29923951,50000\n29923973,40000\n29924019,30000\n29924108,40000\n29924339,50000\n29924437,70000\n29924469,80000\n29925061,30000\n29925067,90000\n29925076,80000\n29925078,90000\n29925082,100000\n29925088,50000\n29925121,40000\n29925129,50000\n29925164,70000\n29925409,230000\n29925432,90000\n29925434,20000\n29925435,10000\n29925455,0\n29925476,20000\n29925490,30000\n29925696,40000\n29925723,50000\n29925755,60000\n29925757,50000\n29925768,60000\n29926130,70000\n29926171,60000\n29926388,80000\n29926501,90000\n29928664,100000\n29928689,110000\n29928723,140000\n29928742,150000\n29928758,170000\n29928783,180000\n29930306,240000\n29930866,250000\n29930915,290000\n29930928,300000\n29930935,310000\n29930972,320000\n29930977,350000\n29930978,340000\n29931021,350000\n29931171,360000\n29931183,380000\n29931186,320000\n29931190,240000\n29931197,250000\n29931199,280000\n29931257,290000\n29931258,210000\n29931262,220000\n29931266,210000\n29931267,150000\n29931268,140000\n29931287,150000\n29931348,160000\n29931355,100000\n29931382,110000\n29931385,60000\n29931436,70000\n29931445,80000\n29931492,90000\n29931528,110000\n29931541,120000\n29931634,140000\n29931638,170000\n29931654,20000\n29931658,30000\n29931671,40000\n29932327,50000\n29932382,60000\n29932656,70000\n29932675,80000\n29932677,100000\n29932678,120000\n29932746,130000\n29932756,140000\n29932768,150000\n29932782,180000\n29932791,190000\n29932792,240000\n29932795,250000\n29932797,260000\n29932829,270000\n29932842,310000\n29932844,320000\n29932881,330000\n29932941,340000\n29932953,370000\n29932956,380000\n29932964,370000\n29932965,450000\n29933009,460000\n29933021,470000\n29933023,480000\n29933026,540000\n29933039,550000\n29933042,540000\n29933044,550000\n29933047,480000\n29933076,490000\n29933078,390000\n29933620,370000\n29933684,260000\n29933685,220000\n29933693,110000\n29933708,160000\n29935703,20000\n29935829,30000\n29935949,50000\n29935951,70000\n29936531,80000\n29936559,90000\n29936585,100000\n29936593,110000\n29936594,110000\n29936595,160000\n29936596,220000",
 ["g@ @mailingOptions@keepMailSpace"] = 0,
 ["c@Karums Priest - PvP@craftingUIContext@groupTree"] = {
 ["collapsed"] = {
@@ -528,8 +565,8 @@ TradeSkillMasterDB = {
 },
 ["g@ @appearanceOptions@lockWindows"] = false,
 ["s@Gniloe Forever - Horde - PvP@internalData@bagQuantity"] = {
-["i:4604"] = 4,
 ["i:6948"] = 1,
+["i:4604"] = 4,
 ["i:4540"] = 5,
 ["i:159"] = 2,
 },
@@ -538,7 +575,7 @@ TradeSkillMasterDB = {
 ["g@ @mailingOptions@resendDelay"] = 1,
 ["s@Karums Priest - Horde - PvP@internalData@auctionQuantity"] = {
 },
-["r@PvP@internalData@csvExpense"] = "type,amount,otherPlayer,player,time\nPostage,180,Tailoring Altchar,Karums Priest,1794172294\nPostage,210,Invited Undead,Karums Priest,1794172675\nPostage,90,Invited Undead,Karums Priest,1794235767\nRepair Bill,1174,Merchant,Karums Priest,1794293553\nPostage,60,Tailoring Altchar,Karums Priest,1794378806\nPostage,480,Invited Undead,Karums Priest,1794507941\nPostage,360,Invited Undead,Karums Priest,1794591867\nPostage,120,Invited Undead,Karums Priest,1794682669\nPostage,300,Invited Undead,Karums Priest,1794850101\nPostage,270,Invited Undead,Karums Priest,1794926232\nRepair Bill,2337,Merchant,Karums Priest,1794926320\nPostage,60,Invited Undead,Karums Priest,1794944698\nPostage,30,Herbalism Altchair,Karums Priest,1794944971\nPostage,90,Tailoring Altchar,Karums Priest,1794948222\nPostage,30,Skinning Altchar,Karums Priest,1794958579\nPostage,30,Mining Altchar,Karums Priest,1794958587\nPostage,60,Invited Undead,Karums Priest,1794958597\nPostage,60,Skinning Altchar,Karums Priest,1795111255\nRepair Bill,4657,Merchant,Karums Priest,1795113363\nPostage,60,Invited Undead,Karums Priest,1795117803\nRepair Bill,41,Merchant,Karums Priest,1795130586\nPostage,60,Invited Undead,Karums Priest,1795130610\nPostage,90,Herbalism Altchair,Karums Priest,1795130619\nRepair Bill,220,Merchant,Karums Priest,1795137777\nPostage,60,Cooking Altchar,Karums Priest,1795137817\nPostage,90,Tailoring Altchar,Karums Priest,1795167327\nRepair Bill,3225,Merchant,Karums Priest,1795167365\nPostage,180,Herbalism Altchair,Karums Priest,1795189286\nPostage,90,Tailoring Altchar,Karums Priest,1795189297\nPostage,180,Mining Altchar,Karums Priest,1795190777\nPostage,240,Skinning Altchar,Karums Priest,1795190786\nPostage,30,Invited Undead,Karums Priest,1795190982\nPostage,30,Cooking Altchar,Karums Priest,1795197399\nPostage,60,Herbalism Altchair,Karums Priest,1795197453\nPostage,30,Tailoring Altchar,Karums Priest,1795198738\nPostage,30,Karums Warrior,Karums Priest,1795199047\nPostage,30,Skinning Altchar,Karums Priest,1795199348\nPostage,30,Tailoring Altchar,Karums Priest,1795199356\nPostage,30,Herbalism Altchair,Karums Priest,1795199381\nMoney Transfer,20000,Herbalism Altchair,Karums Priest,1795199381\nMoney Transfer,20000,Tailoring Altchar,Karums Priest,1795199356\nPostage,30,Karums Warrior,Karums Priest,1795240726\nPostage,30,Karums Warrior,Karums Priest,1795259032\nPostage,60,Karums Warrior,Karums Priest,1795260928\nPostage,30,Cooking Altchar,Karums Priest,1795283517\nPostage,30,Tailoring Altchar,Karums Priest,1795283543\nPostage,30,Skinning Altchar,Karums Priest,1795284050\nPostage,210,Karums Warrior,Karums Priest,1795287394\nPostage,120,Herbalism Altchair,Karums Priest,1795328921\nPostage,180,Cooking Altchar,Karums Priest,1795328931\nPostage,30,Invited Undead,Karums Priest,1795339707\nPostage,150,Skinning Altchar,Karums Priest,1795339718\nPostage,90,Skinning Altchar,Karums Priest,1795360616\nPostage,120,Tailoring Altchar,Karums Priest,1795360627\nPostage,90,Herbalism Altchair,Karums Priest,1795360622\nPostage,30,Cooking Altchar,Karums Priest,1795339723\nPostage,60,Tailoring Altchar,Karums Priest,1795339714\nPostage,30,Invited Undead,Karums Priest,1795416189\nPostage,90,Cooking Altchar,Karums Priest,1795416210\nPostage,60,Tailoring Altchar,Karums Priest,1795424787\nPostage,30,Skinning Altchar,Karums Priest,1795424796\nPostage,90,Herbalism Altchair,Karums Priest,1795424803\nPostage,30,Cooking Altchar,Karums Priest,1795466631\nPostage,360,Skinning Altchar,Karums Priest,1795466640\nPostage,30,Skinning Altchar,Karums Priest,1795504032\nPostage,60,Herbalism Altchair,Karums Priest,1795504041\nPostage,60,Invited Undead,Karums Priest,1795504894\nPostage,60,Karums Warrior,Karums Priest,1795508465\nPostage,30,Karums Warrior,Karums Priest,1795509065\nPostage,150,Skinning Altchar,Karums Priest,1795568791\nPostage,150,Herbalism Altchair,Karums Priest,1795568807\nPostage,60,Tailoring Altchar,Karums Priest,1795723414\nPostage,60,Scarcemats Altchar,Karums Priest,1795723424\nPostage,30,Cooking Altchar,Karums Priest,1795723429\nPostage,180,Skinning Altchar,Karums Priest,1795723419\nPostage,90,Herbalism Altchair,Karums Priest,1795723409\nPostage,60,Tailoring Altchar,Karums Priest,1795568796\nPostage,60,Cooking Altchar,Karums Priest,1795568786\nPostage,60,Karums Warrior,Karums Priest,1795507947\nPostage,60,Tailoring Altchar,Karums Priest,1795504046\nPostage,30,Mining Altchar,Karums Priest,1795504037\nPostage,60,Invited Undead,Karums Priest,1795466645\nPostage,270,Mining Altchar,Karums Priest,1795466635\nPostage,150,Herbalism Altchair,Karums Priest,1795466626\nPostage,90,Invited Undead,Karums Priest,1795424791\nPostage,90,Tailoring Altchar,Karums Priest,1795416217\nPostage,540,Skinning Altchar,Karums Priest,1795416194\nPostage,120,Herbalism Altchair,Karums Priest,1795416184\nPostage,120,Herbalism Altchair,Karums Priest,1795339702\nPostage,180,Skinning Altchar,Karums Priest,1795328926\nRepair Bill,968,Merchant,Karums Priest,1795293845\nPostage,90,Tailoring Altchar,Karums Priest,1795284054\nRepair Bill,1276,Merchant,Karums Priest,1795283964\nPostage,30,Mining Altchar,Karums Priest,1795283538\nPostage,30,Tailoring Altchar,Karums Priest,1795264194\nMoney Transfer,16100,Karums Warrior,Karums Priest,1795259032\nMoney Transfer,460000,Karums Warrior,Karums Priest,1795240726\nMoney Transfer,10000,Skinning Altchar,Karums Priest,1795199348\nMoney Transfer,320000,Karums Warrior,Karums Priest,1795199047\nMoney Transfer,20000,Tailoring Altchar,Karums Priest,1795198738\nPostage,30,Skinning Altchar,Karums Priest,1795197404\nPostage,30,Tailoring Altchar,Karums Priest,1795197395\nPostage,60,Herbalism Altchair,Karums Priest,1795190919\nPostage,150,Cooking Altchar,Karums Priest,1795190781\nPostage,150,Tailoring Altchar,Karums Priest,1795190770\nPostage,60,Invited Undead,Karums Priest,1795189291\nRepair Bill,1076,Merchant,Karums Priest,1795189030\nPostage,150,Skinning Altchar,Karums Priest,1795167331\nPostage,30,Tailoring Altchar,Karums Priest,1795137823\nPostage,120,Skinning Altchar,Karums Priest,1795137813\nPostage,120,Cooking Altchar,Karums Priest,1795130624\nPostage,90,Tailoring Altchar,Karums Priest,1795130615\nPostage,60,Skinning Altchar,Karums Priest,1795130605\nPostage,60,Cooking Altchar,Karums Priest,1795117807\nPostage,30,Skinning Altchar,Karums Priest,1795117797\nPostage,30,Cooking Altchar,Karums Priest,1795111268\nPostage,120,Herbalism Altchair,Karums Priest,1795111251\nPostage,90,Herbalism Altchair,Karums Priest,1794958592\nPostage,30,Tailoring Altchar,Karums Priest,1794958583\nPostage,30,Skinning Altchar,Karums Priest,1794948227\nPostage,120,Cooking Altchar,Karums Priest,1794944975\nPostage,30,Tailoring Altchar,Karums Priest,1794944966\nPostage,210,Skinning Altchar,Karums Priest,1794944694\nPostage,210,Herbalism Altchair,Karums Priest,1794926237\nPostage,180,Tailoring Altchar,Karums Priest,1794926228\nPostage,150,Mining Altchar,Karums Priest,1794850076\nPostage,450,Invited Undead,Karums Priest,1794593194\nRepair Bill,1581,Merchant,Karums Priest,1794539359\nRepair Bill,963,Merchant,Karums Priest,1794380218\nPostage,240,Invited Undead,Karums Priest,1794378789\nPostage,210,Invited Undead,Karums Priest,1794293297\nPostage,120,Tailoring Altchar,Karums Priest,1794235714\nRepair Bill,22,Merchant,Karums Priest,1794172532\nMoney Transfer,3000,Tailoring Altchar,Karums Priest,1794172294\nRepair Bill,149,Merchant,Karums Priest,1793978909",
+["r@PvP@internalData@csvExpense"] = "type,amount,otherPlayer,player,time\nPostage,180,Tailoring Altchar,Karums Priest,1794172294\nPostage,210,Invited Undead,Karums Priest,1794172675\nPostage,90,Invited Undead,Karums Priest,1794235767\nRepair Bill,1174,Merchant,Karums Priest,1794293553\nPostage,60,Tailoring Altchar,Karums Priest,1794378806\nPostage,480,Invited Undead,Karums Priest,1794507941\nPostage,360,Invited Undead,Karums Priest,1794591867\nPostage,120,Invited Undead,Karums Priest,1794682669\nPostage,300,Invited Undead,Karums Priest,1794850101\nPostage,270,Invited Undead,Karums Priest,1794926232\nRepair Bill,2337,Merchant,Karums Priest,1794926320\nPostage,60,Invited Undead,Karums Priest,1794944698\nPostage,30,Herbalism Altchair,Karums Priest,1794944971\nPostage,90,Tailoring Altchar,Karums Priest,1794948222\nPostage,30,Skinning Altchar,Karums Priest,1794958579\nPostage,30,Mining Altchar,Karums Priest,1794958587\nPostage,60,Invited Undead,Karums Priest,1794958597\nPostage,60,Skinning Altchar,Karums Priest,1795111255\nRepair Bill,4657,Merchant,Karums Priest,1795113363\nPostage,60,Invited Undead,Karums Priest,1795117803\nRepair Bill,41,Merchant,Karums Priest,1795130586\nPostage,60,Invited Undead,Karums Priest,1795130610\nPostage,90,Herbalism Altchair,Karums Priest,1795130619\nRepair Bill,220,Merchant,Karums Priest,1795137777\nPostage,60,Cooking Altchar,Karums Priest,1795137817\nPostage,90,Tailoring Altchar,Karums Priest,1795167327\nRepair Bill,3225,Merchant,Karums Priest,1795167365\nPostage,180,Herbalism Altchair,Karums Priest,1795189286\nPostage,90,Tailoring Altchar,Karums Priest,1795189297\nPostage,180,Mining Altchar,Karums Priest,1795190777\nPostage,240,Skinning Altchar,Karums Priest,1795190786\nPostage,30,Invited Undead,Karums Priest,1795190982\nPostage,30,Cooking Altchar,Karums Priest,1795197399\nPostage,60,Herbalism Altchair,Karums Priest,1795197453\nPostage,30,Tailoring Altchar,Karums Priest,1795198738\nPostage,30,Karums Warrior,Karums Priest,1795199047\nPostage,30,Skinning Altchar,Karums Priest,1795199348\nPostage,30,Tailoring Altchar,Karums Priest,1795199356\nPostage,30,Herbalism Altchair,Karums Priest,1795199381\nMoney Transfer,20000,Herbalism Altchair,Karums Priest,1795199381\nMoney Transfer,20000,Tailoring Altchar,Karums Priest,1795199356\nPostage,30,Karums Warrior,Karums Priest,1795240726\nPostage,30,Karums Warrior,Karums Priest,1795259032\nPostage,60,Karums Warrior,Karums Priest,1795260928\nPostage,30,Cooking Altchar,Karums Priest,1795283517\nPostage,30,Tailoring Altchar,Karums Priest,1795283543\nPostage,30,Skinning Altchar,Karums Priest,1795284050\nPostage,210,Karums Warrior,Karums Priest,1795287394\nPostage,120,Herbalism Altchair,Karums Priest,1795328921\nPostage,180,Cooking Altchar,Karums Priest,1795328931\nPostage,30,Invited Undead,Karums Priest,1795339707\nPostage,150,Skinning Altchar,Karums Priest,1795339718\nPostage,90,Skinning Altchar,Karums Priest,1795360616\nPostage,120,Tailoring Altchar,Karums Priest,1795360627\nPostage,90,Herbalism Altchair,Karums Priest,1795360622\nPostage,30,Cooking Altchar,Karums Priest,1795339723\nPostage,60,Tailoring Altchar,Karums Priest,1795339714\nPostage,30,Invited Undead,Karums Priest,1795416189\nPostage,90,Cooking Altchar,Karums Priest,1795416210\nPostage,60,Tailoring Altchar,Karums Priest,1795424787\nPostage,30,Skinning Altchar,Karums Priest,1795424796\nPostage,90,Herbalism Altchair,Karums Priest,1795424803\nPostage,30,Cooking Altchar,Karums Priest,1795466631\nPostage,360,Skinning Altchar,Karums Priest,1795466640\nPostage,30,Skinning Altchar,Karums Priest,1795504032\nPostage,60,Herbalism Altchair,Karums Priest,1795504041\nPostage,60,Invited Undead,Karums Priest,1795504894\nPostage,60,Karums Warrior,Karums Priest,1795508465\nPostage,30,Karums Warrior,Karums Priest,1795509065\nPostage,150,Skinning Altchar,Karums Priest,1795568791\nPostage,150,Herbalism Altchair,Karums Priest,1795568807\nPostage,60,Tailoring Altchar,Karums Priest,1795723414\nPostage,60,Scarcemats Altchar,Karums Priest,1795723424\nPostage,60,Tailoring Altchar,Karums Priest,1795854973\nPostage,60,Herbalism Altchair,Karums Priest,1795854983\nPostage,120,Skinning Altchar,Karums Priest,1795856083\nPostage,30,Scarcemats Altchar,Karums Priest,1795856094\nPostage,30,Scarcemats Altchar,Karums Priest,1795858452\nPostage,30,Invited Undead,Karums Priest,1795858548\nPostage,90,Invited Undead,Karums Priest,1795871191\nPostage,60,Tailoring Altchar,Karums Priest,1795871200\nPostage,60,Scarcemats Altchar,Karums Priest,1795871213\nPostage,30,Skinning Altchar,Karums Priest,1795871523\nPostage,30,Skinning Altchar,Karums Priest,1795872634\nPostage,90,Tailoring Altchar,Karums Priest,1795883229\nPostage,60,Cooking Altchar,Karums Priest,1795883238\nPostage,60,Scarcemats Altchar,Karums Priest,1795883248\nPostage,300,Skinning Altchar,Karums Priest,1795886788\nPostage,30,Invited Undead,Karums Priest,1795887003\nRepair Bill,46,Merchant,Karums Priest,1795897136\nPostage,90,Tailoring Altchar,Karums Priest,1795897817\nPostage,120,Skinning Altchar,Karums Priest,1795897831\nPostage,90,Scarcemats Altchar,Karums Priest,1795897841\nPostage,120,Invited Undead,Karums Priest,1795898166\nPostage,60,Tailoring Altchar,Karums Priest,1795960682\nPostage,90,Herbalism Altchair,Karums Priest,1795968145\nRepair Bill,2873,Merchant,Karums Priest,1795968233\nPostage,60,Skinning Altchar,Karums Priest,1795977876\nPostage,240,Invited Undead,Karums Priest,1796156990\nPostage,180,Herbalism Altchair,Karums Priest,1796157000\nPostage,60,Scarcemats Altchar,Karums Priest,1796157009\nRepair Bill,1930,Merchant,Karums Priest,1796195685\nPostage,30,Mining Altchar,Karums Priest,1796224346\nPostage,150,Herbalism Altchair,Karums Priest,1796224652\nPostage,30,Scarcemats Altchar,Karums Priest,1796224647\nPostage,90,Skinning Altchar,Karums Priest,1796224342\nPostage,210,Cooking Altchar,Karums Priest,1796157014\nPostage,90,Tailoring Altchar,Karums Priest,1796157004\nPostage,330,Skinning Altchar,Karums Priest,1796156995\nPostage,30,Tailoring Altchar,Karums Priest,1795977881\nPostage,90,Cooking Altchar,Karums Priest,1795977871\nPostage,30,Tailoring Altchar,Karums Priest,1795968166\nPostage,90,Herbalism Altchair,Karums Priest,1795960687\nPostage,30,Invited Undead,Karums Priest,1795960677\nPostage,210,Invited Undead,Karums Priest,1795897863\nPostage,60,Mining Altchar,Karums Priest,1795897835\nPostage,180,Herbalism Altchair,Karums Priest,1795897826\nPostage,60,Cooking Altchar,Karums Priest,1795897808\nRepair Bill,970,Merchant,Karums Priest,1795896293\nPostage,120,Herbalism Altchair,Karums Priest,1795886792\nPostage,60,Invited Undead,Karums Priest,1795883252\nPostage,60,Skinning Altchar,Karums Priest,1795883243\nPostage,180,Herbalism Altchair,Karums Priest,1795883233\nRepair Bill,263,Merchant,Karums Priest,1795881348\nPostage,60,Tailoring Altchar,Karums Priest,1795871658\nPostage,60,Cooking Altchar,Karums Priest,1795871217\nPostage,270,Skinning Altchar,Karums Priest,1795871208\nPostage,180,Herbalism Altchair,Karums Priest,1795871196\nRepair Bill,2169,Merchant,Karums Priest,1795858703\nPostage,30,Herbalism Altchair,Karums Priest,1795858457\nPostage,60,Cooking Altchar,Karums Priest,1795856102\nPostage,30,Herbalism Altchair,Karums Priest,1795856088\nPostage,120,Skinning Altchar,Karums Priest,1795854988\nPostage,30,Invited Undead,Karums Priest,1795854978\nPostage,30,Cooking Altchar,Karums Priest,1795723429\nPostage,180,Skinning Altchar,Karums Priest,1795723419\nPostage,90,Herbalism Altchair,Karums Priest,1795723409\nPostage,60,Tailoring Altchar,Karums Priest,1795568796\nPostage,60,Cooking Altchar,Karums Priest,1795568786\nPostage,60,Karums Warrior,Karums Priest,1795507947\nPostage,60,Tailoring Altchar,Karums Priest,1795504046\nPostage,30,Mining Altchar,Karums Priest,1795504037\nPostage,60,Invited Undead,Karums Priest,1795466645\nPostage,270,Mining Altchar,Karums Priest,1795466635\nPostage,150,Herbalism Altchair,Karums Priest,1795466626\nPostage,90,Invited Undead,Karums Priest,1795424791\nPostage,90,Tailoring Altchar,Karums Priest,1795416217\nPostage,540,Skinning Altchar,Karums Priest,1795416194\nPostage,120,Herbalism Altchair,Karums Priest,1795416184\nPostage,120,Herbalism Altchair,Karums Priest,1795339702\nPostage,180,Skinning Altchar,Karums Priest,1795328926\nRepair Bill,968,Merchant,Karums Priest,1795293845\nPostage,90,Tailoring Altchar,Karums Priest,1795284054\nRepair Bill,1276,Merchant,Karums Priest,1795283964\nPostage,30,Mining Altchar,Karums Priest,1795283538\nPostage,30,Tailoring Altchar,Karums Priest,1795264194\nMoney Transfer,16100,Karums Warrior,Karums Priest,1795259032\nMoney Transfer,460000,Karums Warrior,Karums Priest,1795240726\nMoney Transfer,10000,Skinning Altchar,Karums Priest,1795199348\nMoney Transfer,320000,Karums Warrior,Karums Priest,1795199047\nMoney Transfer,20000,Tailoring Altchar,Karums Priest,1795198738\nPostage,30,Skinning Altchar,Karums Priest,1795197404\nPostage,30,Tailoring Altchar,Karums Priest,1795197395\nPostage,60,Herbalism Altchair,Karums Priest,1795190919\nPostage,150,Cooking Altchar,Karums Priest,1795190781\nPostage,150,Tailoring Altchar,Karums Priest,1795190770\nPostage,60,Invited Undead,Karums Priest,1795189291\nRepair Bill,1076,Merchant,Karums Priest,1795189030\nPostage,150,Skinning Altchar,Karums Priest,1795167331\nPostage,30,Tailoring Altchar,Karums Priest,1795137823\nPostage,120,Skinning Altchar,Karums Priest,1795137813\nPostage,120,Cooking Altchar,Karums Priest,1795130624\nPostage,90,Tailoring Altchar,Karums Priest,1795130615\nPostage,60,Skinning Altchar,Karums Priest,1795130605\nPostage,60,Cooking Altchar,Karums Priest,1795117807\nPostage,30,Skinning Altchar,Karums Priest,1795117797\nPostage,30,Cooking Altchar,Karums Priest,1795111268\nPostage,120,Herbalism Altchair,Karums Priest,1795111251\nPostage,90,Herbalism Altchair,Karums Priest,1794958592\nPostage,30,Tailoring Altchar,Karums Priest,1794958583\nPostage,30,Skinning Altchar,Karums Priest,1794948227\nPostage,120,Cooking Altchar,Karums Priest,1794944975\nPostage,30,Tailoring Altchar,Karums Priest,1794944966\nPostage,210,Skinning Altchar,Karums Priest,1794944694\nPostage,210,Herbalism Altchair,Karums Priest,1794926237\nPostage,180,Tailoring Altchar,Karums Priest,1794926228\nPostage,150,Mining Altchar,Karums Priest,1794850076\nPostage,450,Invited Undead,Karums Priest,1794593194\nRepair Bill,1581,Merchant,Karums Priest,1794539359\nRepair Bill,963,Merchant,Karums Priest,1794380218\nPostage,240,Invited Undead,Karums Priest,1794378789\nPostage,210,Invited Undead,Karums Priest,1794293297\nPostage,120,Tailoring Altchar,Karums Priest,1794235714\nRepair Bill,22,Merchant,Karums Priest,1794172532\nMoney Transfer,3000,Tailoring Altchar,Karums Priest,1794172294\nRepair Bill,149,Merchant,Karums Priest,1793978909",
 ["c@Karums Priest - PvP@auctionUIContext@shoppingGroupTree"] = {
 ["collapsed"] = {
 },
@@ -564,12 +601,12 @@ TradeSkillMasterDB = {
 },
 },
 ["g@ @auctionUIContext@frame"] = {
-["centerX"] = -300,
-["height"] = 587,
+["width"] = 830,
 ["scale"] = 1,
+["height"] = 587,
 ["centerY"] = 100,
 ["page"] = 1,
-["width"] = 830,
+["centerX"] = -300,
 },
 ["c@Karums Priest - PvP@vendoringUIContext@groupTree"] = {
 ["unselected"] = {
@@ -593,17 +630,18 @@ TradeSkillMasterDB = {
 ["Tailoring Altchar - Horde - PvP"] = "Horde - PvP - 546945927",
 ["Karums Warrior - Horde - PvP"] = "Horde - PvP - 349989563",
 ["Opikol Forever - Horde - PvP"] = "Horde - PvP - 349989563",
-["Invited Undead - Horde - PvP"] = "Horde - PvP - 546945927",
+["Skinning Altchar - Horde - PvP"] = "Horde - PvP - 546945927",
 ["Scarcemats Altchar - Horde - PvP"] = "Horde - PvP - 546945927",
 ["Herbalism Altchair - Horde - PvP"] = "Horde - PvP - 546945927",
-["Skinning Altchar - Horde - PvP"] = "Horde - PvP - 546945927",
+["Invited Friend - Horde - PvP"] = "Horde - PvP - 546945927",
 ["Mining Altchar - Horde - PvP"] = "Horde - PvP - 546945927",
 ["Gniloe Forever - Horde - PvP"] = "Horde - PvP - 743026398",
-["Invited Friend - Horde - PvP"] = "Horde - PvP - 546945927",
+["Invited Undead - Horde - PvP"] = "Horde - PvP - 546945927",
 ["Karums Priest - Horde - PvP"] = "Horde - PvP - 743026398",
 },
 ["g@ @auctionUIContext@auctioningBagScrollingTable"] = {
 ["sortAscending"] = true,
+["sortCol"] = "item",
 ["cols"] = {
 {
 ["id"] = "selected",
@@ -623,16 +661,15 @@ TradeSkillMasterDB = {
 ["width"] = 160,
 },
 },
-["sortCol"] = "item",
 },
 ["s@Scarcemats Altchar - Horde - PvP@internalData@mailQuantity"] = {
 },
 ["g@ @mailingOptions@recentlyMailedList"] = {
-["Skinning Altchar"] = 1795199348,
+["Skinning Altchar"] = 1795872634,
 ["Karums Warrior"] = 1795508465,
 ["Mining Altchar"] = 1794850076,
-["Tailoring Altchar"] = 1795264194,
-["Invited Undead"] = 1795504894,
+["Tailoring Altchar"] = 1795871658,
+["Invited Undead"] = 1796157083,
 },
 ["s@Invited Friend - Horde - PvP@internalData@mailQuantity"] = {
 },
@@ -652,204 +689,201 @@ TradeSkillMasterDB = {
 ["i:5469"] = 1,
 ["i:4536"] = 1,
 },
-["itemString"] = "i:5477",
-["name"] = "Strider Stew",
-["profession"] = "Cooking",
-["numResult"] = 2,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:5477",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 2,
+["name"] = "Strider Stew",
 },
 ["c:3307"] = {
 ["mats"] = {
 ["i:2772"] = 1,
 },
-["itemString"] = "i:3575",
-["name"] = "Iron Bar",
-["profession"] = "Mining",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2433,
 ["players"] = {
 ["Karums Warrior"] = {
-["maxRecipeQuality"] = 1,
 },
 },
+["itemString"] = "i:3575",
+["profession"] = "Mining",
+["rootCategoryId"] = 2433,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Iron Bar",
 },
 ["c:2663"] = {
 ["mats"] = {
 ["i:2840"] = 2,
 },
-["itemString"] = "i:2853",
-["name"] = "Copper Bracers",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:2853",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Copper Bracers",
 },
 ["c:3320"] = {
 ["mats"] = {
 ["i:2835"] = 2,
 },
-["itemString"] = "i:3470",
-["name"] = "Rough Grinding Stone",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:3470",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Rough Grinding Stone",
 },
 ["c:1230171"] = {
 ["mats"] = {
-["i:2835"] = 1,
 ["i:2840"] = 1,
+["i:2835"] = 1,
 },
-["itemString"] = "i:279944",
-["name"] = "Sharpening Wheel",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:279944",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Sharpening Wheel",
 },
 ["c:9920"] = {
 ["mats"] = {
 ["i:7912"] = 4,
 },
-["itemString"] = "i:7966",
-["name"] = "Solid Grinding Stone",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:7966",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Solid Grinding Stone",
 },
 ["c:2674"] = {
 ["mats"] = {
 ["i:2838"] = 1,
 },
-["itemString"] = "i:2871",
-["name"] = "Heavy Sharpening Stone",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:2871",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Heavy Sharpening Stone",
 },
 ["c:1230161"] = {
 ["mats"] = {
-["i:2835"] = 1,
 ["i:2840"] = 1,
+["i:2835"] = 1,
 },
-["itemString"] = "i:279960",
-["name"] = "Lodestone",
-["profession"] = "Mining",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2433,
 ["players"] = {
 ["Karums Warrior"] = {
-["maxRecipeQuality"] = 1,
 },
 },
+["itemString"] = "i:279960",
+["profession"] = "Mining",
+["rootCategoryId"] = 2433,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Lodestone",
 },
 ["c:3115"] = {
 ["mats"] = {
 ["i:2835"] = 1,
 },
-["itemString"] = "i:3239",
-["name"] = "Rough Weightstone",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:3239",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Rough Weightstone",
 },
 ["c:3319"] = {
 ["mats"] = {
 ["i:2840"] = 8,
 },
-["itemString"] = "i:3469",
-["name"] = "Copper Chain Boots",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:3469",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Copper Chain Boots",
 },
 ["c:25954"] = {
 ["mats"] = {
-["i:21153"] = 1,
 ["i:2692"] = 1,
+["i:21153"] = 1,
 },
-["itemString"] = "i:21217",
-["name"] = "Sagefish Delight",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
 ["players"] = {
 ["Karums Warrior"] = {
-["maxRecipeQuality"] = 1,
 },
 },
+["itemString"] = "i:21217",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Sagefish Delight",
 },
 ["c:2664"] = {
 ["mats"] = {
-["i:2840"] = 10,
 ["i:3470"] = 3,
+["i:2840"] = 10,
 },
-["itemString"] = "i:2854",
-["name"] = "Runed Copper Bracers",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:2854",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Runed Copper Bracers",
 },
 ["c:6500"] = {
 ["mats"] = {
-["i:2692"] = 1,
 ["i:5504"] = 1,
+["i:2692"] = 1,
 },
-["itemString"] = "i:5527",
-["name"] = "Goblin Deviled Clams",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:5527",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Goblin Deviled Clams",
 },
 ["c:2538"] = {
 ["mats"] = {
@@ -857,9 +891,6 @@ TradeSkillMasterDB = {
 },
 ["itemString"] = "i:2679",
 ["profession"] = "Cooking",
-["name"] = "Charred Wolf Meat",
-["rootCategoryId"] = 2426,
-["numResult"] = 1,
 ["players"] = {
 ["Karums Warrior"] = {
 },
@@ -867,116 +898,119 @@ TradeSkillMasterDB = {
 ["maxRecipeQuality"] = 1,
 },
 },
+["rootCategoryId"] = 2426,
+["numResult"] = 1,
+["name"] = "Charred Wolf Meat",
 },
 ["c:1302598"] = {
 ["mats"] = {
 ["i:2840"] = 9,
 },
-["itemString"] = "i:277672",
-["name"] = "Rough Copper Chain Boots",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:277672",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Rough Copper Chain Boots",
 },
 ["c:3398"] = {
 ["mats"] = {
-["i:2692"] = 1,
 ["i:3731"] = 1,
+["i:2692"] = 1,
 },
-["itemString"] = "i:3727",
-["name"] = "Hot Lion Chops",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:3727",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Hot Lion Chops",
 },
 ["c:2541"] = {
 ["mats"] = {
 ["i:2673"] = 1,
 },
-["itemString"] = "i:2684",
-["name"] = "Coyote Steak",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:2684",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Coyote Steak",
 },
 ["c:6418"] = {
 ["mats"] = {
-["i:2692"] = 1,
 ["i:5470"] = 1,
+["i:2692"] = 1,
 },
-["itemString"] = "i:5479",
-["name"] = "Crispy Lizard Tail",
-["profession"] = "Cooking",
-["numResult"] = 2,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:5479",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 2,
+["name"] = "Crispy Lizard Tail",
 },
 ["c:3334"] = {
 ["mats"] = {
 ["i:1705"] = 2,
-["i:3478"] = 2,
 ["i:3575"] = 4,
 ["i:2605"] = 1,
+["i:3478"] = 2,
 },
-["itemString"] = "i:3484",
-["name"] = "Green Iron Boots",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:3484",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Green Iron Boots",
 },
 ["c:3337"] = {
 ["mats"] = {
 ["i:2838"] = 3,
 },
-["itemString"] = "i:3486",
-["name"] = "Heavy Grinding Stone",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:3486",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Heavy Grinding Stone",
 },
 ["c:2660"] = {
 ["mats"] = {
 ["i:2835"] = 1,
 },
-["itemString"] = "i:2862",
-["name"] = "Rough Sharpening Stone",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:2862",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Rough Sharpening Stone",
 },
 ["c:20626"] = {
 ["mats"] = {
@@ -984,67 +1018,65 @@ TradeSkillMasterDB = {
 ["i:2692"] = 1,
 ["i:1179"] = 1,
 },
-["itemString"] = "i:16766",
-["name"] = "Undermine Clam Chowder",
-["profession"] = "Cooking",
-["numResult"] = 2,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
 ["players"] = {
 ["Karums Warrior"] = {
-["maxRecipeQuality"] = 1,
 },
 },
+["itemString"] = "i:16766",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 2,
+["name"] = "Undermine Clam Chowder",
 },
 ["c:2657"] = {
 ["mats"] = {
 ["i:2770"] = 1,
 },
-["itemString"] = "i:2840",
-["name"] = "Copper Bar",
-["profession"] = "Mining",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2433,
 ["players"] = {
 ["Karums Warrior"] = {
-["maxRecipeQuality"] = 1,
 },
 },
+["itemString"] = "i:2840",
+["profession"] = "Mining",
+["rootCategoryId"] = 2433,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Copper Bar",
 },
 ["c:7755"] = {
 ["mats"] = {
 ["i:6308"] = 1,
 },
-["itemString"] = "i:4593",
-["name"] = "Bristle Whisker Catfish",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:4593",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Bristle Whisker Catfish",
 },
 ["c:3293"] = {
 ["mats"] = {
 ["i:2318"] = 2,
 ["i:2880"] = 2,
 ["i:2840"] = 12,
-["i:3470"] = 2,
 ["i:774"] = 2,
+["i:3470"] = 2,
 },
-["itemString"] = "i:3488",
-["name"] = "Copper Battle Axe",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:3488",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Copper Battle Axe",
 },
 ["c:3331"] = {
 ["mats"] = {
@@ -1052,29 +1084,97 @@ TradeSkillMasterDB = {
 ["i:2842"] = 1,
 ["i:3478"] = 2,
 },
-["itemString"] = "i:3482",
-["name"] = "Silvered Bronze Boots",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:3482",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Silvered Bronze Boots",
+},
+["c:9961"] = {
+["mats"] = {
+["i:4338"] = 6,
+["i:3860"] = 10,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:7931",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Mithril Coif",
 },
 ["c:2668"] = {
 ["mats"] = {
 ["i:2841"] = 6,
 },
-["itemString"] = "i:2865",
-["name"] = "Rough Bronze Leggings",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:2865",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Rough Bronze Leggings",
+},
+["c:9964"] = {
+["mats"] = {
+["i:7966"] = 3,
+["i:3860"] = 4,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:7969",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Mithril Spurs",
+},
+["c:16647"] = {
+["mats"] = {
+["i:12359"] = 22,
+["i:8170"] = 6,
+["i:7909"] = 1,
+},
+["hasCD"] = false,
+["itemString"] = "i:12424",
+["profession"] = "Blacksmithing",
+["numResult"] = 1,
+["rootCategoryId"] = 2425,
+["name"] = "Imperial Plate Belt",
+["players"] = {
+["Karums Warrior"] = {
+["maxRecipeQuality"] = 1,
+},
+},
+},
+["c:16646"] = {
+["mats"] = {
+["i:12359"] = 24,
+["i:8170"] = 6,
+["i:3864"] = 2,
+},
+["hasCD"] = false,
+["itemString"] = "i:12428",
+["profession"] = "Blacksmithing",
+["numResult"] = 1,
+["rootCategoryId"] = 2425,
+["name"] = "Imperial Plate Shoulders",
+["players"] = {
+["Karums Warrior"] = {
+["maxRecipeQuality"] = 1,
 },
 },
 },
@@ -1083,32 +1183,31 @@ TradeSkillMasterDB = {
 ["i:6037"] = 1,
 ["i:7966"] = 1,
 },
-["itemString"] = "i:15871",
-["name"] = "Truesilver Skeleton Key",
-["profession"] = "Blacksmithing",
-["numResult"] = 2,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:15871",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 2,
+["name"] = "Truesilver Skeleton Key",
 },
 ["c:21175"] = {
 ["mats"] = {
 ["i:12205"] = 2,
 },
-["itemString"] = "i:17222",
-["name"] = "Spider Sausage",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
 ["players"] = {
 ["Karums Warrior"] = {
-["maxRecipeQuality"] = 1,
 },
 },
+["itemString"] = "i:17222",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Spider Sausage",
 },
 ["c:3324"] = {
 ["mats"] = {
@@ -1116,567 +1215,63 @@ TradeSkillMasterDB = {
 ["i:2320"] = 3,
 ["i:3470"] = 3,
 },
-["itemString"] = "i:3473",
-["name"] = "Runed Copper Pants",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:3473",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Runed Copper Pants",
 },
 ["c:2672"] = {
 ["mats"] = {
 ["i:3478"] = 2,
 ["i:2841"] = 5,
 },
-["itemString"] = "i:2868",
-["name"] = "Patterned Bronze Bracers",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:2868",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Patterned Bronze Bracers",
 },
 ["c:3569"] = {
 ["mats"] = {
 ["i:3575"] = 1,
 ["i:3857"] = 1,
 },
+["players"] = {
+["Karums Warrior"] = {
+},
+},
 ["itemString"] = "i:3859",
+["profession"] = "Mining",
+["rootCategoryId"] = 2433,
+["hasCD"] = false,
+["numResult"] = 1,
 ["name"] = "Steel Bar",
-["profession"] = "Mining",
-["numResult"] = 1,
+},
+["c:16644"] = {
+["mats"] = {
+["i:12359"] = 12,
+["i:11184"] = 4,
+},
 ["hasCD"] = false,
-["rootCategoryId"] = 2433,
+["itemString"] = "i:12408",
+["profession"] = "Blacksmithing",
+["numResult"] = 1,
+["rootCategoryId"] = 2425,
+["name"] = "Thorium Bracers",
 ["players"] = {
 ["Karums Warrior"] = {
 ["maxRecipeQuality"] = 1,
-},
-},
-},
-["c:1250154"] = {
-["mats"] = {
-["i:12184"] = 1,
-["i:2678"] = 2,
-},
-["itemString"] = "i:250077",
-["name"] = "Twice-Spiced Raptor Slice",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:1245287"] = {
-["mats"] = {
-["i:2840"] = 1,
-},
-["itemString"] = "i:6217",
-["name"] = "Copper Rod",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:1229737"] = {
-["mats"] = {
-["i:4470"] = 1,
-},
-["itemString"] = "i:279981",
-["profession"] = "Cooking",
-["name"] = "Basic Campfire Kit",
-["rootCategoryId"] = 2426,
-["numResult"] = 1,
-["players"] = {
-["Karums Warrior"] = {
-},
-["Karums Priest"] = {
-["maxRecipeQuality"] = 1,
-},
-},
-},
-["c:2540"] = {
-["mats"] = {
-["i:769"] = 1,
-},
-["itemString"] = "i:2681",
-["profession"] = "Cooking",
-["name"] = "Roasted Boar Meat",
-["rootCategoryId"] = 2426,
-["numResult"] = 1,
-["players"] = {
-["Karums Warrior"] = {
-},
-["Karums Priest"] = {
-["maxRecipeQuality"] = 1,
-},
-},
-},
-["c:14379"] = {
-["mats"] = {
-["i:3478"] = 2,
-["i:3577"] = 1,
-},
-["itemString"] = "i:11128",
-["name"] = "Golden Rod",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:1252229"] = {
-["mats"] = {
-["i:774"] = 2,
-["i:818"] = 2,
-["i:2318"] = 4,
-["i:2840"] = 2,
-},
-["itemString"] = "i:250620",
-["name"] = "Gemmed Copper Boots",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:9931"] = {
-["mats"] = {
-["i:3860"] = 12,
-},
-["itemString"] = "i:7920",
-["name"] = "Mithril Plate Pants",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:3304"] = {
-["mats"] = {
-["i:2771"] = 1,
-},
-["itemString"] = "i:3576",
-["name"] = "Tin Bar",
-["profession"] = "Mining",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2433,
-["players"] = {
-["Karums Warrior"] = {
-["maxRecipeQuality"] = 1,
-},
-},
-},
-["c:8604"] = {
-["mats"] = {
-["i:6889"] = 1,
-["i:2678"] = 1,
-},
-["itemString"] = "i:6888",
-["profession"] = "Cooking",
-["name"] = "Herb Baked Egg",
-["rootCategoryId"] = 2426,
-["numResult"] = 1,
-["players"] = {
-["Karums Warrior"] = {
-},
-["Karums Priest"] = {
-["maxRecipeQuality"] = 1,
-},
-},
-},
-["c:9926"] = {
-["mats"] = {
-["i:4234"] = 6,
-["i:3860"] = 8,
-},
-["itemString"] = "i:7918",
-["name"] = "Heavy Mithril Shoulder",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:2739"] = {
-["mats"] = {
-["i:2589"] = 2,
-["i:2840"] = 6,
-["i:2880"] = 1,
-},
-["itemString"] = "i:2847",
-["name"] = "Copper Shortsword",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:2546"] = {
-["mats"] = {
-["i:2677"] = 1,
-["i:2678"] = 1,
-},
-["itemString"] = "i:2687",
-["name"] = "Dry Pork Ribs",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:10097"] = {
-["mats"] = {
-["i:3858"] = 1,
-},
-["itemString"] = "i:3860",
-["name"] = "Mithril Bar",
-["profession"] = "Mining",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2433,
-["players"] = {
-["Karums Warrior"] = {
-["maxRecipeQuality"] = 1,
-},
-},
-},
-["c:2539"] = {
-["mats"] = {
-["i:2672"] = 1,
-["i:2678"] = 1,
-},
-["itemString"] = "i:2680",
-["name"] = "Spiced Wolf Meat",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:9983"] = {
-["mats"] = {
-["i:2840"] = 10,
-["i:3470"] = 1,
-["i:2318"] = 1,
-["i:2880"] = 2,
-},
-["itemString"] = "i:7955",
-["name"] = "Copper Claymore",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:3326"] = {
-["mats"] = {
-["i:2836"] = 2,
-},
-["itemString"] = "i:3478",
-["name"] = "Coarse Grinding Stone",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:19666"] = {
-["mats"] = {
-["i:2842"] = 1,
-["i:3470"] = 1,
-},
-["itemString"] = "i:15869",
-["name"] = "Silver Skeleton Key",
-["profession"] = "Blacksmithing",
-["numResult"] = 2,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:3323"] = {
-["mats"] = {
-["i:2840"] = 8,
-["i:3470"] = 2,
-},
-["itemString"] = "i:3472",
-["name"] = "Runed Copper Gauntlets",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:9964"] = {
-["mats"] = {
-["i:7966"] = 3,
-["i:3860"] = 4,
-},
-["itemString"] = "i:7969",
-["name"] = "Mithril Spurs",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-["maxRecipeQuality"] = 1,
-},
-},
-},
-["c:9918"] = {
-["mats"] = {
-["i:7912"] = 1,
-},
-["itemString"] = "i:7964",
-["name"] = "Solid Sharpening Stone",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:12260"] = {
-["mats"] = {
-["i:2840"] = 4,
-},
-["itemString"] = "i:10421",
-["name"] = "Rough Copper Vest",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:6413"] = {
-["mats"] = {
-["i:5466"] = 1,
-},
-["itemString"] = "i:5473",
-["name"] = "Scorpid Surprise",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:2658"] = {
-["mats"] = {
-["i:2775"] = 1,
-},
-["itemString"] = "i:2842",
-["name"] = "Silver Bar",
-["profession"] = "Mining",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2433,
-["players"] = {
-["Karums Warrior"] = {
-["maxRecipeQuality"] = 1,
-},
-},
-},
-["c:1252251"] = {
-["mats"] = {
-["i:2841"] = 8,
-["i:10938"] = 6,
-["i:3478"] = 2,
-},
-["itemString"] = "i:250502",
-["name"] = "Crusader's Chain Helm",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:7223"] = {
-["mats"] = {
-["i:3486"] = 2,
-["i:3859"] = 5,
-},
-["itemString"] = "i:6040",
-["name"] = "Golden Scale Bracers",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:12259"] = {
-["mats"] = {
-["i:2841"] = 12,
-["i:2842"] = 4,
-["i:3478"] = 2,
-},
-["itemString"] = "i:10423",
-["name"] = "Silvered Bronze Leggings",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:8768"] = {
-["mats"] = {
-["i:3575"] = 1,
-},
-["itemString"] = "i:7071",
-["name"] = "Iron Buckle",
-["profession"] = "Blacksmithing",
-["numResult"] = 2,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:2659"] = {
-["mats"] = {
-["i:3576"] = 1,
-["i:2840"] = 1,
-},
-["itemString"] = "i:2841",
-["name"] = "Bronze Bar",
-["profession"] = "Mining",
-["numResult"] = 2,
-["hasCD"] = false,
-["rootCategoryId"] = 2433,
-["players"] = {
-["Karums Warrior"] = {
-["maxRecipeQuality"] = 1,
-},
-},
-},
-["c:9928"] = {
-["mats"] = {
-["i:4338"] = 4,
-["i:3860"] = 6,
-},
-["itemString"] = "i:7919",
-["name"] = "Heavy Mithril Gauntlet",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:2544"] = {
-["mats"] = {
-["i:2674"] = 1,
-["i:2678"] = 1,
-},
-["itemString"] = "i:2683",
-["name"] = "Crab Cake",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:1295805"] = {
-["mats"] = {
-["i:12206"] = 1,
-["i:2692"] = 1,
-["i:730"] = 2,
-},
-["itemString"] = "i:274971",
-["name"] = "Briny Seafood Stew",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
-["players"] = {
-["Karums Warrior"] = {
-["maxRecipeQuality"] = 1,
-},
-},
-},
-["c:3501"] = {
-["mats"] = {
-["i:2605"] = 1,
-["i:3575"] = 6,
-},
-["itemString"] = "i:3835",
-["name"] = "Green Iron Bracers",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
 },
 },
 },
@@ -1686,189 +1281,752 @@ TradeSkillMasterDB = {
 ["i:2319"] = 1,
 ["i:2880"] = 4,
 },
+["players"] = {
+["Karums Warrior"] = {
+},
+},
 ["itemString"] = "i:2849",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
 ["name"] = "Bronze Axe",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
 },
-},
-},
-["c:3116"] = {
+["c:1250154"] = {
 ["mats"] = {
-["i:2836"] = 1,
+["i:2678"] = 2,
+["i:12184"] = 1,
 },
-["itemString"] = "i:3240",
-["name"] = "Coarse Weightstone",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:250077",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Twice-Spiced Raptor Slice",
 },
-["c:3321"] = {
+["c:1245287"] = {
 ["mats"] = {
-["i:2840"] = 8,
-["i:3470"] = 2,
-["i:774"] = 1,
+["i:2840"] = 1,
 },
-["itemString"] = "i:3471",
-["name"] = "Copper Chain Vest",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
-},
-["c:3117"] = {
-["mats"] = {
-["i:2838"] = 1,
-},
-["itemString"] = "i:3241",
-["name"] = "Heavy Weightstone",
+["itemString"] = "i:6217",
 ["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
 ["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Copper Rod",
 },
-},
-},
-["c:3333"] = {
+["c:9985"] = {
 ["mats"] = {
 ["i:2841"] = 8,
-["i:2842"] = 1,
-["i:3478"] = 2,
+["i:2319"] = 1,
+["i:3466"] = 1,
 },
-["itemString"] = "i:3483",
-["name"] = "Silvered Bronze Gauntlets",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:7956",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Bronze Warhammer",
+},
+["c:1229737"] = {
+["mats"] = {
+["i:4470"] = 1,
+},
+["itemString"] = "i:279981",
+["profession"] = "Cooking",
+["players"] = {
+["Karums Warrior"] = {
+},
+["Karums Priest"] = {
+["maxRecipeQuality"] = 1,
+},
+},
+["rootCategoryId"] = 2426,
+["numResult"] = 1,
+["name"] = "Basic Campfire Kit",
+},
+["c:2540"] = {
+["mats"] = {
+["i:769"] = 1,
+},
+["itemString"] = "i:2681",
+["profession"] = "Cooking",
+["players"] = {
+["Karums Warrior"] = {
+},
+["Karums Priest"] = {
+["maxRecipeQuality"] = 1,
+},
+},
+["rootCategoryId"] = 2426,
+["numResult"] = 1,
+["name"] = "Roasted Boar Meat",
+},
+["c:9959"] = {
+["mats"] = {
+["i:3860"] = 16,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:7930",
+["profession"] = "Blacksmithing",
+["name"] = "Heavy Mithril Breastplate",
+["hasCD"] = false,
+["rootCategoryId"] = 2425,
+["numResult"] = 1,
+},
+["c:14379"] = {
+["mats"] = {
+["i:3478"] = 2,
+["i:3577"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:11128",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Golden Rod",
+},
+["c:1252229"] = {
+["mats"] = {
+["i:818"] = 2,
+["i:2840"] = 2,
+["i:2318"] = 4,
+["i:774"] = 2,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:250620",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Gemmed Copper Boots",
+},
+["c:1252299"] = {
+["mats"] = {
+["i:3859"] = 4,
+["i:3486"] = 4,
+["i:7079"] = 4,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:250550",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Justicar's Boots",
+},
+["c:7828"] = {
+["mats"] = {
+["i:6362"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:4594",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Rockscale Cod",
+},
+["c:9935"] = {
+["mats"] = {
+["i:3859"] = 14,
+["i:7966"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:7922",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Steel Plate Helm",
+},
+["c:16153"] = {
+["mats"] = {
+["i:10620"] = 1,
+},
+["itemString"] = "i:12359",
+["numResult"] = 1,
+["profession"] = "Mining",
+["hasCD"] = false,
+["rootCategoryId"] = 2433,
+["name"] = "Thorium Bar",
+["players"] = {
+["Karums Warrior"] = {
+["maxRecipeQuality"] = 1,
+},
+},
+},
+["c:9931"] = {
+["mats"] = {
+["i:3860"] = 12,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:7920",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Mithril Plate Pants",
+},
+["c:9968"] = {
+["mats"] = {
+["i:4304"] = 4,
+["i:3860"] = 14,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:7933",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Heavy Mithril Boots",
+},
+["c:3304"] = {
+["mats"] = {
+["i:2771"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:3576",
+["profession"] = "Mining",
+["rootCategoryId"] = 2433,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Tin Bar",
+},
+["c:8604"] = {
+["mats"] = {
+["i:6889"] = 1,
+["i:2678"] = 1,
+},
+["itemString"] = "i:6888",
+["profession"] = "Cooking",
+["players"] = {
+["Karums Warrior"] = {
+},
+["Karums Priest"] = {
+["maxRecipeQuality"] = 1,
+},
+},
+["rootCategoryId"] = 2426,
+["numResult"] = 1,
+["name"] = "Herb Baked Egg",
+},
+["c:2659"] = {
+["mats"] = {
+["i:3576"] = 1,
+["i:2840"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:2841",
+["profession"] = "Mining",
+["rootCategoryId"] = 2433,
+["hasCD"] = false,
+["numResult"] = 2,
+["name"] = "Bronze Bar",
+},
+["c:9926"] = {
+["mats"] = {
+["i:4234"] = 6,
+["i:3860"] = 8,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:7918",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Heavy Mithril Shoulder",
+},
+["c:16640"] = {
+["mats"] = {
+["i:12365"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:12643",
+["profession"] = "Blacksmithing",
+["name"] = "Dense Weightstone",
+["hasCD"] = false,
+["rootCategoryId"] = 2425,
+["numResult"] = 1,
+},
+["c:2739"] = {
+["mats"] = {
+["i:2589"] = 2,
+["i:2840"] = 6,
+["i:2880"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:2847",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Copper Shortsword",
+},
+["c:2670"] = {
+["mats"] = {
+["i:2841"] = 7,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:2866",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Rough Bronze Cuirass",
+},
+["c:8607"] = {
+["mats"] = {
+["i:3173"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:6890",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Smoked Bear Meat",
+},
+["c:2546"] = {
+["mats"] = {
+["i:2678"] = 1,
+["i:2677"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:2687",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Dry Pork Ribs",
+},
+["c:10097"] = {
+["mats"] = {
+["i:3858"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:3860",
+["profession"] = "Mining",
+["rootCategoryId"] = 2433,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Mithril Bar",
+},
+["c:1250153"] = {
+["mats"] = {
+["i:2692"] = 4,
+["i:12184"] = 2,
+},
+["players"] = {
+["Karums Warrior"] = {
+["maxRecipeQuality"] = 1,
+},
+},
+["itemString"] = "i:250076",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Raptor Rouladen",
+},
+["c:8768"] = {
+["mats"] = {
+["i:3575"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:7071",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 2,
+["name"] = "Iron Buckle",
+},
+["c:3326"] = {
+["mats"] = {
+["i:2836"] = 2,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:3478",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Coarse Grinding Stone",
+},
+["c:19666"] = {
+["mats"] = {
+["i:2842"] = 1,
+["i:3470"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:15869",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 2,
+["name"] = "Silver Skeleton Key",
+},
+["c:3323"] = {
+["mats"] = {
+["i:3470"] = 2,
+["i:2840"] = 8,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:3472",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Runed Copper Gauntlets",
+},
+["c:9918"] = {
+["mats"] = {
+["i:7912"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:7964",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Solid Sharpening Stone",
+},
+["c:2666"] = {
+["mats"] = {
+["i:2840"] = 10,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:2857",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Runed Copper Belt",
+},
+["c:6499"] = {
+["mats"] = {
+["i:5503"] = 1,
+["i:159"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:5525",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Boiled Clams",
+},
+["c:6413"] = {
+["mats"] = {
+["i:5466"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:5473",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Scorpid Surprise",
+},
+["c:7817"] = {
+["mats"] = {
+["i:3470"] = 6,
+["i:2841"] = 6,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:6350",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Rough Bronze Boots",
+},
+["c:1252251"] = {
+["mats"] = {
+["i:2841"] = 8,
+["i:10938"] = 6,
+["i:3478"] = 2,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:250502",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Crusader's Chain Helm",
+},
+["c:7223"] = {
+["mats"] = {
+["i:3486"] = 2,
+["i:3859"] = 5,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:6040",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Golden Scale Bracers",
+},
+["c:12259"] = {
+["mats"] = {
+["i:2841"] = 12,
+["i:2842"] = 4,
+["i:3478"] = 2,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:10423",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Silvered Bronze Leggings",
+},
+["c:1295834"] = {
+["mats"] = {
+["i:769"] = 2,
+["i:2678"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+["maxRecipeQuality"] = 1,
+},
+},
+["itemString"] = "i:274976",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Plain Ol' Paletusk",
+},
+["c:9928"] = {
+["mats"] = {
+["i:4338"] = 4,
+["i:3860"] = 6,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:7919",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Heavy Mithril Gauntlet",
 },
 ["c:3376"] = {
 ["mats"] = {
 ["i:3685"] = 1,
 ["i:2692"] = 1,
 },
+["players"] = {
+["Karums Warrior"] = {
+},
+},
 ["itemString"] = "i:3665",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
 ["name"] = "Curiously Tasty Omelet",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
-["players"] = {
-["Karums Warrior"] = {
 },
-},
-},
-["c:7827"] = {
-["mats"] = {
-["i:6361"] = 1,
-},
-["itemString"] = "i:5095",
-["name"] = "Rainbow Fin Albacore",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:2665"] = {
+["c:3116"] = {
 ["mats"] = {
 ["i:2836"] = 1,
 },
-["itemString"] = "i:2863",
-["name"] = "Coarse Sharpening Stone",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:3240",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Coarse Weightstone",
 },
-["c:1252305"] = {
+["c:1295805"] = {
 ["mats"] = {
-["i:1529"] = 2,
-["i:3486"] = 2,
+["i:12206"] = 1,
+["i:2692"] = 1,
+["i:730"] = 2,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:274971",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Briny Seafood Stew",
+},
+["c:3501"] = {
+["mats"] = {
+["i:2605"] = 1,
 ["i:3575"] = 6,
 },
-["itemString"] = "i:250556",
-["name"] = "Officer's Belt",
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:3835",
 ["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
 ["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:2662"] = {
-["mats"] = {
-["i:2840"] = 4,
-},
-["itemString"] = "i:2852",
-["name"] = "Copper Chain Pants",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
 ["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:20916"] = {
-["mats"] = {
-["i:8365"] = 1,
-},
-["itemString"] = "i:8364",
-["name"] = "Mithril Head Trout",
-["profession"] = "Cooking",
 ["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
-["players"] = {
-["Karums Warrior"] = {
+["name"] = "Green Iron Bracers",
 },
-},
-},
-["c:3308"] = {
+["c:1249960"] = {
 ["mats"] = {
-["i:2776"] = 1,
+["i:1708"] = 1,
+["i:3818"] = 2,
 },
-["itemString"] = "i:3577",
-["name"] = "Gold Bar",
-["profession"] = "Mining",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2433,
 ["players"] = {
 ["Karums Warrior"] = {
 ["maxRecipeQuality"] = 1,
 },
 },
+["itemString"] = "i:249868",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Triage Tea",
+},
+["c:3308"] = {
+["mats"] = {
+["i:2776"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:3577",
+["profession"] = "Mining",
+["rootCategoryId"] = 2433,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Gold Bar",
+},
+["c:3321"] = {
+["mats"] = {
+["i:2840"] = 8,
+["i:774"] = 1,
+["i:3470"] = 2,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:3471",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Copper Chain Vest",
 },
 ["c:3328"] = {
 ["mats"] = {
@@ -1876,94 +2034,238 @@ TradeSkillMasterDB = {
 ["i:2841"] = 5,
 ["i:3478"] = 1,
 },
+["players"] = {
+["Karums Warrior"] = {
+},
+},
 ["itemString"] = "i:3480",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
 ["name"] = "Rough Bronze Shoulders",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
 },
-},
-},
-["c:2666"] = {
+["c:3333"] = {
 ["mats"] = {
-["i:2840"] = 10,
+["i:2841"] = 8,
+["i:2842"] = 1,
+["i:3478"] = 2,
 },
-["itemString"] = "i:2857",
-["name"] = "Runed Copper Belt",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:3483",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Silvered Bronze Gauntlets",
+},
+["c:3117"] = {
+["mats"] = {
+["i:2838"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:3241",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Heavy Weightstone",
+},
+["c:2658"] = {
+["mats"] = {
+["i:2775"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:2842",
+["profession"] = "Mining",
+["rootCategoryId"] = 2433,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Silver Bar",
+},
+["c:2665"] = {
+["mats"] = {
+["i:2836"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:2863",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Coarse Sharpening Stone",
+},
+["c:1252305"] = {
+["mats"] = {
+["i:1529"] = 2,
+["i:3486"] = 2,
+["i:3575"] = 6,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:250556",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Officer's Belt",
+},
+["c:2662"] = {
+["mats"] = {
+["i:2840"] = 4,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:2852",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Copper Chain Pants",
+},
+["c:20916"] = {
+["mats"] = {
+["i:8365"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:8364",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Mithril Head Trout",
+},
+["c:1252361"] = {
+["mats"] = {
+["i:7966"] = 4,
+["i:7082"] = 6,
+["i:4234"] = 4,
+["i:3860"] = 20,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:250612",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Charged Mithril Battleaxe",
+},
+["c:10098"] = {
+["mats"] = {
+["i:7911"] = 1,
+},
+["itemString"] = "i:6037",
+["numResult"] = 1,
+["profession"] = "Mining",
+["hasCD"] = false,
+["rootCategoryId"] = 2433,
+["name"] = "Truesilver Bar",
+["players"] = {
+["Karums Warrior"] = {
+["maxRecipeQuality"] = 1,
+},
+},
+},
+["c:16641"] = {
+["mats"] = {
+["i:12365"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
+},
+["itemString"] = "i:12404",
+["profession"] = "Blacksmithing",
+["name"] = "Dense Sharpening Stone",
+["hasCD"] = false,
+["rootCategoryId"] = 2425,
+["numResult"] = 1,
+},
+["c:16649"] = {
+["mats"] = {
+["i:12359"] = 20,
+["i:7910"] = 1,
+},
+["hasCD"] = false,
+["itemString"] = "i:12425",
+["profession"] = "Blacksmithing",
+["numResult"] = 1,
+["rootCategoryId"] = 2425,
+["name"] = "Imperial Plate Bracers",
+["players"] = {
+["Karums Warrior"] = {
+["maxRecipeQuality"] = 1,
 },
 },
 },
 ["c:25704"] = {
 ["mats"] = {
-["i:21071"] = 1,
 ["i:2678"] = 1,
+["i:21071"] = 1,
+},
+["players"] = {
+["Karums Warrior"] = {
+},
 },
 ["itemString"] = "i:21072",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
 ["name"] = "Smoked Sagefish",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
+},
+["c:2544"] = {
+["mats"] = {
+["i:2674"] = 1,
+["i:2678"] = 1,
+},
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
-},
-["c:6499"] = {
-["mats"] = {
-["i:5503"] = 1,
-["i:159"] = 1,
-},
-["itemString"] = "i:5525",
-["name"] = "Boiled Clams",
+["itemString"] = "i:2683",
 ["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
 ["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Crab Cake",
+},
+["c:16639"] = {
+["mats"] = {
+["i:12365"] = 4,
+},
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
-},
-["c:7817"] = {
-["mats"] = {
-["i:2841"] = 6,
-["i:3470"] = 6,
-},
-["itemString"] = "i:6350",
-["name"] = "Rough Bronze Boots",
+["itemString"] = "i:12644",
 ["profession"] = "Blacksmithing",
-["numResult"] = 1,
+["name"] = "Dense Grinding Stone",
 ["hasCD"] = false,
 ["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:2670"] = {
-["mats"] = {
-["i:2841"] = 7,
-},
-["itemString"] = "i:2866",
-["name"] = "Rough Bronze Cuirass",
-["profession"] = "Blacksmithing",
 ["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
 },
 ["c:2742"] = {
 ["mats"] = {
@@ -1971,49 +2273,49 @@ TradeSkillMasterDB = {
 ["i:2319"] = 2,
 ["i:2880"] = 4,
 },
+["players"] = {
+["Karums Warrior"] = {
+},
+},
 ["itemString"] = "i:2850",
-["name"] = "Bronze Shortsword",
 ["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
 ["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
-},
-},
-},
-["c:8607"] = {
-["mats"] = {
-["i:3173"] = 1,
-},
-["itemString"] = "i:6890",
-["name"] = "Smoked Bear Meat",
-["profession"] = "Cooking",
-["numResult"] = 1,
 ["hasCD"] = false,
-["rootCategoryId"] = 2426,
+["numResult"] = 1,
+["name"] = "Bronze Shortsword",
+},
+["c:7827"] = {
+["mats"] = {
+["i:6361"] = 1,
+},
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:5095",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Rainbow Fin Albacore",
 },
 ["c:3292"] = {
 ["mats"] = {
-["i:2840"] = 14,
 ["i:818"] = 2,
+["i:2840"] = 14,
 ["i:2319"] = 2,
 ["i:2880"] = 2,
 },
-["itemString"] = "i:3487",
-["name"] = "Heavy Copper Broadsword",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:3487",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Heavy Copper Broadsword",
 },
 ["c:2675"] = {
 ["mats"] = {
@@ -2023,63 +2325,65 @@ TradeSkillMasterDB = {
 ["i:2842"] = 4,
 ["i:2841"] = 20,
 },
+["players"] = {
+["Karums Warrior"] = {
+},
+},
 ["itemString"] = "i:2870",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
 ["name"] = "Shining Silver Breastplate",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
 },
-},
-},
-["c:7828"] = {
+["c:12260"] = {
 ["mats"] = {
-["i:6362"] = 1,
+["i:2840"] = 4,
 },
-["itemString"] = "i:4594",
-["name"] = "Rockscale Cod",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
-},
-["c:9935"] = {
-["mats"] = {
-["i:3859"] = 14,
-["i:7966"] = 1,
-},
-["itemString"] = "i:7922",
-["name"] = "Steel Plate Helm",
+["itemString"] = "i:10421",
 ["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
 ["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Rough Copper Vest",
+},
+["c:9983"] = {
+["mats"] = {
+["i:3470"] = 1,
+["i:2840"] = 10,
+["i:2318"] = 1,
+["i:2880"] = 2,
+},
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:7955",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Copper Claymore",
 },
 ["c:3397"] = {
 ["mats"] = {
 ["i:3730"] = 1,
 ["i:2692"] = 1,
 },
-["itemString"] = "i:3726",
-["name"] = "Big Bear Steak",
-["profession"] = "Cooking",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2426,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:3726",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Big Bear Steak",
 },
 ["c:1252356"] = {
 ["mats"] = {
@@ -2089,33 +2393,32 @@ TradeSkillMasterDB = {
 ["i:3466"] = 2,
 ["i:4234"] = 2,
 },
+["players"] = {
+["Karums Warrior"] = {
+},
+},
 ["itemString"] = "i:250607",
+["profession"] = "Blacksmithing",
+["rootCategoryId"] = 2425,
+["hasCD"] = false,
+["numResult"] = 1,
 ["name"] = "Mithril Shortsword",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
-["players"] = {
-["Karums Warrior"] = {
 },
-},
-},
-["c:9985"] = {
+["c:2539"] = {
 ["mats"] = {
-["i:2841"] = 8,
-["i:2319"] = 1,
-["i:3466"] = 1,
+["i:2672"] = 1,
+["i:2678"] = 1,
 },
-["itemString"] = "i:7956",
-["name"] = "Bronze Warhammer",
-["profession"] = "Blacksmithing",
-["numResult"] = 1,
-["hasCD"] = false,
-["rootCategoryId"] = 2425,
 ["players"] = {
 ["Karums Warrior"] = {
 },
 },
+["itemString"] = "i:2680",
+["profession"] = "Cooking",
+["rootCategoryId"] = 2426,
+["hasCD"] = false,
+["numResult"] = 1,
+["name"] = "Spiced Wolf Meat",
 },
 },
 ["g@ @destroyingOptions@deAbovePrice"] = "0c",
@@ -2135,9 +2438,9 @@ TradeSkillMasterDB = {
 ["c@Karums Priest - PvP@internalData@auctionMessages"] = {
 },
 ["c@Karums Priest - PvP@bankingUIContext@warehousingGroupTree"] = {
-["collapsed"] = {
-},
 ["unselected"] = {
+},
+["collapsed"] = {
 },
 },
 ["s@Invited Undead - Horde - PvP@internalData@mailQuantity"] = {
@@ -2158,6 +2461,7 @@ TradeSkillMasterDB = {
 },
 ["g@ @auctionUIContext@sniperScrollingTable"] = {
 ["sortAscending"] = true,
+["sortCol"] = "pct",
 ["cols"] = {
 {
 ["id"] = "icon",
@@ -2207,10 +2511,10 @@ TradeSkillMasterDB = {
 ["width"] = 40,
 },
 },
-["sortCol"] = "pct",
 },
 ["g@ @vendoringUIContext@buyScrollingTable"] = {
 ["sortAscending"] = true,
+["sortCol"] = "item",
 ["cols"] = {
 {
 ["id"] = "qty",
@@ -2230,7 +2534,6 @@ TradeSkillMasterDB = {
 ["width"] = 150,
 },
 },
-["sortCol"] = "item",
 },
 ["s@Hypr Land - Horde - PvP@internalData@goldLog"] = "minute,copper",
 ["c@Karums Priest - PvP@mainUIContext@importGroupTree"] = {
@@ -2239,8 +2542,8 @@ TradeSkillMasterDB = {
 ["selected"] = {
 },
 },
-["s@Karums Priest - Horde - PvP@internalData@money"] = 134299,
-["s@Mining Altchar - Horde - PvP@internalData@money"] = 10157,
+["s@Karums Priest - Horde - PvP@internalData@money"] = 1096171,
+["s@Mining Altchar - Horde - PvP@internalData@money"] = 8287,
 ["g@ @craftingUIContext@professionDividedContainerBottom"] = {
 ["leftWidth"] = 320,
 },
@@ -2266,15 +2569,27 @@ TradeSkillMasterDB = {
 },
 ["g@ @destroyingOptions@includeSoulbound"] = false,
 ["s@Mining Altchar - Horde - PvP@internalData@bagQuantity"] = {
-["i:3340"] = 2,
-["i:1529"] = 1,
-["i:7910"] = 2,
-["i:2775"] = 4,
+["i:10051"] = 1,
+["i:1529"] = 2,
+["i:2775"] = 7,
+["i:1705"] = 1,
 ["i:1206"] = 1,
-["i:2772"] = 45,
-["i:2776"] = 6,
+["i:3575"] = 118,
+["i:2838"] = 99,
+["i:2776"] = 21,
+["i:2772"] = 33,
+["i:1210"] = 1,
+["i:3340"] = 2,
+["i:12359"] = 1,
+["i:7909"] = 2,
+["i:7910"] = 3,
+["i:5833"] = 7,
 ["i:6948"] = 1,
-["i:3864"] = 5,
+["i:12365"] = 26,
+["i:9262"] = 1,
+["i:3577"] = 2,
+["i:3860"] = 67,
+["i:3864"] = 7,
 },
 ["f@Horde - PvP@internalData@isCraftFavorite"] = {
 },
@@ -2349,20 +2664,20 @@ TradeSkillMasterDB = {
 ["g@destroyingUIContext@frame"] = 102,
 ["g@destroyingOptions@deAbovePrice"] = 102,
 ["s@internalData@playerProfessions"] = 102,
-["g@auctionUIContext@auctioningPostLogScrollingTable"] = 139,
-["c@mainUIContext@groupsManagementGroupTree"] = 102,
+["r@internalData@saveTimeExpires"] = 102,
+["r@internalData@csvSales"] = 102,
 ["g@tooltipOptions@groupNameTooltip"] = 102,
-["f@internalData@isCraftFavorite"] = 102,
+["c@mainUIContext@groupsManagementGroupTree"] = 102,
 ["g@userData@ungroupedItemMode"] = 106,
 ["g@tooltipOptions@moduleTooltips"] = 108,
 ["r@internalData@csvExpired"] = 102,
 ["g@craftingUIContext@matsScrollingTable"] = 148,
 ["g@userData@customPriceSourceFormat"] = 123,
-["c@auctionUIContext@auctioningGroupTree"] = 102,
+["g@auctionUIContext@auctioningSelectionVerticalDividedContainer"] = 102,
 ["g@mainUIContext@operationsDividedContainer"] = 102,
-["c@internalData@craftingCooldowns"] = 105,
-["r@internalData@csvExpense"] = 102,
-["g@mailingOptions@sendMessages"] = 102,
+["c@auctionUIContext@auctioningGroupTree"] = 102,
+["p@userData@operations"] = 102,
+["g@mainUIContext@ledgerTransactionsScrollingTable"] = 122,
 ["f@internalData@expiringAuction"] = 102,
 ["g@sniperOptions@sniperSound"] = 102,
 ["g@auctionUIContext@myAuctionsScrollingTable"] = 149,
@@ -2371,8 +2686,8 @@ TradeSkillMasterDB = {
 ["g@auctioningOptions@confirmCompleteSound"] = 102,
 ["c@auctionUIContext@shoppingGroupTree"] = 102,
 ["g@taskListUIContext@frame"] = 102,
-["g@appearanceOptions@lockWindows"] = 154,
-["f@internalData@expiringMail"] = 102,
+["g@shoppingOptions@pctSource"] = 102,
+["g@craftingOptions@defaultMatCostMethod"] = 102,
 ["g@shoppingOptions@maxDeSearchPercent"] = 102,
 ["f@gatheringContext@crafter"] = 102,
 ["g@internalData@whatsNewVersion"] = 102,
@@ -2380,102 +2695,102 @@ TradeSkillMasterDB = {
 ["g@coreOptions@destroyValueSource"] = 102,
 ["p@internalData@createdDefaultOperations"] = 102,
 ["c@mainUIContext@importGroupTree"] = 102,
-["g@vendoringUIContext@showDefault"] = 102,
+["g@auctionUIContext@sniperScrollingTable"] = 149,
 ["g@userData@sharedOperations"] = 121,
-["g@internalData@groupImportResults"] = 152,
+["g@internalData@lastCharacter"] = 102,
 ["g@userData@vendoringIgnore"] = 102,
 ["g@mainUIContext@dashboardTimeRange"] = 102,
 ["f@internalData@mailDisenchantablesChar"] = 102,
-["g@tooltipOptions@vendorSellTooltip"] = 102,
-["g@coreOptions@regionWide"] = 119,
+["g@userData@customPriceSources"] = 102,
+["g@shoppingOptions@maxDeSearchLvl"] = 125,
 ["g@coreOptions@protectAuctionHouse"] = 102,
 ["g@coreOptions@auctionSaleSound"] = 102,
 ["g@tooltipOptions@vendorBuyTooltip"] = 102,
-["g@tooltipOptions@tooltipShowModifier"] = 102,
+["g@coreOptions@groupPriceSource"] = 102,
 ["g@internalData@warbankQuantity"] = 127,
 ["g@internalData@warbankMoney"] = 128,
 ["g@destroyingOptions@autoShow"] = 102,
 ["g@tooltipOptions@tooltipPriceFormat"] = 102,
-["g@bankingUIContext@tab"] = 102,
-["g@craftingUIContext@professionDividedContainer"] = 111,
+["g@tooltipOptions@operationTooltips"] = 102,
+["g@tooltipOptions@inventoryTooltipFormat"] = 102,
 ["f@coreOptions@ignoreGuilds"] = 102,
 ["g@userData@savedAuctioningSearches"] = 102,
-["g@craftingOptions@ignoreCharacters"] = 102,
+["g@tooltipOptions@embeddedTooltip"] = 102,
 ["g@auctioningOptions@disableInvalidMsg"] = 102,
-["g@userData@savedShoppingSearches"] = 102,
-["g@craftingOptions@ignoreGuilds"] = 102,
+["s@internalData@bankQuantity"] = 102,
+["g@vendoringUIContext@frame"] = 102,
 ["c@internalData@auctionMessages"] = 102,
 ["f@internalData@guildVaults"] = 102,
 ["g@accountingOptions@trackTrades"] = 102,
 ["g@tooltipOptions@enabled"] = 102,
-["g@craftingUIContext@gatheringDividedContainer"] = 102,
+["g@tooltipOptions@customPriceTooltips"] = 102,
 ["f@internalData@guildGoldLogLastUpdate"] = 102,
-["g@coreOptions@minimapIcon"] = 102,
-["g@mainUIContext@ledgerResaleScrollingTable"] = 122,
+["g@tooltipOptions@convertTooltipFormat"] = 107,
+["g@internalData@appMessageId"] = 102,
 ["f@internalData@characterGuilds"] = 102,
 ["r@coreOptions@auctionDBAltRealm"] = 126,
-["g@internalData@destroyingHistory"] = 116,
+["g@shoppingOptions@buyoutConfirm"] = 102,
 ["g@auctioningOptions@cancelWithBid"] = 102,
-["g@auctionUIContext@shoppingSelectionDividedContainer"] = 102,
+["g@mainUIContext@operationsSummaryScrollingTable"] = 142,
 ["r@internalData@saveTimeCancels"] = 102,
+["g@mainUIContext@ledgerOtherScrollingTable"] = 122,
 ["g@auctionUIContext@auctioningAuctionScrollingTable"] = 149,
-["g@auctionUIContext@auctioningSelectionDividedContainer"] = 102,
 ["f@internalData@guildGoldLog"] = 102,
-["g@vendoringUIContext@buybackScrollingTable"] = 145,
-["g@internalData@warbankGoldLog"] = 128,
 ["s@internalData@money"] = 102,
+["s@internalData@mailQuantity"] = 102,
+["s@internalData@goldLog"] = 102,
 ["g@auctionUIContext@auctioningBagScrollingTable"] = 142,
 ["g@taskListUIContext@isOpen"] = 102,
-["g@destroyingOptions@deMaxQuality"] = 102,
-["g@mailingOptions@openMailSound"] = 102,
-["g@mailingOptions@recentlyMailedList"] = 102,
+["g@mainUIContext@ledgerInventoryScrollingTable"] = 122,
+["g@mainUIContext@dashboardUnselectedCharacters"] = 102,
+["g@vendoringUIContext@sellScrollingTable"] = 145,
 ["c@craftingUIContext@groupTree"] = 102,
 ["g@mainUIContext@groupsDividedContainer"] = 102,
 ["r@internalData@csvIncome"] = 102,
 ["f@internalData@mats"] = 102,
 ["g@craftingOptions@mixedQualityThreshold"] = 133,
 ["g@mailingOptions@sendItemsIndividually"] = 102,
-["g@vendoringUIContext@sellScrollingTable"] = 145,
-["g@mainUIContext@dashboardUnselectedCharacters"] = 102,
-["g@mainUIContext@ledgerInventoryScrollingTable"] = 122,
-["s@internalData@goldLog"] = 102,
-["s@internalData@mailQuantity"] = 102,
-["g@mainUIContext@ledgerOtherScrollingTable"] = 122,
-["g@mainUIContext@operationsSummaryScrollingTable"] = 142,
-["g@shoppingOptions@buyoutConfirm"] = 102,
+["g@mailingOptions@recentlyMailedList"] = 102,
+["g@mailingOptions@openMailSound"] = 102,
+["g@destroyingOptions@deMaxQuality"] = 102,
+["g@internalData@warbankGoldLog"] = 128,
+["g@vendoringUIContext@buybackScrollingTable"] = 145,
+["g@auctionUIContext@auctioningSelectionDividedContainer"] = 102,
+["g@auctionUIContext@shoppingSelectionDividedContainer"] = 102,
+["g@internalData@destroyingHistory"] = 116,
 ["g@mailingOptions@inboxMessages"] = 102,
-["g@internalData@appMessageId"] = 102,
-["g@tooltipOptions@convertTooltipFormat"] = 107,
-["g@tooltipOptions@customPriceTooltips"] = 102,
-["g@vendoringUIContext@frame"] = 102,
-["s@internalData@bankQuantity"] = 102,
-["g@tooltipOptions@embeddedTooltip"] = 102,
-["g@tooltipOptions@inventoryTooltipFormat"] = 102,
-["g@tooltipOptions@operationTooltips"] = 102,
+["g@mainUIContext@ledgerResaleScrollingTable"] = 122,
+["g@coreOptions@minimapIcon"] = 102,
+["g@craftingUIContext@gatheringDividedContainer"] = 102,
+["g@craftingOptions@ignoreGuilds"] = 102,
+["g@userData@savedShoppingSearches"] = 102,
+["g@craftingOptions@ignoreCharacters"] = 102,
+["g@craftingUIContext@professionDividedContainer"] = 111,
+["g@bankingUIContext@tab"] = 102,
 ["p@userData@groups"] = 102,
-["g@coreOptions@groupPriceSource"] = 102,
+["g@tooltipOptions@tooltipShowModifier"] = 102,
 ["g@bankingUIContext@isOpen"] = 102,
 ["c@mailingUIContext@groupTree"] = 102,
-["g@shoppingOptions@maxDeSearchLvl"] = 125,
-["g@userData@customPriceSources"] = 102,
-["g@internalData@lastCharacter"] = 102,
+["g@coreOptions@regionWide"] = 119,
+["g@tooltipOptions@vendorSellTooltip"] = 102,
+["g@internalData@groupImportResults"] = 152,
 ["c@vendoringUIContext@groupTree"] = 102,
-["g@auctionUIContext@sniperScrollingTable"] = 149,
+["g@vendoringUIContext@showDefault"] = 102,
 ["f@internalData@craftingQueue"] = 138,
-["g@craftingOptions@defaultMatCostMethod"] = 102,
-["g@shoppingOptions@pctSource"] = 102,
+["f@internalData@expiringMail"] = 102,
+["g@appearanceOptions@lockWindows"] = 154,
 ["g@appearanceOptions@taskListBackgroundLock"] = 102,
-["g@mainUIContext@ledgerTransactionsScrollingTable"] = 122,
-["p@userData@operations"] = 102,
-["g@auctionUIContext@auctioningSelectionVerticalDividedContainer"] = 102,
-["r@internalData@csvSales"] = 102,
-["r@internalData@saveTimeExpires"] = 102,
+["g@mailingOptions@sendMessages"] = 102,
+["r@internalData@csvExpense"] = 102,
+["c@internalData@craftingCooldowns"] = 105,
+["f@internalData@isCraftFavorite"] = 102,
+["g@auctionUIContext@auctioningPostLogScrollingTable"] = 139,
 ["g@appearanceOptions@customThemeRamps"] = 137,
 },
 ["g@ @userData@savedShoppingSearches"] = {
-["isFavorite"] = {
-},
 ["name"] = {
+},
+["isFavorite"] = {
 },
 ["filters"] = {
 "jade",
@@ -2486,22 +2801,22 @@ TradeSkillMasterDB = {
 ["g@ @userData@sharedOperations"] = {
 },
 ["s@Invited Friend - Horde - PvP@internalData@goldLogLastUpdate"] = 1795246638,
-["c@Hypr Land - PvP@internalData@craftingCooldowns"] = {
-},
+["s@Tailoring Altchar - Horde - PvP@internalData@goldLogLastUpdate"] = 1795982984,
 ["g@ @tooltipOptions@enabled"] = true,
-["f@Horde - PvP@internalData@guildGoldLog"] = {
+["s@Skinning Altchar - Horde - PvP@internalData@mailQuantity"] = {
 },
 ["g@ @destroyingOptions@autoStack"] = true,
 ["g@ @tooltipOptions@customPriceTooltips"] = {
 ["cheap"] = false,
 ["sell"] = false,
 },
-["s@Skinning Altchar - Horde - PvP@internalData@goldLogLastUpdate"] = 1795570283,
+["s@Skinning Altchar - Horde - PvP@internalData@goldLogLastUpdate"] = 1795983082,
 ["s@Skinning Altchar - Horde - PvP@internalData@bankQuantity"] = {
 ["i:249428"] = 13,
 },
 ["g@ @vendoringUIContext@sellScrollingTable"] = {
 ["sortAscending"] = true,
+["sortCol"] = "item",
 ["cols"] = {
 {
 ["id"] = "item",
@@ -2516,73 +2831,21 @@ TradeSkillMasterDB = {
 ["width"] = 100,
 },
 },
-["sortCol"] = "item",
 },
-["g@ @auctionUIContext@auctioningAuctionScrollingTable"] = {
-["sortAscending"] = true,
-["cols"] = {
-{
-["id"] = "item",
-["width"] = 220,
-},
-{
-["id"] = "ilvl",
-["width"] = 32,
-},
-{
-["id"] = "qty",
-["width"] = 40,
-},
-{
-["id"] = "timeLeft",
-["width"] = 26,
-},
-{
-["id"] = "seller",
-["width"] = 136,
-},
-{
-["id"] = "itemBid",
-["width"] = 115,
-},
-{
-["id"] = "bid",
-["hidden"] = true,
-["width"] = 115,
-},
-{
-["id"] = "itemBuyout",
-["width"] = 115,
-},
-{
-["id"] = "buyout",
-["hidden"] = true,
-["width"] = 115,
-},
-{
-["id"] = "bidPct",
-["hidden"] = true,
-["width"] = 40,
-},
-{
-["id"] = "pct",
-["width"] = 40,
-},
-},
-["sortCol"] = "pct",
+["s@Scarcemats Altchar - Horde - PvP@internalData@playerProfessions"] = {
 },
 ["g@ @mainUIContext@operationsDividedContainer"] = {
 ["leftWidth"] = 306,
 },
-["s@Scarcemats Altchar - Horde - PvP@internalData@bankQuantity"] = {
-},
+["s@Scarcemats Altchar - Horde - PvP@internalData@classKey"] = "DRUID",
 ["g@ @userData@customPriceSourceFormat"] = {
 ["cheap"] = "gold",
 ["sell"] = "gold",
 },
-["s@Invited Undead - Horde - PvP@internalData@goldLog"] = "minute,copper\n29900304,0\n29900717,10000\n29900733,0\n29900969,10000\n29901056,0\n29901156,10000\n29901163,0\n29901892,10000\n29903579,20000\n29904012,10000\n29905064,20000\n29905956,30000\n29907629,20000\n29908979,70000\n29911108,80000\n29912945,70000\n29912948,60000\n29913078,150000\n29915453,140000\n29915755,130000\n29919883,150000\n29920648,180000\n29920649,20000\n29920692,10000\n29920773,0\n29922205,10000\n29922208,0\n29923943,10000\n29923944,0\n29925077,10000\n29925396,40000\n29925397,10000",
+["s@Invited Undead - Horde - PvP@internalData@goldLog"] = "minute,copper\n29900304,0\n29900717,10000\n29900733,0\n29900969,10000\n29901056,0\n29901156,10000\n29901163,0\n29901892,10000\n29903579,20000\n29904012,10000\n29905064,20000\n29905956,30000\n29907629,20000\n29908979,70000\n29911108,80000\n29912945,70000\n29912948,60000\n29913078,150000\n29915453,140000\n29915755,130000\n29919883,150000\n29920648,180000\n29920649,20000\n29920692,10000\n29920773,0\n29922205,10000\n29922208,0\n29923943,10000\n29923944,0\n29925077,10000\n29925396,40000\n29925397,10000\n29931187,70000\n29931190,40000\n29931195,20000\n29931379,0\n29931385,50000\n29931386,30000\n29931662,20000\n29933046,40000\n29933657,30000\n29933680,20000\n29933692,0\n29933693,110000\n29934512,230000\n29934513,80000\n29934518,10000",
 ["g@ @mainUIContext@ledgerOtherScrollingTable"] = {
 ["sortAscending"] = false,
+["sortCol"] = "time",
 ["cols"] = {
 {
 ["id"] = "type",
@@ -2605,236 +2868,34 @@ TradeSkillMasterDB = {
 ["width"] = 110,
 },
 },
-["sortCol"] = "time",
 },
 ["g@ @coreOptions@auctionSaleSound"] = "TSM_CASH_REGISTER",
 ["g@ @auctioningOptions@scanCompleteSound"] = "TSM_NO_SOUND",
-["s@Opikol Forever - Horde - PvP@internalData@mailQuantity"] = {
+["s@Opikol Forever - Horde - PvP@internalData@money"] = 0,
+["g@ @internalData@destroyingHistory"] = {
 },
-["g@ @destroyingOptions@autoShow"] = true,
 ["c@Gniloe Forever - PvP@internalData@craftingCooldowns"] = {
 },
 ["s@Opikol Forever - Horde - PvP@internalData@goldLog"] = "minute,copper\n29901165,0",
 ["g@ @taskListUIContext@isOpen"] = true,
-["g@ @appearanceOptions@customThemeRamps"] = {
-["primary"] = {
-197,
-0.007,
+["s@Skinning Altchar - Horde - PvP@internalData@bagQuantity"] = {
+["i:8154"] = 7,
+["i:2319"] = 11,
+["i:4096"] = 35,
+["i:4461"] = 1,
+["i:8169"] = 8,
+["i:4234"] = 200,
+["i:4232"] = 1,
+["i:4235"] = 13,
+["i:8173"] = 4,
+["i:8170"] = 1,
+["i:4304"] = 96,
 },
-["surface"] = {
-196.9,
-0.008,
+["s@Invited Undead - Horde - PvP@internalData@playerProfessions"] = {
 },
-["secondary"] = {
-253,
-0.022,
-},
-},
-["s@Opikol Forever - Horde - PvP@internalData@auctionQuantity"] = {
-},
-["g@ @internalData@lastCharacter"] = "Karums Priest - PvP",
-["g@ @internalData@vendorItems"] = {
-["i:136631"] = 450000,
-["i:44854"] = 25,
-["i:49908"] = 1500000,
-["i:44501"] = 10000000,
-["i:160400"] = 25000,
-["i:10647"] = 2000,
-["i:222701"] = 800,
-["i:183951"] = 50000,
-["i:227771"] = 50000000,
-["i:198615"] = 78947,
-["i:136629"] = 173300,
-["i:136638"] = 89500,
-["i:160502"] = 11500,
-["i:160709"] = 25000,
-["i:180733"] = 50000,
-["i:224762"] = 20000,
-["i:202030"] = 2850,
-["i:133589"] = 25000,
-["i:2594"] = 1500,
-["i:17202"] = 10,
-["i:40533"] = 50000,
-["i:4342"] = 2500,
-["i:74832"] = 12000,
-["i:58278"] = 16000,
-["i:202706"] = 475,
-["i:161131"] = 300000000,
-["i:2325"] = 1000,
-["i:2604"] = 50,
-["i:133592"] = 25000,
-["i:183954"] = 50000,
-["i:6260"] = 50,
-["i:202707"] = 475,
-["i:85583"] = 12000,
-["i:133591"] = 25000,
-["i:213197"] = 150000,
-["i:102540"] = 5000,
-["i:133593"] = 25000,
-["i:198487"] = 8000,
-["i:136637"] = 11500,
-["i:228956"] = 80000,
-["i:160710"] = 25000,
-["i:158205"] = 1000,
-["i:35949"] = 8500,
-["i:2324"] = 25,
-["i:175886"] = 5000,
-["i:3371"] = 4,
-["i:4289"] = 50,
-["i:6530"] = 100,
-["i:46797"] = 25,
-["i:10290"] = 2500,
-["i:222700"] = 860,
-["i:74659"] = 30000,
-["i:183953"] = 50000,
-["i:17196"] = 50,
-["i:160399"] = 25000,
-["i:18567"] = 30000,
-["i:85585"] = 27000,
-["i:172059"] = 42500,
-["i:197749"] = 1000,
-["i:133588"] = 25000,
-["i:136630"] = 118500,
-["i:3466"] = 2000,
-["i:3857"] = 500,
-["i:159959"] = 6000,
-["i:46796"] = 25,
-["i:6057"] = 1800,
-["i:2880"] = 100,
-["i:194683"] = 25000,
-["i:127681"] = 5000,
-["i:44835"] = 10,
-["i:43102"] = 750000,
-["i:9302"] = 8100,
-["i:8925"] = 450,
-["i:2595"] = 2000,
-["i:30183"] = 700000,
-["i:136633"] = 25000,
-["i:18256"] = 5400,
-["i:202028"] = 1900,
-["i:159"] = 5,
-["i:18046"] = 12000,
-["i:8343"] = 2000,
-["i:8952"] = 800,
-["i:1179"] = 25,
-["i:8766"] = 800,
-["i:160059"] = 250,
-["i:136636"] = 57500,
-["i:194784"] = 10000,
-["i:2287"] = 25,
-["i:4291"] = 500,
-["i:194691"] = 25000,
-["i:1645"] = 400,
-["i:1708"] = 200,
-["i:34412"] = 1000,
-["i:39354"] = 15,
-["i:2605"] = 100,
-["i:4340"] = 350,
-["i:4599"] = 400,
-["i:227773"] = 250000000,
-["i:3771"] = 200,
-["i:3770"] = 100,
-["i:74852"] = 16000,
-["i:160298"] = 3000,
-["i:46793"] = 25,
-["i:6217"] = 124,
-["i:160712"] = 25000,
-["i:85584"] = 17000,
-["i:202027"] = 950,
-["i:201832"] = 325000,
-["i:190452"] = 150000,
-["i:204793"] = 475,
-["i:30817"] = 25,
-["i:197752"] = 10000,
-["i:11291"] = 4500,
-["i:160705"] = 50,
-["i:2320"] = 10,
-["i:178787"] = 1250000,
-["i:117"] = 5,
-["i:102539"] = 5000,
-["i:67335"] = 445561,
-["i:211803"] = 2500,
-["i:136632"] = 210800,
-["i:227772"] = 120000000,
-["i:180732"] = 10000,
-["i:1205"] = 100,
-["i:79740"] = 23,
-["i:210815"] = 2500,
-["i:4399"] = 200,
-["i:17194"] = 10,
-["i:227208"] = 40000,
-["i:183950"] = 50000,
-["i:38426"] = 30000,
-["i:192833"] = 16000,
-["i:160398"] = 25000,
-["i:178786"] = 35000,
-["i:222699"] = 900,
-["i:4537"] = 125,
-["i:3372"] = 36,
-["i:197750"] = 2400,
-["i:4470"] = 38,
-["i:197753"] = 24000,
-["i:222697"] = 688,
-["i:35948"] = 16000,
-["i:163569"] = 100,
-["i:227770"] = 25000000,
-["i:124436"] = 40000,
-["i:4400"] = 2000,
-["i:46784"] = 25,
-["i:44499"] = 30000000,
-["i:44500"] = 15000000,
-["i:2596"] = 120,
-["i:62323"] = 60000,
-["i:204634"] = 240000000,
-["i:211805"] = 2500,
-["i:163203"] = 50000000,
-["i:227774"] = 10000000000,
-["i:4341"] = 500,
-["i:202031"] = 9500,
-["i:211802"] = 2500,
-["i:44853"] = 25,
-["i:177062"] = 50000,
-["i:202029"] = 285,
-["i:183952"] = 50000,
-["i:2678"] = 10,
-["i:2593"] = 150,
-["i:211804"] = 2500,
-["i:65893"] = 30000000,
-["i:52188"] = 15000,
-["i:173060"] = 5000,
-["i:133590"] = 25000,
-["i:212754"] = 480000000,
-["i:27860"] = 6400,
-["i:74845"] = 35000,
-["i:127037"] = 5000,
-["i:74851"] = 14000,
-["i:5956"] = 18,
-["i:200860"] = 40000,
-["i:44855"] = 25,
-["i:23572"] = 500000,
-["i:7005"] = 82,
-["i:197751"] = 4000,
-["i:172056"] = 50000,
-["i:39684"] = 9000,
-["i:58265"] = 20000,
-["i:2901"] = 81,
-["i:173168"] = 10000,
-["i:74660"] = 15000,
-["i:65892"] = 50000000,
-["i:80433"] = 2000000,
-["i:67319"] = 328990,
-["i:158186"] = 250,
-["i:172057"] = 37500,
-["i:2321"] = 100,
-["i:74854"] = 7000,
-["i:6261"] = 1000,
-["i:83092"] = 200000000,
-["i:34249"] = 1000000,
-["i:228414"] = 32000,
-["i:14341"] = 5000,
-["i:172058"] = 45000,
-},
-["g@ @internalData@whatsNewVersion"] = 6,
+["r@PvP@internalData@csvIncome"] = "type,amount,otherPlayer,player,time\nMoney Transfer,31500,Herbalism Altchair,Karums Priest,1795371703\nMoney Transfer,45800,Mining Altchar,Karums Priest,1795371813\nMoney Transfer,24800,Mining Altchar,Karums Priest,1795375550\nMoney Transfer,50000,Tailoring Altchar,Karums Priest,1795524015\nMoney Transfer,450000,Karums Warrior,Karums Priest,1795426863\nMoney Transfer,7600,Invited Undead,Karums Priest,1795371642\nMoney Transfer,140000,Skinning Altchar,Karums Priest,1795238904\nMoney Transfer,38500,Cooking Altchar,Karums Priest,1795371545\nMoney Transfer,54000,Skinning Altchar,Karums Priest,1795371576\nMoney Transfer,4000,Karums Warrior,Karums Priest,1795260859\nMoney Transfer,160000,Invited Undead,Karums Priest,1795238945\nMoney Transfer,70000,Herbalism Altchair,Karums Priest,1795239001\nMoney Transfer,230000,Tailoring Altchar,Karums Priest,1795239057",
+["s@Skinning Altchar - Horde - PvP@internalData@goldLog"] = "minute,copper\n29915444,0\n29915732,10000\n29915831,0\n29919989,10000\n29919999,0\n29920647,80000\n29920648,10000\n29920688,0\n29922853,50000\n29922859,0\n29925398,10000",
+["s@Tailoring Altchar - Horde - PvP@internalData@goldLog"] = "minute,copper\n29901009,0\n29919979,20000\n29919982,10000\n29920774,0\n29922855,60000\n29922864,0\n29925066,10000\n29925068,0\n29925400,10000",
 ["s@Cooking Altchar - Horde - PvP@internalData@classKey"] = "SHAMAN",
 ["c@Hypr Land - PvP@mainUIContext@importGroupTree"] = {
 ["collapsed"] = {
@@ -2842,10 +2903,7 @@ TradeSkillMasterDB = {
 ["selected"] = {
 },
 },
-["_currentProfile"] = {
-["Gniloe Forever - PvP"] = "Default",
-["Hypr Land - PvP"] = "Default",
-["Karums Priest - PvP"] = "Default",
+["s@Cooking Altchar - Horde - PvP@internalData@bankQuantity"] = {
 },
 ["p@Default@internalData@createdDefaultOperations"] = true,
 ["g@ @mailingOptions@openMailSound"] = "TSM_NO_SOUND",
@@ -2880,12 +2938,11 @@ TradeSkillMasterDB = {
 "PvP",
 },
 },
-["g@ @mainUIContext@dashboardDividedContainer"] = {
-["leftWidth"] = 300,
+["s@Mining Altchar - Horde - PvP@internalData@playerProfessions"] = {
 },
-["s@Mining Altchar - Horde - PvP@internalData@goldLogLastUpdate"] = 1795523958,
 ["s@Hypr Land - Horde - PvP@internalData@playerProfessions"] = {
 },
+["s@Mining Altchar - Horde - PvP@internalData@goldLogLastUpdate"] = 1796071156,
 ["c@Hypr Land - PvP@mainUIContext@groupsManagementGroupTree"] = {
 ["collapsed"] = {
 },
@@ -2893,25 +2950,42 @@ TradeSkillMasterDB = {
 ["s@Invited Undead - Horde - PvP@internalData@classKey"] = "WARLOCK",
 ["g@ @craftingOptions@ignoreGuilds"] = {
 },
-["c@Hypr Land - PvP@auctionUIContext@auctioningGroupTree"] = {
-["collapsed"] = {
+["g@ @userData@vendoringIgnore"] = {
 },
-["unselected"] = {
-},
-},
-["c@Karums Priest - PvP@bankingUIContext@mailingGroupTree"] = {
-["collapsed"] = {
-},
-["unselected"] = {
-},
-},
+["s@Mining Altchar - Horde - PvP@internalData@classKey"] = "DRUID",
 ["g@ @accountingOptions@autoTrackTrades"] = false,
-["g@ @auctionUIContext@auctioningSelectionDividedContainer"] = {
-["leftWidth"] = 272,
+["s@Skinning Altchar - Horde - PvP@internalData@money"] = 7778,
+["s@Karums Warrior - Horde - PvP@internalData@playerProfessions"] = {
+["Cooking"] = {
+["maxLevel"] = 300,
+["link"] = "|cffffd000|Htrade:Player-6946-0092D46A:3413:185|h[Cooking]|h|r",
+["isSecondary"] = true,
+["level"] = 225,
+["skillId"] = 185,
 },
-["s@Karums Warrior - Horde - PvP@internalData@classKey"] = "WARRIOR",
+["Blacksmithing"] = {
+["maxLevel"] = 300,
+["link"] = "|cffffd000|Htrade:Player-6946-0092D46A:9785:164|h[Blacksmithing]|h|r",
+["isSecondary"] = false,
+["level"] = 253,
+["skillId"] = 164,
+},
+["Mining"] = {
+["isSecondary"] = false,
+["level"] = 268,
+["maxLevel"] = 300,
+["skillId"] = 186,
+},
+["Fishing"] = {
+["isSecondary"] = true,
+["level"] = 1,
+["maxLevel"] = 75,
+["skillId"] = 356,
+},
+},
 ["g@ @auctionUIContext@auctioningLogScrollingTable"] = {
 ["sortAscending"] = false,
+["sortCol"] = "index",
 ["cols"] = {
 {
 ["id"] = "index",
@@ -2938,70 +3012,14 @@ TradeSkillMasterDB = {
 ["width"] = 234,
 },
 },
-["sortCol"] = "index",
 },
 ["g@ @mailingOptions@sendItemsIndividually"] = false,
-["s@Karums Warrior - Horde - PvP@internalData@bankQuantity"] = {
-["i:10621"] = 1,
-["i:248693"] = 1,
-["i:248689"] = 1,
-["i:6687"] = 1,
-["i:248705"] = 1,
-["i:248694"] = 3,
-["i:262889"] = 1,
-["i:21219"] = 1,
-["i:248708"] = 1,
-["i:248686"] = 1,
-["i:248690"] = 1,
-["i:248765"] = 1,
-["i:250182"] = 1,
-["i:248706"] = 2,
-["i:264024"] = 1,
-["i:249391"] = 3,
-},
+["s@Karums Warrior - Horde - PvP@internalData@money"] = 431130,
 ["s@Herbalism Altchair - Horde - PvP@internalData@playerProfessions"] = {
 },
-["g@ @mainUIContext@ledgerInventoryScrollingTable"] = {
-["sortAscending"] = true,
-["cols"] = {
-{
-["id"] = "item",
-["width"] = 160,
-},
-{
-["id"] = "totalItems",
-["width"] = 50,
-},
-{
-["id"] = "bags",
-["width"] = 50,
-},
-{
-["id"] = "banks",
-["width"] = 50,
-},
-{
-["id"] = "mail",
-["width"] = 50,
-},
-{
-["id"] = "alts",
-["width"] = 50,
-},
-{
-["id"] = "guildVault",
-["width"] = 50,
-},
-{
-["id"] = "auctionHouse",
-["width"] = 50,
-},
-{
-["id"] = "totalValue",
-["width"] = 120,
-},
-},
-["sortCol"] = "item",
+["s@Herbalism Altchair - Horde - PvP@internalData@auctionQuantity"] = {
+["i:3355"] = 6,
+["i:3818"] = 9,
 },
 ["g@ @destroyingOptions@deMaxQuality"] = 3,
 ["f@Horde - PvP@internalData@mailExcessGoldLimit"] = 10000000000,
@@ -3010,100 +3028,73 @@ TradeSkillMasterDB = {
 ["Mailing"] = false,
 ["Auctioning"] = false,
 ["Crafting"] = false,
-["Shopping"] = false,
-["Vendoring"] = false,
-["Sniper"] = false,
 ["Warehousing"] = false,
+["Vendoring"] = false,
+["Shopping"] = false,
+["Sniper"] = false,
 },
 ["s@Karums Priest - Horde - PvP@internalData@bagQuantity"] = {
+["i:8526"] = 1,
 ["i:8483"] = 4,
 ["i:211527"] = 1,
-["i:9466"] = 1,
-["i:8026"] = 1,
-["i:15369"] = 1,
-["i:4234"] = 2,
-["i:7005"] = 1,
-["i:12037"] = 1,
-["i:7666"] = 1,
-["i:279845"] = 1,
-["i:4306"] = 7,
-["i:1710"] = 3,
+["i:21217"] = 2,
 ["i:271892"] = 1,
-["i:4941"] = 1,
+["i:8724"] = 1,
+["i:2799"] = 18,
+["i:9322"] = 1,
+["i:7005"] = 1,
+["i:268520"] = 1,
+["i:268416"] = 1,
+["i:8684"] = 2,
+["i:3900"] = 12,
+["i:220346"] = 1,
 ["i:5996"] = 2,
 ["i:2459"] = 3,
-["i:2683"] = 8,
-["i:6064"] = 1,
+["i:9618"] = 1,
+["i:8685"] = 1,
 ["i:215683"] = 1,
-["i:274977"] = 1,
+["i:9259"] = 1,
 ["i:8009"] = 1,
 ["i:6948"] = 1,
-["i:6149"] = 1,
-["i:4002"] = 1,
-["i:8077"] = 6,
-["i:268520"] = 1,
-["i:4338"] = 7,
-["i:1477"] = 1,
-["i:3241"] = 10,
-["i:6803"] = 1,
-["i:10699"] = 1,
-["i:8484"] = 1,
-["i:3928"] = 5,
-["i:4648"] = 1,
-["i:5862"] = 1,
-["i:274948"] = 1,
-["i:1645"] = 9,
-["i:248692"] = 1,
-["i:13443"] = 2,
-["i:5945"] = 1,
-["i:4304"] = 1,
+["i:16971"] = 19,
+["i:6149"] = 3,
+["i:9245"] = 1,
+["i:8134"] = 1,
+["i:281298"] = 1,
+["i:19036"] = 1,
+["i:9594"] = 10,
+["i:12402"] = 1,
 },
 ["g@ @storyBoardUIContext@frame"] = {
-["centerX"] = 0,
+["width"] = 800,
 ["height"] = 600,
 ["centerY"] = 0,
 ["scale"] = 1,
-["width"] = 800,
+["centerX"] = 0,
+},
+["s@Karums Warrior - Horde - PvP@internalData@auctionQuantity"] = {
 },
 ["s@Scarcemats Altchar - Horde - PvP@internalData@goldLog"] = "minute,copper\n29926148,0\n29926180,10000",
-["g@ @tooltipOptions@tooltipShowModifier"] = "none",
 ["f@Horde - PvP@internalData@guildVaults"] = {
 ["Event Horizon"] = {
 },
 },
-["g@ @taskListUIContext@frame"] = {
-["minimized"] = false,
-["isOpen"] = true,
-["topRightX"] = -220,
-["topRightY"] = -10,
+["s@Karums Priest - Horde - PvP@internalData@goldLogLastUpdate"] = 1796228305,
+["g@ @auctioningOptions@confirmCompleteSound"] = "TSM_NO_SOUND",
+["s@Karums Priest - Horde - PvP@internalData@bankQuantity"] = {
+["i:248693"] = 2,
+["i:250182"] = 1,
+["i:248687"] = 1,
+["i:248705"] = 1,
+["i:274972"] = 1,
+["i:248708"] = 1,
+["i:248690"] = 1,
+["i:248710"] = 2,
+["i:248688"] = 1,
+["i:262888"] = 1,
+["i:262889"] = 1,
+["i:250185"] = 1,
 },
-["g@ @mainUIContext@ledgerAuctionsScrollingTable"] = {
-["sortAscending"] = false,
-["cols"] = {
-{
-["id"] = "item",
-["width"] = 305,
-},
-{
-["id"] = "player",
-["width"] = 110,
-},
-{
-["id"] = "stackSize",
-["width"] = 55,
-},
-{
-["id"] = "quantity",
-["width"] = 72,
-},
-{
-["id"] = "time",
-["width"] = 120,
-},
-},
-["sortCol"] = "time",
-},
-["g@ @appearanceOptions@taskListBackgroundLock"] = false,
 ["f@Horde - PvP@internalData@mailExcessGoldChar"] = "",
 ["c@Gniloe Forever - PvP@vendoringUIContext@groupTree"] = {
 ["collapsed"] = {
@@ -3112,8 +3103,16 @@ TradeSkillMasterDB = {
 },
 },
 ["s@Mining Altchar - Horde - PvP@internalData@goldLog"] = "minute,copper\n29913986,0\n29914051,10000\n29918653,0\n29920693,20000\n29920700,10000\n29920701,0\n29922685,10000\n29922855,50000\n29922863,0\n29922924,20000\n29922925,0\n29923973,10000\n29923974,0\n29925069,10000",
-["s@Invited Friend - Horde - PvP@internalData@bagQuantity"] = {
-["i:6948"] = 1,
+["s@Invited Undead - Horde - PvP@internalData@bankQuantity"] = {
+["i:248707"] = 1,
+["i:17056"] = 37,
+["i:858"] = 5,
+["i:248684"] = 1,
+["i:248703"] = 1,
+["i:4245"] = 1,
+["i:248706"] = 1,
+["i:3385"] = 8,
+["i:2459"] = 1,
 },
 ["s@Cooking Altchar - Horde - PvP@internalData@playerProfessions"] = {
 },
@@ -3123,18 +3122,18 @@ TradeSkillMasterDB = {
 ["unselected"] = {
 },
 },
-["g@ @vendoringOptions@qsMarketValue"] = "dbmarket",
-["s@Gniloe Forever - Horde - PvP@internalData@playerProfessions"] = {
-},
+["g@ @internalData@warbankGoldLogLastUpdate"] = 0,
+["g@ @vendoringOptions@displayMoneyCollected"] = false,
 ["g@ @internalData@warbankQuantity"] = {
 },
+["s@Invited Friend - Horde - PvP@internalData@goldLog"] = "minute,copper\n29899083,0",
+["s@Opikol Forever - Horde - PvP@internalData@classKey"] = "WARLOCK",
 ["f@Horde - PvP@internalData@characterGuilds"] = {
 ["Karums Priest"] = "Event Horizon",
 },
-["s@Opikol Forever - Horde - PvP@internalData@classKey"] = "WARLOCK",
-["g@ @tooltipOptions@groupNameTooltip"] = true,
 ["g@ @mainUIContext@ledgerTransactionsScrollingTable"] = {
 ["sortAscending"] = false,
+["sortCol"] = "time",
 ["cols"] = {
 {
 ["id"] = "item",
@@ -3170,7 +3169,6 @@ TradeSkillMasterDB = {
 ["width"] = 110,
 },
 },
-["sortCol"] = "time",
 },
 ["c@Gniloe Forever - PvP@mailingUIContext@groupTree"] = {
 ["collapsed"] = {
@@ -3183,128 +3181,61 @@ TradeSkillMasterDB = {
 },
 ["s@Scarcemats Altchar - Horde - PvP@internalData@auctionQuantity"] = {
 },
-["s@Cooking Altchar - Horde - PvP@internalData@mailQuantity"] = {
+["s@Scarcemats Altchar - Horde - PvP@internalData@bagQuantity"] = {
+["i:249399"] = 4,
+["i:6948"] = 1,
+["i:249424"] = 10,
+["i:249425"] = 12,
+["i:249428"] = 16,
 },
-["g@ @mainUIContext@ledgerResaleScrollingTable"] = {
+["g@ @craftingUIContext@gatheringScrollingTable"] = {
 ["sortAscending"] = true,
+["sortCol"] = "name",
 ["cols"] = {
 {
-["id"] = "item",
-["width"] = 194,
+["id"] = "name",
+["width"] = 197,
 },
 {
-["id"] = "bought",
+["id"] = "sources",
+["width"] = 160,
+},
+{
+["id"] = "have",
 ["width"] = 50,
 },
 {
-["id"] = "avgBuyPrice",
-["width"] = 120,
-},
-{
-["id"] = "sold",
+["id"] = "need",
 ["width"] = 50,
 },
-{
-["id"] = "avgSellPrice",
-["width"] = 120,
-},
-{
-["id"] = "avgProfit",
-["width"] = 120,
-},
-{
-["id"] = "totalProfit",
-["hidden"] = true,
-["width"] = 120,
-},
-{
-["id"] = "profitPct",
-["hidden"] = true,
-["width"] = 80,
 },
 },
-["sortCol"] = "item",
-},
-["g@ @vendoringUIContext@buybackScrollingTable"] = {
-["sortAscending"] = true,
-["cols"] = {
-{
-["id"] = "qty",
-["width"] = 40,
-},
-{
-["id"] = "item",
-["width"] = 354,
-},
-{
-["id"] = "cost",
-["width"] = 100,
-},
-},
-["sortCol"] = "item",
+["s@Invited Friend - Horde - PvP@internalData@bankQuantity"] = {
 },
 ["c@Hypr Land - PvP@internalData@auctionPrices"] = {
 },
 ["g@ @tooltipOptions@embeddedTooltip"] = true,
 ["s@Invited Undead - Horde - PvP@internalData@auctionQuantity"] = {
-["i:213543"] = 1,
-["i:5637"] = 5,
-["i:8151"] = 8,
 },
 ["g@ @vendoringUIContext@frame"] = {
-["centerX"] = -204.0372924804688,
-["height"] = 500,
+["width"] = 560,
 ["scale"] = 1,
+["height"] = 500,
 ["centerY"] = 43.53938293457031,
 ["page"] = 4,
-["width"] = 560,
+["centerX"] = -204.0372924804688,
 },
 ["g@ @accountingOptions@trackTrades"] = true,
 ["s@Herbalism Altchair - Horde - PvP@internalData@money"] = 7676,
-["g@ @craftingUIContext@professionScrollingTable"] = {
-["collapsed"] = {
-},
-["cols"] = {
-{
-["id"] = "name",
-["width"] = 308,
-},
-{
-["id"] = "qty",
-["width"] = 54,
-},
-{
-["id"] = "craftingCost",
-["hidden"] = true,
-["width"] = 100,
-},
-{
-["id"] = "itemValue",
-["hidden"] = true,
-["width"] = 100,
-},
-{
-["id"] = "profit",
-["width"] = 100,
-},
-{
-["id"] = "profitPct",
-["hidden"] = true,
-["width"] = 50,
-},
-{
-["id"] = "saleRate",
-["width"] = 42,
-},
-},
+["s@Hypr Land - Horde - PvP@internalData@mailQuantity"] = {
 },
 ["p@Default@userData@groups"] = {
 [""] = {
-["Sniper"] = {
+["Shopping"] = {
 "#Default",
 ["override"] = true,
 },
-["Mailing"] = {
+["Warehousing"] = {
 ["override"] = true,
 },
 ["Auctioning"] = {
@@ -3315,22 +3246,22 @@ TradeSkillMasterDB = {
 "#Default",
 ["override"] = true,
 },
-["Warehousing"] = {
+["Mailing"] = {
 ["override"] = true,
 },
 ["Vendoring"] = {
 ["override"] = true,
 },
-["Shopping"] = {
+["Sniper"] = {
 "#Default",
 ["override"] = true,
 },
 },
 ["Boophie: Flipping Guide`{Consumables}`Potions"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3338,20 +3269,20 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
 },
 ["Vendoring"] = {
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["Boophie: Flipping Guide`{Consumables}`Oils"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3359,20 +3290,20 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
 },
 ["Vendoring"] = {
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["Boophie: Flipping Guide`{Other}`Quest Items"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3380,20 +3311,20 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
 },
 ["Vendoring"] = {
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["Boophie: Flipping Guide`[Materials]`Herbs"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3401,21 +3332,21 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
 },
 ["Vendoring"] = {
 "Vendor Junk",
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["Boophie: Flipping Guide`Recipes`Epic"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3423,22 +3354,20 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
 },
 ["Vendoring"] = {
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["Boophie: Flipping Guide`Gear`Armor"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
-"Gear to AH",
-["override"] = true,
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3446,23 +3375,23 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
+"Gear to AH",
+["override"] = true,
 },
 ["Vendoring"] = {
 "Vendor Outgrown Gear",
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["Boophie: Flipping Guide`Gear`Weapons"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
-"Gear to AH",
-["override"] = true,
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3470,21 +3399,23 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
+"Gear to AH",
+["override"] = true,
 },
 ["Vendoring"] = {
 "Vendor Outgrown Gear",
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["Boophie: Flipping Guide`[Materials]`Leather"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3492,21 +3423,21 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
 },
 ["Vendoring"] = {
 "Vendor Junk",
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["Boophie: Flipping Guide`{Other}"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3514,22 +3445,21 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
 },
 ["Vendoring"] = {
 "Vendor Junk",
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["Boophie: Flipping Guide"] = {
-["Sniper"] = {
-"Boophie Snipe",
-["override"] = true,
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3537,23 +3467,22 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
 },
 ["Vendoring"] = {
 "Vendor Junk",
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
+["override"] = true,
 },
 },
 ["Boophie: Flipping Guide`Gear`{Twink - Lvl 19}"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
-"Gear to AH",
-["override"] = true,
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3561,45 +3490,47 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
+"Gear to AH",
+["override"] = true,
 },
 ["Vendoring"] = {
 "Vendor Outgrown Gear",
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["Boophie: Flipping Guide`Gear`Weapons`Epic"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
 },
 ["Mailing"] = {
 "Gear to AH",
 ["override"] = true,
 },
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
 ["Vendoring"] = {
 "Vendor Outgrown Gear",
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`[Materials]`Cloth"] = {
 ["Sniper"] = {
 "Boophie Snipe",
 },
-["Mailing"] = {
+},
+["Boophie: Flipping Guide`[Materials]`Cloth"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3607,46 +3538,46 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
 },
 ["Vendoring"] = {
 "Vendor Junk",
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["AH - Mage Scrolls"] = {
-["Sniper"] = {
+["Shopping"] = {
+["override"] = true,
+},
+["Warehousing"] = {
+["override"] = true,
+},
+["Auctioning"] = {
+"Sell Mats",
+["override"] = true,
+},
+["Crafting"] = {
 ["override"] = true,
 },
 ["Mailing"] = {
 "Items to AH",
 ["override"] = true,
 },
-["Auctioning"] = {
-"Sell Mats",
-["override"] = true,
-},
-["Crafting"] = {
-["override"] = true,
-},
-["Warehousing"] = {
-["override"] = true,
-},
 ["Vendoring"] = {
 ["override"] = true,
 },
-["Shopping"] = {
+["Sniper"] = {
 ["override"] = true,
 },
 },
 ["Boophie: Flipping Guide`[Materials]`Ore"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3654,21 +3585,21 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
 },
 ["Vendoring"] = {
 "Vendor Junk",
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["Boophie: Flipping Guide`[Materials]`Bars"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3676,71 +3607,71 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
 },
 ["Vendoring"] = {
 "Vendor Junk",
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["Prof Mats - Skinning"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
+["override"] = true,
+},
+["Warehousing"] = {
+["override"] = true,
+},
+["Auctioning"] = {
+["override"] = true,
+},
+["Crafting"] = {
 ["override"] = true,
 },
 ["Mailing"] = {
 "Mats to Skinning",
 ["override"] = true,
 },
-["Auctioning"] = {
-["override"] = true,
-},
-["Crafting"] = {
-["override"] = true,
-},
-["Warehousing"] = {
-["override"] = true,
-},
 ["Vendoring"] = {
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 ["override"] = true,
 },
 },
 ["Boophie: Flipping Guide`Gear`Weapons`Rare"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
 },
 ["Mailing"] = {
 "Gear to AH",
 ["override"] = true,
 },
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
 ["Vendoring"] = {
 "Vendor Outgrown Gear",
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`[Materials]`Enchanting"] = {
 ["Sniper"] = {
 "Boophie Snipe",
 },
-["Mailing"] = {
+},
+["Boophie: Flipping Guide`[Materials]`Enchanting"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3748,23 +3679,21 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
 },
 ["Vendoring"] = {
 "Vendor Junk",
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["Boophie: Flipping Guide`Gear`Armor`Uncommon"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
-"Gear to AH",
-["override"] = true,
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3772,21 +3701,23 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
+"Gear to AH",
+["override"] = true,
 },
 ["Vendoring"] = {
 "Vendor Outgrown Gear",
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["Boophie: Flipping Guide`Recipes`Rare"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3794,22 +3725,20 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
+["Mailing"] = {
 },
 ["Vendoring"] = {
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`Gear"] = {
 ["Sniper"] = {
 "Boophie Snipe",
 },
-["Mailing"] = {
-"Gear to AH",
-["override"] = true,
+},
+["Boophie: Flipping Guide`Recipes"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -3817,704 +3746,726 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
-},
-["Vendoring"] = {
-"Vendor Outgrown Gear",
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`{Other}`Bags"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
 ["Mailing"] = {
 },
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
 ["Vendoring"] = {
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 ["Prof Mats - Storage"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
+["override"] = true,
+},
+["Warehousing"] = {
+["override"] = true,
+},
+["Auctioning"] = {
+["override"] = true,
+},
+["Crafting"] = {
 ["override"] = true,
 },
 ["Mailing"] = {
 "Mats to Invited",
 ["override"] = true,
 },
-["Auctioning"] = {
-["override"] = true,
-},
-["Crafting"] = {
-["override"] = true,
-},
-["Warehousing"] = {
-["override"] = true,
-},
 ["Vendoring"] = {
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
-["override"] = true,
-},
-},
-["Boophie: Flipping Guide`{Consumables}`Scrolls"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`[Materials]`Bolts"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-"Vendor Junk",
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`Gear`Weapons`Uncommon"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-"Gear to AH",
-["override"] = true,
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-"Vendor Outgrown Gear",
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`{Consumables}`Food"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`Recipes`Uncommon"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`Recipes`{Common}"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-"Gear to AH",
-["override"] = true,
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-"Vendor Outgrown Gear",
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`Gear`Armor`Epic"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-"Gear to AH",
-["override"] = true,
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-"Vendor Outgrown Gear",
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Prof Mats - Herbs"] = {
 ["Sniper"] = {
 "Boophie Snipe",
 ["override"] = true,
 },
-["Mailing"] = {
-"Mats to Herbalism",
-["override"] = true,
 },
-["Auctioning"] = {
-["override"] = true,
-},
-["Crafting"] = {
-["override"] = true,
+["Boophie: Flipping Guide`{Other}`Bags"] = {
+["Shopping"] = {
+"#Default",
 },
 ["Warehousing"] = {
-["override"] = true,
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
 },
 ["Vendoring"] = {
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
-["override"] = true,
-},
-},
-["Boophie: Flipping Guide`[Materials]"] = {
 ["Sniper"] = {
 "Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-"Vendor Junk",
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`{Other}`Quivers"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`Gear`Weapons`BIS / Pre-BIS / High Demand"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-"Gear to AH",
-["override"] = true,
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-"Vendor Outgrown Gear",
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Prof Mats - Cooking"] = {
-["Sniper"] = {
-"Boophie Snipe",
-["override"] = true,
-},
-["Mailing"] = {
-"Mats to Cooking",
-["override"] = true,
-},
-["Auctioning"] = {
-["override"] = true,
-},
-["Crafting"] = {
-["override"] = true,
-},
-["Warehousing"] = {
-["override"] = true,
-},
-["Vendoring"] = {
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-["override"] = true,
-},
-},
-["Boophie: Flipping Guide`[Materials]`Gems"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-"Vendor Junk",
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`[Materials]`Elemental"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-"Vendor Junk",
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`{Other}`{Miscellaneous}"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-"Vendor Junk",
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`{Consumables}"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`[Materials]`Silks"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-"Vendor Junk",
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`[Materials]`{Other}"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-"Vendor Junk",
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`{Consumables}`Flasks"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`[Materials]`Stone"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-"Vendor Junk",
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`{Other}`Pets"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`{Other}`Profession"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Boophie: Flipping Guide`[Materials]`Food / Meat / Fish"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-"Vendor Junk",
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-},
-},
-["Keep - Tools"] = {
-["Sniper"] = {
-["override"] = true,
-},
-["Mailing"] = {
-["override"] = true,
-},
-["Auctioning"] = {
-["override"] = true,
-},
-["Crafting"] = {
-["override"] = true,
-},
-["Warehousing"] = {
-["override"] = true,
-},
-["Vendoring"] = {
-["override"] = true,
-},
-["Shopping"] = {
-["override"] = true,
-},
-},
-["Prof Mats - Mining"] = {
-["Sniper"] = {
-"Boophie Snipe",
-["override"] = true,
-},
-["Mailing"] = {
-"Mats to Mining",
-["override"] = true,
-},
-["Auctioning"] = {
-["override"] = true,
-},
-["Crafting"] = {
-["override"] = true,
-},
-["Warehousing"] = {
-["override"] = true,
-},
-["Vendoring"] = {
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
-["override"] = true,
-},
-},
-["Boophie: Flipping Guide`Gear`Armor`Rare"] = {
-["Sniper"] = {
-"Boophie Snipe",
-},
-["Mailing"] = {
-"Gear to AH",
-["override"] = true,
-},
-["Auctioning"] = {
-"#Default",
-},
-["Crafting"] = {
-"#Default",
-},
-["Warehousing"] = {
-},
-["Vendoring"] = {
-"Vendor Outgrown Gear",
-["override"] = true,
-},
-["Shopping"] = {
-"#Default",
 },
 },
 ["Prof Mats - Scarce"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Shopping"] = {
+"#Default",
+["override"] = true,
+},
+["Warehousing"] = {
+["override"] = true,
+},
+["Auctioning"] = {
+["override"] = true,
+},
+["Crafting"] = {
 ["override"] = true,
 },
 ["Mailing"] = {
 "Mats to Scarce",
 ["override"] = true,
 },
+["Vendoring"] = {
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+["override"] = true,
+},
+},
+["Boophie: Flipping Guide`{Consumables}`Scrolls"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`[Materials]`Bolts"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+"Vendor Junk",
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`Gear`Weapons`Uncommon"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+"Gear to AH",
+["override"] = true,
+},
+["Vendoring"] = {
+"Vendor Outgrown Gear",
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`{Consumables}`Food"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Prof Mats - Herbs"] = {
+["Shopping"] = {
+"#Default",
+["override"] = true,
+},
+["Warehousing"] = {
+["override"] = true,
+},
 ["Auctioning"] = {
 ["override"] = true,
 },
 ["Crafting"] = {
 ["override"] = true,
 },
-["Warehousing"] = {
+["Mailing"] = {
+"Mats to Herbalism",
 ["override"] = true,
 },
 ["Vendoring"] = {
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
-["override"] = true,
-},
-},
-["Prof Mats - Tailoring"] = {
 ["Sniper"] = {
 "Boophie Snipe",
 ["override"] = true,
 },
+},
+["Prof Mats - Mining"] = {
+["Shopping"] = {
+"#Default",
+["override"] = true,
+},
+["Warehousing"] = {
+["override"] = true,
+},
+["Auctioning"] = {
+["override"] = true,
+},
+["Crafting"] = {
+["override"] = true,
+},
 ["Mailing"] = {
-"Mats to Tailoring",
+"Mats to Mining",
+["override"] = true,
+},
+["Vendoring"] = {
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+["override"] = true,
+},
+},
+["Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+"Gear to AH",
+["override"] = true,
+},
+["Vendoring"] = {
+"Vendor Outgrown Gear",
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`Gear`Armor`Epic"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+"Gear to AH",
+["override"] = true,
+},
+["Vendoring"] = {
+"Vendor Outgrown Gear",
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`Gear`Armor`Rare"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+"Gear to AH",
+["override"] = true,
+},
+["Vendoring"] = {
+"Vendor Outgrown Gear",
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Prof Mats - Cooking"] = {
+["Shopping"] = {
+"#Default",
+["override"] = true,
+},
+["Warehousing"] = {
+["override"] = true,
+},
+["Auctioning"] = {
+["override"] = true,
+},
+["Crafting"] = {
+["override"] = true,
+},
+["Mailing"] = {
+"Mats to Cooking",
+["override"] = true,
+},
+["Vendoring"] = {
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+["override"] = true,
+},
+},
+["Boophie: Flipping Guide`{Other}`Quivers"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`Gear`Weapons`BIS / Pre-BIS / High Demand"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+"Gear to AH",
+["override"] = true,
+},
+["Vendoring"] = {
+"Vendor Outgrown Gear",
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["AH - Lockboxes"] = {
+["Shopping"] = {
+["override"] = true,
+},
+["Warehousing"] = {
+["override"] = true,
+},
+["Auctioning"] = {
+["override"] = true,
+},
+["Crafting"] = {
+["override"] = true,
+},
+["Mailing"] = {
+"Items to AH",
+["override"] = true,
+},
+["Vendoring"] = {
+["override"] = true,
+},
+["Sniper"] = {
+["override"] = true,
+},
+},
+["Boophie: Flipping Guide`[Materials]`Food / Meat / Fish"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+"Vendor Junk",
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`[Materials]`Elemental"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+"Vendor Junk",
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`{Other}`{Miscellaneous}"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+"Vendor Junk",
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`{Consumables}"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`{Other}`Profession"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`{Other}`Pets"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`{Consumables}`Flasks"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`[Materials]`Stone"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+"Vendor Junk",
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`[Materials]`{Other}"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+"Vendor Junk",
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`[Materials]`Silks"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+"Vendor Junk",
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`[Materials]`Gems"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+"Vendor Junk",
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Keep - Tools"] = {
+["Shopping"] = {
+["override"] = true,
+},
+["Warehousing"] = {
+["override"] = true,
+},
+["Auctioning"] = {
+["override"] = true,
+},
+["Crafting"] = {
+["override"] = true,
+},
+["Mailing"] = {
+["override"] = true,
+},
+["Vendoring"] = {
+["override"] = true,
+},
+["Sniper"] = {
+["override"] = true,
+},
+},
+["Boophie: Flipping Guide`[Materials]"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+"Vendor Junk",
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`Recipes`{Common}"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Boophie: Flipping Guide`Recipes`Uncommon"] = {
+["Shopping"] = {
+"#Default",
+},
+["Warehousing"] = {
+},
+["Auctioning"] = {
+"#Default",
+},
+["Crafting"] = {
+"#Default",
+},
+["Mailing"] = {
+},
+["Vendoring"] = {
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
+},
+},
+["Prof Mats - Tailoring"] = {
+["Shopping"] = {
+"#Default",
+["override"] = true,
+},
+["Warehousing"] = {
 ["override"] = true,
 },
 ["Auctioning"] = {
@@ -4524,22 +4475,23 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 ["override"] = true,
 },
-["Warehousing"] = {
+["Mailing"] = {
+"Mats to Tailoring",
 ["override"] = true,
 },
 ["Vendoring"] = {
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Sniper"] = {
+"Boophie Snipe",
 ["override"] = true,
 },
 },
-["Boophie: Flipping Guide`Recipes"] = {
-["Sniper"] = {
-"Boophie Snipe",
+["Boophie: Flipping Guide`Gear"] = {
+["Shopping"] = {
+"#Default",
 },
-["Mailing"] = {
+["Warehousing"] = {
 },
 ["Auctioning"] = {
 "#Default",
@@ -4547,13 +4499,16 @@ TradeSkillMasterDB = {
 ["Crafting"] = {
 "#Default",
 },
-["Warehousing"] = {
-},
-["Vendoring"] = {
+["Mailing"] = {
+"Gear to AH",
 ["override"] = true,
 },
-["Shopping"] = {
-"#Default",
+["Vendoring"] = {
+"Vendor Outgrown Gear",
+["override"] = true,
+},
+["Sniper"] = {
+"Boophie Snipe",
 },
 },
 },
@@ -4565,9 +4520,10 @@ TradeSkillMasterDB = {
 },
 ["g@ @mailingOptions@inboxMessages"] = true,
 ["c@Karums Priest - PvP@mailingUIContext@groupTree"] = {
-["unselected"] = {
-},
 ["collapsed"] = {
+},
+["unselected"] = {
+["Boophie: Flipping Guide`Gear`Armor`Uncommon"] = true,
 },
 },
 ["g@ @shoppingOptions@searchAutoFocus"] = true,
@@ -4577,379 +4533,12 @@ TradeSkillMasterDB = {
 ["unselected"] = {
 },
 },
-["s@Herbalism Altchair - Horde - PvP@internalData@bankQuantity"] = {
-},
-["p@Default@userData@operations"] = {
-["Mailing"] = {
-["Gear to AH"] = {
-["ignoreFactionrealm"] = {
-},
-["maxQty"] = "10",
-["keepQty"] = "ifgt(first(itemquality, 3), 2, 10000, ifgt(first(requiredlevel, 0), 34, 10000, iflt(first(dbmarket, dbregionmarketavg, 0c), 10s, 10000, iflt(first(dbregionsalerate, 0), 0.3, 10000, ifgte(first(vendorsell, 0c), 0.8 * first(dbmarket, dbregionmarketavg, 0c), 10000, 0)))))",
-["relationships"] = {
-},
-["maxQtyEnabled"] = false,
-["target"] = "Invited Undead",
-["ignorePlayer"] = {
-},
-["restock"] = false,
-["restockSources"] = {
-["guild"] = false,
-["bank"] = false,
-},
-},
-["Mats to Cooking"] = {
-["ignoreFactionrealm"] = {
-},
-["maxQty"] = "10",
-["keepQty"] = "0",
-["relationships"] = {
-},
-["maxQtyEnabled"] = false,
-["target"] = "Cooking Altchar",
-["ignorePlayer"] = {
-},
-["restock"] = false,
-["restockSources"] = {
-["guild"] = false,
-["bank"] = false,
-},
-},
-["#Default"] = {
-["ignoreFactionrealm"] = {
-},
-["maxQty"] = "10",
-["keepQty"] = "0",
-["relationships"] = {
-},
-["maxQtyEnabled"] = false,
-["target"] = "",
-["ignorePlayer"] = {
-},
-["restock"] = false,
-["restockSources"] = {
-["guild"] = false,
-["bank"] = false,
-},
-},
-["Mats to Mining"] = {
-["ignoreFactionrealm"] = {
-},
-["maxQty"] = "10",
-["keepQty"] = "0",
-["relationships"] = {
-},
-["maxQtyEnabled"] = false,
-["target"] = "Mining Altchar",
-["ignorePlayer"] = {
-},
-["restock"] = false,
-["restockSources"] = {
-["guild"] = false,
-["bank"] = false,
-},
-},
-["Mats to Skinning"] = {
-["ignoreFactionrealm"] = {
-},
-["maxQty"] = "10",
-["keepQty"] = "0",
-["relationships"] = {
-},
-["maxQtyEnabled"] = false,
-["target"] = "Skinning Altchar",
-["ignorePlayer"] = {
-},
-["restock"] = false,
-["restockSources"] = {
-["guild"] = false,
-["bank"] = false,
-},
-},
-["Mats to Herbalism"] = {
-["ignoreFactionrealm"] = {
-},
-["maxQty"] = "10",
-["keepQty"] = "0",
-["relationships"] = {
-},
-["maxQtyEnabled"] = false,
-["target"] = "Herbalism Altchair",
-["ignorePlayer"] = {
-},
-["restock"] = false,
-["restockSources"] = {
-["guild"] = false,
-["bank"] = false,
-},
-},
-["Mats to Scarce"] = {
-["ignoreFactionrealm"] = {
-},
-["maxQty"] = "10",
-["keepQty"] = "0",
-["relationships"] = {
-},
-["maxQtyEnabled"] = false,
-["target"] = "Scarcemats Altchar",
-["ignorePlayer"] = {
-},
-["restock"] = false,
-["restockSources"] = {
-["guild"] = false,
-["bank"] = false,
-},
-},
-["Items to AH"] = {
-["ignoreFactionrealm"] = {
-},
-["maxQty"] = "10",
-["keepQty"] = "0",
-["relationships"] = {
-},
-["maxQtyEnabled"] = false,
-["target"] = "Invited Undead",
-["ignorePlayer"] = {
-},
-["restock"] = false,
-["restockSources"] = {
-["guild"] = false,
-["bank"] = false,
-},
-},
-["Mats to Invited"] = {
-["ignoreFactionrealm"] = {
-},
-["maxQty"] = "10",
-["keepQty"] = "0",
-["relationships"] = {
-},
-["maxQtyEnabled"] = false,
-["target"] = "Invited Undead",
-["ignorePlayer"] = {
-},
-["restock"] = false,
-["restockSources"] = {
-["guild"] = false,
-["bank"] = false,
-},
-},
-["Mats to Tailoring"] = {
-["ignoreFactionrealm"] = {
-},
-["maxQty"] = "10",
-["keepQty"] = "0",
-["relationships"] = {
-},
-["maxQtyEnabled"] = false,
-["target"] = "Tailoring Altchar",
-["ignorePlayer"] = {
-},
-["restock"] = false,
-["restockSources"] = {
-["guild"] = false,
-["bank"] = false,
-},
-},
-},
-["Auctioning"] = {
-["#Default"] = {
-["aboveMax"] = "maxPrice",
-["normalPrice"] = "check(first(crafting,dbmarket,dbregionmarketavg),max(2*avg(crafting,dbmarket,dbregionmarketavg),12*vendorsell))",
-["cancelUndercut"] = true,
-["keepQuantity"] = "0",
-["postCap"] = "1000",
-["bidPercent"] = 1,
-["relationships"] = {
-},
-["maxPrice"] = "check(first(crafting,dbmarket,dbregionmarketavg),max(5*avg(crafting,dbmarket,dbregionmarketavg),30*vendorsell))",
-["ignoreLowDuration"] = 0,
-["ignoreFactionrealm"] = {
-},
-["cancelRepostThreshold"] = "1g",
-["maxExpires"] = "0",
-["priceReset"] = "none",
-["cancelRepost"] = true,
-["duration"] = 2,
-["minPrice"] = "check(first(crafting,dbmarket,dbregionmarketavg),max(0.25*avg(crafting,dbmarket,dbregionmarketavg),1.5*vendorsell))",
-["ignorePlayer"] = {
-},
-["undercut"] = "0c",
-},
-["Sell Mats"] = {
-["aboveMax"] = "maxPrice",
-["normalPrice"] = "first(dbmarket,dbregionmarketavg)",
-["cancelUndercut"] = true,
-["keepQuantity"] = "0",
-["postCap"] = "200",
-["bidPercent"] = 1,
-["relationships"] = {
-},
-["maxPrice"] = "1.5*first(dbmarket,dbregionmarketavg)",
-["ignoreLowDuration"] = 0,
-["ignoreFactionrealm"] = {
-},
-["cancelRepostThreshold"] = "1g",
-["maxExpires"] = "0",
-["priceReset"] = "none",
-["cancelRepost"] = true,
-["duration"] = 2,
-["minPrice"] = "max(0.8*first(dbmarket,dbregionmarketavg),vendorsell)",
-["ignorePlayer"] = {
-},
-["undercut"] = "0c",
-},
-},
-["Crafting"] = {
-["#Default"] = {
-["ignoreFactionrealm"] = {
-},
-["relationships"] = {
-},
-["minRestock"] = "2",
-["ignorePlayer"] = {
-},
-["minProfit"] = "max(50s, 15% crafting)",
-["maxRestock"] = "5",
-["craftPriceMethod"] = "",
-},
-},
-["Shopping"] = {
-["#Default"] = {
-["ignoreFactionrealm"] = {
-},
-["relationships"] = {
-},
-["maxPrice"] = "cheap",
-["restockQuantity"] = "0",
-["ignorePlayer"] = {
-},
-["restockSources"] = {
-["alts"] = false,
-["auctions"] = false,
-["guild"] = false,
-["bank"] = false,
-},
-["showAboveMaxPrice"] = true,
-},
-},
-["Vendoring"] = {
-["#Default"] = {
-["vsMarketValue"] = "dbmarket",
-["ignoreFactionrealm"] = {
-},
-["enableBuy"] = true,
-["vsDestroyValue"] = "dbmarket",
-["sellAfterExpired"] = "20",
-["vsMaxMarketValue"] = "0c",
-["relationships"] = {
-},
-["ignorePlayer"] = {
-},
-["restockQty"] = "0",
-["keepQty"] = "0",
-["vsMaxDestroyValue"] = "0c",
-["restockSources"] = {
-["alts_ah"] = false,
-["ah"] = false,
-["guild"] = false,
-["alts"] = false,
-["mail"] = false,
-["bank"] = false,
-},
-["sellSoulbound"] = false,
-["enableSell"] = true,
-},
-["Vendor Outgrown Gear"] = {
-["vsMarketValue"] = "dbmarket",
-["ignoreFactionrealm"] = {
-},
-["enableBuy"] = false,
-["vsDestroyValue"] = "dbmarket",
-["sellAfterExpired"] = "0",
-["vsMaxMarketValue"] = "0c",
-["relationships"] = {
-},
-["ignorePlayer"] = {
-},
-["restockQty"] = "0",
-["keepQty"] = "ifgt(first(itemquality, 3), 2, 10000, ifgt(first(requiredlevel, 0), 34, 10000, iflt(first(dbmarket, dbregionmarketavg, 0c), 10s, 0, iflt(first(dbregionsalerate, 0), 0.3, 0, ifgte(first(vendorsell, 0c), 0.8 * first(dbmarket, dbregionmarketavg, 0c), 0, 10000)))))",
-["vsMaxDestroyValue"] = "0c",
-["restockSources"] = {
-["alts_ah"] = false,
-["ah"] = false,
-["guild"] = false,
-["alts"] = false,
-["mail"] = false,
-["bank"] = false,
-},
-["sellSoulbound"] = false,
-["enableSell"] = true,
-},
-["Vendor Junk"] = {
-["vsMarketValue"] = "dbmarket",
-["ignoreFactionrealm"] = {
-},
-["enableBuy"] = false,
-["vsDestroyValue"] = "dbmarket",
-["sellAfterExpired"] = "0",
-["vsMaxMarketValue"] = "0c",
-["relationships"] = {
-},
-["ignorePlayer"] = {
-},
-["restockQty"] = "0",
-["keepQty"] = "ifgt(first(itemquality, 3), 2, 10000, ifgt(first(requiredlevel, 0), 34, 10000, ifgte(first(vendorsell, 0c), 0.8 * first(dbmarket, dbregionmarketavg, ifgte(first(requiredlevel, 0), 1, 0c, 9999g)), 0, iflt(first(dbregionsalerate, 1), 0.3, 0, 10000))))",
-["vsMaxDestroyValue"] = "0c",
-["restockSources"] = {
-["alts_ah"] = false,
-["ah"] = false,
-["guild"] = false,
-["alts"] = false,
-["mail"] = false,
-["bank"] = false,
-},
-["sellSoulbound"] = true,
-["enableSell"] = true,
-},
-},
-["Sniper"] = {
-["#Default"] = {
-["ignoreFactionrealm"] = {
-},
-["ignorePlayer"] = {
-},
-["relationships"] = {
-},
-["belowPrice"] = "max(vendorsell, ifgt(DBRegionMarketAvg, 250000g, 0.8, ifgt(DBRegionMarketAvg, 100000g, 0.7, ifgt(DBRegionMarketAvg, 50000g, 0.6, ifgt(DBRegionMarketAvg, 25000g, 0.5, ifgt(DBRegionMarketAvg, 10000g, 0.4, ifgt(DBRegionMarketAvg, 5000g, 0.3, ifgt(DBRegionMarketAvg, 2000g, 0.2, ifgt(DBRegionMarketAvg, 1000g, 0.1, 0.05)))))))) * DBRegionMarketAvg)",
-},
-["Boophie Snipe"] = {
-["ignoreFactionrealm"] = {
-},
-["ignorePlayer"] = {
-},
-["relationships"] = {
-},
-["belowPrice"] = "max(100% dbmarket)",
-},
-},
-["Warehousing"] = {
-["#Default"] = {
-["stackSize"] = "0",
-["ignoreFactionrealm"] = {
-},
-["moveQuantity"] = "0",
-["keepBankQuantity"] = "0",
-["relationships"] = {
-},
-["restockKeepBankQuantity"] = "0",
-["restockQuantity"] = "0",
-["restockStackSize"] = "0",
-["keepBagQuantity"] = "0",
-["ignorePlayer"] = {
-},
-},
-},
+["s@Hypr Land - Horde - PvP@internalData@bagQuantity"] = {
+["i:4604"] = 4,
+["i:6948"] = 1,
+["i:159"] = 2,
+},
+["s@Hypr Land - Horde - PvP@internalData@auctionQuantity"] = {
 },
 ["g@ @mailingUIContext@mailsScrollingTable"] = {
 ["cols"] = {
@@ -4975,93 +4564,141 @@ TradeSkillMasterDB = {
 ["f@Horde - PvP@gatheringContext@professions"] = {
 },
 ["s@Herbalism Altchair - Horde - PvP@internalData@bagQuantity"] = {
+["i:8839"] = 1,
+["i:8831"] = 48,
+["i:3355"] = 22,
+["i:3821"] = 27,
+["i:3357"] = 13,
+["i:3356"] = 26,
+["i:3818"] = 9,
+["i:3358"] = 18,
 ["i:6948"] = 1,
+["i:8153"] = 9,
+["i:4625"] = 16,
+["i:10286"] = 3,
+["i:8838"] = 22,
+["i:2452"] = 1,
+["i:3820"] = 1,
 },
 ["s@Hypr Land - Horde - PvP@internalData@bankQuantity"] = {
 },
-["s@Herbalism Altchair - Horde - PvP@internalData@goldLogLastUpdate"] = 1795523947,
+["s@Herbalism Altchair - Horde - PvP@internalData@goldLogLastUpdate"] = 1795982931,
 ["r@PvP@coreOptions@auctionDBAltRealm"] = "",
-["s@Gniloe Forever - Horde - PvP@internalData@money"] = 0,
-["r@PvP@internalData@csvBuys"] = "itemString,stackSize,quantity,price,otherPlayer,player,time,source\ni:3703,1,1,145,Merchant,Karums Warrior,1794865920,Vendor\ni:21219,1,1,5000,Merchant,Karums Warrior,1794862360,Vendor\ni:21099,1,1,500,Merchant,Karums Warrior,1794862360,Vendor\ni:6368,1,1,400,Merchant,Karums Warrior,1794862359,Vendor\ni:2605,1,3,90,Merchant,Karums Warrior,1794845729,Vendor\ni:277115,1,1,23,Merchant,Karums Warrior,1794845695,Vendor\ni:2319,32,32,109,Kalevi Kalmankanki,Karums Warrior,1794844506,Auction\ni:3466,10,10,1800,Merchant,Karums Warrior,1794844297,Vendor\ni:2880,8,8,90,Merchant,Karums Warrior,1794844287,Vendor\ni:2880,10,40,90,Merchant,Karums Warrior,1794844287,Vendor\ni:858,1,3,100,Merchant,Invited Undead,1794061616,Vendor\ni:3860,21,21,1227,Nwk Il,Karums Priest,1795287341,Auction\ni:10938,5,5,140,Oyane Teio,Invited Undead,1794666675,Auction\ni:4470,20,20,38,Merchant,Invited Undead,1795332360,Vendor\ni:2880,1,2,100,Zhor Drektar,Invited Undead,1794051998,Auction\ni:4245,1,2,2060,Green Mama,Skinning Altchar,1794949879,Auction\ni:4245,1,1,2050,Panik Modul,Karums Priest,1794845121,Auction\ni:4338,20,20,405,Multiple Sellers,Karums Priest,1795287250,Auction\ni:8923,1,1,200,Merchant,Karums Warrior,1794214977,Vendor\ni:4536,10,10,5,Merchant,Invited Undead,1794418707,Vendor\ni:6037,1,1,1390,Cavantos Rox,Karums Priest,1795287077,Auction\ni:769,10,10,197,Multiple Sellers,Karums Priest,1795362056,Auction\ni:5762,1,1,1500,Sodyo Bank,Invited Undead,1794043947,Auction\ni:3859,36,36,819,Multiple Sellers,Karums Priest,1795287321,Auction\ni:4605,5,20,25,Merchant,Karums Warrior,1793979762,Vendor\ni:3713,1,1,160,Merchant,Karums Priest,1794862344,Vendor\ni:5488,1,1,360,Merchant,Karums Warrior,1794398172,Vendor\ni:5486,1,1,396,Merchant,Karums Warrior,1794398169,Vendor\ni:6217,1,1,112,Merchant,Karums Warrior,1794398539,Vendor\ni:2836,10,10,60,Snygg Jonas,Invited Undead,1794386972,Auction\ni:250077,5,5,9,Merchant,Karums Priest,1795118009,Vendor\ni:1529,1,1,793,Khozz Druid,Karums Priest,1794846358,Auction\ni:3241,10,10,349,Multiple Sellers,Karums Priest,1795362043,Auction\ni:1645,5,20,360,Merchant,Karums Priest,1795333995,Vendor\ni:4536,5,10,5,Merchant,Karums Warrior,1794390413,Vendor\ni:2841,6,12,188,Gonzalo Gonzoqueenn,Invited Undead,1794310866,Auction\ni:2318,3,6,68,Multiple Sellers,Invited Undead,1794945062,Auction\ni:264128,1,1,19900,Manacactus Lootgoblin,Karums Priest,1795508447,Auction\ni:2841,5,10,172,Smelting Allday,Invited Undead,1794173694,Auction\ni:6308,1,5,36,Merchant,Karums Warrior,1794545369,Vendor\ni:2835,20,20,8,Ala Pugacheva,Invited Undead,1795332514,Auction\ni:6362,1,5,72,Merchant,Karums Warrior,1794545370,Vendor\ni:2836,2,2,48,Dârk Søul,Invited Undead,1794173755,Auction\ni:4470,2,2,39,Multiple Sellers,Invited Undead,1794945194,Auction\ni:2840,6,12,200,Bankcuir Ogri,Invited Undead,1794386767,Auction\ni:1179,5,20,25,Merchant,Karums Priest,1794066599,Vendor\ni:8365,20,60,65,Gishus Longus,Mining Altchar,1795438443,Auction\ni:3241,10,10,349,Grodos Warrior,Karums Warrior,1795362024,Auction\ni:5996,6,6,1280,Trony Soprano,Karums Warrior,1794963133,Auction\ni:6289,1,5,18,Merchant,Karums Warrior,1794545367,Vendor\ni:4245,1,2,2060,Vaelira Blackthorne,Skinning Altchar,1794949880,Auction\ni:6892,1,1,250,Merchant,Invited Undead,1794061798,Vendor\ni:3703,1,1,145,Merchant,Karums Priest,1794865943,Vendor\ni:769,10,10,197,Бык Барыг,Karums Warrior,1795362009,Auction\ni:7989,1,1,17900,Banky Bankster,Karums Priest,1795508437,Auction\ni:4245,1,3,2050,Rakhest Lightwalker,Karums Priest,1794845124,Auction\ni:271646,1,1,30,Merchant,Karums Priest,1795545366,Vendor\ni:1708,5,20,180,Merchant,Karums Priest,1795328865,Vendor\ni:2319,1,2,120,Abalach Re,Invited Undead,1794051905,Auction\ni:7966,13,13,844,Nikus Stonetusk,Karums Priest,1795508961,Auction\ni:4245,1,4,2100,Sox Xoxo,Karums Priest,1794846779,Auction\ni:3712,10,10,198,Kikine Gloups,Karums Priest,1794861857,Auction\ni:10938,1,1,146,Siizzlac Spellbreak,Invited Undead,1794667104,Auction\ni:3928,5,10,650,Multiple Sellers,Invited Undead,1795436640,Auction\ni:5771,1,8,200,Merchant,Invited Undead,1794061790,Vendor\ni:769,11,11,183,Multiple Sellers,Cooking Altchar,1795583598,Auction\ni:2770,20,20,221,Multiple Sellers,Invited Undead,1795332505,Auction\ni:5771,1,12,200,Merchant,Invited Undead,1794164346,Vendor\ni:2605,10,10,90,Merchant,Karums Warrior,1794845739,Vendor\ni:2605,20,20,90,Merchant,Karums Warrior,1794845740,Vendor\ni:2901,1,1,9,Merchant,Karums Warrior,1794846581,Vendor\ni:3712,10,10,198,Multiple Sellers,Karums Warrior,1794861843,Auction\ni:3713,1,1,160,Merchant,Karums Warrior,1794862322,Vendor\ni:6330,1,1,1200,Merchant,Karums Warrior,1794862359,Vendor\ni:4338,28,28,441,Multiple Sellers,Karums Priest,1795507928,Auction\ni:2841,7,14,169,Mader Madersky,Invited Undead,1794173711,Auction\ni:5771,1,43,200,Merchant,Invited Undead,1794063373,Vendor\ni:3731,34,34,113,Multiple Sellers,Cooking Altchar,1794964962,Auction\ni:5762,1,1,600,Red Linenbag,Invited Undead,1794044024,Auction\ni:22250,1,3,900,Merchant,Karums Priest,1794306939,Vendor\ni:159,5,20,5,Merchant,Karums Warrior,1794390404,Vendor\ni:2678,10,10,2,Merchant,Karums Warrior,1794390426,Vendor\ni:5762,1,2,600,Reverie Evershade,Invited Undead,1794044029,Auction\ni:5500,2,2,914,Valgee Mersu,Invited Undead,1794386995,Auction\ni:2880,1,4,100,Merchant,Karums Priest,1794000730,Vendor\ni:4245,1,2,2008,Tao Far,Cooking Altchar,1794964814,Auction\ni:3732,1,1,801,Merchant,Karums Priest,1794378524,Vendor\ni:6303,1,5,18,Merchant,Karums Warrior,1794545362,Vendor\ni:2678,20,40,2,Merchant,Karums Warrior,1794390426,Vendor\ni:4470,14,14,38,Merchant,Invited Undead,1795332467,Vendor\ni:4471,1,1,135,Merchant,Invited Undead,1795332366,Vendor\ni:277113,1,1,25,Merchant,Karums Priest,1794000721,Vendor\ni:2519,200,400,0,Merchant,Karums Warrior,1795368865,Vendor\ni:8959,1,5,2880,Merchant,Karums Warrior,1794545373,Vendor\ni:6217,1,1,124,Merchant,Invited Undead,1794061770,Vendor\ni:250077,5,5,9,Merchant,Karums Warrior,1795118001,Vendor\ni:954,1,1,200,Merchant,Karums Warrior,1794558916,Vendor\ni:3575,1,3,281,Gudari Bershe,Invited Undead,1794386696,Auction\ni:4338,24,24,472,Multiple Sellers,Karums Warrior,1795507276,Auction\ni:2692,20,40,40,Merchant,Cooking Altchar,1794964878,Vendor\ni:4245,1,2,2008,Inquisitor Gabi,Cooking Altchar,1794964810,Auction\ni:3012,1,1,200,Merchant,Karums Warrior,1794558918,Vendor\ni:1210,1,2,265,Tender Kiss,Invited Undead,1794173720,Auction\ni:7966,1,1,783,El Bondinator,Karums Priest,1795287117,Auction\ni:2840,1,1,194,Vikh Rend,Invited Undead,1794539003,Auction\ni:2683,20,20,200,Swatzzy Nackalia,Mining Altchar,1795441918,Auction\ni:281246,1,1,150,Merchant,Karums Warrior,1794214521,Vendor\ni:5762,1,1,600,Meshuna Zulm,Invited Undead,1794043980,Auction\ni:2836,5,5,64,Multiple Sellers,Invited Undead,1794387595,Auction\ni:22250,1,1,1000,Merchant,Karums Priest,1794217664,Vendor\ni:2318,21,21,94,Multiple Sellers,Invited Undead,1795332493,Auction\ni:929,1,3,300,Merchant,Karums Warrior,1794558912,Vendor\ni:4603,1,5,72,Merchant,Karums Warrior,1794545374,Vendor\ni:8923,1,1,200,Merchant,Karums Priest,1794214972,Vendor\ni:4470,1,5,38,Merchant,Karums Priest,1794000758,Vendor\ni:5762,1,1,600,Vega Skipper,Invited Undead,1794044026,Auction\ni:2325,1,1,1000,Merchant,Invited Undead,1794053649,Vendor\ni:2290,1,2,300,Merchant,Karums Warrior,1794558916,Vendor\ni:8365,20,40,84,Multiple Sellers,Karums Priest,1795260901,Auction\ni:7912,20,20,150,Multiple Sellers,Mining Altchar,1795438450,Auction\ni:281246,1,1,150,Merchant,Karums Priest,1794214530,Vendor\ni:2836,2,2,30,Jaxx Rotaugkraut,Invited Undead,1794666703,Auction\ni:16072,1,1,9000,Merchant,Karums Warrior,1795245729,Vendor\ni:17062,1,1,1980,Merchant,Karums Warrior,1795245770,Vendor\ni:6369,1,1,1980,Merchant,Karums Warrior,1795245772,Vendor\ni:3682,1,1,1440,Merchant,Karums Warrior,1795259404,Vendor\ni:2692,4,4,36,Merchant,Karums Warrior,1795259487,Vendor\ni:2692,19,57,36,Merchant,Karums Warrior,1795259502,Vendor\ni:11137,2,2,875,Skullie Bank,Karums Warrior,1795284373,Auction\ni:11139,1,1,2414,Avenavo Shilenborn,Karums Warrior,1795284380,Auction\ni:3665,10,10,150,Gerda Grabesfluch,Karums Warrior,1795285553,Auction\ni:2605,20,20,90,Merchant,Karums Warrior,1795286583,Vendor\ni:3857,20,20,450,Merchant,Karums Warrior,1795287151,Vendor\ni:3857,9,9,450,Merchant,Karums Warrior,1795287151,Vendor\ni:16767,1,1,3000,Merchant,Karums Warrior,1795289284,Vendor\ni:21219,1,1,5000,Merchant,Karums Warrior,1795293989,Vendor",
+["r@PvP@internalData@accountingTrimmed"] = {
+},
+["r@PvP@internalData@csvBuys"] = "itemString,stackSize,quantity,price,otherPlayer,player,time,source\ni:5762,1,1,600,Red Linenbag,Invited Undead,1794044024,Auction\ni:2730,2,2,382,Multiple Sellers,Karums Warrior,1795875958,Auction\ni:2732,2,2,376,Lecash Flo,Karums Warrior,1795875966,Auction\ni:2725,2,2,378,Ятвоя Мозолька,Karums Warrior,1795875924,Auction\ni:1529,1,1,793,Khozz Druid,Karums Priest,1794846358,Auction\ni:8932,20,20,313,Multiple Sellers,Invited Undead,1795899750,Auction\ni:2799,20,20,70,Multiple Sellers,Karums Warrior,1795876041,Auction\ni:12207,12,24,178,Moneycow Zoletric,Invited Undead,1795899741,Auction\ni:7966,2,2,819,Грейнсбэр Падший,Invited Undead,1795897462,Auction\ni:2749,1,1,375,Adill Doe,Invited Undead,1795897328,Auction\ni:6041,2,2,12852,Multiple Sellers,Invited Undead,1795883162,Auction\ni:2751,2,2,389,Multiple Sellers,Karums Warrior,1795876030,Auction\ni:2749,2,2,375,Multiple Sellers,Karums Warrior,1795876019,Auction\ni:2744,2,2,377,Gordora Shadowtusk,Karums Warrior,1795876002,Auction\ni:2738,2,2,375,Mugsy Bc,Karums Warrior,1795875984,Auction\ni:2728,2,2,399,Multiple Sellers,Karums Warrior,1795875944,Auction\ni:2734,2,2,376,Multiple Sellers,Karums Warrior,1795875974,Auction\ni:2735,2,2,388,Multiple Sellers,Karums Warrior,1795875980,Auction\ni:2519,200,400,0,Merchant,Karums Warrior,1795368865,Vendor\ni:2836,2,2,30,Jaxx Rotaugkraut,Invited Undead,1794666703,Auction\ni:6308,1,5,36,Merchant,Karums Warrior,1794545369,Vendor\ni:3860,21,21,1227,Nwk Il,Karums Priest,1795287341,Auction\ni:2290,1,2,300,Merchant,Karums Warrior,1794558916,Vendor\ni:4245,1,2,2008,Tao Far,Cooking Altchar,1794964814,Auction\ni:3732,1,1,801,Merchant,Karums Priest,1794378524,Vendor\ni:4589,20,20,3099,Multiple Sellers,Karums Warrior,1795876048,Auction\ni:3241,10,10,349,Grodos Warrior,Karums Warrior,1795362024,Auction\ni:4338,20,20,405,Multiple Sellers,Karums Priest,1795287250,Auction\ni:4245,1,3,2050,Rakhest Lightwalker,Karums Priest,1794845124,Auction\ni:6362,1,5,72,Merchant,Karums Warrior,1794545370,Vendor\ni:6217,1,1,124,Merchant,Invited Undead,1794061770,Vendor\ni:4470,14,14,38,Merchant,Invited Undead,1795332467,Vendor\ni:5996,6,6,1280,Trony Soprano,Karums Warrior,1794963133,Auction\ni:5762,1,1,600,Vega Skipper,Invited Undead,1794044026,Auction\ni:2840,6,12,200,Bankcuir Ogri,Invited Undead,1794386767,Auction\ni:8959,1,5,2880,Merchant,Karums Warrior,1794545373,Vendor\ni:12359,60,60,1748,Multiple Sellers,Karums Warrior,1796021079,Auction\ni:11184,20,20,340,Multiple Sellers,Karums Warrior,1796021095,Auction\ni:7966,45,45,717,Multiple Sellers,Karums Warrior,1796021147,Auction\ni:4338,24,24,472,Multiple Sellers,Karums Warrior,1795507276,Auction\ni:954,1,1,200,Merchant,Karums Warrior,1794558916,Vendor\ni:2836,10,10,60,Snygg Jonas,Invited Undead,1794386972,Auction\ni:3731,34,34,113,Multiple Sellers,Cooking Altchar,1794964962,Auction\ni:769,10,10,197,Бык Барыг,Karums Warrior,1795362009,Auction\ni:2683,20,20,200,Swatzzy Nackalia,Mining Altchar,1795441918,Auction\ni:2318,21,21,94,Multiple Sellers,Invited Undead,1795332493,Auction\ni:10051,1,6,16210,Yami Yummy,Invited Undead,1795871443,Auction\ni:21217,40,40,206,Multiple Sellers,Invited Undead,1795871747,Auction\ni:8364,15,15,300,Multiple Sellers,Invited Undead,1795871759,Auction\ni:769,11,11,183,Multiple Sellers,Cooking Altchar,1795583598,Auction\ni:5486,1,1,396,Merchant,Karums Warrior,1794398169,Vendor\ni:2678,10,10,2,Merchant,Karums Warrior,1794390426,Vendor\ni:5488,1,1,360,Merchant,Karums Warrior,1794398172,Vendor\ni:6217,1,1,112,Merchant,Karums Warrior,1794398539,Vendor\ni:2841,7,14,169,Mader Madersky,Invited Undead,1794173711,Auction\ni:3713,1,1,160,Merchant,Karums Warrior,1794862322,Vendor\ni:6330,1,1,1200,Merchant,Karums Warrior,1794862359,Vendor\ni:6368,1,1,400,Merchant,Karums Warrior,1794862359,Vendor\ni:21099,1,1,500,Merchant,Karums Warrior,1794862360,Vendor\ni:21219,1,1,5000,Merchant,Karums Warrior,1794862360,Vendor\ni:3703,1,1,145,Merchant,Karums Warrior,1794865920,Vendor\ni:3857,9,9,450,Merchant,Karums Warrior,1795287151,Vendor\ni:3857,20,20,450,Merchant,Karums Warrior,1795287151,Vendor\ni:11139,1,1,2414,Avenavo Shilenborn,Karums Warrior,1795284380,Auction\ni:10051,1,1,16208,Ed Bankz,Invited Undead,1795871438,Auction\ni:2880,1,2,100,Zhor Drektar,Invited Undead,1794051998,Auction\ni:2835,20,20,8,Ala Pugacheva,Invited Undead,1795332514,Auction\ni:5771,1,8,200,Merchant,Invited Undead,1794061790,Vendor\ni:769,10,10,197,Multiple Sellers,Karums Priest,1795362056,Auction\ni:21219,1,1,5000,Merchant,Karums Warrior,1795293989,Vendor\ni:16767,1,1,3000,Merchant,Karums Warrior,1795289284,Vendor\ni:2770,20,20,221,Multiple Sellers,Invited Undead,1795332505,Auction\ni:4245,1,2,2008,Inquisitor Gabi,Cooking Altchar,1794964810,Auction\ni:4245,1,4,2100,Sox Xoxo,Karums Priest,1794846779,Auction\ni:264128,1,1,19900,Manacactus Lootgoblin,Karums Priest,1795508447,Auction\ni:2325,1,1,1000,Merchant,Invited Undead,1794053649,Vendor\ni:250077,5,5,9,Merchant,Karums Warrior,1795118001,Vendor\ni:2836,2,2,48,Dârk Søul,Invited Undead,1794173755,Auction\ni:1645,5,20,360,Merchant,Karums Priest,1795333995,Vendor\ni:281246,1,1,150,Merchant,Karums Priest,1794214530,Vendor\ni:10938,1,1,146,Siizzlac Spellbreak,Invited Undead,1794667104,Auction\ni:6303,1,5,18,Merchant,Karums Warrior,1794545362,Vendor\ni:7912,20,20,150,Multiple Sellers,Mining Altchar,1795438450,Auction\ni:3012,1,1,200,Merchant,Karums Warrior,1794558918,Vendor\ni:8365,20,40,84,Multiple Sellers,Karums Priest,1795260901,Auction\ni:4470,1,5,38,Merchant,Karums Priest,1794000758,Vendor\ni:2748,2,2,375,Merchant,Karums Priest,1795897186,Vendor\ni:5771,1,43,200,Merchant,Invited Undead,1794063373,Vendor\ni:2735,1,1,375,Merchant,Karums Priest,1795897185,Vendor\ni:281246,1,1,150,Merchant,Karums Warrior,1794214521,Vendor\ni:2745,2,2,733,Gordora Shadowtusk,Karums Warrior,1795876011,Auction\ni:7989,1,1,17900,Banky Bankster,Karums Priest,1795508437,Auction\ni:6041,2,2,12852,Bebel Gowipe,Invited Undead,1795882796,Auction\ni:2750,2,2,375,Banq Deq,Karums Warrior,1795876026,Auction\ni:2748,2,2,378,Gordora Shadowtusk,Karums Warrior,1795876015,Auction\ni:2742,2,2,376,Multiple Sellers,Karums Warrior,1795875999,Auction\ni:2740,2,2,697,Multiple Sellers,Karums Warrior,1795875990,Auction\ni:7966,13,13,844,Nikus Stonetusk,Karums Priest,1795508961,Auction\ni:5771,1,12,200,Merchant,Invited Undead,1794164346,Vendor\ni:8365,20,60,65,Gishus Longus,Mining Altchar,1795438443,Auction\ni:159,5,20,5,Merchant,Karums Warrior,1794390404,Vendor\ni:4536,5,10,5,Merchant,Karums Warrior,1794390413,Vendor\ni:2678,20,40,2,Merchant,Karums Warrior,1794390426,Vendor\ni:4470,2,2,39,Multiple Sellers,Invited Undead,1794945194,Auction\ni:2841,5,10,172,Smelting Allday,Invited Undead,1794173694,Auction\ni:3575,1,3,281,Gudari Bershe,Invited Undead,1794386696,Auction\ni:3859,36,36,819,Multiple Sellers,Karums Priest,1795287321,Auction\ni:5762,1,1,600,Meshuna Zulm,Invited Undead,1794043980,Auction\ni:929,1,3,300,Merchant,Karums Warrior,1794558912,Vendor\ni:1210,1,2,265,Tender Kiss,Invited Undead,1794173720,Auction\ni:3712,10,10,198,Kikine Gloups,Karums Priest,1794861857,Auction\ni:4536,10,10,5,Merchant,Invited Undead,1794418707,Vendor\ni:4245,1,2,2060,Green Mama,Skinning Altchar,1794949879,Auction\ni:4603,1,5,72,Merchant,Karums Warrior,1794545374,Vendor\ni:22250,1,1,1000,Merchant,Karums Priest,1794217664,Vendor\ni:277113,1,1,25,Merchant,Karums Priest,1794000721,Vendor\ni:4245,1,2,2060,Vaelira Blackthorne,Skinning Altchar,1794949880,Auction\ni:6289,1,5,18,Merchant,Karums Warrior,1794545367,Vendor\ni:8923,1,1,200,Merchant,Karums Priest,1794214972,Vendor\ni:2319,1,2,120,Abalach Re,Invited Undead,1794051905,Auction\ni:22250,1,3,900,Merchant,Karums Priest,1794306939,Vendor\ni:4471,1,1,135,Merchant,Invited Undead,1795332366,Vendor\ni:5500,2,2,914,Valgee Mersu,Invited Undead,1794386995,Auction\ni:8923,1,1,200,Merchant,Karums Warrior,1794214977,Vendor\ni:2692,20,40,40,Merchant,Cooking Altchar,1794964878,Vendor\ni:2318,3,6,68,Multiple Sellers,Invited Undead,1794945062,Auction\ni:11137,2,2,875,Skullie Bank,Karums Warrior,1795284373,Auction\ni:3665,10,10,150,Gerda Grabesfluch,Karums Warrior,1795285553,Auction\ni:2605,20,20,90,Merchant,Karums Warrior,1795286583,Vendor\ni:3713,1,1,160,Merchant,Karums Priest,1794862344,Vendor\ni:250077,5,5,9,Merchant,Karums Priest,1795118009,Vendor\ni:2840,1,1,194,Vikh Rend,Invited Undead,1794539003,Auction\ni:4470,20,20,38,Merchant,Invited Undead,1795332360,Vendor\ni:3928,5,10,650,Multiple Sellers,Invited Undead,1795436640,Auction\ni:271646,1,1,30,Merchant,Karums Priest,1795545366,Vendor\ni:6037,1,1,1390,Cavantos Rox,Karums Priest,1795287077,Auction\ni:4605,5,20,25,Merchant,Karums Warrior,1793979762,Vendor\ni:5762,1,1,1500,Sodyo Bank,Invited Undead,1794043947,Auction\ni:7966,1,1,783,El Bondinator,Karums Priest,1795287117,Auction\ni:3241,10,10,349,Multiple Sellers,Karums Priest,1795362043,Auction\ni:4589,10,20,3463,Multiple Sellers,Karums Warrior,1795982821,Auction\ni:4338,28,28,441,Multiple Sellers,Karums Priest,1795507928,Auction\ni:5762,1,2,600,Reverie Evershade,Invited Undead,1794044029,Auction\ni:10938,5,5,140,Oyane Teio,Invited Undead,1794666675,Auction\ni:6892,1,1,250,Merchant,Invited Undead,1794061798,Vendor\ni:1708,5,20,180,Merchant,Karums Priest,1795328865,Vendor\ni:1179,5,20,25,Merchant,Karums Priest,1794066599,Vendor\ni:2836,5,5,64,Multiple Sellers,Invited Undead,1794387595,Auction\ni:2841,6,12,188,Gonzalo Gonzoqueenn,Invited Undead,1794310866,Auction\ni:2880,1,4,100,Merchant,Karums Priest,1794000730,Vendor\ni:858,1,3,100,Merchant,Invited Undead,1794061616,Vendor\ni:4245,1,1,2050,Panik Modul,Karums Priest,1794845121,Auction\ni:3703,1,1,145,Merchant,Karums Priest,1794865943,Vendor\ni:16072,1,1,9000,Merchant,Karums Warrior,1795245729,Vendor\ni:17062,1,1,1980,Merchant,Karums Warrior,1795245770,Vendor\ni:6369,1,1,1980,Merchant,Karums Warrior,1795245772,Vendor\ni:3682,1,1,1440,Merchant,Karums Warrior,1795259404,Vendor\ni:2692,4,4,36,Merchant,Karums Warrior,1795259487,Vendor\ni:2692,19,57,36,Merchant,Karums Warrior,1795259502,Vendor\ni:2880,8,8,90,Merchant,Karums Warrior,1794844287,Vendor\ni:2880,10,40,90,Merchant,Karums Warrior,1794844287,Vendor\ni:3466,10,10,1800,Merchant,Karums Warrior,1794844297,Vendor\ni:2319,32,32,109,Kalevi Kalmankanki,Karums Warrior,1794844506,Auction\ni:277115,1,1,23,Merchant,Karums Warrior,1794845695,Vendor\ni:2605,1,3,90,Merchant,Karums Warrior,1794845729,Vendor\ni:2605,10,10,90,Merchant,Karums Warrior,1794845739,Vendor\ni:2605,20,20,90,Merchant,Karums Warrior,1794845740,Vendor\ni:2901,1,1,9,Merchant,Karums Warrior,1794846581,Vendor\ni:3712,10,10,198,Multiple Sellers,Karums Warrior,1794861843,Auction",
 ["g@ @coreOptions@globalOperations"] = false,
 ["f@Horde - PvP@internalData@mailDisenchantablesChar"] = "",
-["f@Horde - PvP@internalData@expiringAuction"] = {
+["s@Gniloe Forever - Horde - PvP@internalData@mailQuantity"] = {
 },
-["s@Cooking Altchar - Horde - PvP@internalData@money"] = 8058,
+["s@Gniloe Forever - Horde - PvP@internalData@goldLog"] = "minute,copper",
 ["g@ @coreOptions@groupPriceSource"] = "dbmarket",
 ["s@Hypr Land - Horde - PvP@internalData@money"] = 0,
-["s@Karums Warrior - Horde - PvP@internalData@goldLogLastUpdate"] = 1795715511,
+["s@Karums Warrior - Horde - PvP@internalData@goldLogLastUpdate"] = 1796195798,
 ["s@Hypr Land - Horde - PvP@internalData@goldLogLastUpdate"] = 0,
-["g@ @shoppingOptions@pctSource"] = "dbmarket",
-["s@Karums Warrior - Horde - PvP@internalData@bagQuantity"] = {
-["i:211527"] = 1,
-["i:9466"] = 1,
-["i:9399"] = 178,
-["i:248690"] = 1,
-["i:208800"] = 1,
-["i:3928"] = 5,
-["i:251402"] = 1,
-["i:4306"] = 12,
-["i:4338"] = 16,
-["i:8052"] = 1,
-["i:3404"] = 1,
-["i:4424"] = 2,
-["i:6064"] = 1,
-["i:7969"] = 9,
-["i:274977"] = 1,
-["i:7909"] = 1,
-["i:8009"] = 1,
-["i:6948"] = 1,
-["i:6149"] = 1,
-["i:282337"] = 1,
-["i:275044"] = 1,
-["i:8364"] = 31,
-["i:5862"] = 1,
-["i:8143"] = 1,
-["i:4582"] = 1,
-["i:8026"] = 1,
-["i:2838"] = 1,
-["i:9394"] = 1,
-["i:7747"] = 1,
-["i:268520"] = 1,
-["i:5956"] = 1,
-["i:9416"] = 1,
-["i:2740"] = 1,
-["i:279981"] = 12,
-["i:2772"] = 2,
-["i:9418"] = 1,
-["i:12208"] = 1,
-["i:2519"] = 169,
-["i:2459"] = 3,
-["i:248693"] = 1,
-["i:6802"] = 1,
-["i:287006"] = 1,
-["i:4648"] = 1,
-["i:5510"] = 1,
-["i:3187"] = 1,
-["i:8483"] = 7,
-["i:4471"] = 1,
-["i:279960"] = 10,
-["i:2776"] = 4,
-["i:3241"] = 10,
-["i:215683"] = 1,
-["i:2901"] = 1,
-["i:7666"] = 1,
-["i:10699"] = 1,
-["i:4637"] = 1,
-["i:271892"] = 10,
-["i:9401"] = 1,
-["i:8484"] = 1,
-["i:4422"] = 1,
-["i:7964"] = 12,
-["i:4421"] = 1,
-["i:5945"] = 1,
-["i:3864"] = 1,
+["g@ @mainUIContext@ledgerDetailScrollingTable"] = {
+["sortAscending"] = false,
+["sortCol"] = "time",
+["cols"] = {
+{
+["id"] = "activityType",
+["width"] = 91,
+},
+{
+["id"] = "source",
+["width"] = 60,
+},
+{
+["id"] = "buyerSeller",
+["width"] = 100,
+},
+{
+["id"] = "qty",
+["width"] = 45,
+},
+{
+["id"] = "perItem",
+["width"] = 120,
+},
+{
+["id"] = "totalPrice",
+["width"] = 120,
+},
+{
+["id"] = "time",
+["width"] = 110,
+},
+},
 },
 ["f@Horde - PvP@internalData@craftingQueue"] = {
 },
+["s@Karums Warrior - Horde - PvP@internalData@bagQuantity"] = {
+["i:211527"] = 1,
+["i:8724"] = 1,
+["i:248690"] = 1,
+["i:4425"] = 1,
+["i:9594"] = 11,
+["i:3928"] = 2,
+["i:5117"] = 4,
+["i:4306"] = 1,
+["i:12205"] = 5,
+["i:3900"] = 12,
+["i:8052"] = 1,
+["i:4585"] = 2,
+["i:3914"] = 1,
+["i:215683"] = 1,
+["i:7969"] = 5,
+["i:6041"] = 3,
+["i:6948"] = 1,
+["i:6149"] = 5,
+["i:9245"] = 1,
+["i:12404"] = 7,
+["i:8364"] = 4,
+["i:4583"] = 1,
+["i:19036"] = 1,
+["i:270225"] = 1,
+["i:9322"] = 1,
+["i:10285"] = 2,
+["i:7912"] = 8,
+["i:7747"] = 1,
+["i:268520"] = 1,
+["i:5956"] = 1,
+["i:271892"] = 10,
+["i:8526"] = 1,
+["i:9401"] = 1,
+["i:281299"] = 1,
+["i:4337"] = 1,
+["i:19120"] = 1,
+["i:15871"] = 4,
+["i:2459"] = 3,
+["i:249425"] = 1,
+["i:9618"] = 1,
+["i:9259"] = 17,
+["i:220346"] = 1,
+["i:4471"] = 1,
+["i:279960"] = 3,
+["i:3858"] = 4,
+["i:287074"] = 1,
+["i:8009"] = 1,
+["i:8483"] = 7,
+["i:1074"] = 1,
+["i:9369"] = 1,
+["i:8684"] = 1,
+["i:12402"] = 1,
+["i:8685"] = 1,
+["i:279981"] = 8,
+["i:264128"] = 1,
+["i:2901"] = 1,
+},
+["c@Gniloe Forever - PvP@bankingUIContext@auctioningGroupTree"] = {
+["collapsed"] = {
+},
+["unselected"] = {
+},
+},
 ["g@ @craftingUIContext@matsScrollingTable"] = {
 ["sortAscending"] = true,
+["sortCol"] = "name",
 ["cols"] = {
 {
 ["id"] = "name",
@@ -5080,13 +4717,6 @@ TradeSkillMasterDB = {
 ["width"] = 100,
 },
 },
-["sortCol"] = "name",
-},
-["c@Gniloe Forever - PvP@bankingUIContext@auctioningGroupTree"] = {
-["collapsed"] = {
-},
-["unselected"] = {
-},
 },
 ["s@Opikol Forever - Horde - PvP@internalData@goldLogLastUpdate"] = 1794960218,
 ["f@Horde - PvP@internalData@pendingMail"] = {
@@ -5097,19 +4727,11 @@ TradeSkillMasterDB = {
 ["Hypr Land"] = {
 },
 },
-["c@Gniloe Forever - PvP@bankingUIContext@mailingGroupTree"] = {
-["collapsed"] = {
+["g@ @auctionUIContext@shoppingSelectionDividedContainer"] = {
+["leftWidth"] = 272,
 },
-["unselected"] = {
-},
-},
-["c@Karums Priest - PvP@bankingUIContext@auctioningGroupTree"] = {
-["collapsed"] = {
-},
-["unselected"] = {
-},
-},
-["g@ @mailingOptions@sendMessages"] = true,
+["s@Cooking Altchar - Horde - PvP@internalData@goldLog"] = "minute,copper\n29915458,0\n29916079,10000\n29916080,0\n29916082,10000\n29920771,0\n29922681,10000\n29922852,40000\n29922859,0\n29925071,10000",
+["s@Skinning Altchar - Horde - PvP@internalData@classKey"] = "SHAMAN",
 ["p@Default@userData@items"] = {
 ["i:14484"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:5826"] = "Boophie: Flipping Guide`{Other}`Quest Items",
@@ -5640,6 +5262,7 @@ TradeSkillMasterDB = {
 ["i:20537"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:3737"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:6361"] = "Boophie: Flipping Guide`{Consumables}`Food",
+["i:4636"] = "AH - Lockboxes",
 ["i:16042"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:15846"] = "Boophie: Flipping Guide`{Other}`Profession",
 ["i:13260"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
@@ -5755,6 +5378,7 @@ TradeSkillMasterDB = {
 ["i:13477"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:9293"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:4720"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:5758"] = "AH - Lockboxes",
 ["i:6583"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4425"] = "Boophie: Flipping Guide`{Consumables}`Scrolls",
 ["i:3860"] = "Prof Mats - Mining",
@@ -5776,6 +5400,7 @@ TradeSkillMasterDB = {
 ["i:13756"] = "Prof Mats - Cooking",
 ["i:9813"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:21289"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:4638"] = "AH - Lockboxes",
 ["i:18360"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:1521"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:20544"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
@@ -6629,6 +6254,7 @@ TradeSkillMasterDB = {
 ["i:2878"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:20753"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:6811"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:4634"] = "AH - Lockboxes",
 ["i:9384"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:8193"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:12702"] = "Boophie: Flipping Guide`Recipes`Uncommon",
@@ -7071,6 +6697,7 @@ TradeSkillMasterDB = {
 ["i:11974"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15254"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:862"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:5759"] = "AH - Lockboxes",
 ["i:9931"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6613"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15964"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
@@ -7228,7 +6855,7 @@ TradeSkillMasterDB = {
 ["i:8306"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10221"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:12631"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:5498"] = "Prof Mats - Storage",
+["i:4633"] = "AH - Lockboxes",
 ["i:16056"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:1703"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
 ["i:16685"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
@@ -7710,6 +7337,7 @@ TradeSkillMasterDB = {
 ["i:1399"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
 ["i:10044"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:12989"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:5760"] = "AH - Lockboxes",
 ["i:14048"] = "Prof Mats - Tailoring",
 ["i:14434"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4386"] = "Boophie: Flipping Guide`{Other}`Profession",
@@ -7717,265 +7345,268 @@ TradeSkillMasterDB = {
 ["i:20872"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:11206"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:11176"] = "Prof Mats - Storage",
+["i:9999"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:814"] = "Prof Mats - Storage",
+["i:9998"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4449"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:260815"] = "Prof Mats - Storage",
-["i:10217"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:10365"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9971"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14258"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9972"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10721"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9964"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9957"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14258"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9955"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10131"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:20576"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:13076"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:16246"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:9948"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:5575"] = "Boophie: Flipping Guide`{Other}`Bags",
 ["i:18779"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:11225"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:9940"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:10374"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:940"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
+["i:9945"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:12364"] = "Prof Mats - Mining",
+["i:9290"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:22621"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:9801"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:7481"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:11188"] = "Prof Mats - Storage",
-["i:12364"] = "Prof Mats - Mining",
+["i:9925"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15407"] = "Prof Mats - Skinning",
-["i:12620"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
+["i:9933"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10978"] = "Prof Mats - Storage",
 ["i:10177"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:20481"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:12804"] = "Prof Mats - Storage",
 ["i:15927"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14498"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:9925"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9923"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9921"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9910"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9928"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4304"] = "Prof Mats - Skinning",
 ["i:12838"] = "Boophie: Flipping Guide`Recipes`Rare",
 ["i:9898"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:12938"] = "Prof Mats - Storage",
+["i:9917"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:16692"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:16113"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:12938"] = "Prof Mats - Storage",
+["i:9889"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:13934"] = "Boophie: Flipping Guide`{Consumables}`Food",
 ["i:3202"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
 ["i:3850"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:9892"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9904"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6331"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:21151"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:9889"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:13042"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:7976"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:13023"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:9893"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:13038"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:2100"] = "Boophie: Flipping Guide`Gear`Weapons`BIS / Pre-BIS / High Demand",
-["i:13042"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:9864"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6325"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:13071"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:9848"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6325"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:9882"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10008"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14206"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9848"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9871"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:785"] = "Prof Mats - Herbs",
-["i:13093"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:9834"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:5572"] = "Boophie: Flipping Guide`{Other}`Bags",
+["i:9867"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:23199"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:13447"] = "Boophie: Flipping Guide`{Consumables}`Potions",
-["i:20697"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:19048"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:13755"] = "Prof Mats - Cooking",
-["i:7476"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9860"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:19048"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:9855"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:22616"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:19698"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:13893"] = "Prof Mats - Cooking",
+["i:9853"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:21303"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:9812"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:22393"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:13027"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:2988"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9811"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9810"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:22393"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:6381"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2988"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8317"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2564"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:8107"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3287"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14176"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7553"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6410"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9800"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14868"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:20694"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14212"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9792"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9794"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6577:848"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
+["i:4708"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9826"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9823"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:251290"] = "Prof Mats - Storage",
-["i:4718"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2823"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:2572"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14253"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14263"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15599"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9821"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:211853"] = "AH - Mage Scrolls",
+["i:9812"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14558"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:22763"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:14344"] = "Prof Mats - Storage",
-["i:281018"] = "AH - Mage Scrolls",
 ["i:14461"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14468"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:281018"] = "AH - Mage Scrolls",
+["i:14470"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:9061"] = "Prof Mats - Storage",
 ["i:10030"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14468"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:7363"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:21025"] = "Boophie: Flipping Guide`Recipes`Epic",
+["i:9800"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15249"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:11208"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:14470"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:14476"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:2969"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15257"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:1982"] = "Boophie: Flipping Guide`Gear`Weapons`Epic",
+["i:9792"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9088"] = "Boophie: Flipping Guide`{Consumables}`Potions",
-["i:9486"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:9465"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:15604"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:7364"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:14476"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:14482"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:9482"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:1455"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:9775"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:22763"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:19685"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:7429"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9481"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:14593"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:5543"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:7491"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:1455"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:14557"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
-["i:14593"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14688"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:13072"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
+["i:7676"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:955"] = "Boophie: Flipping Guide`{Consumables}`Scrolls",
+["i:9511"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:9510"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:13758"] = "Prof Mats - Cooking",
-["i:9426"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:22526"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:8143"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14784"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6274"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:9385"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:9378"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:16722"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:1486"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
 ["i:9508"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:6274"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:1486"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
+["i:9486"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:16722"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
+["i:14914"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9301"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:19148"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
 ["i:7528"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14914"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9482"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:12232"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:754"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:9488"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:14314"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:10318"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:9481"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:12057"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15390"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:18699"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:12803"] = "Prof Mats - Storage",
-["i:9465"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:14271"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9297"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:14968"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15048"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:944"] = "Boophie: Flipping Guide`Gear`Weapons`Epic",
-["i:13019"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:14271"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:3478"] = "Prof Mats - Storage",
+["i:9433"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:9426"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:9830"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:8265"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15186"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9290"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9264"] = "Boophie: Flipping Guide`{Consumables}`Potions",
 ["i:2770"] = "Prof Mats - Mining",
-["i:15064"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:9287"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:21288"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:9233"] = "Boophie: Flipping Guide`{Consumables}`Potions",
 ["i:14942"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:20295"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:6326"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:21288"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:10548"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:9378"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:9756"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15159"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4363"] = "Prof Mats - Storage",
+["i:10548"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:9359"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:5740"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:9381"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:12984"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
-["i:9233"] = "Boophie: Flipping Guide`{Consumables}`Potions",
-["i:937"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:9206"] = "Boophie: Flipping Guide`{Consumables}`Potions",
-["i:15932"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9214"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:18699"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:9154"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:3388"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:15211"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:8846"] = "Prof Mats - Herbs",
 ["i:17029"] = "Keep - Tools",
 ["i:20671"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:10320"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:15153"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14949"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:10077"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:12531"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:20452"] = "Boophie: Flipping Guide`{Consumables}`Food",
 ["i:11174"] = "Prof Mats - Storage",
 ["i:2408"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:10077"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:12619"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:3667"] = "Prof Mats - Cooking",
 ["i:10423"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:11978"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15735"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:14260"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:12619"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
+["i:10608"] = "Boophie: Flipping Guide`Recipes`Rare",
 ["i:22389"] = "Boophie: Flipping Guide`Recipes`Epic",
-["i:15211"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:9292"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:8346"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:3735"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:14297"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8925"] = "Prof Mats - Storage",
+["i:15269"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:9937"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3666"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:9297"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:8846"] = "Prof Mats - Herbs",
+["i:9287"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15295"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:3609"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:18949"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:8172"] = "Prof Mats - Skinning",
-["i:15234"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:2889"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:15311"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15323"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:1179"] = "Prof Mats - Cooking",
-["i:863"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:9251"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:2570"] = "Prof Mats - Storage",
 ["i:4707"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15311"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:19484"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
 ["i:15385"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15323"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:15388"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15747"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:8483"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:15376"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8398"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:9210"] = "Prof Mats - Tailoring",
+["i:14492"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:7546"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:7433"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15394"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9154"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:19233"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:15408"] = "Prof Mats - Skinning",
 ["i:17031"] = "Keep - Tools",
 ["i:8949"] = "Boophie: Flipping Guide`{Consumables}`Potions",
 ["i:9939"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15142"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8396"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:8386"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:21546"] = "Boophie: Flipping Guide`{Consumables}`Potions",
 ["i:15410"] = "Prof Mats - Skinning",
-["i:868"] = "Boophie: Flipping Guide`Gear`Weapons`Epic",
-["i:6241"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:13077"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:6199"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:21546"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:856"] = "Boophie: Flipping Guide`{Other}`Bags",
+["i:3194"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
 ["i:15562"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14046"] = "Prof Mats - Tailoring",
+["i:15591"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8495"] = "Boophie: Flipping Guide`{Other}`Pets",
 ["i:12662"] = "Prof Mats - Storage",
-["i:15584"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8317"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8498"] = "Boophie: Flipping Guide`{Other}`Pets",
-["i:8307"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8494"] = "Boophie: Flipping Guide`{Other}`Pets",
+["i:3664"] = "Boophie: Flipping Guide`{Consumables}`Food",
+["i:8483"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:8399"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:12694"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:4409"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:6404"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3058"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10253"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:13000"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:13074"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:3664"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:7065"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:13000"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:15614"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8395"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:14855"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15600"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8258"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:8285"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:827"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:18332"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:10282"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:12975"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
-["i:15614"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8386"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:15751"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:13133"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:13063"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:10203"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:16052"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:1990"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:1076"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15654"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9296"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:14492"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:7371"] = "Boophie: Flipping Guide`{Other}`Quivers",
 ["i:11382"] = "Prof Mats - Storage",
-["i:15616"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8348"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:20406"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:13123"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:2868"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
@@ -7984,323 +7615,323 @@ TradeSkillMasterDB = {
 ["i:18769"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:14431"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:8400"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:8267"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8367"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:4603"] = "Prof Mats - Cooking",
+["i:8343"] = "Prof Mats - Tailoring",
 ["i:7535"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:13077"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:8313"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14897"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15251"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:8249"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8248"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15740"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:8189"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8305"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:818"] = "Prof Mats - Mining",
 ["i:3356"] = "Prof Mats - Herbs",
 ["i:14222"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7412"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14906"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8171"] = "Prof Mats - Skinning",
+["i:15761"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:2296"] = "Prof Mats - Cooking",
-["i:8189"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8206"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8186"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:8289"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:827"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:8165"] = "Prof Mats - Skinning",
+["i:8267"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8158"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:1491"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:4384"] = "Boophie: Flipping Guide`{Other}`Profession",
-["i:818"] = "Prof Mats - Mining",
-["i:7449"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:22671"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
-["i:15761"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:8165"] = "Prof Mats - Skinning",
-["i:7079"] = "Prof Mats - Storage",
-["i:8171"] = "Prof Mats - Skinning",
 ["i:8257"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8167"] = "Prof Mats - Skinning",
-["i:18674"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:14445"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:10185"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14243"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8159"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8151"] = "Prof Mats - Storage",
+["i:22671"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
+["i:8248"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:8244"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:7079"] = "Prof Mats - Storage",
+["i:15940"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8128"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:821"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:10185"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14445"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2246"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
+["i:14243"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8122"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15076"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14494"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:9382"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9835"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15076"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8138"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:3174"] = "Prof Mats - Storage",
+["i:8203"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:7418"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8218"] = "Boophie: Flipping Guide`{Other}`Quivers",
-["i:13949"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:8150"] = "Prof Mats - Storage",
-["i:10031"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15996"] = "Boophie: Flipping Guide`{Other}`Pets",
+["i:13949"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:13865"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:10031"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:16045"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:15392"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:21804"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:2749"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:9912"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:11993"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:12695"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:16045"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:8113"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8186"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:8006"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:20878"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:6379"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2246"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:19149"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:13865"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15763"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:8169"] = "Prof Mats - Skinning",
-["i:22606"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:16214"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:13051"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:12551"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
+["i:7969"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:19149"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
+["i:16248"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:1082"] = "Boophie: Flipping Guide`{Consumables}`Food",
+["i:6377"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:22606"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:7919"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:16683"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:12551"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
+["i:7759"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:13105"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:238787"] = "Prof Mats - Storage",
-["i:7936"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7753"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:15230"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:16767"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:2749"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:2881"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:4792"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8151"] = "Prof Mats - Storage",
+["i:16767"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:10041"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:16857"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:1992"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:7910"] = "Prof Mats - Mining",
-["i:9778"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:10150"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15752"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:8120"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:1992"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:17011"] = "Prof Mats - Storage",
+["i:10150"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9778"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7967"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:8113"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14237"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10329"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14242"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7975"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:10498"] = "Boophie: Flipping Guide`{Other}`Profession",
 ["i:14639"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:12424"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15926"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:17034"] = "Keep - Tools",
+["i:17026"] = "Keep - Tools",
 ["i:19700"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:774"] = "Prof Mats - Mining",
-["i:15560"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:11018"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:5578"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:17034"] = "Keep - Tools",
+["i:7727"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:10720"] = "Boophie: Flipping Guide`{Other}`Profession",
 ["i:10071"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:17026"] = "Keep - Tools",
-["i:13489"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:7560"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:7944"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:7729"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:17050"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:13489"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:7941"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:1710"] = "Keep - Tools",
+["i:4414"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:1716"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:790"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:1481"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:19715"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:17683"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:7933"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:20550"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:22622"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:20259"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:15727"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:10180"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7556"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4238"] = "Boophie: Flipping Guide`{Other}`Bags",
+["i:4349"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:1481"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:16999"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:21574"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:18263"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:1718"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:19694"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:5467"] = "Prof Mats - Storage",
-["i:10076"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:17683"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:4238"] = "Boophie: Flipping Guide`{Other}`Bags",
+["i:774"] = "Prof Mats - Mining",
+["i:20670"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6551"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15925"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7488"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7741"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:5467"] = "Prof Mats - Storage",
+["i:18263"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
+["i:8396"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:7729"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:9294"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:22665"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
 ["i:13476"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:7727"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:8399"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:1713"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:7462"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:3569"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7476"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:13494"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:15756"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:13519"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:2744"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:15609"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6542"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:769"] = "Prof Mats - Cooking",
-["i:18407"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:10136"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7561"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:7459"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7556"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:8126"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:21072"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:18340"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:18651"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:6453"] = "Prof Mats - Storage",
 ["i:15242"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:3873"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:7561"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:7462"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7448"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:18656"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:17028"] = "Keep - Tools",
-["i:7459"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:18665"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
 ["i:4262"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:8115"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7458"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:18640"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:18649"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:15977"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:7529"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4697"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:7527"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15432"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4697"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:20424"] = "Prof Mats - Cooking",
 ["i:1664"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:5788"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:18358"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:18656"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:15432"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7524"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15167"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:3021"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:7517"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:18673"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:2592"] = "Prof Mats - Tailoring",
+["i:7488"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7524"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7484"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:3021"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:7483"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7482"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4305"] = "Prof Mats - Tailoring",
-["i:7437"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2592"] = "Prof Mats - Tailoring",
+["i:18781"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:6362"] = "Prof Mats - Cooking",
-["i:18678"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:8279"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3210"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:7435"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7424"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7362"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:7361"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:7363"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:14961"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4292"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:10370"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:20518"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:18781"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:7371"] = "Boophie: Flipping Guide`{Other}`Quivers",
-["i:19044"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:5637"] = "Prof Mats - Storage",
-["i:7450"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:13033"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:15992"] = "Prof Mats - Storage",
-["i:20542"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:19169"] = "Boophie: Flipping Guide`Gear`Weapons`BIS / Pre-BIS / High Demand",
-["i:17061"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:14961"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:12006"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6476"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:14630"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:2992"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7449"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:10033"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:5964"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:19164"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
+["i:19169"] = "Boophie: Flipping Guide`Gear`Weapons`BIS / Pre-BIS / High Demand",
+["i:7447"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:729"] = "Prof Mats - Cooking",
 ["i:2775"] = "Prof Mats - Mining",
 ["i:10402"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:19168"] = "Boophie: Flipping Guide`Gear`Weapons`BIS / Pre-BIS / High Demand",
+["i:7437"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6416"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:20258"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:9030"] = "Boophie: Flipping Guide`{Consumables}`Potions",
-["i:14932"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9428"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:9210"] = "Prof Mats - Tailoring",
+["i:14932"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9030"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:7436"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:16817"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
-["i:732"] = "Prof Mats - Herbs",
-["i:7307"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:729"] = "Prof Mats - Cooking",
-["i:1440"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:7288"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:14448"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7283"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4568"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:9206"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:7278"] = "Boophie: Flipping Guide`{Other}`Quivers",
+["i:7412"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15739"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:14448"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:19268"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:7370"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:19267"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:15488"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9862"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7372"] = "Boophie: Flipping Guide`{Other}`Quivers",
+["i:22620"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:9252"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:1936"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:12433"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:3056"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7369"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8173"] = "Prof Mats - Skinning",
+["i:4412"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:19280"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:7348"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9815"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14295"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2073"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:7355"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6368"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:720"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:15982"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:19049"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:15757"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:10858"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:10027"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14745"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:19049"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:1470"] = "Boophie: Flipping Guide`{Other}`Bags",
-["i:7148"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:1936"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:732"] = "Prof Mats - Herbs",
 ["i:733"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:19684"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:8276"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:20859"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:13131"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:7080"] = "Prof Mats - Storage",
+["i:1933"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:7085"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:7076"] = "Prof Mats - Storage",
+["i:8276"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:19689"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:13131"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:12716"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:21301"] = "Boophie: Flipping Guide`{Other}`Pets",
 ["i:3663"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:7285"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7046"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:20859"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:723"] = "Prof Mats - Cooking",
 ["i:13028"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:14473"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:20664"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7069"] = "Prof Mats - Storage",
 ["i:724"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:7278"] = "Boophie: Flipping Guide`{Other}`Quivers",
-["i:10360"] = "Boophie: Flipping Guide`{Other}`Pets",
+["i:7944"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:720"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:19813"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:15170"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:10082"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:10360"] = "Boophie: Flipping Guide`{Other}`Pets",
 ["i:14156"] = "Boophie: Flipping Guide`{Other}`Bags",
-["i:10094"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:13012"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:21301"] = "Boophie: Flipping Guide`{Other}`Pets",
+["i:10094"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15972"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:8226"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:7969"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:19277"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:2624"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6662"] = "Boophie: Flipping Guide`{Consumables}`Potions",
-["i:6609"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6612"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7046"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:11165"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:15983"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:8295"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:13010"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:6602"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9509"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:5483"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:6603"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14190"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:19820"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:19726"] = "Prof Mats - Herbs",
-["i:1930"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14124"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14190"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:19818"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:10099"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:22662"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
+["i:1930"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:19931"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:920"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:20075"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:12425"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:18652"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:11186"] = "Prof Mats - Storage",
+["i:7069"] = "Prof Mats - Storage",
+["i:7065"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6045"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:10106"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10024"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7070"] = "Prof Mats - Storage",
-["i:19931"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:20075"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:9873"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2701"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:2751"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:6388"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:12015"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7552"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:20476"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:6586:593"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
-["i:6567"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:20478"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:10726"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6662"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:6565"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8160"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6562"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:20541"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:6612"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:18700"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:6577"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14096"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:11023"] = "Boophie: Flipping Guide`{Other}`Pets",
-["i:6615"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:18486"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:8251"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6264"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6565"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7362"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:19165"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:3867"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:12408"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:20541"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:20546"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:18486"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:6538"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:20549"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:3172"] = "Prof Mats - Cooking",
+["i:6538"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6539"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6597"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6595"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6594"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:11175"] = "Prof Mats - Storage",
-["i:11137"] = "Prof Mats - Tailoring",
-["i:6528"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:5469"] = "Prof Mats - Cooking",
 ["i:20668"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:4353"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:7933"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:3172"] = "Prof Mats - Cooking",
+["i:14203"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6408"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6595"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:11175"] = "Prof Mats - Storage",
+["i:6594"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6592"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:5469"] = "Prof Mats - Cooking",
+["i:6591"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6454"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:5028"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:8294"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10321"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:7086"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:885"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:18509"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
+["i:6421"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:22525"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:6577:136"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
-["i:10602"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:6419"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:20709"] = "Boophie: Flipping Guide`{Consumables}`Food",
 ["i:15059"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:6571"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10175"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
@@ -8308,1029 +7939,1037 @@ TradeSkillMasterDB = {
 ["i:14227"] = "Prof Mats - Tailoring",
 ["i:4710"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:22249"] = "Boophie: Flipping Guide`{Other}`Bags",
-["i:20721"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:6421"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:20709"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:6587:851"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
+["i:6567"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:20720"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:20748"] = "Boophie: Flipping Guide`{Consumables}`Oils",
-["i:13945"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:7752"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:6587:851"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
 ["i:18782"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:6541"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6400"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:10506"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:18709"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:18168"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:14173"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:1169"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
-["i:2075"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:7752"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:13945"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:22197"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:4415"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:16673"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:6541"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:18709"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:10506"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15611"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:18652"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:6418"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:16671"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:16583"] = "Keep - Tools",
-["i:16716"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:11108"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:6511"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:17055"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:14514"] = "Boophie: Flipping Guide`Recipes`Epic",
 ["i:2871"] = "Keep - Tools",
-["i:17055"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:14509"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:4036"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:11108"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:6371"] = "Prof Mats - Tailoring",
-["i:6372"] = "Boophie: Flipping Guide`{Consumables}`Potions",
-["i:3193"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:4036"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6470"] = "Prof Mats - Skinning",
 ["i:6468"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:12982"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
-["i:6358"] = "Prof Mats - Cooking",
+["i:3193"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:6348"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:6450"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:6427"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9833"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:5819"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:6411"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:20875"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:14197"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2091"] = "Prof Mats - Storage",
 ["i:6537"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6336"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14197"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4353"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:6411"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15289"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:6415"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6407"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3831"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:6332"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
-["i:6330"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:21099"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:15985"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6337"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6405"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6317"] = "Boophie: Flipping Guide`{Consumables}`Food",
+["i:9953"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10211"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4479"] = "Prof Mats - Storage",
-["i:5633"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:20435"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:6256"] = "Keep - Tools",
 ["i:6266"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6377"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:15748"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:12206"] = "Prof Mats - Cooking",
 ["i:13856"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:7082"] = "Prof Mats - Storage",
 ["i:21279"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:15612"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:21280"] = "Boophie: Flipping Guide`Recipes`Rare",
 ["i:18658"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:6256"] = "Keep - Tools",
-["i:18679"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:21281"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:6348"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:12645"] = "Boophie: Flipping Guide`{Other}`Profession",
-["i:10083"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6347"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:21281"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:6044"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:21290"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:10083"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:21294"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:6042"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:21297"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:4242"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14554"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:14111"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6329"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:5781"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:18506"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:5786"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:213381"] = "Prof Mats - Storage",
+["i:6241"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:756"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:15246"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:21340"] = "Boophie: Flipping Guide`{Other}`Bags",
+["i:6218"] = "Prof Mats - Storage",
 ["i:13452"] = "Boophie: Flipping Guide`{Consumables}`Potions",
 ["i:14279"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:213381"] = "Prof Mats - Storage",
-["i:7475"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6217"] = "Prof Mats - Storage",
-["i:6199"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:21371"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:14415"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:1975"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:7475"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:5756"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:5643"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:6041"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:21371"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:21536"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:1975"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:14415"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6048"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:21547"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:5961"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14266"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:5966"] = "Prof Mats - Storage",
 ["i:9846"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:21536"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:4324"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:18413"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:7942"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:9953"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:21802"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:13942"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:5961"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:21570"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:3576"] = "Prof Mats - Mining",
+["i:22196"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
 ["i:15286"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:5572"] = "Boophie: Flipping Guide`{Other}`Bags",
+["i:5773"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:10104"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:21576"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:215430"] = "Prof Mats - Storage",
 ["i:12240"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:12219"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:22196"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
+["i:13461"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:13136"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
 ["i:15151"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:215430"] = "Prof Mats - Storage",
 ["i:19708"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:15661"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:5762"] = "Boophie: Flipping Guide`{Other}`Bags",
 ["i:9285"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:12692"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:15271"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:5504"] = "Prof Mats - Cooking",
-["i:22203"] = "Prof Mats - Mining",
-["i:22222"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:11290"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:5642"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:3358"] = "Prof Mats - Herbs",
+["i:7071"] = "Prof Mats - Storage",
 ["i:12987"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
-["i:14526"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:11290"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:22246"] = "Boophie: Flipping Guide`{Other}`Bags",
+["i:5642"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:5633"] = "Boophie: Flipping Guide`{Consumables}`Potions",
 ["i:9260"] = "Prof Mats - Storage",
 ["i:6359"] = "Prof Mats - Cooking",
-["i:20858"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:6387"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:22246"] = "Boophie: Flipping Guide`{Other}`Bags",
-["i:5573"] = "Boophie: Flipping Guide`{Other}`Bags",
-["i:2243"] = "Boophie: Flipping Guide`Gear`Weapons`Epic",
+["i:20858"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:10577"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:2409"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:7415"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:19232"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
 ["i:18256"] = "Prof Mats - Storage",
 ["i:865"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:22448"] = "Prof Mats - Storage",
+["i:22605"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:21277"] = "Boophie: Flipping Guide`{Other}`Pets",
-["i:22529"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:3576"] = "Prof Mats - Mining",
+["i:22652"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
+["i:9859"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:1712"] = "Boophie: Flipping Guide`{Consumables}`Scrolls",
-["i:3842"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:18511"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:10050"] = "Boophie: Flipping Guide`{Other}`Bags",
 ["i:3682"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:4766"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:7736"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:5489"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:5486"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:3201"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:5075"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:7352"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:22756"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:22652"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
+["i:5116"] = "Prof Mats - Skinning",
 ["i:22654"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
-["i:14139"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:3201"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:22761"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:7352"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:249424"] = "Prof Mats - Scarce",
-["i:7084"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:5257"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:14123"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4625"] = "Prof Mats - Herbs",
+["i:5342"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:5007"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:5216"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:5214"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:2277"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:9298"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:5257"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:22764"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:4789"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4797"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:8286"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2730"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:9298"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:5212"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:9802"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10145"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:804"] = "Boophie: Flipping Guide`{Other}`Bags",
 ["i:8199"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:6308"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:4832"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:5205"] = "Boophie: Flipping Guide`{Consumables}`Food",
 ["i:9870"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:1482"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
-["i:22764"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:4793"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:5116"] = "Prof Mats - Skinning",
+["i:5183"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
+["i:5140"] = "Keep - Tools",
+["i:23090"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:10716"] = "Boophie: Flipping Guide`{Other}`Profession",
 ["i:9820"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:16799"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
-["i:15597"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:5075"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:23093"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:14228"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3041"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:4782"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14103"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14474"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:19052"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:14232"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4722"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:23090"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:10109"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15255"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:15693"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4777"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:5972"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:21342"] = "Boophie: Flipping Guide`{Other}`Bags",
 ["i:16806"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
 ["i:24101"] = "Boophie: Flipping Guide`Recipes`Rare",
 ["i:10230"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:10098"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2984"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4790"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15255"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:10098"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6661"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:12001"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15732"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:2313"] = "Prof Mats - Skinning",
-["i:12359"] = "Prof Mats - Mining",
-["i:23093"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:4832"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:238788"] = "Prof Mats - Storage",
+["i:4791"] = "Boophie: Flipping Guide`{Consumables}`Food",
+["i:19714"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:10584"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:1986"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:2318"] = "Prof Mats - Skinning",
-["i:239016"] = "Prof Mats - Cooking",
+["i:260823"] = "Prof Mats - Storage",
+["i:11302"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
+["i:4782"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4765"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:3241"] = "Boophie: Flipping Guide`{Other}`Profession",
-["i:19714"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:4611"] = "Prof Mats - Storage",
-["i:4609"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:15359"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4713"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:16253"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:24102"] = "Boophie: Flipping Guide`Recipes`Rare",
 ["i:24222"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:789"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:4721"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15359"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4719"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4718"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4713"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4706"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6552"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:20755"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:13309"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:19162"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:11084"] = "Prof Mats - Storage",
 ["i:6892"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:4403"] = "Boophie: Flipping Guide`{Other}`Profession",
-["i:2447"] = "Prof Mats - Herbs",
-["i:12797"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:4571"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:15247"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:4701"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7331"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4695"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4567"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:22456"] = "Prof Mats - Storage",
 ["i:10206"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7441"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2459"] = "Boophie: Flipping Guide`{Consumables}`Potions",
-["i:4541"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:1401"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:248825"] = "Prof Mats - Skinning",
-["i:4602"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:15493"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7787"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:249399"] = "Prof Mats - Scarce",
-["i:9786"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:19057"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:249428"] = "Prof Mats - Scarce",
+["i:1401"] = "Boophie: Flipping Guide`{Consumables}`Food",
+["i:7787"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:6561"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15493"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4611"] = "Prof Mats - Storage",
+["i:4609"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:249427"] = "Prof Mats - Scarce",
-["i:1639"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:14443"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4544"] = "Boophie: Flipping Guide`{Consumables}`Food",
+["i:249428"] = "Prof Mats - Scarce",
+["i:9786"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8270"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:13851"] = "Boophie: Flipping Guide`{Consumables}`Food",
+["i:4576"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:7440"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2802"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:4444"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6587"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:249429"] = "Prof Mats - Scarce",
-["i:10393"] = "Boophie: Flipping Guide`{Other}`Pets",
-["i:211787"] = "AH - Mage Scrolls",
+["i:4562"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:4544"] = "Boophie: Flipping Guide`{Consumables}`Food",
+["i:7995"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:8345"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:16223"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:12790"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:4536"] = "Prof Mats - Cooking",
-["i:22197"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:9845"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6545"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2589"] = "Prof Mats - Tailoring",
+["i:211780"] = "AH - Mage Scrolls",
 ["i:17010"] = "Prof Mats - Storage",
+["i:4411"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:4481"] = "Prof Mats - Storage",
-["i:15618"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:12164"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:15173"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10647"] = "Prof Mats - Storage",
-["i:4411"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:4400"] = "Prof Mats - Storage",
-["i:4408"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:2589"] = "Prof Mats - Tailoring",
-["i:12820"] = "Boophie: Flipping Guide`{Consumables}`Potions",
 ["i:2594"] = "Prof Mats - Storage",
+["i:2601"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:2604"] = "Prof Mats - Tailoring",
+["i:2605"] = "Prof Mats - Tailoring",
+["i:4388"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:15164"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3390"] = "Boophie: Flipping Guide`{Consumables}`Potions",
 ["i:14246"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:12017"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:7446"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4406"] = "Boophie: Flipping Guide`{Other}`Profession",
-["i:15164"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15263"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:19975"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:18267"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:2982"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:260813"] = "Prof Mats - Storage",
+["i:4253"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:6396"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:19975"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:8394"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:2982"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:18267"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:6327"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:12239"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:260813"] = "Prof Mats - Storage",
+["i:4406"] = "Boophie: Flipping Guide`{Other}`Profession",
 ["i:10504"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:2605"] = "Prof Mats - Tailoring",
-["i:20860"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:13492"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:11991"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9874"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:13493"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:7554"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9814:1188"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
-["i:4365"] = "Boophie: Flipping Guide`{Other}`Profession",
 ["i:14777"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8348"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:4253"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:4400"] = "Prof Mats - Storage",
+["i:12820"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:11991"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7554"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:13492"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:9874"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9814:1188"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
+["i:2681"] = "Boophie: Flipping Guide`{Consumables}`Food",
+["i:4387"] = "Prof Mats - Storage",
+["i:4382"] = "Prof Mats - Storage",
+["i:4380"] = "Prof Mats - Storage",
 ["i:14656"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3173"] = "Prof Mats - Cooking",
-["i:2681"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:2686"] = "Prof Mats - Storage",
-["i:249409"] = "Prof Mats - Storage",
-["i:3914"] = "Boophie: Flipping Guide`{Other}`Bags",
+["i:2723"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:4377"] = "Prof Mats - Storage",
 ["i:4348"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:4365"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:3914"] = "Boophie: Flipping Guide`{Other}`Bags",
+["i:9381"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:4360"] = "Prof Mats - Storage",
-["i:2725"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:4337"] = "Prof Mats - Tailoring",
-["i:2728"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:12205"] = "Prof Mats - Cooking",
-["i:4346"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:4340"] = "Prof Mats - Tailoring",
 ["i:2738"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:274030"] = "Prof Mats - Storage",
-["i:5503"] = "Prof Mats - Cooking",
+["i:4351"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:7936"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4290"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4346"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:4340"] = "Prof Mats - Tailoring",
+["i:4337"] = "Prof Mats - Tailoring",
 ["i:6580"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:11168"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:6417"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4265"] = "Prof Mats - Skinning",
-["i:14630"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:2748"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:4235"] = "Prof Mats - Skinning",
-["i:4196"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:213546"] = "AH - Mage Scrolls",
-["i:20520"] = "Prof Mats - Storage",
+["i:4329"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4320"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:4318"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14786"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:11177"] = "Prof Mats - Storage",
+["i:2801"] = "Boophie: Flipping Guide`Gear`Weapons`Epic",
+["i:13094"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:5631"] = "Boophie: Flipping Guide`{Consumables}`Potions",
-["i:17054"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:4265"] = "Prof Mats - Skinning",
 ["i:10311"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:15237"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:4236"] = "Prof Mats - Skinning",
-["i:2776"] = "Prof Mats - Mining",
+["i:2819"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:8130"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9927"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4562"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:21214"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:4096"] = "Prof Mats - Skinning",
-["i:248823"] = "Prof Mats - Storage",
-["i:10167"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4235"] = "Prof Mats - Skinning",
+["i:4196"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:414"] = "Boophie: Flipping Guide`{Consumables}`Food",
 ["i:10325"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:10167"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7463"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4378"] = "Boophie: Flipping Guide`{Other}`Profession",
-["i:2819"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:4096"] = "Prof Mats - Skinning",
 ["i:5785"] = "Prof Mats - Skinning",
 ["i:7353"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:20408"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4078"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:3928"] = "Keep - Tools",
+["i:2835"] = "Prof Mats - Mining",
+["i:2838"] = "Prof Mats - Mining",
+["i:2864"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4052"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2098"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:4076"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4075"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4062"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2835"] = "Prof Mats - Mining",
-["i:2098"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:2838"] = "Prof Mats - Mining",
-["i:2864"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4060"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:249410"] = "Prof Mats - Storage",
-["i:21737"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:2877"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:4060"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2888"] = "Boophie: Flipping Guide`{Consumables}`Food",
 ["i:14946"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14435"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:3859"] = "Prof Mats - Mining",
-["i:2883"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:20555"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:23055"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:2888"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:3857"] = "Prof Mats - Mining",
+["i:4042"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:16202"] = "Prof Mats - Storage",
+["i:20555"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:21737"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:2924"] = "Prof Mats - Cooking",
+["i:3859"] = "Prof Mats - Mining",
+["i:2966"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4090"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:12794"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:4364"] = "Prof Mats - Storage",
+["i:3837"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3832"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:2924"] = "Prof Mats - Cooking",
-["i:3824"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:3827"] = "Keep - Tools",
 ["i:11976"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2966"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2970"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:3824"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:4597"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:4355"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:12007"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2981"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14467"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:1602"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:22890"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:3820"] = "Prof Mats - Herbs",
+["i:6540"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:17033"] = "Keep - Tools",
-["i:15486"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:16712"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:4797"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:3681"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:14467"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:3818"] = "Prof Mats - Herbs",
+["i:2452"] = "Prof Mats - Herbs",
 ["i:10172"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2985"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15270"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:3711"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:10105"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:16705"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:7474"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15222"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:3681"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:3680"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:2452"] = "Prof Mats - Herbs",
-["i:3036"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:3612"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:3610"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:3608"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:15227"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:3678"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:8268"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:10553"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:8298"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9895"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15742"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:13462"] = "Boophie: Flipping Guide`{Consumables}`Potions",
 ["i:4358"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:10139"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:3610"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:3608"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:3577"] = "Prof Mats - Mining",
-["i:3055"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:18743"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:2289"] = "Boophie: Flipping Guide`{Consumables}`Scrolls",
 ["i:5530"] = "Keep - Tools",
-["i:3065"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:3490"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:15214"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:3486"] = "Prof Mats - Storage",
-["i:3069"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:3531"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:2583"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3404"] = "Prof Mats - Cooking",
 ["i:9434"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:2863"] = "Keep - Tools",
 ["i:14551"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:3394"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:3475"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
 ["i:7533"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2583"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:3394"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:15063"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:17407"] = "Boophie: Flipping Guide`{Consumables}`Food",
 ["i:15984"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15975"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9424"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:14507"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:3372"] = "Prof Mats - Storage",
-["i:3187"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:3386"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:11164"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:15175"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:5754"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:3192"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:3313"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4497"] = "Boophie: Flipping Guide`{Other}`Bags",
+["i:3291"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3282"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:18783"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:4732"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3240"] = "Boophie: Flipping Guide`{Other}`Profession",
 ["i:4240"] = "Boophie: Flipping Guide`{Other}`Bags",
-["i:7053"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:3208"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:5468"] = "Prof Mats - Cooking",
 ["i:281015"] = "AH - Mage Scrolls",
 ["i:20864"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:3195"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:3196"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:20539"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:3208"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:3196"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:3195"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:22624"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:10728"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:11164"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:3291"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:3313"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:18783"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:3372"] = "Prof Mats - Storage",
+["i:3192"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:9748"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:3386"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:3187"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:9405"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:5466"] = "Prof Mats - Storage",
-["i:3475"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
+["i:3486"] = "Prof Mats - Storage",
 ["i:16697"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:3490"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:3531"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:7741"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:10139"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:3069"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6042"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:3065"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2289"] = "Boophie: Flipping Guide`{Consumables}`Scrolls",
 ["i:19683"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:9392"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:728"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:10553"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15742"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:8268"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9895"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:18743"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:3055"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:3612"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:3662"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:3678"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:15227"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:3036"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:11289"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:3012"] = "Boophie: Flipping Guide`{Consumables}`Scrolls",
-["i:15222"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:15270"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:3711"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:7474"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15486"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2985"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3731"] = "Prof Mats - Cooking",
-["i:4597"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:6540"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:3818"] = "Prof Mats - Herbs",
-["i:3820"] = "Prof Mats - Herbs",
-["i:22890"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:1602"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:15210"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:16712"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:2981"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2970"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9289"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:2961"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:2450"] = "Prof Mats - Herbs",
 ["i:2912"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:11307"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:3827"] = "Keep - Tools",
+["i:3857"] = "Prof Mats - Mining",
 ["i:14905"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:3837"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:23055"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:2883"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:3871"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:4042"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4052"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2877"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:13459"] = "Boophie: Flipping Guide`{Consumables}`Potions",
 ["i:15231"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:14665"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15541"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9824"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4078"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:248823"] = "Prof Mats - Storage",
 ["i:4079"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4082"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4089"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:3928"] = "Keep - Tools",
-["i:7463"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6578"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:8131"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:414"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:2801"] = "Boophie: Flipping Guide`Gear`Weapons`Epic",
+["i:21214"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:4571"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:13199"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:11177"] = "Prof Mats - Storage",
-["i:14786"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:17054"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:20520"] = "Prof Mats - Storage",
+["i:2776"] = "Prof Mats - Mining",
 ["i:2771"] = "Prof Mats - Mining",
-["i:4290"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:213546"] = "AH - Mage Scrolls",
+["i:5503"] = "Prof Mats - Cooking",
+["i:2748"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:7728"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:16084"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:4298"] = "Boophie: Flipping Guide`Recipes`Rare",
 ["i:4306"] = "Prof Mats - Tailoring",
-["i:4318"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4320"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:16084"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:4329"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:13094"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:6584"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15610"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15067"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:273130"] = "Prof Mats - Skinning",
-["i:4351"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:4359"] = "Prof Mats - Storage",
+["i:12205"] = "Prof Mats - Cooking",
+["i:2728"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:11287"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:2723"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:2725"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:4660"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:20435"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:4368"] = "Prof Mats - Storage",
-["i:4377"] = "Prof Mats - Storage",
+["i:4359"] = "Prof Mats - Storage",
+["i:249409"] = "Prof Mats - Storage",
+["i:2686"] = "Prof Mats - Storage",
 ["i:15626"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:13493"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:2679"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:4382"] = "Prof Mats - Storage",
-["i:4387"] = "Prof Mats - Storage",
+["i:4368"] = "Prof Mats - Storage",
 ["i:14134"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:13444"] = "Keep - Tools",
-["i:8394"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:4388"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:20860"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:15263"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:22660"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:18295"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:3184"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:4380"] = "Prof Mats - Storage",
+["i:7406"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10375"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2604"] = "Prof Mats - Tailoring",
+["i:211787"] = "AH - Mage Scrolls",
 ["i:12711"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:2601"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:4416"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:15618"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4408"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:12429"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4444"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:5489"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:4496"] = "Boophie: Flipping Guide`{Other}`Bags",
 ["i:2700"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:7406"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:211780"] = "AH - Mage Scrolls",
+["i:4416"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:9845"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:7537"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7995"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:2802"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:14951"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:10393"] = "Boophie: Flipping Guide`{Other}`Pets",
+["i:249429"] = "Prof Mats - Scarce",
 ["i:3019"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:13851"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:8270"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4567"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:14443"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:1639"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:19057"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:14402"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4576"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:1951"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:4536"] = "Prof Mats - Cooking",
+["i:4541"] = "Boophie: Flipping Guide`{Consumables}`Food",
 ["i:13466"] = "Prof Mats - Herbs",
 ["i:13930"] = "Boophie: Flipping Guide`{Consumables}`Food",
 ["i:9899"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:5565"] = "Keep - Tools",
-["i:6561"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:248825"] = "Prof Mats - Skinning",
 ["i:248820"] = "Prof Mats - Storage",
-["i:260823"] = "Prof Mats - Storage",
-["i:19162"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:4695"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7331"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4701"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4706"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4708"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:789"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:3868"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:4719"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4721"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:12797"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:15247"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:2459"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:13309"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:4602"] = "Boophie: Flipping Guide`{Consumables}`Food",
+["i:2447"] = "Prof Mats - Herbs",
 ["i:4608"] = "Boophie: Flipping Guide`{Consumables}`Food",
+["i:16253"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:3868"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:24102"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:4722"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4632"] = "AH - Lockboxes",
 ["i:17035"] = "Keep - Tools",
 ["i:3821"] = "Prof Mats - Herbs",
 ["i:2990"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:238788"] = "Prof Mats - Storage",
+["i:239016"] = "Prof Mats - Cooking",
 ["i:13499"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:4791"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:2984"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:1986"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:12359"] = "Prof Mats - Mining",
 ["i:9771"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15693"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:21342"] = "Boophie: Flipping Guide`{Other}`Bags",
-["i:10109"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15732"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:5972"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:2313"] = "Prof Mats - Skinning",
 ["i:4800"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2292"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:6591"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14474"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:2318"] = "Prof Mats - Skinning",
 ["i:5051"] = "Prof Mats - Storage",
+["i:2292"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:16799"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
 ["i:880"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:4789"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:5140"] = "Keep - Tools",
-["i:5183"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
-["i:5205"] = "Boophie: Flipping Guide`{Consumables}`Food",
+["i:14232"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15597"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2277"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:2730"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:3042"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:15918"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:5007"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:5214"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:7360"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:8183"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:18511"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:22761"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:5266"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:22756"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:18255"] = "Prof Mats - Cooking",
 ["i:22666"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
 ["i:18662"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:14123"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:3075"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
+["i:14139"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:7080"] = "Prof Mats - Storage",
 ["i:6547"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:5212"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:15225"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:7420"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:3869"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:10577"] = "Boophie: Flipping Guide`{Other}`Profession",
-["i:2983"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:5266"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:9859"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2409"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:22605"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:14757"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:5342"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:4244"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7071"] = "Prof Mats - Storage",
-["i:4324"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:5470"] = "Prof Mats - Storage",
-["i:5762"] = "Boophie: Flipping Guide`{Other}`Bags",
+["i:15225"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:1951"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:3869"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:5498"] = "Prof Mats - Storage",
+["i:2983"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:5504"] = "Prof Mats - Cooking",
+["i:22529"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:3075"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
+["i:22448"] = "Prof Mats - Storage",
+["i:14757"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2243"] = "Boophie: Flipping Guide`Gear`Weapons`Epic",
+["i:4244"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14526"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:5486"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:22222"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:22203"] = "Prof Mats - Mining",
 ["i:15779"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:6949"] = "Boophie: Flipping Guide`{Consumables}`Potions",
 ["i:260796"] = "Prof Mats - Storage",
-["i:5773"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:13136"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
-["i:21802"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:13461"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:3842"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15661"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:5573"] = "Boophie: Flipping Guide`{Other}`Bags",
+["i:21576"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
 ["i:3048"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:11302"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
+["i:21570"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
 ["i:12977"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
 ["i:12625"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:5964"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:21547"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:6044"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:15982"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6041"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:5643"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:20868"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:281017"] = "AH - Mage Scrolls",
 ["i:14550"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
 ["i:9767"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4419"] = "Boophie: Flipping Guide`{Consumables}`Scrolls",
 ["i:4499"] = "Boophie: Flipping Guide`{Other}`Bags",
-["i:6218"] = "Prof Mats - Storage",
+["i:21340"] = "Boophie: Flipping Guide`{Other}`Bags",
 ["i:15294"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:9179"] = "Boophie: Flipping Guide`{Consumables}`Potions",
 ["i:9804"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15260"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:20746"] = "Boophie: Flipping Guide`{Consumables}`Oils",
-["i:4242"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:21297"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:5786"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:14111"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:11242"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:22607"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:6347"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:6415"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:7060"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:13057"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:6048"] = "Boophie: Flipping Guide`{Consumables}`Potions",
-["i:6317"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:21280"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:6057"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:15612"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:18679"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:1121"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
 ["i:18697"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:15748"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:6381"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6268"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6337"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6405"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6407"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6408"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6390"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:6326"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:4479"] = "Prof Mats - Storage",
+["i:15985"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:21099"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:6330"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:6332"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
 ["i:9829"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:20662"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6419"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6336"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2091"] = "Prof Mats - Storage",
+["i:20875"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:14724"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6427"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6450"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:6358"] = "Prof Mats - Cooking",
+["i:12982"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
 ["i:11291"] = "Prof Mats - Storage",
-["i:6470"] = "Prof Mats - Skinning",
+["i:6372"] = "Boophie: Flipping Guide`{Consumables}`Potions",
 ["i:13125"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:6418"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14509"] = "Boophie: Flipping Guide`Recipes`Rare",
 ["i:1493"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:15611"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6511"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6602"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4415"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:16716"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:18168"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:20754"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:14173"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:2075"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:13032"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:16673"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:6400"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14934"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3197"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:7919"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6562"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:20725"] = "Prof Mats - Storage",
+["i:2267"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:20721"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:6382"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:1973"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:19047"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:5028"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6577:848"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
+["i:10602"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:6577:136"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
 ["i:20696"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:13130"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:6454"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:6592"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:18509"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
+["i:7910"] = "Prof Mats - Mining",
 ["i:2291"] = "Boophie: Flipping Guide`Gear`Weapons`Epic",
-["i:14203"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:11137"] = "Prof Mats - Tailoring",
 ["i:19815"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:2319"] = "Prof Mats - Skinning",
-["i:11165"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:6528"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9490"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:6539"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7369"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6605"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:20546"] = "Boophie: Flipping Guide`Recipes`Rare",
 ["i:7005"] = "Keep - Tools",
-["i:15972"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15210"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:6609"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:790"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:1993"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6660"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:8160"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6615"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:10726"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:2407"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:15276"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:2267"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:20478"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:16222"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:2751"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:9873"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7052"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4625"] = "Prof Mats - Herbs",
+["i:7053"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:12015"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6586:593"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
+["i:7540"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:13044"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:920"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:7076"] = "Prof Mats - Storage",
-["i:19818"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:11186"] = "Prof Mats - Storage",
+["i:7070"] = "Prof Mats - Storage",
+["i:22662"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
 ["i:15423"] = "Prof Mats - Skinning",
 ["i:5487"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:6545"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14124"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:16861"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
-["i:6605"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6603"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9253"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:15983"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:19820"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:19816"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:7114"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:19277"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:19813"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:10082"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6660"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:1705"] = "Prof Mats - Mining",
 ["i:13478"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:723"] = "Prof Mats - Cooking",
+["i:4793"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:19814"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:16054"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:10237"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14783"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:1560"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:12716"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:19689"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:7283"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7084"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:19227"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
 ["i:3292"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9254"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:19684"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:12361"] = "Prof Mats - Mining",
 ["i:13085"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:15757"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:1470"] = "Boophie: Flipping Guide`{Other}`Bags",
+["i:14745"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15219"] = "Boophie: Flipping Guide`Gear`Weapons`BIS / Pre-BIS / High Demand",
-["i:7348"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6068"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:13010"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:2073"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:12433"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:7148"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:9862"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:7108"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4412"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:8173"] = "Prof Mats - Skinning",
-["i:22526"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:3056"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:19280"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:22620"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:15488"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9305"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:21217"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:19257"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:19267"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:8154"] = "Prof Mats - Skinning",
-["i:7372"] = "Boophie: Flipping Guide`{Other}`Quivers",
-["i:7415"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4568"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:22603"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:7436"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:19257"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:1440"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:7285"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7288"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:6601"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7440"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4500"] = "Boophie: Flipping Guide`{Other}`Bags",
-["i:7447"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7307"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:7441"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:19168"] = "Boophie: Flipping Guide`Gear`Weapons`BIS / Pre-BIS / High Demand",
 ["i:5213"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:20674"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:10033"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:17061"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:213378"] = "Prof Mats - Tailoring",
-["i:2992"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6476"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:12006"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:20542"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:15992"] = "Prof Mats - Storage",
+["i:13033"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:7450"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:7453"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:7456"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7355"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7361"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:19044"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:7370"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:18282"] = "Boophie: Flipping Guide`Gear`Weapons`Epic",
-["i:7482"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7483"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8279"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7484"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7485"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7477"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:18704"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:7420"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7424"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:18678"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:7435"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10111"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:20424"] = "Prof Mats - Cooking",
-["i:18665"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
+["i:15167"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7517"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15578"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14268"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:10605"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:15977"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7540"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9839"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7448"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:18651"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:18649"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:18640"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:7456"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7458"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:18407"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:13064"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:211853"] = "AH - Mage Scrolls",
-["i:2744"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:7560"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:10136"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14341"] = "Prof Mats - Tailoring",
 ["i:14803"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:3569"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7728"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:9294"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:7477"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7734"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:13519"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:3186"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:1713"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:18340"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:769"] = "Prof Mats - Cooking",
 ["i:1988"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6057"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:7485"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15990"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6551"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:20670"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:10076"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:19694"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:16219"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:7753"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:4349"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:7759"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:1718"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:21574"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:10180"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6543"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:19715"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:15727"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:15593"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7546"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:7941"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:7552"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9839"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:2911"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
 ["i:13036"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:1710"] = "Keep - Tools",
-["i:7993"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:8006"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:11018"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:7975"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:15763"] = "Boophie: Flipping Guide`Recipes`Rare",
 ["i:5997"] = "Boophie: Flipping Guide`{Consumables}`Potions",
-["i:10498"] = "Boophie: Flipping Guide`{Other}`Profession",
+["i:15560"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3413"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:6610"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8122"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7734"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:11039"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:17011"] = "Prof Mats - Storage",
+["i:16857"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:9312"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
 ["i:15374"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:17781"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:8158"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8150"] = "Prof Mats - Storage",
 ["i:7991"] = "Boophie: Flipping Guide`Recipes`Rare",
 ["i:15737"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:7967"] = "Boophie: Flipping Guide`{Other}`Profession",
-["i:1082"] = "Boophie: Flipping Guide`{Consumables}`Food",
+["i:8159"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:13051"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:18948"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:6607"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:16248"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:8169"] = "Prof Mats - Skinning",
 ["i:10543"] = "Prof Mats - Storage",
 ["i:16827"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:9912"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6379"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15236"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:8194"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:8120"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:3220"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:8128"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7993"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:7414"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:17193"] = "Boophie: Flipping Guide`Gear`Weapons`Epic",
 ["i:5774"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:3174"] = "Prof Mats - Storage",
-["i:15940"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4454"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:8138"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15938"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4454"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:18674"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:15046"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:8258"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:6261"] = "Prof Mats - Tailoring",
 ["i:15774"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:6261"] = "Prof Mats - Tailoring",
+["i:8167"] = "Prof Mats - Skinning",
 ["i:19710"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:16717"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:4788"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14553"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:8188"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
 ["i:12218"] = "Boophie: Flipping Guide`{Consumables}`Food",
-["i:8203"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8313"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:821"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:832"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8343"] = "Prof Mats - Tailoring",
+["i:8194"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:14906"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8206"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15740"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:8218"] = "Boophie: Flipping Guide`{Other}`Quivers",
 ["i:10624"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:7521"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:15654"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:15636"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8249"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14333"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8395"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:18332"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:14174"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8398"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:3358"] = "Prof Mats - Herbs",
-["i:8492"] = "Boophie: Flipping Guide`{Other}`Pets",
-["i:8494"] = "Boophie: Flipping Guide`{Other}`Pets",
-["i:8495"] = "Boophie: Flipping Guide`{Other}`Pets",
-["i:6512"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:8305"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:856"] = "Boophie: Flipping Guide`{Other}`Bags",
-["i:15591"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:3679"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:3194"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
-["i:3683"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:22624"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:8384"] = "Boophie: Flipping Guide`Recipes`Rare",
+["i:1076"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14174"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15616"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15600"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4500"] = "Boophie: Flipping Guide`{Other}`Bags",
+["i:8289"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:7052"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:6512"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:8492"] = "Boophie: Flipping Guide`{Other}`Pets",
+["i:8307"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15584"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:3679"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:14046"] = "Prof Mats - Tailoring",
+["i:3683"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:863"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:8367"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:4836"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:8948"] = "Boophie: Flipping Guide`{Consumables}`Food",
 ["i:12208"] = "Prof Mats - Cooking",
-["i:19233"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:15408"] = "Prof Mats - Skinning",
+["i:15142"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15394"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:21300"] = "Boophie: Flipping Guide`Recipes`Rare",
 ["i:1484"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
-["i:9214"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:15376"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:7438"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:19484"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:15747"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:14802"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:9485"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:273131"] = "Prof Mats - Tailoring",
-["i:15295"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:8498"] = "Boophie: Flipping Guide`{Other}`Pets",
 ["i:13497"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:15269"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:9292"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15234"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
+["i:868"] = "Boophie: Flipping Guide`Gear`Weapons`Epic",
 ["i:15745"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:255007"] = "Prof Mats - Storage",
 ["i:15145"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:10608"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:4414"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:3388"] = "Boophie: Flipping Guide`{Consumables}`Potions",
-["i:4278"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:8925"] = "Prof Mats - Storage",
 ["i:15172"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14949"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4278"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:8950"] = "Boophie: Flipping Guide`{Consumables}`Food",
 ["i:8365"] = "Prof Mats - Cooking",
-["i:9327"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
-["i:4363"] = "Prof Mats - Storage",
+["i:15932"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:12984"] = "Boophie: Flipping Guide`Gear`{Twink - Lvl 19}",
 ["i:10207"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9251"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:15159"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:2672"] = "Prof Mats - Cooking",
-["i:1933"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:9264"] = "Boophie: Flipping Guide`{Consumables}`Potions",
-["i:9433"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:3478"] = "Prof Mats - Storage",
-["i:9435"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:6268"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9254"] = "Boophie: Flipping Guide`{Other}`Quest Items",
+["i:13019"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:15064"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
+["i:2889"] = "Boophie: Flipping Guide`Recipes`{Common}",
 ["i:11224"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:8393"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:14968"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9435"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
+["i:944"] = "Boophie: Flipping Guide`Gear`Weapons`Epic",
+["i:12803"] = "Prof Mats - Storage",
 ["i:9300"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:10318"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:9301"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:7974"] = "Prof Mats - Cooking",
 ["i:14944"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:13118"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:9359"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:9510"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:9511"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:955"] = "Boophie: Flipping Guide`{Consumables}`Scrolls",
-["i:9747"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:3186"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:7676"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:9327"] = "Boophie: Flipping Guide`{Other}`{Miscellaneous}",
+["i:1982"] = "Boophie: Flipping Guide`Gear`Weapons`Epic",
+["i:937"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:9385"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:14784"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:940"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
+["i:13072"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:15133"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9775"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:14250"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9747"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14557"] = "Boophie: Flipping Guide`Gear`Armor`Epic",
 ["i:9783"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:22897"] = "Boophie: Flipping Guide`Recipes`Rare",
-["i:9794"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14482"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:2080"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:21025"] = "Boophie: Flipping Guide`Recipes`Epic",
-["i:9807"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14314"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9488"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:7078"] = "Prof Mats - Storage",
 ["i:21299"] = "Boophie: Flipping Guide`Recipes`Rare",
 ["i:11980"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:4413"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:14344"] = "Prof Mats - Storage",
 ["i:16041"] = "Boophie: Flipping Guide`Recipes`{Common}",
-["i:9821"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9823"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2823"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:9826"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14263"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14253"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:15599"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14250"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:13018"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
-["i:2701"] = "Boophie: Flipping Guide`Recipes`{Common}",
+["i:14212"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:4577"] = "Boophie: Flipping Guide`Gear`Weapons`Uncommon",
-["i:4603"] = "Prof Mats - Cooking",
-["i:7553"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:2564"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
-["i:6390"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:14176"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:20694"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:14868"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9807"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:14821"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9853"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9855"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:22616"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:9860"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9811"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:13893"] = "Prof Mats - Cooking",
+["i:13027"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
+["i:4413"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:13002"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
-["i:9867"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:5578"] = "Boophie: Flipping Guide`Recipes`Uncommon",
-["i:9871"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9882"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:20697"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
+["i:13447"] = "Boophie: Flipping Guide`{Consumables}`Potions",
+["i:9834"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:13093"] = "Boophie: Flipping Guide`Gear`Armor`Rare",
 ["i:7092"] = "Boophie: Flipping Guide`Recipes`Uncommon",
 ["i:20862"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:9893"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9864"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:11985"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9904"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:13023"] = "Boophie: Flipping Guide`Gear`Weapons`Rare",
 ["i:4391"] = "Boophie: Flipping Guide`{Other}`Profession",
-["i:9917"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9892"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:19707"] = "Boophie: Flipping Guide`{Other}`Quest Items",
 ["i:15760"] = "Boophie: Flipping Guide`Recipes`Rare",
 ["i:1177"] = "Boophie: Flipping Guide`{Consumables}`Potions",
-["i:4304"] = "Prof Mats - Skinning",
-["i:9928"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9933"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9910"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9921"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9923"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:273127"] = "Prof Mats - Storage",
-["i:8950"] = "Boophie: Flipping Guide`{Consumables}`Food",
+["i:12620"] = "Boophie: Flipping Guide`Gear`Armor`BIS / Pre-BIS / High Demand",
 ["i:6397"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9944"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9945"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:4637"] = "AH - Lockboxes",
+["i:832"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:6600"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:5575"] = "Boophie: Flipping Guide`{Other}`Bags",
-["i:9955"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9957"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9964"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:10374"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9944"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:11225"] = "Boophie: Flipping Guide`Recipes`Uncommon",
+["i:9948"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 ["i:20863"] = "Boophie: Flipping Guide`{Other}`Quest Items",
-["i:9972"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9998"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
-["i:9999"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:9971"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:10365"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
+["i:10217"] = "Boophie: Flipping Guide`Gear`Armor`Uncommon",
 },
 ["c@Gniloe Forever - PvP@internalData@auctionMessages"] = {
 },
-["s@Skinning Altchar - Horde - PvP@internalData@classKey"] = "SHAMAN",
-["r@PvP@internalData@saveTimeCancels"] = "",
+["c@Karums Priest - PvP@bankingUIContext@auctioningGroupTree"] = {
+["collapsed"] = {
+},
+["unselected"] = {
+},
+},
 ["s@Opikol Forever - Horde - PvP@internalData@bagQuantity"] = {
 ["i:4604"] = 4,
 ["i:6948"] = 1,
 ["i:159"] = 2,
 },
+["r@PvP@internalData@saveTimeCancels"] = "",
 ["_syncAccountKey"] = {
 ["Horde - PvP"] = "Horde - PvP - 743026398",
 },
-["s@Cooking Altchar - Horde - PvP@internalData@goldLog"] = "minute,copper\n29915458,0\n29916079,10000\n29916080,0\n29916082,10000\n29920771,0\n29922681,10000\n29922852,40000\n29922859,0\n29925071,10000",
-["g@ @auctionUIContext@shoppingSelectionDividedContainer"] = {
-["leftWidth"] = 272,
+["g@ @mailingOptions@sendMessages"] = true,
+["c@Gniloe Forever - PvP@bankingUIContext@mailingGroupTree"] = {
+["collapsed"] = {
+},
+["unselected"] = {
+},
 },
 ["g@ @auctionUIContext@shoppingSearchesTabGroup"] = {
 ["pathIndex"] = 1,
@@ -9338,49 +8977,30 @@ TradeSkillMasterDB = {
 ["g@ @userData@savedAuctioningSearches"] = {
 ["searchTypes"] = {
 },
-["isFavorite"] = {
-},
 ["name"] = {
+},
+["isFavorite"] = {
 },
 ["filters"] = {
 },
 },
 ["g@ @craftingUIContext@showDefault"] = true,
-["g@ @mainUIContext@ledgerDetailScrollingTable"] = {
-["sortAscending"] = false,
-["cols"] = {
-{
-["id"] = "activityType",
-["width"] = 91,
-},
-{
-["id"] = "source",
-["width"] = 60,
-},
-{
-["id"] = "buyerSeller",
-["width"] = 100,
-},
-{
-["id"] = "qty",
-["width"] = 45,
-},
-{
-["id"] = "perItem",
-["width"] = 120,
-},
-{
-["id"] = "totalPrice",
-["width"] = 120,
-},
-{
-["id"] = "time",
-["width"] = 110,
-},
-},
-["sortCol"] = "time",
+["g@ @shoppingOptions@pctSource"] = "dbmarket",
+["f@Horde - PvP@internalData@expiringAuction"] = {
 },
 ["s@Karums Priest - Horde - PvP@internalData@playerProfessions"] = {
+["Herbalism"] = {
+["maxLevel"] = 300,
+["isSecondary"] = false,
+["level"] = 298,
+["skillId"] = 182,
+},
+["Skinning"] = {
+["maxLevel"] = 300,
+["isSecondary"] = false,
+["level"] = 300,
+["skillId"] = 393,
+},
 ["Cooking"] = {
 ["maxLevel"] = 75,
 ["link"] = "|cffffd000|Htrade:Player-6938-008C0737:2550:185|h[Cooking]|h|r",
@@ -9389,9 +9009,7 @@ TradeSkillMasterDB = {
 ["skillId"] = 185,
 },
 },
-["s@Gniloe Forever - Horde - PvP@internalData@goldLog"] = "minute,copper",
-["s@Gniloe Forever - Horde - PvP@internalData@mailQuantity"] = {
-},
+["s@Cooking Altchar - Horde - PvP@internalData@money"] = 8028,
 ["c@Gniloe Forever - PvP@mainUIContext@importGroupTree"] = {
 ["collapsed"] = {
 },
@@ -9399,26 +9017,427 @@ TradeSkillMasterDB = {
 },
 },
 ["g@ @bankingUIContext@frame"] = {
-["centerX"] = 500,
+["width"] = 325,
 ["height"] = 600,
 ["centerY"] = 0.6499999761581421,
 ["scale"] = 1,
-["width"] = 325,
+["centerX"] = 500,
 },
-["r@PvP@internalData@accountingTrimmed"] = {
-},
+["s@Gniloe Forever - Horde - PvP@internalData@money"] = 0,
 ["g@ @internalData@groupImportResults"] = {
 },
 ["g@ @bankingUIContext@tab"] = "Warehousing",
-["s@Hypr Land - Horde - PvP@internalData@auctionQuantity"] = {
+["p@Default@userData@operations"] = {
+["Mailing"] = {
+["Gear to AH"] = {
+["ignoreFactionrealm"] = {
 },
-["s@Hypr Land - Horde - PvP@internalData@bagQuantity"] = {
-["i:4604"] = 4,
-["i:6948"] = 1,
-["i:159"] = 2,
+["maxQty"] = "10",
+["restockSources"] = {
+["guild"] = false,
+["bank"] = false,
+},
+["relationships"] = {
+},
+["keepQty"] = "ifgt(first(itemquality, 3), 2, 10000, ifgt(first(requiredlevel, 0), 38, 10000, iflt(first(dbmarket, dbregionmarketavg, 0c), 10s, 10000, iflt(first(dbregionsalerate, 0), 0.3, 10000, ifgte(first(vendorsell, 0c), 0.8 * first(dbmarket, dbregionmarketavg, 0c), 10000, 0)))))",
+["target"] = "Invited Undead",
+["ignorePlayer"] = {
+},
+["restock"] = false,
+["maxQtyEnabled"] = false,
+},
+["Mats to Cooking"] = {
+["ignoreFactionrealm"] = {
+},
+["maxQty"] = "10",
+["restockSources"] = {
+["guild"] = false,
+["bank"] = false,
+},
+["relationships"] = {
+},
+["keepQty"] = "0",
+["target"] = "Cooking Altchar",
+["ignorePlayer"] = {
+},
+["restock"] = false,
+["maxQtyEnabled"] = false,
+},
+["#Default"] = {
+["ignoreFactionrealm"] = {
+},
+["maxQty"] = "10",
+["restockSources"] = {
+["guild"] = false,
+["bank"] = false,
+},
+["relationships"] = {
+},
+["keepQty"] = "0",
+["target"] = "",
+["ignorePlayer"] = {
+},
+["restock"] = false,
+["maxQtyEnabled"] = false,
+},
+["Mats to Mining"] = {
+["ignoreFactionrealm"] = {
+},
+["maxQty"] = "10",
+["restockSources"] = {
+["guild"] = false,
+["bank"] = false,
+},
+["relationships"] = {
+},
+["keepQty"] = "0",
+["target"] = "Mining Altchar",
+["ignorePlayer"] = {
+},
+["restock"] = false,
+["maxQtyEnabled"] = false,
+},
+["Mats to Skinning"] = {
+["ignoreFactionrealm"] = {
+},
+["maxQty"] = "10",
+["restockSources"] = {
+["guild"] = false,
+["bank"] = false,
+},
+["relationships"] = {
+},
+["keepQty"] = "0",
+["target"] = "Skinning Altchar",
+["ignorePlayer"] = {
+},
+["restock"] = false,
+["maxQtyEnabled"] = false,
+},
+["Mats to Herbalism"] = {
+["ignoreFactionrealm"] = {
+},
+["maxQty"] = "10",
+["restockSources"] = {
+["guild"] = false,
+["bank"] = false,
+},
+["relationships"] = {
+},
+["keepQty"] = "0",
+["target"] = "Herbalism Altchair",
+["ignorePlayer"] = {
+},
+["restock"] = false,
+["maxQtyEnabled"] = false,
+},
+["Mats to Scarce"] = {
+["ignoreFactionrealm"] = {
+},
+["maxQty"] = "10",
+["restockSources"] = {
+["guild"] = false,
+["bank"] = false,
+},
+["relationships"] = {
+},
+["keepQty"] = "0",
+["target"] = "Scarcemats Altchar",
+["ignorePlayer"] = {
+},
+["restock"] = false,
+["maxQtyEnabled"] = false,
+},
+["Items to AH"] = {
+["ignoreFactionrealm"] = {
+},
+["maxQty"] = "10",
+["restockSources"] = {
+["guild"] = false,
+["bank"] = false,
+},
+["relationships"] = {
+},
+["keepQty"] = "0",
+["target"] = "Invited Undead",
+["ignorePlayer"] = {
+},
+["restock"] = false,
+["maxQtyEnabled"] = false,
+},
+["Mats to Tailoring"] = {
+["ignoreFactionrealm"] = {
+},
+["maxQty"] = "10",
+["restockSources"] = {
+["guild"] = false,
+["bank"] = false,
+},
+["relationships"] = {
+},
+["keepQty"] = "0",
+["target"] = "Tailoring Altchar",
+["ignorePlayer"] = {
+},
+["restock"] = false,
+["maxQtyEnabled"] = false,
+},
+["Mats to Invited"] = {
+["ignoreFactionrealm"] = {
+},
+["maxQty"] = "10",
+["restockSources"] = {
+["guild"] = false,
+["bank"] = false,
+},
+["relationships"] = {
+},
+["keepQty"] = "0",
+["target"] = "Invited Undead",
+["ignorePlayer"] = {
+},
+["restock"] = false,
+["maxQtyEnabled"] = false,
+},
+},
+["Auctioning"] = {
+["#Default"] = {
+["aboveMax"] = "maxPrice",
+["normalPrice"] = "check(first(crafting,dbmarket,dbregionmarketavg),max(2*avg(crafting,dbmarket,dbregionmarketavg),12*vendorsell))",
+["cancelUndercut"] = true,
+["keepQuantity"] = "0",
+["postCap"] = "1000",
+["bidPercent"] = 1,
+["relationships"] = {
+},
+["maxPrice"] = "check(first(crafting,dbmarket,dbregionmarketavg),max(5*avg(crafting,dbmarket,dbregionmarketavg),30*vendorsell))",
+["ignoreLowDuration"] = 0,
+["ignoreFactionrealm"] = {
+},
+["cancelRepostThreshold"] = "1g",
+["maxExpires"] = "0",
+["priceReset"] = "none",
+["undercut"] = "0c",
+["ignorePlayer"] = {
+},
+["minPrice"] = "check(first(crafting,dbmarket,dbregionmarketavg),max(0.25*avg(crafting,dbmarket,dbregionmarketavg),1.5*vendorsell))",
+["duration"] = 2,
+["cancelRepost"] = true,
+},
+["Sell Mats"] = {
+["aboveMax"] = "maxPrice",
+["normalPrice"] = "first(dbmarket,dbregionmarketavg)",
+["cancelUndercut"] = true,
+["keepQuantity"] = "0",
+["postCap"] = "200",
+["bidPercent"] = 1,
+["relationships"] = {
+},
+["maxPrice"] = "1.5*first(dbmarket,dbregionmarketavg)",
+["ignoreLowDuration"] = 0,
+["ignoreFactionrealm"] = {
+},
+["cancelRepostThreshold"] = "1g",
+["maxExpires"] = "0",
+["priceReset"] = "none",
+["undercut"] = "0c",
+["ignorePlayer"] = {
+},
+["minPrice"] = "max(0.8*first(dbmarket,dbregionmarketavg),vendorsell)",
+["duration"] = 2,
+["cancelRepost"] = true,
+},
+},
+["Crafting"] = {
+["#Default"] = {
+["ignoreFactionrealm"] = {
+},
+["relationships"] = {
+},
+["minRestock"] = "2",
+["minProfit"] = "max(50s, 15% crafting)",
+["craftPriceMethod"] = "",
+["maxRestock"] = "5",
+["ignorePlayer"] = {
+},
+},
+},
+["Warehousing"] = {
+["#Default"] = {
+["stackSize"] = "0",
+["ignoreFactionrealm"] = {
+},
+["moveQuantity"] = "0",
+["keepBankQuantity"] = "0",
+["relationships"] = {
+},
+["restockStackSize"] = "0",
+["restockQuantity"] = "0",
+["ignorePlayer"] = {
+},
+["keepBagQuantity"] = "0",
+["restockKeepBankQuantity"] = "0",
+},
+},
+["Vendoring"] = {
+["#Default"] = {
+["vsMarketValue"] = "dbmarket",
+["ignoreFactionrealm"] = {
+},
+["enableBuy"] = true,
+["vsMaxMarketValue"] = "0c",
+["sellAfterExpired"] = "20",
+["vsDestroyValue"] = "dbmarket",
+["restockQty"] = "0",
+["restockSources"] = {
+["alts_ah"] = false,
+["ah"] = false,
+["guild"] = false,
+["alts"] = false,
+["mail"] = false,
+["bank"] = false,
+},
+["relationships"] = {
+},
+["keepQty"] = "0",
+["vsMaxDestroyValue"] = "0c",
+["ignorePlayer"] = {
+},
+["sellSoulbound"] = false,
+["enableSell"] = true,
+},
+["Vendor Outgrown Gear"] = {
+["vsMarketValue"] = "dbmarket",
+["ignoreFactionrealm"] = {
+},
+["enableBuy"] = false,
+["vsMaxMarketValue"] = "0c",
+["sellAfterExpired"] = "0",
+["vsDestroyValue"] = "dbmarket",
+["restockQty"] = "0",
+["restockSources"] = {
+["alts_ah"] = false,
+["ah"] = false,
+["guild"] = false,
+["alts"] = false,
+["mail"] = false,
+["bank"] = false,
+},
+["relationships"] = {
+},
+["keepQty"] = "ifgt(first(itemquality, 3), 2, 10000, ifgt(first(requiredlevel, 0), 38, 10000, iflt(first(dbmarket, dbregionmarketavg, 0c), 10s, 0, iflt(first(dbregionsalerate, 0), 0.3, 0, ifgte(first(vendorsell, 0c), 0.8 * first(dbmarket, dbregionmarketavg, 0c), 0, 10000)))))",
+["vsMaxDestroyValue"] = "0c",
+["ignorePlayer"] = {
+},
+["sellSoulbound"] = false,
+["enableSell"] = true,
+},
+["Vendor Junk"] = {
+["vsMarketValue"] = "dbmarket",
+["ignoreFactionrealm"] = {
+},
+["enableBuy"] = false,
+["vsMaxMarketValue"] = "0c",
+["sellAfterExpired"] = "0",
+["vsDestroyValue"] = "dbmarket",
+["restockQty"] = "0",
+["restockSources"] = {
+["alts_ah"] = false,
+["ah"] = false,
+["guild"] = false,
+["alts"] = false,
+["mail"] = false,
+["bank"] = false,
+},
+["relationships"] = {
+},
+["keepQty"] = "ifgt(first(itemquality, 3), 2, 10000, ifgt(first(requiredlevel, 0), 38, 10000, ifgte(first(vendorsell, 0c), 0.8 * first(dbmarket, dbregionmarketavg, ifgte(first(requiredlevel, 0), 1, 0c, 9999g)), 0, iflt(first(dbregionsalerate, 1), 0.3, 0, 10000))))",
+["vsMaxDestroyValue"] = "0c",
+["ignorePlayer"] = {
+},
+["sellSoulbound"] = true,
+["enableSell"] = true,
+},
+},
+["Shopping"] = {
+["#Default"] = {
+["ignoreFactionrealm"] = {
+},
+["relationships"] = {
+},
+["maxPrice"] = "cheap",
+["restockQuantity"] = "0",
+["ignorePlayer"] = {
+},
+["showAboveMaxPrice"] = true,
+["restockSources"] = {
+["alts"] = false,
+["auctions"] = false,
+["guild"] = false,
+["bank"] = false,
+},
+},
+},
+["Sniper"] = {
+["#Default"] = {
+["ignorePlayer"] = {
+},
+["belowPrice"] = "max(vendorsell, ifgt(DBRegionMarketAvg, 250000g, 0.8, ifgt(DBRegionMarketAvg, 100000g, 0.7, ifgt(DBRegionMarketAvg, 50000g, 0.6, ifgt(DBRegionMarketAvg, 25000g, 0.5, ifgt(DBRegionMarketAvg, 10000g, 0.4, ifgt(DBRegionMarketAvg, 5000g, 0.3, ifgt(DBRegionMarketAvg, 2000g, 0.2, ifgt(DBRegionMarketAvg, 1000g, 0.1, 0.05)))))))) * DBRegionMarketAvg)",
+["relationships"] = {
+},
+["ignoreFactionrealm"] = {
+},
+},
+["Boophie Snipe"] = {
+["ignorePlayer"] = {
+},
+["belowPrice"] = "max(100% dbmarket)",
+["relationships"] = {
+},
+["ignoreFactionrealm"] = {
+},
+},
+},
+},
+["s@Herbalism Altchair - Horde - PvP@internalData@bankQuantity"] = {
 },
 ["f@Horde - PvP@gatheringContext@crafter"] = "",
-["s@Hypr Land - Horde - PvP@internalData@mailQuantity"] = {
+["g@ @craftingUIContext@professionScrollingTable"] = {
+["collapsed"] = {
+},
+["cols"] = {
+{
+["id"] = "name",
+["width"] = 308,
+},
+{
+["id"] = "qty",
+["width"] = 54,
+},
+{
+["id"] = "craftingCost",
+["hidden"] = true,
+["width"] = 100,
+},
+{
+["id"] = "itemValue",
+["hidden"] = true,
+["width"] = 100,
+},
+{
+["id"] = "profit",
+["width"] = 100,
+},
+{
+["id"] = "profitPct",
+["hidden"] = true,
+["width"] = 50,
+},
+{
+["id"] = "saleRate",
+["width"] = 42,
+},
+},
 },
 ["s@Invited Friend - Horde - PvP@internalData@playerProfessions"] = {
 },
@@ -9431,12 +9450,12 @@ TradeSkillMasterDB = {
 ["minBuyout"] = true,
 ["regionMarketValue"] = "none",
 ["regionSale"] = true,
-["historical"] = false,
+["regionSoldPerDay"] = true,
 ["marketValueRecent"] = false,
 ["altMarketValueRecent"] = false,
 ["altHistorical"] = false,
 ["marketValue"] = "noTrend",
-["regionSoldPerDay"] = true,
+["historical"] = false,
 },
 ["Auctioning"] = {
 ["postQuantity"] = false,
@@ -9444,15 +9463,15 @@ TradeSkillMasterDB = {
 },
 ["Crafting"] = {
 ["matPrice"] = false,
-["craftingCost"] = true,
 ["detailedMats"] = false,
+["craftingCost"] = true,
 },
 ["Accounting"] = {
 ["sale"] = true,
 ["expiredAuctions"] = false,
 ["cancelledAuctions"] = false,
-["purchase"] = true,
 ["saleRate"] = false,
+["purchase"] = true,
 },
 ["Shopping"] = {
 ["maxPrice"] = false,
@@ -9461,131 +9480,516 @@ TradeSkillMasterDB = {
 ["belowPrice"] = false,
 },
 },
-["s@Invited Friend - Horde - PvP@internalData@bankQuantity"] = {
-},
-["g@ @craftingUIContext@gatheringScrollingTable"] = {
+["g@ @vendoringUIContext@buybackScrollingTable"] = {
 ["sortAscending"] = true,
+["sortCol"] = "item",
 ["cols"] = {
 {
-["id"] = "name",
-["width"] = 197,
+["id"] = "qty",
+["width"] = 40,
 },
 {
-["id"] = "sources",
-["width"] = 160,
+["id"] = "item",
+["width"] = 354,
 },
 {
-["id"] = "have",
+["id"] = "cost",
+["width"] = 100,
+},
+},
+},
+["g@ @mainUIContext@ledgerResaleScrollingTable"] = {
+["sortAscending"] = true,
+["sortCol"] = "item",
+["cols"] = {
+{
+["id"] = "item",
+["width"] = 194,
+},
+{
+["id"] = "bought",
 ["width"] = 50,
 },
 {
-["id"] = "need",
+["id"] = "avgBuyPrice",
+["width"] = 120,
+},
+{
+["id"] = "sold",
 ["width"] = 50,
 },
+{
+["id"] = "avgSellPrice",
+["width"] = 120,
 },
-["sortCol"] = "name",
+{
+["id"] = "avgProfit",
+["width"] = 120,
 },
-["s@Scarcemats Altchar - Horde - PvP@internalData@bagQuantity"] = {
+{
+["id"] = "totalProfit",
+["hidden"] = true,
+["width"] = 120,
+},
+{
+["id"] = "profitPct",
+["hidden"] = true,
+["width"] = 80,
+},
+},
+},
+["s@Cooking Altchar - Horde - PvP@internalData@mailQuantity"] = {
+},
+["g@ @tooltipOptions@groupNameTooltip"] = true,
+["s@Gniloe Forever - Horde - PvP@internalData@playerProfessions"] = {
+},
+["g@ @vendoringOptions@qsMarketValue"] = "dbmarket",
+["s@Invited Friend - Horde - PvP@internalData@bagQuantity"] = {
 ["i:6948"] = 1,
-["i:249428"] = 8,
-},
-["s@Invited Friend - Horde - PvP@internalData@goldLog"] = "minute,copper\n29899083,0",
-["g@ @vendoringOptions@displayMoneyCollected"] = false,
-["g@ @internalData@warbankGoldLogLastUpdate"] = 0,
-["s@Invited Undead - Horde - PvP@internalData@bankQuantity"] = {
-["i:248707"] = 1,
-["i:17056"] = 37,
-["i:858"] = 5,
-["i:248684"] = 1,
-["i:248703"] = 1,
-["i:248706"] = 1,
-["i:4245"] = 1,
-["i:3385"] = 8,
-["i:2459"] = 1,
 },
 ["g@ @userData@destroyingIgnore"] = {
 },
-["s@Karums Priest - Horde - PvP@internalData@bankQuantity"] = {
-["i:248693"] = 2,
-["i:2728"] = 1,
-["i:248687"] = 1,
-["i:248690"] = 1,
-["i:248710"] = 2,
-["i:2730"] = 1,
-["i:250182"] = 1,
-["i:248705"] = 1,
-["i:274972"] = 1,
-["i:2740"] = 2,
-["i:248708"] = 1,
-["i:250185"] = 1,
-["i:262889"] = 1,
-["i:248688"] = 1,
-["i:262888"] = 1,
-["i:2732"] = 1,
-["i:2742"] = 1,
+["g@ @appearanceOptions@taskListBackgroundLock"] = false,
+["g@ @mainUIContext@ledgerAuctionsScrollingTable"] = {
+["sortAscending"] = false,
+["sortCol"] = "time",
+["cols"] = {
+{
+["id"] = "item",
+["width"] = 305,
 },
-["g@ @auctioningOptions@confirmCompleteSound"] = "TSM_NO_SOUND",
-["s@Karums Priest - Horde - PvP@internalData@goldLogLastUpdate"] = 1795727009,
-["s@Karums Warrior - Horde - PvP@internalData@auctionQuantity"] = {
+{
+["id"] = "player",
+["width"] = 110,
 },
+{
+["id"] = "stackSize",
+["width"] = 55,
+},
+{
+["id"] = "quantity",
+["width"] = 72,
+},
+{
+["id"] = "time",
+["width"] = 120,
+},
+},
+},
+["g@ @taskListUIContext@frame"] = {
+["minimized"] = false,
+["isOpen"] = true,
+["topRightX"] = -220,
+["topRightY"] = -10,
+},
+["g@ @tooltipOptions@tooltipShowModifier"] = "none",
 ["g@ @tooltipOptions@vendorSellTooltip"] = true,
 ["g@ @coreOptions@minimapIcon"] = {
 ["minimapPos"] = 305.0992783640862,
 ["radius"] = 80,
 ["hide"] = false,
 },
-["s@Karums Priest - Horde - PvP@internalData@goldLog"] = "minute,copper\n29899007,0\n29900326,10000\n29900331,0\n29900368,10000\n29902829,20000\n29902939,10000\n29903524,20000\n29903786,30000\n29904032,40000\n29904124,50000\n29904177,30000\n29904190,10000\n29904870,20000\n29904886,30000\n29905053,40000\n29905110,30000\n29905114,20000\n29905422,30000\n29905976,40000\n29906308,50000\n29906385,60000\n29906436,70000\n29906445,50000\n29906948,60000\n29906968,80000\n29908413,90000\n29908454,100000\n29908470,110000\n29909089,120000\n29909090,130000\n29909314,140000\n29909833,150000\n29909896,160000\n29909901,90000\n29910512,100000\n29911019,110000\n29911230,120000\n29911377,180000\n29912223,190000\n29912928,200000\n29912941,210000\n29913055,220000\n29913634,230000\n29913669,180000\n29914051,170000\n29914090,160000\n29914113,150000\n29914170,110000\n29914345,130000\n29914431,140000\n29915208,180000\n29915422,190000\n29915438,180000\n29915448,190000\n29915528,200000\n29915529,190000\n29915739,200000\n29915802,210000\n29915996,220000\n29916073,150000\n29918456,160000\n29918506,170000\n29918518,190000\n29918519,200000\n29918520,210000\n29918521,200000\n29918551,210000\n29918640,220000\n29918740,240000\n29918780,250000\n29918877,260000\n29918931,270000\n29918958,280000\n29918962,290000\n29919031,300000\n29919455,310000\n29919457,320000\n29919463,330000\n29919601,360000\n29919817,370000\n29919830,380000\n29919834,390000\n29919945,400000\n29919979,380000\n29919984,60000\n29919989,30000\n29920646,40000\n29920652,570000\n29920653,600000\n29920667,520000\n29920675,480000\n29920678,20000\n29920983,0\n29921014,10000\n29921015,0\n29921156,10000\n29921205,20000\n29921279,30000\n29921351,40000\n29921389,80000\n29921451,70000\n29921455,10000\n29921470,20000\n29921474,10000\n29921518,20000\n29921557,30000\n29921563,60000\n29922299,70000\n29922327,80000\n29922459,90000\n29922466,100000\n29922674,130000\n29922676,150000\n29922769,160000\n29922808,170000\n29922819,180000\n29922851,210000\n29922865,390000\n29922982,400000\n29923602,410000\n29923603,430000\n29923604,450000\n29923657,460000\n29923746,490000\n29923749,510000\n29923752,520000\n29923781,970000\n29923786,70000\n29924332,80000\n29924403,90000\n29924437,110000\n29924491,120000\n29924498,110000\n29925067,50000\n29925082,80000\n29925132,70000\n29925140,30000\n29925149,20000\n29925409,70000\n29925433,20000\n29925434,70000\n29925435,20000\n29925436,0\n29925490,10000\n29925716,20000\n29925755,30000\n29925757,20000\n29925861,30000\n29926388,40000\n29926470,50000\n29926516,60000\n29928668,70000\n29928705,80000\n29928723,90000\n29928728,100000\n29928758,120000\n29928766,130000",
-["s@Herbalism Altchair - Horde - PvP@internalData@auctionQuantity"] = {
-["i:3355"] = 6,
-["i:3818"] = 9,
+["s@Karums Priest - Horde - PvP@internalData@goldLog"] = "minute,copper\n29899007,0\n29900326,10000\n29900331,0\n29900368,10000\n29902829,20000\n29902939,10000\n29903524,20000\n29903786,30000\n29904032,40000\n29904124,50000\n29904177,30000\n29904190,10000\n29904870,20000\n29904886,30000\n29905053,40000\n29905110,30000\n29905114,20000\n29905422,30000\n29905976,40000\n29906308,50000\n29906385,60000\n29906436,70000\n29906445,50000\n29906948,60000\n29906968,80000\n29908413,90000\n29908454,100000\n29908470,110000\n29909089,120000\n29909090,130000\n29909314,140000\n29909833,150000\n29909896,160000\n29909901,90000\n29910512,100000\n29911019,110000\n29911230,120000\n29911377,180000\n29912223,190000\n29912928,200000\n29912941,210000\n29913055,220000\n29913634,230000\n29913669,180000\n29914051,170000\n29914090,160000\n29914113,150000\n29914170,110000\n29914345,130000\n29914431,140000\n29915208,180000\n29915422,190000\n29915438,180000\n29915448,190000\n29915528,200000\n29915529,190000\n29915739,200000\n29915802,210000\n29915996,220000\n29916073,150000\n29918456,160000\n29918506,170000\n29918518,190000\n29918519,200000\n29918520,210000\n29918521,200000\n29918551,210000\n29918640,220000\n29918740,240000\n29918780,250000\n29918877,260000\n29918931,270000\n29918958,280000\n29918962,290000\n29919031,300000\n29919455,310000\n29919457,320000\n29919463,330000\n29919601,360000\n29919817,370000\n29919830,380000\n29919834,390000\n29919945,400000\n29919979,380000\n29919984,60000\n29919989,30000\n29920646,40000\n29920652,570000\n29920653,600000\n29920667,520000\n29920675,480000\n29920678,20000\n29920983,0\n29921014,10000\n29921015,0\n29921156,10000\n29921205,20000\n29921279,30000\n29921351,40000\n29921389,80000\n29921451,70000\n29921455,10000\n29921470,20000\n29921474,10000\n29921518,20000\n29921557,30000\n29921563,60000\n29922299,70000\n29922327,80000\n29922459,90000\n29922466,100000\n29922674,130000\n29922676,150000\n29922769,160000\n29922808,170000\n29922819,180000\n29922851,210000\n29922865,390000\n29922982,400000\n29923602,410000\n29923603,430000\n29923604,450000\n29923657,460000\n29923746,490000\n29923749,510000\n29923752,520000\n29923781,970000\n29923786,70000\n29924332,80000\n29924403,90000\n29924437,110000\n29924491,120000\n29924498,110000\n29925067,50000\n29925082,80000\n29925132,70000\n29925140,30000\n29925149,20000\n29925409,70000\n29925433,20000\n29925434,70000\n29925435,20000\n29925436,0\n29925490,10000\n29925716,20000\n29925755,30000\n29925757,20000\n29925861,30000\n29926388,40000\n29926470,50000\n29926516,60000\n29928668,70000\n29928705,80000\n29928723,90000\n29928728,100000\n29928758,120000\n29928766,130000\n29930319,140000\n29930899,150000\n29930915,190000\n29930936,200000\n29930971,210000\n29930972,220000\n29930977,230000\n29931152,240000\n29931184,260000\n29931197,300000\n29931199,330000\n29931254,300000\n29931263,320000\n29931344,330000\n29931355,360000\n29931446,380000\n29931510,390000\n29931528,430000\n29931546,440000\n29931600,450000\n29931604,440000\n29931605,460000\n29931608,480000\n29931609,470000\n29931629,480000\n29931631,510000\n29931672,520000\n29932327,530000\n29932383,540000\n29932659,550000\n29932675,560000\n29932740,570000\n29932756,580000\n29932764,590000\n29932783,620000\n29932791,630000\n29932795,640000\n29932796,650000\n29932797,660000\n29932802,670000\n29932829,680000\n29932842,710000\n29932843,720000\n29932844,730000\n29932892,740000\n29932953,760000\n29932991,770000\n29933021,790000\n29933026,850000\n29933039,860000\n29933044,870000\n29933076,880000\n29933077,650000\n29935707,640000\n29935820,650000\n29935949,700000\n29935952,750000\n29936521,760000\n29936537,770000\n29936581,780000\n29936594,790000\n29936595,830000\n29936596,890000\n29936948,900000\n29936986,910000\n29937015,920000\n29937040,930000\n29937063,980000\n29937065,990000\n29937068,1080000\n29937122,1090000\n29937134,1100000",
+["g@ @mainUIContext@ledgerInventoryScrollingTable"] = {
+["sortAscending"] = true,
+["sortCol"] = "item",
+["cols"] = {
+{
+["id"] = "item",
+["width"] = 160,
 },
-["s@Karums Warrior - Horde - PvP@internalData@money"] = 179178,
-["s@Karums Warrior - Horde - PvP@internalData@playerProfessions"] = {
-["Cooking"] = {
-["maxLevel"] = 225,
-["link"] = "|cffffd000|Htrade:Player-6946-0092D46A:3413:185|h[Cooking]|h|r",
-["isSecondary"] = true,
-["level"] = 225,
-["skillId"] = 185,
+{
+["id"] = "totalItems",
+["width"] = 50,
 },
-["Blacksmithing"] = {
-["maxLevel"] = 225,
-["link"] = "|cffffd000|Htrade:Player-6946-0092D46A:3538:164|h[Blacksmithing]|h|r",
-["isSecondary"] = false,
-["level"] = 222,
-["skillId"] = 164,
+{
+["id"] = "bags",
+["width"] = 50,
 },
-["Mining"] = {
-["isSecondary"] = false,
-["level"] = 226,
-["maxLevel"] = 300,
-["skillId"] = 186,
+{
+["id"] = "banks",
+["width"] = 50,
+},
+{
+["id"] = "mail",
+["width"] = 50,
+},
+{
+["id"] = "alts",
+["width"] = 50,
+},
+{
+["id"] = "guildVault",
+["width"] = 50,
+},
+{
+["id"] = "auctionHouse",
+["width"] = 50,
+},
+{
+["id"] = "totalValue",
+["width"] = 120,
 },
 },
-["s@Skinning Altchar - Horde - PvP@internalData@money"] = 8778,
-["s@Mining Altchar - Horde - PvP@internalData@classKey"] = "DRUID",
-["g@ @userData@vendoringIgnore"] = {
+},
+["s@Karums Warrior - Horde - PvP@internalData@bankQuantity"] = {
+["i:7717"] = 1,
+["i:248693"] = 1,
+["i:248689"] = 1,
+["i:248686"] = 1,
+["i:248765"] = 1,
+["i:7718"] = 1,
+["i:264024"] = 1,
+["i:249391"] = 3,
+["i:10621"] = 1,
+["i:250182"] = 1,
+["i:248705"] = 1,
+["i:21219"] = 1,
+["i:248708"] = 1,
+["i:6687"] = 1,
+["i:262889"] = 1,
+["i:248706"] = 2,
+["i:248694"] = 3,
+["i:248690"] = 1,
+},
+["s@Karums Warrior - Horde - PvP@internalData@classKey"] = "WARRIOR",
+["c@Karums Priest - PvP@bankingUIContext@mailingGroupTree"] = {
+["collapsed"] = {
+},
+["unselected"] = {
+},
+},
+["g@ @auctionUIContext@auctioningSelectionDividedContainer"] = {
+["leftWidth"] = 272,
+},
+["c@Hypr Land - PvP@auctionUIContext@auctioningGroupTree"] = {
+["collapsed"] = {
+},
+["unselected"] = {
+},
 },
 ["s@Invited Undead - Horde - PvP@internalData@bagQuantity"] = {
+["i:8146"] = 1,
+["i:213545"] = 1,
+["i:8151"] = 1,
+["i:9260"] = 10,
+["i:7966"] = 1,
+["i:7969"] = 8,
+["i:213544"] = 2,
+["i:7971"] = 1,
 },
-["s@Mining Altchar - Horde - PvP@internalData@playerProfessions"] = {
+["g@ @mainUIContext@dashboardDividedContainer"] = {
+["leftWidth"] = 300,
 },
 ["s@Herbalism Altchair - Horde - PvP@internalData@mailQuantity"] = {
 },
-["s@Cooking Altchar - Horde - PvP@internalData@bankQuantity"] = {
+["_currentProfile"] = {
+["Gniloe Forever - PvP"] = "Default",
+["Hypr Land - PvP"] = "Default",
+["Karums Priest - PvP"] = "Default",
 },
-["s@Tailoring Altchar - Horde - PvP@internalData@goldLog"] = "minute,copper\n29901009,0\n29919979,20000\n29919982,10000\n29920774,0\n29922855,60000\n29922864,0\n29925066,10000\n29925068,0\n29925400,10000",
-["s@Skinning Altchar - Horde - PvP@internalData@goldLog"] = "minute,copper\n29915444,0\n29915732,10000\n29915831,0\n29919989,10000\n29919999,0\n29920647,80000\n29920648,10000\n29920688,0\n29922853,50000\n29922859,0\n29925398,10000",
-["r@PvP@internalData@csvIncome"] = "type,amount,otherPlayer,player,time\nMoney Transfer,31500,Herbalism Altchair,Karums Priest,1795371703\nMoney Transfer,45800,Mining Altchar,Karums Priest,1795371813\nMoney Transfer,24800,Mining Altchar,Karums Priest,1795375550\nMoney Transfer,50000,Tailoring Altchar,Karums Priest,1795524015\nMoney Transfer,450000,Karums Warrior,Karums Priest,1795426863\nMoney Transfer,7600,Invited Undead,Karums Priest,1795371642\nMoney Transfer,140000,Skinning Altchar,Karums Priest,1795238904\nMoney Transfer,38500,Cooking Altchar,Karums Priest,1795371545\nMoney Transfer,54000,Skinning Altchar,Karums Priest,1795371576\nMoney Transfer,4000,Karums Warrior,Karums Priest,1795260859\nMoney Transfer,160000,Invited Undead,Karums Priest,1795238945\nMoney Transfer,70000,Herbalism Altchair,Karums Priest,1795239001\nMoney Transfer,230000,Tailoring Altchar,Karums Priest,1795239057",
-["s@Invited Undead - Horde - PvP@internalData@playerProfessions"] = {
+["g@ @internalData@whatsNewVersion"] = 6,
+["g@ @internalData@vendorItems"] = {
+["i:136631"] = 450000,
+["i:3890"] = 9181,
+["i:49908"] = 1500000,
+["i:160400"] = 25000,
+["i:9303"] = 6840,
+["i:198615"] = 78947,
+["i:136629"] = 173300,
+["i:160502"] = 11500,
+["i:160709"] = 25000,
+["i:79740"] = 23,
+["i:2531"] = 56169,
+["i:133589"] = 25000,
+["i:1708"] = 190,
+["i:16583"] = 9000,
+["i:58278"] = 16000,
+["i:202706"] = 475,
+["i:2325"] = 1000,
+["i:5565"] = 4500,
+["i:133592"] = 25000,
+["i:2467"] = 8487,
+["i:6260"] = 50,
+["i:2463"] = 12326,
+["i:85583"] = 12000,
+["i:133593"] = 25000,
+["i:17035"] = 360,
+["i:198487"] = 8000,
+["i:228956"] = 80000,
+["i:5439"] = 86,
+["i:158205"] = 1000,
+["i:4289"] = 50,
+["i:46797"] = 25,
+["i:2530"] = 52219,
+["i:2151"] = 2515,
+["i:222700"] = 860,
+["i:2524"] = 17273,
+["i:17196"] = 50,
+["i:160399"] = 25000,
+["i:17029"] = 900,
+["i:85585"] = 27000,
+["i:172059"] = 42500,
+["i:197749"] = 1000,
+["i:136630"] = 118500,
+["i:3466"] = 1900,
+["i:159959"] = 6000,
+["i:253668"] = 250,
+["i:2526"] = 17403,
+["i:194683"] = 25000,
+["i:127681"] = 5000,
+["i:43102"] = 750000,
+["i:17038"] = 1800,
+["i:136633"] = 25000,
+["i:202028"] = 1900,
+["i:159"] = 5,
+["i:6057"] = 1710,
+["i:1179"] = 24,
+["i:8766"] = 760,
+["i:160059"] = 250,
+["i:136636"] = 57500,
+["i:18256"] = 5130,
+["i:2523"] = 25457,
+["i:34412"] = 1000,
+["i:39354"] = 15,
+["i:17031"] = 900,
+["i:227773"] = 250000000,
+["i:74852"] = 16000,
+["i:46793"] = 25,
+["i:160712"] = 25000,
+["i:202027"] = 950,
+["i:2465"] = 11230,
+["i:204793"] = 475,
+["i:11291"] = 4500,
+["i:160705"] = 50,
+["i:102539"] = 5000,
+["i:136632"] = 210800,
+["i:227772"] = 120000000,
+["i:274022"] = 50000,
+["i:17030"] = 1800,
+["i:4399"] = 200,
+["i:274746"] = 14775,
+["i:2431"] = 9194,
+["i:274745"] = 11042,
+["i:197750"] = 2400,
+["i:35948"] = 16000,
+["i:163569"] = 100,
+["i:227770"] = 25000000,
+["i:7005"] = 82,
+["i:2596"] = 108,
+["i:204634"] = 240000000,
+["i:124436"] = 40000,
+["i:163203"] = 50000000,
+["i:274747"] = 10322,
+["i:4341"] = 500,
+["i:2512"] = 0,
+["i:44853"] = 25,
+["i:17037"] = 1260,
+["i:4541"] = 23,
+["i:17036"] = 720,
+["i:211804"] = 2500,
+["i:173060"] = 5000,
+["i:133590"] = 25000,
+["i:127037"] = 5000,
+["i:222697"] = 688,
+["i:3027"] = 5429,
+["i:197753"] = 24000,
+["i:197751"] = 4000,
+["i:2901"] = 10,
+["i:2605"] = 100,
+["i:8952"] = 684,
+["i:2150"] = 2506,
+["i:3593"] = 4930,
+["i:172058"] = 45000,
+["i:4544"] = 180,
+["i:44854"] = 25,
+["i:274748"] = 31088,
+["i:2429"] = 9125,
+["i:8925"] = 428,
+["i:12164"] = 3960,
+["i:10647"] = 2000,
+["i:2468"] = 5679,
+["i:222701"] = 800,
+["i:183951"] = 50000,
+["i:227771"] = 50000000,
+["i:6217"] = 124,
+["i:83092"] = 200000000,
+["i:136638"] = 89500,
+["i:160298"] = 3000,
+["i:180733"] = 50000,
+["i:224762"] = 20000,
+["i:202030"] = 2850,
+["i:17202"] = 10,
+["i:40533"] = 50000,
+["i:4342"] = 2500,
+["i:74832"] = 12000,
+["i:14341"] = 5000,
+["i:161131"] = 300000000,
+["i:2604"] = 50,
+["i:190452"] = 150000,
+["i:183954"] = 50000,
+["i:202707"] = 475,
+["i:133591"] = 25000,
+["i:213197"] = 150000,
+["i:102540"] = 5000,
+["i:9304"] = 6840,
+["i:2320"] = 10,
+["i:136637"] = 11500,
+["i:160710"] = 25000,
+["i:35949"] = 8500,
+["i:2324"] = 25,
+["i:175886"] = 5000,
+["i:3371"] = 4,
+["i:17020"] = 900,
+["i:201832"] = 325000,
+["i:17028"] = 630,
+["i:10290"] = 2500,
+["i:74659"] = 30000,
+["i:183953"] = 50000,
+["i:2434"] = 4649,
+["i:2149"] = 3760,
+["i:6261"] = 1000,
+["i:2432"] = 6921,
+["i:18567"] = 142500,
+["i:133588"] = 25000,
+["i:38426"] = 30000,
+["i:3857"] = 475,
+["i:46796"] = 25,
+["i:2880"] = 95,
+["i:17033"] = 1800,
+["i:80433"] = 2000000,
+["i:3030"] = 1,
+["i:17194"] = 10,
+["i:183950"] = 50000,
+["i:18046"] = 11400,
+["i:2464"] = 6184,
+["i:3703"] = 124,
+["i:8950"] = 720,
+["i:4340"] = 350,
+["i:85584"] = 17000,
+["i:2153"] = 5068,
+["i:12958"] = 42750,
+["i:74854"] = 7000,
+["i:192833"] = 16000,
+["i:2525"] = 23841,
+["i:21177"] = 135,
+["i:17032"] = 1800,
+["i:2515"] = 0,
+["i:1197"] = 2666,
+["i:9302"] = 8100,
+["i:852"] = 1739,
+["i:17021"] = 630,
+["i:65892"] = 50000000,
+["i:2152"] = 5050,
+["i:197752"] = 10000,
+["i:6530"] = 100,
+["i:253665"] = 150,
+["i:62323"] = 60000,
+["i:67335"] = 445561,
+["i:117"] = 4,
+["i:58265"] = 20000,
+["i:2595"] = 1800,
+["i:211803"] = 2500,
+["i:4601"] = 360,
+["i:6056"] = 2000,
+["i:180732"] = 10000,
+["i:1205"] = 95,
+["i:4599"] = 342,
+["i:202031"] = 9500,
+["i:210815"] = 2500,
+["i:44835"] = 10,
+["i:227208"] = 40000,
+["i:4291"] = 500,
+["i:222699"] = 900,
+["i:160398"] = 25000,
+["i:2148"] = 2486,
+["i:2287"] = 21,
+["i:4542"] = 90,
+["i:74845"] = 35000,
+["i:3771"] = 171,
+["i:23572"] = 500000,
+["i:3594"] = 4948,
+["i:17034"] = 180,
+["i:178787"] = 1250000,
+["i:4540"] = 5,
+["i:2521"] = 27807,
+["i:39684"] = 9000,
+["i:44855"] = 25,
+["i:4400"] = 2000,
+["i:46784"] = 25,
+["i:4470"] = 38,
+["i:30183"] = 700000,
+["i:27860"] = 6400,
+["i:1645"] = 380,
+["i:274749"] = 16643,
+["i:177062"] = 50000,
+["i:3770"] = 86,
+["i:211802"] = 2500,
+["i:2594"] = 1350,
+["i:2723"] = 45,
+["i:2522"] = 20294,
+["i:3372"] = 34,
+["i:2520"] = 22166,
+["i:2593"] = 135,
+["i:183952"] = 50000,
+["i:2527"] = 26421,
+["i:2321"] = 100,
+["i:44499"] = 30000000,
+["i:65893"] = 30000000,
+["i:52188"] = 15000,
+["i:44501"] = 10000000,
+["i:2469"] = 5701,
+["i:212754"] = 480000000,
+["i:4537"] = 125,
+["i:11362"] = 855,
+["i:227774"] = 10000000000,
+["i:74851"] = 14000,
+["i:178786"] = 35000,
+["i:200860"] = 40000,
+["i:44500"] = 15000000,
+["i:211805"] = 2500,
+["i:5956"] = 18,
+["i:3889"] = 7130,
+["i:172056"] = 50000,
+["i:202029"] = 285,
+["i:30817"] = 25,
+["i:2678"] = 10,
+["i:67319"] = 328990,
+["i:74660"] = 15000,
+["i:194784"] = 10000,
+["i:194691"] = 25000,
+["i:8343"] = 2000,
+["i:158186"] = 250,
+["i:172057"] = 37500,
+["i:17026"] = 900,
+["i:173168"] = 10000,
+["i:6047"] = 4180,
+["i:9305"] = 6840,
+["i:34249"] = 1000000,
+["i:228414"] = 32000,
+["i:11285"] = 4,
+["i:3026"] = 3260,
 },
-["s@Skinning Altchar - Horde - PvP@internalData@bagQuantity"] = {
-["i:4235"] = 2,
-["i:4234"] = 49,
-["i:4304"] = 7,
+["g@ @internalData@lastCharacter"] = "Karums Priest - PvP",
+["s@Opikol Forever - Horde - PvP@internalData@auctionQuantity"] = {
+},
+["g@ @appearanceOptions@customThemeRamps"] = {
+["primary"] = {
+197,
+0.007,
+},
+["surface"] = {
+196.9,
+0.008,
+},
+["secondary"] = {
+253,
+0.022,
+},
 },
 ["g@ @mainUIContext@operationsSummaryScrollingTable"] = {
 ["sortAscending"] = true,
+["sortCol"] = "name",
 ["cols"] = {
 {
 ["id"] = "selected",
@@ -9604,25 +10008,77 @@ TradeSkillMasterDB = {
 ["width"] = 130,
 },
 },
-["sortCol"] = "name",
 },
-["g@ @internalData@destroyingHistory"] = {
+["g@ @destroyingOptions@autoShow"] = true,
+["s@Opikol Forever - Horde - PvP@internalData@mailQuantity"] = {
 },
-["s@Opikol Forever - Horde - PvP@internalData@money"] = 0,
 ["g@ @mainUIContext@dashboardUnselectedCharacters"] = {
 },
 ["s@Herbalism Altchair - Horde - PvP@internalData@classKey"] = "DRUID",
-["s@Scarcemats Altchar - Horde - PvP@internalData@classKey"] = "DRUID",
-["s@Scarcemats Altchar - Horde - PvP@internalData@playerProfessions"] = {
+["s@Scarcemats Altchar - Horde - PvP@internalData@bankQuantity"] = {
+},
+["g@ @auctionUIContext@auctioningAuctionScrollingTable"] = {
+["sortAscending"] = true,
+["sortCol"] = "pct",
+["cols"] = {
+{
+["id"] = "item",
+["width"] = 220,
+},
+{
+["id"] = "ilvl",
+["width"] = 32,
+},
+{
+["id"] = "qty",
+["width"] = 40,
+},
+{
+["id"] = "timeLeft",
+["width"] = 26,
+},
+{
+["id"] = "seller",
+["width"] = 136,
+},
+{
+["id"] = "itemBid",
+["width"] = 115,
+},
+{
+["id"] = "bid",
+["hidden"] = true,
+["width"] = 115,
+},
+{
+["id"] = "itemBuyout",
+["width"] = 115,
+},
+{
+["id"] = "buyout",
+["hidden"] = true,
+["width"] = 115,
+},
+{
+["id"] = "bidPct",
+["hidden"] = true,
+["width"] = 40,
+},
+{
+["id"] = "pct",
+["width"] = 40,
+},
+},
 },
 ["s@Invited Friend - Horde - PvP@internalData@classKey"] = "SHAMAN",
 ["s@Gniloe Forever - Horde - PvP@internalData@bankQuantity"] = {
 },
-["s@Skinning Altchar - Horde - PvP@internalData@mailQuantity"] = {
+["f@Horde - PvP@internalData@guildGoldLog"] = {
 },
-["s@Tailoring Altchar - Horde - PvP@internalData@goldLogLastUpdate"] = 1795524014,
+["c@Hypr Land - PvP@internalData@craftingCooldowns"] = {
+},
 }
 TSMItemInfoDB = {
-["data"] = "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",
+["data"] = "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",
 ["versionStr"] = "20,enUS,1.60.1,71139",
 }

@@ -333,17 +333,6 @@ function BagTracking.GetTotalQuantity(itemString)
 	return bagQuantity + bankQuantity
 end
 
----Gets the available crafting mat quantity for the specified item.
----@param itemString string The item string
----@return number
-function BagTracking.GetCraftingMatQuantity(itemString)
-	if LibTSMService.IsRetail() then
-		return BagTracking.GetTotalQuantity(itemString)
-	else
-		return BagTracking.GetBagQuantity(itemString)
-	end
-end
-
 ---Check if an item will go in a bag.
 ---@param itemString string The item string
 ---@param bag number The bag index

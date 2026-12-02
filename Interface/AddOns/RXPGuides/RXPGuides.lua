@@ -170,15 +170,15 @@ addon.gameVersion = gameVersion
 local maxLevel
 addon.enabledLocale = {
     ["enUS"] = false,
-    -- ["deDE"] = true,
-    -- ["esES"] = true,
-    -- ["esMX"] = true,
-    -- ["frFR"] = true,
+    ["deDE"] = true,
+    ["esES"] = true,
+    ["esMX"] = true,
+    ["frFR"] = true,
     -- ["itIT"] = true,
     -- ["koKR"] = true,
-    -- ["ptBR"] = true,
+    ["ptBR"] = true,
     -- ["ruRU"] = true,
-    -- ["zhCN"] = true,
+    ["zhCN"] = true,
     -- ["zhTW"] = true
 }
 
@@ -274,6 +274,7 @@ function addon.Call(label,func,...)
     addon.lastCall = label
     local pass, r1, r2, r3, r4 = pcall(func,...)
     if not pass then
+        if addon.IsSecretValue(r1) then return end
         local msg = r1
         addon.errors[label] = addon.errors[label] or {}
         local count = addon.errors[label][msg] or 0
@@ -782,7 +783,7 @@ local function createRewardChoiceIcons()
 
     if not questRewardChoiceIcons["ratio"] then
         questRewardChoiceIcons["ratio"] = _G.QuestInfoRewardsFrame:CreateTexture()
-        questRewardChoiceIcons["ratio"]:SetTexture(addon.v2:IsGuideWindowEnabled() and
+        questRewardChoiceIcons["ratio"]:SetTexture(addon.v2:IsEnabled() and
                                                          addon.ui.v2:GetTexture("rxp-reward-upgrade") or
                                                          "Interface/AddOns/" .. addonName .. "/Textures/rxp_logo-64")
         questRewardChoiceIcons["ratio"]:SetSize(20, 20)
@@ -793,14 +794,14 @@ local function createRewardChoiceIcons()
 
     if not questRewardChoiceIcons["value"] then
         questRewardChoiceIcons["value"] = _G.QuestInfoRewardsFrame:CreateTexture()
-        questRewardChoiceIcons["value"]:SetTexture(addon.v2:IsGuideWindowEnabled() and
+        questRewardChoiceIcons["value"]:SetTexture(addon.v2:IsEnabled() and
                                                          addon.ui.v2:GetTexture("rxp-reward-gold") or
                                                          "Interface/GossipFrame/VendorGossipIcon.blp")
         questRewardChoiceIcons["value"]:SetSize(20, 20)
         questRewardChoiceIcons["value"]:SetDrawLayer("OVERLAY", 1)
     end
 
-    if addon.v2:IsGuideWindowEnabled() then
+    if addon.v2:IsEnabled() then
         createRewardChoiceGlow(_G.QuestInfoRewardsFrame, questRewardChoiceIcons["ratio"])
         createRewardChoiceGlow(_G.QuestInfoRewardsFrame, questRewardChoiceIcons["value"])
     end
@@ -817,7 +818,7 @@ local function createLogRewardChoiceIcons()
 
     if not questLogRewardChoiceIcons["ratio"] then
         questLogRewardChoiceIcons["ratio"] = _G.QuestLogDetailScrollFrame:CreateTexture()
-        questLogRewardChoiceIcons["ratio"]:SetTexture(addon.v2:IsGuideWindowEnabled() and
+        questLogRewardChoiceIcons["ratio"]:SetTexture(addon.v2:IsEnabled() and
                                                             addon.ui.v2:GetTexture("rxp-reward-upgrade") or
                                                             "Interface/AddOns/" .. addonName .. "/Textures/rxp_logo-64")
         questLogRewardChoiceIcons["ratio"]:SetSize(20, 20)
@@ -828,14 +829,14 @@ local function createLogRewardChoiceIcons()
 
     if not questLogRewardChoiceIcons["value"] then
         questLogRewardChoiceIcons["value"] = _G.QuestLogDetailScrollFrame:CreateTexture()
-        questLogRewardChoiceIcons["value"]:SetTexture(addon.v2:IsGuideWindowEnabled() and
+        questLogRewardChoiceIcons["value"]:SetTexture(addon.v2:IsEnabled() and
                                                             addon.ui.v2:GetTexture("rxp-reward-gold") or
                                                             "Interface/GossipFrame/VendorGossipIcon.blp")
         questLogRewardChoiceIcons["value"]:SetSize(20, 20)
         questLogRewardChoiceIcons["value"]:SetDrawLayer("OVERLAY", 1)
     end
 
-    if addon.v2:IsGuideWindowEnabled() then
+    if addon.v2:IsEnabled() then
         createRewardChoiceGlow(_G.QuestLogDetailScrollFrame, questLogRewardChoiceIcons["ratio"])
         createRewardChoiceGlow(_G.QuestLogDetailScrollFrame, questLogRewardChoiceIcons["value"])
     end
@@ -959,7 +960,7 @@ end
 
 local function handleQuestComplete()
     local id = GetQuestID()
-    if not id or id < 0 or addon.questTurnIn[id] == false or addon.disabledQuests[id] then return end
+    if not id or id <= 0 or addon.questTurnIn[id] == false or addon.disabledQuests[id] then return end
 
     local numChoices = GetNumQuestChoices()
 
@@ -1093,6 +1094,8 @@ function addon:QuestAutomation(event, arg1, arg2, arg3)
     if not event then
         if _G.GossipFrame and _G.GossipFrame:IsShown() then
             event = "GOSSIP_SHOW"
+        elseif not (_G.QuestFrame and _G.QuestFrame:IsVisible()) then
+            return
         elseif _G.QuestFrameGreetingPanel and
             _G.QuestFrameGreetingPanel:IsShown() then
             event = "QUEST_GREETING"
@@ -1584,7 +1587,7 @@ function addon:OnInitialize()
     addon.settings:UpdateMinimapButton()
     addon.settings:SetupMapButton()
     addon.SetupGuideWindow()
-    addon.RenderFrame()
+    addon:UpdateTheme()
     addon.SetupArrow()
     addon.SetupWorldMap()
     addon:CreateActiveItemFrame()
@@ -1592,7 +1595,7 @@ function addon:OnInitialize()
     addon.targeting:Setup()
     if addon.talents then addon.talents:Setup() end
     if addon.settings.profile.enableTracker then
-        addon.tracker:SetupTracker()
+        addon.safeCall(addon.tracker.Setup, addon.tracker)
     end
     if addon.tips then addon.tips:Setup() end
     if addon.player.season == 2 then
@@ -1605,9 +1608,6 @@ function addon:OnInitialize()
     addon.RXPFrame:SetScale(addon.settings.profile.windowScale)
     addon.arrowFrame:SetSize(32 * addon.settings.profile.arrowScale,
                              32 * addon.settings.profile.arrowScale)
-    addon.arrowFrame.text:SetFont(addon.font,
-                                  addon.settings.profile.arrowText, "OUTLINE")
-    addon.activeItemFrame:SetScale(addon.settings.profile.activeItemsScale)
 
     addon.v2:Setup()
 
@@ -2162,7 +2162,7 @@ function addon.LegacyUpdateLoop()
 
             addon.updateStepText = false
 
-            if addon.v2:IsGuideWindowEnabled() then
+            if addon.v2:IsEnabled() then
                 table.wipe(addon.stepUpdateList)
                 addon.updateTipWindow = false
                 addon.v2.events:Trigger("GuideStepsChanged")
@@ -2199,7 +2199,7 @@ function addon.LegacyUpdateLoop()
 
             errorCount = 0
 
-            if addon.v2:IsGuideWindowEnabled() then
+            if addon.v2:IsEnabled() then
                 addon.updateBottomFrame = false
                 addon.RXPFrame.SetStepFrameAnchor()
                 addon.v2.events:Trigger("GuideStepsChanged")
@@ -2258,7 +2258,7 @@ function addon.LegacyUpdateLoop()
     elseif cycle32 == 29 then
         addon.tickers.CycleThirty()
     elseif skip ~= 1 and not guideLoaded and addon.currentGuide and
-           not addon.v2:IsGuideWindowEnabled() then
+           not addon.v2:IsEnabled() then
 
         event = event .. "/istep"
         local max = #addon.currentGuide.steps
@@ -2471,8 +2471,8 @@ function addon.HardcoreToggle()
             addon.settings.profile.hardcore = not hc
         end
         if hc ~= addon.settings.profile.hardcore then
-            addon.RenderFrame()
-            if addon.v2:IsGuideWindowEnabled() then
+            addon:UpdateTheme()
+            if addon.v2:IsEnabled() then
                 addon.v2:UpdateActiveStepTheme()
             end
         end
@@ -2482,11 +2482,10 @@ end
 function addon.GAToggle()
     if RXPCData and addon.farmGuides > 0 then
         RXPCData.GA = not RXPCData.GA
-        addon.RenderFrame()
     else
         RXPCData.GA = false
-        addon.RenderFrame()
     end
+    addon:UpdateTheme()
 end
 
 addon.stepLogic = {}
@@ -2785,7 +2784,7 @@ function addon:ShowMenu(menu, menuFrame, anchor, x, y, displayMode, autoHideDela
     y = y or 0
     displayMode = displayMode or "MENU"
 
-    local v2GuideWindow = addon.v2:IsGuideWindowEnabled()
+    local v2GuideWindow = addon.v2:IsEnabled()
     local hadV2MenuTheme = menuFrame.rxpV2MenuTheme
     if v2GuideWindow then
         menuFrame.rxpV2MenuTheme = addon.settings.profile.enableV2MenuTheme
@@ -2802,7 +2801,7 @@ function addon:ShowMenu(menu, menuFrame, anchor, x, y, displayMode, autoHideDela
             addon.v2:UpdateMenuTheme(_G.DropDownList1, menuFrame.rxpV2MenuTheme)
         end
 
-        if v2GuideWindow then addon.v2:HookMenuSubmenus("DropDownList") end
+        if v2GuideWindow then addon.v2:HookMenuListFrames("DropDownList") end
     else
         if hadV2MenuTheme then addon.v2:UpdateMenuTheme(_G.L_DropDownList1, false) end
 
@@ -2812,7 +2811,7 @@ function addon:ShowMenu(menu, menuFrame, anchor, x, y, displayMode, autoHideDela
             addon.v2:UpdateMenuTheme(_G.L_DropDownList1, menuFrame.rxpV2MenuTheme)
         end
 
-        if v2GuideWindow then addon.v2:HookMenuSubmenus("L_DropDownList") end
+        if v2GuideWindow then addon.v2:HookMenuListFrames("L_DropDownList") end
     end
 end
 
@@ -2821,7 +2820,7 @@ addon.ui.v2.configurator = addon:NewModule("GuideConfigurator", addon.ui.v2.conf
 function addon.v2:Setup()
     addon.v2.events:Setup()
     addon.ui.v2.configurator:Setup()
-    if not self:IsGuideWindowEnabled() then return end
+    if not self:IsEnabled() then return end
 
     local legacy = addon.RXPFrame
     self:GetGuideWindow()
@@ -2889,7 +2888,7 @@ function addon.v2.events:GuideStepsChanged(_, scheduled)
         end
 
         addon.v2:UpdateGuideWindow()
-    elseif addon.v2:IsGuideWindowEnabled() then
+    elseif addon.v2:IsEnabled() then
         addon:ScheduleTask(addon.v2.events.GuideStepsChanged, false, true)
     end
 end
@@ -2900,12 +2899,12 @@ function addon.v2.events:GuideWindowRefresh(_, change, value)
 
         if window then window:UpdateTheme({}) end
     elseif change == "visibility" then
-        if addon.v2:IsGuideWindowEnabled() then
+        if addon.v2:IsEnabled() then
             local window = addon.v2:GetGuideWindow()
 
             if window then window.frame:SetShown(value) end
         end
-    elseif change == "layout" and addon.v2:IsGuideWindowEnabled() then
+    elseif change == "layout" and addon.v2:IsEnabled() then
         addon.v2:SetActiveStepsFrameAnchor()
     end
 end

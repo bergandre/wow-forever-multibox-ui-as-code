@@ -27,7 +27,6 @@ OperationLinkedCustomStringInputLine._STATE_SCHEMA = OperationLinkedCustomString
 
 function OperationLinkedCustomStringInputLine:Acquire()
 	self.__super:Acquire()
-	self:SetHeight(46)
 	for _ in self._state:WithAutoStorePaused() do
 		self:AddChild(UIElements.New("CustomStringSingleLineInput", "input")
 			:SetHeight(24)
@@ -71,15 +70,6 @@ function OperationLinkedCustomStringInputLine:ConfigureText(label, tooltip)
 	return self
 end
 
----Updates the value shown by the input line.
----@return self
-function OperationLinkedCustomStringInputLine:UpdateValue()
-	self._state.input
-		:SetFocused(false)
-		:SetValue(Operation.GetSettings(self._typeName, self._operationName)[self._settingKey] --[[@as string]])
-	return self
-end
-
 
 
 -- ============================================================================
@@ -88,5 +78,7 @@ end
 
 function OperationLinkedCustomStringInputLine.__protected:_HandleRelationshipChanged()
 	self.__super:_HandleRelationshipChanged()
-	self:UpdateValue()
+	self._state.input
+		:SetFocused(false)
+		:SetValue(Operation.GetSettings(self._typeName, self._operationName)[self._settingKey] --[[@as string]])
 end

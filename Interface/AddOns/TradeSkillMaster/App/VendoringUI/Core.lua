@@ -19,6 +19,7 @@ local DefaultUI = App:From("LibTSMWoW"):Include("UI.DefaultUI")
 local Move = App:From("LibTSMWoW"):Include("Service.Move")
 local GlobalStrings = App:From("LibTSMWoW"):Include("Util.GlobalStrings")
 local Lifecycle = App:From("LibTSMService"):Include("Util.Lifecycle")
+local Theme = App:From("LibTSMService"):Include("UI.Theme")
 local UIElements = App:From("LibTSMUI"):Include("UIElements")
 local UIUtils = App:From("LibTSMUI"):Include("Util.UIUtils")
 local AddonSettings = App:From("LibTSMApp"):Include("Service.AddonSettings")
@@ -35,6 +36,7 @@ local MIN_FRAME_SIZE = { width = 560, height = 500 }
 local STATE_SCHEMA = Reactive.CreateStateSchema("VendoringUIState")
 	:AddOptionalUIElementField("frame", "LargeApplicationFrame")
 	:AddOptionalUIElementField("switchButton", "SwitchButton")
+	:AddBooleanField("addedDefaultUITab", false)
 	:AddBooleanField("switching", false)
 	:AddBooleanField("showDefault", false)
 	:Commit()
@@ -161,9 +163,14 @@ function private.ActionHandler(manager, state, action, ...)
 	elseif action == "ACTION_MERCHANT_SHOW_DELAYED" then
 		return manager:ProcessAction(state.showDefault and "ACTION_SHOW_DEFAULT" or "ACTION_SHOW_FRAME")
 	elseif action == "ACTION_SHOW_DEFAULT" then
-		state.switchButton = state.switchButton or private.CreateSwitchButton()
-		state.switchButton:Show()
-		state.switchButton:Draw()
+		if not App.IsRetail() then
+			state.switchButton = state.switchButton or private.CreateSwitchButton()
+			state.switchButton:Show()
+			state.switchButton:Draw()
+		elseif not state.addedDefaultUITab then
+			state.addedDefaultUITab = true
+			Merchant.AddDefaultUITab(Theme.GetColor("accent/main"):ColorText("TSM"), manager:CallbackToProcessAction("ACTION_SWITCH"))
+		end
 		Move.RestoreDefaultUI(Merchant.GetDefaultUIFrame())
 		Merchant.UpdateDefaultUIFrame()
 	elseif action == "ACTION_SHOW_FRAME" then

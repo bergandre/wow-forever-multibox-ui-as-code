@@ -35,7 +35,6 @@ end
 
 function OperationLinkedAuctioningBidPercentInput:Acquire()
 	self.__super:Acquire()
-	self:SetHeight(46)
 	self:SetLabel(L["Set bid as percentage of buyout"])
 	for _ in self._state:WithAutoStorePaused() do
 		self:AddChild(UIElements.New("BaseFrame", "content")

@@ -8,8 +8,6 @@ local LibTSMService = select(2, ...).LibTSMService
 local CraftInfoDBUtil = LibTSMService:InitInternal("Crafting.CraftInfoDBUtil")
 local CraftInfoDB = LibTSMService:Include("Crafting.CraftInfoDB")
 local ItemInfo = LibTSMService:Include("Item.ItemInfo")
-local BagTracking = LibTSMService:Include("Inventory.BagTracking")
-local WarbankTracking = LibTSMService:Include("Inventory.WarbankTracking")
 local Profession = LibTSMService:Include("Profession")
 local OptionalMatData = LibTSMService:From("LibTSMData"):Include("OptionalMat")
 local TempTable = LibTSMService:From("LibTSMUtil"):Include("BaseType.TempTable")
@@ -223,7 +221,7 @@ function CraftInfoDBUtil.GetNumCraftableRecipeString(recipeString)
 			if not itemString or not quantity or totalQuantity == 0 then
 				return 0, 0
 			end
-			local bagQuantity = private.GetMatQuantity(itemString)
+			local bagQuantity = Profession.GetMatQuantity(itemString)
 			num = min(num, floor(bagQuantity / quantity))
 			numAll = min(numAll, floor(totalQuantity / quantity))
 		end
@@ -234,7 +232,7 @@ function CraftInfoDBUtil.GetNumCraftableRecipeString(recipeString)
 			if totalQuantity == 0 then
 				return 0, 0
 			end
-			local bagQuantity = private.GetMatQuantity(itemString)
+			local bagQuantity = Profession.GetMatQuantity(itemString)
 			num = min(num, floor(bagQuantity / quantity))
 			numAll = min(numAll, floor(totalQuantity / quantity))
 		end
@@ -251,7 +249,7 @@ end
 function CraftInfoDBUtil.GetNumCraftableFromDB(craftString)
 	local num = math.huge
 	for _, itemString, quantity in CraftInfoDBUtil.MatIterator(craftString) do
-		num = min(num, floor(private.GetMatQuantity(itemString) / quantity))
+		num = min(num, floor(Profession.GetMatQuantity(itemString) / quantity))
 	end
 	return num == math.huge and 0 or num
 end
@@ -262,7 +260,7 @@ end
 function CraftInfoDBUtil.GetNumCraftableFromDBRecipeString(recipeString)
 	local num = math.huge
 	for _, itemString, quantity in CraftInfoDBUtil.MatIteratorByRecipeString(recipeString) do
-		num = min(num, floor(private.GetMatQuantity(itemString) / quantity))
+		num = min(num, floor(Profession.GetMatQuantity(itemString) / quantity))
 	end
 	return num == math.huge and 0 or num
 end
@@ -272,10 +270,6 @@ end
 -- ============================================================================
 -- Private Helper Functions
 -- ============================================================================
-
-function private.GetMatQuantity(itemString)
-	return BagTracking.GetCraftingMatQuantity(itemString) + WarbankTracking.GetQuantity(itemString)
-end
 
 function private.GetOptionalMatByItemLevel(itemLevel)
 	for matItemString, info in pairs(OptionalMatData.Info) do

@@ -425,5 +425,5 @@ function private.StateToSoldText(hasFilter, numSold)
 end
 
 function private.StateToPostedText(hasFilter, numPosted)
-	return format((hasFilter and L["%s Posted Auctions (Filtered)"] or L["%s Posted Auctions"])..":", numPosted)
+	return format((hasFilter and L["%s Posted Auctions (Filtered)"] or L["%s Posted Auctions"])..":", Theme.GetColor("accent/main"):ColorText(numPosted))
 end

@@ -35,7 +35,11 @@ _detalhes_global = {
 ["boss_wipe_min_time"] = 20,
 ["plater"] = {
 ["realtime_dps_enabled"] = false,
-["damage_taken_shadow"] = true,
+["damage_taken_anchor"] = {
+["y"] = 0,
+["x"] = 0,
+["side"] = 7,
+},
 ["realtime_dps_player_shadow"] = true,
 ["damage_taken_enabled"] = false,
 ["realtime_dps_player_size"] = 12,
@@ -51,12 +55,8 @@ _detalhes_global = {
 ["x"] = 0,
 ["side"] = 7,
 },
-["damage_taken_anchor"] = {
-["y"] = 0,
-["x"] = 0,
-["side"] = 7,
-},
 ["realtime_dps_size"] = 12,
+["damage_taken_shadow"] = true,
 ["damage_taken_color"] = {
 1,
 1,
@@ -236,7 +236,7 @@ _detalhes_global = {
 ["slashk_dnd"] = false,
 ["encounter_journal_cache"] = {
 },
-["combat_id_global"] = 4532,
+["combat_id_global"] = 5474,
 ["displays_by_spec"] = {
 },
 ["damage_scroll_position"] = {
@@ -253,7 +253,7 @@ _detalhes_global = {
 },
 ["last_changelog_size"] = 0,
 ["immersion_unit_special_icons"] = true,
-["lastUpdateWarning"] = 1795712040,
+["lastUpdateWarning"] = 1796216401,
 ["custom"] = {
 },
 ["npcid_pool"] = {
@@ -274,7 +274,7 @@ _detalhes_global = {
 ["Karums-"] = "Karums-CAMWOW EU5 Realm 4 PvP",
 },
 ["report_where"] = "SAY",
-["latest_spell_pool_access"] = 1795587825,
+["latest_spell_pool_access"] = 1796189763,
 ["spell_pool"] = {
 },
 ["arena_debug"] = false,
@@ -317,7 +317,7 @@ _detalhes_global = {
 ["width"] = 231,
 },
 },
-["latest_encounter_spell_pool_access"] = 1795587825,
+["latest_encounter_spell_pool_access"] = 1796189763,
 ["parser_options"] = {
 ["tank_avoidance"] = false,
 ["shield_overheal"] = false,
@@ -338,27 +338,9 @@ _detalhes_global = {
 ["bar_texture"] = "You Are the Best!",
 },
 ["got_first_run"] = true,
-["aura_tracker_frame"] = {
-["scaletable"] = {
-["scale"] = 1,
-},
-["position"] = {
-},
-},
-["data_wipes_exp"] = {
-["9"] = false,
-["14"] = false,
-["13"] = false,
-["12"] = false,
-["11"] = false,
-["10"] = false,
-},
-["spell_category_latest_save"] = 0,
-["keystone_alts_cache"] = {
-},
 ["tutorial"] = {
 ["bookmark_tutorial"] = false,
-["main_help_button"] = 291,
+["main_help_button"] = 323,
 ["FULL_DELETE_WINDOW"] = true,
 ["WINDOW_GROUP_MAKING1"] = true,
 ["alert_frames"] = {
@@ -369,16 +351,117 @@ false,
 false,
 false,
 },
-["logons"] = 291,
+["logons"] = 323,
 ["version_announce"] = 0,
 ["ctrl_click_close_tutorial"] = false,
 ["unlock_button"] = 1,
 },
+["switchSaved"] = {
+["slots"] = 10,
+["table"] = {
+{
+["atributo"] = 1,
+["sub_atributo"] = 1,
+},
+{
+["atributo"] = 2,
+["sub_atributo"] = 1,
+},
+{
+["atributo"] = 4,
+["sub_atributo"] = 3,
+},
+{
+["atributo"] = 4,
+["sub_atributo"] = 4,
+},
+{
+["atributo"] = 1,
+["sub_atributo"] = 3,
+},
+{
+["atributo"] = 2,
+["sub_atributo"] = 3,
+},
+{
+["atributo"] = "plugin",
+["sub_atributo"] = "DETAILS_PLUGIN_TINY_THREAT",
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+{
+},
+},
+},
+["auto_change_to_standard"] = true,
+["keystone_alts_cache"] = {
+},
+["slash_me_used"] = false,
 ["all_switch_config"] = {
 ["scale"] = 1,
 ["font_size"] = 10,
 },
-["item_level_pool"] = {
+["data_wipes_exp"] = {
+["9"] = false,
+["14"] = false,
+["13"] = false,
+["12"] = false,
+["11"] = false,
+["10"] = false,
 },
 ["__profiles"] = {
 ["Karums-CAMWOW EU5 Realm 4 PvP"] = {
@@ -794,10 +877,10 @@ false,
 {
 ["__pos"] = {
 ["normal"] = {
-["y"] = -476.3520965576172,
-["x"] = 99.8828125,
+["y"] = -477.1731872558594,
+["x"] = 99.0631103515625,
 ["w"] = 249.3938140869141,
-["h"] = 107.4130096435547,
+["h"] = 107.4130783081055,
 },
 ["solo"] = {
 ["y"] = 2,
@@ -830,39 +913,6 @@ false,
 ["rowareaborder_shown"] = false,
 ["switch_all_roles_in_combat"] = false,
 ["clickthrough_toolbaricons"] = false,
-["clickthrough_rows"] = false,
-["tempId"] = -1,
-["ignore_mass_showhide"] = false,
-["fontstrings_text_limit_offset"] = -10,
-["menu_icons"] = {
-true,
-true,
-true,
-true,
-true,
-false,
-["space"] = -2,
-["shadow"] = false,
-},
-["desaturated_menu"] = false,
-["SegmentType"] = 1,
-["automation"] = {
-["overall_mythic_plus"] = true,
-},
-["attribute_icon_size"] = 0,
-["hide_icon"] = false,
-["overallByUser"] = false,
-["toolbar_side"] = 1,
-["bg_g"] = 0.2352,
-["line_no_tooltip"] = false,
-["__snapV"] = false,
-["__snapH"] = true,
-["menu_icons_alpha"] = 0.92,
-["switch_damager"] = false,
-["sessionType_user"] = 1,
-["bg_b"] = 0.2588,
-["__was_opened"] = true,
-["bars_inverted"] = false,
 ["row_info"] = {
 ["textR_outline"] = false,
 ["spec_file"] = "Interface\\AddOns\\Details\\images\\spec_icons_normal",
@@ -1107,6 +1157,42 @@ false,
 ["textR_separator"] = "NONE",
 ["height"] = 21,
 },
+["tempId"] = -1,
+["ignore_mass_showhide"] = false,
+["fontstrings_text_limit_offset"] = -10,
+["menu_icons"] = {
+true,
+true,
+true,
+true,
+true,
+false,
+["space"] = -2,
+["shadow"] = false,
+},
+["desaturated_menu"] = false,
+["show_sidebars"] = false,
+["automation"] = {
+["overall_mythic_plus"] = true,
+},
+["attribute_icon_size"] = 0,
+["hide_icon"] = false,
+["overallByUser"] = false,
+["toolbar_side"] = 1,
+["bg_g"] = 0.2352,
+["line_no_tooltip"] = false,
+["__snapV"] = false,
+["__snapH"] = true,
+["menu_icons_alpha"] = 0.92,
+["switch_damager"] = false,
+["sessionType_user"] = 1,
+["bg_b"] = 0.2588,
+["__was_opened"] = true,
+["bars_inverted"] = false,
+["tooltip"] = {
+["n_abilities"] = 3,
+["n_enemies"] = 3,
+},
 ["rowareaborder_color"] = {
 0,
 0,
@@ -1197,11 +1283,7 @@ false,
 },
 },
 ["use_multi_fontstrings"] = true,
-["row_show_animation"] = {
-["anim"] = "Fade",
-["options"] = {
-},
-},
+["SegmentType"] = 1,
 ["total_bar"] = {
 ["enabled"] = false,
 ["only_in_group"] = true,
@@ -1250,9 +1332,13 @@ false,
 },
 ["plugins_grow_direction"] = 1,
 ["switch_healer"] = false,
-["switch_tank"] = false,
-["switch_damager_in_combat"] = false,
-["clickthrough_window"] = false,
+["micro_displays_side"] = 2,
+["titlebar_texture"] = "Details Serenity",
+["row_show_animation"] = {
+["anim"] = "Fade",
+["options"] = {
+},
+},
 ["menu_anchor_down"] = {
 16,
 -3,
@@ -1369,8 +1455,8 @@ false,
 ["switch_all_roles_after_wipe"] = false,
 ["rounded_corner_enabled"] = false,
 ["libwindow"] = {
-["y"] = 60.71073150634766,
-["x"] = 99.8829345703125,
+["y"] = 59.88954925537109,
+["x"] = 99.06304931640625,
 ["point"] = "BOTTOM",
 ["scale"] = 1,
 },
@@ -1385,25 +1471,22 @@ false,
 ["hide_in_combat_type"] = 1,
 ["bars_grow_direction"] = 1,
 ["backdrop_texture"] = "Details Ground",
+["sessionType"] = 1,
+["clickthrough_window"] = false,
+["switch_damager_in_combat"] = false,
 ["bars_sort_direction"] = 1,
 ["window_scale"] = 1,
-["grab_on_top"] = false,
-["micro_displays_side"] = 2,
-["micro_displays_locked"] = true,
 ["auto_current"] = true,
-["sessionType"] = 1,
-["tooltip"] = {
-["n_abilities"] = 3,
-["n_enemies"] = 3,
-},
-["segmento"] = 0,
+["micro_displays_locked"] = true,
+["grab_on_top"] = false,
+["switch_tank"] = false,
 ["hide_in_combat"] = false,
 ["posicao"] = {
 ["normal"] = {
-["y"] = -476.3520965576172,
-["x"] = 99.8828125,
+["y"] = -477.1731872558594,
+["x"] = 99.0631103515625,
 ["w"] = 249.3938140869141,
-["h"] = 107.4130096435547,
+["h"] = 107.4130783081055,
 },
 ["solo"] = {
 ["y"] = 2,
@@ -1412,8 +1495,8 @@ false,
 ["h"] = 200,
 },
 },
-["titlebar_texture"] = "Details Serenity",
-["show_sidebars"] = false,
+["segmento"] = 0,
+["clickthrough_rows"] = false,
 ["sessionId_user"] = 1,
 ["stretch_button_side"] = 1,
 ["titlebar_height"] = 16,
@@ -2071,10 +2154,10 @@ false,
 {
 ["__pos"] = {
 ["normal"] = {
-["y"] = -476.3520965576172,
-["x"] = 338.5540771484375,
+["y"] = -477.1731872558594,
+["x"] = 337.7342529296875,
 ["w"] = 227.9486236572266,
-["h"] = 107.4130096435547,
+["h"] = 107.4130783081055,
 },
 ["solo"] = {
 ["y"] = 2,
@@ -2083,7 +2166,7 @@ false,
 ["h"] = 200,
 },
 },
-["hide_in_combat_type"] = 1,
+["show_statusbar"] = false,
 ["menu_icons_size"] = 0.82,
 ["titlebar_shown"] = false,
 ["menu_anchor"] = {
@@ -2101,18 +2184,37 @@ false,
 1,
 },
 ["toolbar_icon_file"] = "Interface\\AddOns\\Details\\images\\toolbar_icons_2_shadow",
-["bars_sort_direction"] = 1,
+["skin_custom"] = "",
 ["use_auto_align_multi_fontstrings"] = true,
 ["sessionId"] = 1,
-["tooltip"] = {
-["n_abilities"] = 3,
-["n_enemies"] = 3,
-},
-["fullborder_shown"] = false,
+["rowareaborder_shown"] = false,
+["switch_all_roles_in_combat"] = false,
 ["clickthrough_toolbaricons"] = false,
-["clickthrough_rows"] = false,
+["attribute_text"] = {
+["enabled"] = true,
+["shadow"] = false,
+["side"] = 1,
+["text_size"] = 12,
+["custom_text"] = "{name}",
+["show_timer_arena"] = true,
+["text_face"] = "Accidental Presidency",
+["show_timer_always"] = true,
+["text_color"] = {
+1,
+1,
+1,
+1,
+},
+["anchor"] = {
+1.4,
+2,
+},
+["enable_custom_text"] = false,
+["show_timer"] = true,
+["show_timer_bg"] = true,
+},
 ["tempId"] = -1,
-["switch_tank"] = false,
+["ignore_mass_showhide"] = false,
 ["fontstrings_text_limit_offset"] = -10,
 ["menu_icons"] = {
 true,
@@ -2124,154 +2226,28 @@ false,
 ["space"] = -2,
 ["shadow"] = false,
 },
-["desaturated_menu"] = false,
-["SegmentType"] = 1,
-["window_scale"] = 1,
+["switch_damager"] = false,
+["show_sidebars"] = false,
+["automation"] = {
+["overall_mythic_plus"] = true,
+},
 ["attribute_icon_size"] = 0,
 ["hide_icon"] = false,
 ["overallByUser"] = false,
 ["toolbar_side"] = 1,
-["fullborder_color"] = {
-0,
-0,
-0,
-1,
-},
+["bg_g"] = 0.2352,
 ["line_no_tooltip"] = false,
 ["__snapV"] = false,
 ["__snapH"] = true,
 ["menu_icons_alpha"] = 0.92,
-["sessionType"] = 1,
-["strata"] = "LOW",
-["bg_b"] = 0.2588,
-["__was_opened"] = true,
 ["auto_hide_menu"] = {
 ["left"] = false,
 ["right"] = false,
 },
-["plugins_grow_direction"] = 1,
-["backdrop_texture"] = "Details Ground",
-["color"] = {
-0.1137,
-0.1098,
-0.12156,
-0.9571,
-},
-["hide_on_context"] = {
-{
-["enabled"] = false,
-["inverse"] = false,
-["value"] = 100,
-},
-{
-["enabled"] = false,
-["inverse"] = false,
-["value"] = 100,
-},
-{
-["enabled"] = false,
-["inverse"] = false,
-["value"] = 100,
-},
-{
-["enabled"] = false,
-["inverse"] = false,
-["value"] = 100,
-},
-{
-["enabled"] = false,
-["inverse"] = false,
-["value"] = 100,
-},
-{
-["enabled"] = false,
-["inverse"] = false,
-["value"] = 100,
-},
-{
-["enabled"] = false,
-["inverse"] = false,
-["value"] = 100,
-},
-{
-["enabled"] = false,
-["inverse"] = false,
-["value"] = 100,
-},
-{
-["enabled"] = false,
-["inverse"] = false,
-["value"] = 100,
-},
-{
-["enabled"] = false,
-["inverse"] = false,
-["value"] = 100,
-},
-{
-["enabled"] = false,
-["inverse"] = false,
-["value"] = 100,
-},
-{
-["enabled"] = false,
-["inverse"] = false,
-["value"] = 100,
-},
-{
-["enabled"] = false,
-["inverse"] = false,
-["value"] = 100,
-},
-{
-["enabled"] = false,
-["inverse"] = false,
-["value"] = 100,
-},
-{
-["enabled"] = false,
-["inverse"] = false,
-["value"] = 100,
-},
-},
-["use_multi_fontstrings"] = true,
-["wallpaper"] = {
-["enabled"] = false,
-["overlay"] = {
-1,
-1,
-1,
-1,
-},
-["texcoord"] = {
-0,
-1,
-0,
-0.7,
-},
-["height"] = 114.042518615723,
-["anchor"] = "all",
-["level"] = 2,
-["alpha"] = 0.5,
-["width"] = 283.000183105469,
-},
-["clickthrough_window"] = false,
-["total_bar"] = {
-["enabled"] = false,
-["only_in_group"] = true,
-["icon"] = "Interface\\ICONS\\INV_Sigil_Thorim",
-["color"] = {
-1,
-1,
-1,
-},
-},
-["bars_grow_direction"] = 1,
-["skin"] = "Minimalistic",
-["show_sidebars"] = false,
-["source_type"] = 1,
-["sessionType_user"] = 1,
-["switch_healer"] = false,
+["strata"] = "LOW",
+["bg_b"] = 0.2588,
+["__was_opened"] = true,
+["switch_damager_in_combat"] = false,
 ["row_info"] = {
 ["textR_outline"] = false,
 ["spec_file"] = "Interface\\AddOns\\Details\\images\\spec_icons_normal",
@@ -2516,19 +2492,158 @@ false,
 ["texture"] = "Details BarBorder 2",
 },
 },
-["instance_button_anchor"] = {
--27,
+["rowareaborder_color"] = {
+0,
+0,
+0,
 1,
 },
+["color"] = {
+0.1137,
+0.1098,
+0.12156,
+0.9571,
+},
+["hide_on_context"] = {
+{
+["enabled"] = false,
+["inverse"] = false,
+["value"] = 100,
+},
+{
+["enabled"] = false,
+["inverse"] = false,
+["value"] = 100,
+},
+{
+["enabled"] = false,
+["inverse"] = false,
+["value"] = 100,
+},
+{
+["enabled"] = false,
+["inverse"] = false,
+["value"] = 100,
+},
+{
+["enabled"] = false,
+["inverse"] = false,
+["value"] = 100,
+},
+{
+["enabled"] = false,
+["inverse"] = false,
+["value"] = 100,
+},
+{
+["enabled"] = false,
+["inverse"] = false,
+["value"] = 100,
+},
+{
+["enabled"] = false,
+["inverse"] = false,
+["value"] = 100,
+},
+{
+["enabled"] = false,
+["inverse"] = false,
+["value"] = 100,
+},
+{
+["enabled"] = false,
+["inverse"] = false,
+["value"] = 100,
+},
+{
+["enabled"] = false,
+["inverse"] = false,
+["value"] = 100,
+},
+{
+["enabled"] = false,
+["inverse"] = false,
+["value"] = 100,
+},
+{
+["enabled"] = false,
+["inverse"] = false,
+["value"] = 100,
+},
+{
+["enabled"] = false,
+["inverse"] = false,
+["value"] = 100,
+},
+{
+["enabled"] = false,
+["inverse"] = false,
+["value"] = 100,
+},
+},
+["use_multi_fontstrings"] = true,
+["row_show_animation"] = {
+["anim"] = "Fade",
+["options"] = {
+},
+},
+["total_bar"] = {
+["enabled"] = false,
+["only_in_group"] = true,
+["icon"] = "Interface\\ICONS\\INV_Sigil_Thorim",
+["color"] = {
+1,
+1,
+1,
+},
+},
+["wallpaper"] = {
+["enabled"] = false,
+["overlay"] = {
+1,
+1,
+1,
+1,
+},
+["texcoord"] = {
+0,
+1,
+0,
+0.7,
+},
+["height"] = 114.042518615723,
+["anchor"] = "all",
+["level"] = 2,
+["alpha"] = 0.5,
+["width"] = 283.000183105469,
+},
+["source_type"] = 1,
+["skin"] = "Minimalistic",
+["switch_tank_in_combat"] = false,
+["following"] = {
+["bar_color"] = {
+1,
+1,
+1,
+},
+["enabled"] = false,
+["text_color"] = {
+1,
+1,
+1,
+},
+},
+["desaturated_menu"] = false,
+["switch_healer"] = false,
+["micro_displays_locked"] = true,
+["plugins_grow_direction"] = 1,
+["segmento"] = 0,
+["SegmentType"] = 1,
 ["menu_anchor_down"] = {
 16,
 -3,
 },
-["ignore_mass_showhide"] = false,
-["bars_inverted"] = false,
-["automation"] = {
-["overall_mythic_plus"] = true,
-},
+["hide_in_combat_type"] = 1,
 ["StatusBarSaved"] = {
 ["center"] = "DETAILS_STATUSBAR_PLUGIN_CLOCK",
 ["right"] = "DETAILS_STATUSBAR_PLUGIN_PDPS",
@@ -2580,21 +2695,12 @@ false,
 },
 ["left"] = "DETAILS_STATUSBAR_PLUGIN_PSEGMENT",
 },
-["switch_damager"] = false,
-["following"] = {
-["bar_color"] = {
-1,
-1,
-1,
-},
-["enabled"] = false,
-["text_color"] = {
-1,
-1,
+["bars_inverted"] = false,
+["switch_healer_in_combat"] = false,
+["instance_button_anchor"] = {
+-27,
 1,
 },
-},
-["switch_tank_in_combat"] = false,
 ["version"] = 3,
 ["show_interrupt_casts"] = false,
 ["__locked"] = false,
@@ -2605,21 +2711,26 @@ false,
 ["ignorebars"] = false,
 ["onleave"] = 1,
 },
-["switch_all_roles_after_wipe"] = false,
+["sessionType_user"] = 1,
 ["bg_alpha"] = 0.6901,
-["bg_g"] = 0.2352,
+["fullborder_color"] = {
+0,
+0,
+0,
+1,
+},
 ["rowareaborder_size"] = 0.5,
 ["clickthrough_incombatonly"] = true,
 ["__snap"] = {
 1,
 },
-["micro_displays_side"] = 2,
+["icon_desaturated"] = false,
 ["hide_in_combat_alpha"] = 0,
-["switch_healer_in_combat"] = false,
+["switch_all_roles_after_wipe"] = false,
 ["rounded_corner_enabled"] = false,
 ["libwindow"] = {
-["y"] = 60.71073150634766,
-["x"] = 338.5541381835938,
+["y"] = 59.88954925537109,
+["x"] = 337.7343139648438,
 ["point"] = "BOTTOM",
 ["scale"] = 1,
 },
@@ -2631,34 +2742,28 @@ false,
 0.333333333333333,
 },
 },
-["show_statusbar"] = false,
-["row_show_animation"] = {
-["anim"] = "Fade",
-["options"] = {
-},
-},
-["rowareaborder_color"] = {
-0,
-0,
-0,
-1,
-},
-["segmento"] = 0,
-["switch_all_roles_in_combat"] = false,
-["switch_damager_in_combat"] = false,
+["backdrop_texture"] = "Details Ground",
+["bars_grow_direction"] = 1,
+["fullborder_shown"] = false,
+["sessionType"] = 1,
+["clickthrough_window"] = false,
 ["grab_on_top"] = false,
-["rowareaborder_shown"] = false,
+["window_scale"] = 1,
+["bars_sort_direction"] = 1,
 ["auto_current"] = true,
-["micro_displays_locked"] = true,
-["skin_custom"] = "",
-["icon_desaturated"] = false,
+["micro_displays_side"] = 2,
+["switch_tank"] = false,
+["tooltip"] = {
+["n_abilities"] = 3,
+["n_enemies"] = 3,
+},
 ["hide_in_combat"] = false,
 ["posicao"] = {
 ["normal"] = {
-["y"] = -476.3520965576172,
-["x"] = 338.5540771484375,
+["y"] = -477.1731872558594,
+["x"] = 337.7342529296875,
 ["w"] = 227.9486236572266,
-["h"] = 107.4130096435547,
+["h"] = 107.4130783081055,
 },
 ["solo"] = {
 ["y"] = 2,
@@ -2667,29 +2772,7 @@ false,
 ["h"] = 200,
 },
 },
-["attribute_text"] = {
-["enabled"] = true,
-["shadow"] = false,
-["side"] = 1,
-["text_size"] = 12,
-["custom_text"] = "{name}",
-["show_timer_arena"] = true,
-["text_face"] = "Accidental Presidency",
-["show_timer_always"] = true,
-["text_color"] = {
-1,
-1,
-1,
-1,
-},
-["anchor"] = {
-1.4,
-2,
-},
-["enable_custom_text"] = false,
-["show_timer"] = true,
-["show_timer_bg"] = true,
-},
+["clickthrough_rows"] = false,
 ["titlebar_texture"] = "Details Serenity",
 ["sessionId_user"] = 1,
 ["stretch_button_side"] = 1,
@@ -2711,28 +2794,28 @@ false,
 ["segments_amount"] = 25,
 ["overall_clear_pvp"] = true,
 ["deny_score_messages"] = false,
-["realtimedps_always_arena"] = false,
+["minimum_combat_time"] = 5,
 ["skin"] = "Minimalistic",
 ["override_spellids"] = true,
+["new_window_size"] = {
+["height"] = 158,
+["width"] = 310,
+},
+["realtimedps_always_arena"] = false,
 ["window_clamp"] = {
 -8,
 0,
 21,
 -14,
 },
-["overall_clear_logout"] = false,
-["font_sizes"] = {
-["menus"] = 10,
-},
 ["memory_threshold"] = 3,
-["minimum_combat_time"] = 5,
+["overall_clear_logout"] = false,
 ["segments_amount_to_save"] = 15,
 ["cloud_capture"] = true,
 ["damage_taken_everything"] = false,
 ["scroll_speed"] = 2,
-["new_window_size"] = {
-["height"] = 158,
-["width"] = 310,
+["font_sizes"] = {
+["menus"] = 10,
 },
 ["chat_tab_embed"] = {
 ["enabled"] = false,
@@ -2742,7 +2825,7 @@ false,
 ["single_window"] = false,
 },
 ["deadlog_events"] = 32,
-["trash_auto_remove"] = false,
+["total_abbreviation"] = 2,
 ["close_shields"] = false,
 ["class_coords"] = {
 ["HUNTER"] = {
@@ -2868,9 +2951,7 @@ false,
 },
 ["animation_speed_triggertravel"] = 5,
 ["disable_alldisplays_window"] = false,
-["hotcorner_topleft"] = {
-["hide"] = false,
-},
+["trash_auto_remove"] = false,
 ["segments_boss_wipes_keep_best_performance"] = true,
 ["class_colors"] = {
 ["HUNTER"] = {
@@ -2883,10 +2964,10 @@ false,
 0.61,
 0.43,
 },
-["SHAMAN"] = {
-0,
-0.44,
-0.87,
+["PALADIN"] = {
+0.96,
+0.55,
+0.73,
 },
 ["MAGE"] = {
 0.41,
@@ -2918,20 +2999,20 @@ false,
 0.12,
 0.23,
 },
-["PALADIN"] = {
+["ROGUE"] = {
+1,
 0.96,
-0.55,
-0.73,
+0.41,
 },
 ["ARENA_GREEN"] = {
 0.686,
 0.372,
 0.905,
 },
-["ROGUE"] = {
-1,
-0.96,
-0.41,
+["SHAMAN"] = {
+0,
+0.44,
+0.87,
 },
 ["UNKNOW"] = {
 0.2,
@@ -2990,7 +3071,9 @@ false,
 ["damage"] = "red",
 },
 ["clear_graphic"] = true,
-["total_abbreviation"] = 2,
+["hotcorner_topleft"] = {
+["hide"] = false,
+},
 ["segments_auto_erase"] = 1,
 ["options_group_edit"] = true,
 ["broadcaster_enabled"] = false,
@@ -3431,18 +3514,19 @@ false,
 ["segments_amount"] = 25,
 ["report_lines"] = 5,
 ["deny_score_messages"] = false,
-["realtimedps_always_arena"] = false,
+["minimum_combat_time"] = 5,
 ["skin"] = "Minimalistic",
 ["override_spellids"] = true,
+["new_window_size"] = {
+["height"] = 158,
+["width"] = 310,
+},
+["realtimedps_always_arena"] = false,
 ["window_clamp"] = {
 -8,
 0,
 21,
 -14,
-},
-["overall_clear_logout"] = false,
-["font_sizes"] = {
-["menus"] = 10,
 },
 ["chat_tab_embed"] = {
 ["enabled"] = false,
@@ -3451,18 +3535,17 @@ false,
 ["tab_name"] = "",
 ["single_window"] = false,
 },
-["minimum_combat_time"] = 5,
+["overall_clear_logout"] = false,
 ["broadcaster_enabled"] = false,
 ["cloud_capture"] = true,
 ["damage_taken_everything"] = false,
 ["scroll_speed"] = 2,
-["new_window_size"] = {
-["height"] = 158,
-["width"] = 310,
+["font_sizes"] = {
+["menus"] = 10,
 },
 ["memory_threshold"] = 3,
 ["deadlog_events"] = 32,
-["trash_auto_remove"] = false,
+["total_abbreviation"] = 2,
 ["close_shields"] = false,
 ["class_coords"] = {
 ["HUNTER"] = {
@@ -3588,9 +3671,7 @@ false,
 },
 ["segments_auto_erase"] = 1,
 ["disable_alldisplays_window"] = false,
-["hotcorner_topleft"] = {
-["hide"] = false,
-},
+["trash_auto_remove"] = false,
 ["segments_boss_wipes_keep_best_performance"] = true,
 ["class_colors"] = {
 ["HUNTER"] = {
@@ -3710,7 +3791,9 @@ false,
 ["damage"] = "red",
 },
 ["clear_graphic"] = true,
-["total_abbreviation"] = 2,
+["hotcorner_topleft"] = {
+["hide"] = false,
+},
 ["animation_speed_triggertravel"] = 5,
 ["options_group_edit"] = true,
 ["segments_amount_to_save"] = 15,
@@ -4202,6 +4285,9 @@ false,
 -3,
 },
 ["StatusBarSaved"] = {
+["left"] = "DETAILS_STATUSBAR_PLUGIN_PSEGMENT",
+["right"] = "DETAILS_STATUSBAR_PLUGIN_PDPS",
+["center"] = "DETAILS_STATUSBAR_PLUGIN_CLOCK",
 ["options"] = {
 ["DETAILS_STATUSBAR_PLUGIN_PDPS"] = {
 ["textYMod"] = 1,
@@ -4248,27 +4334,18 @@ false,
 },
 },
 },
-["right"] = "DETAILS_STATUSBAR_PLUGIN_PDPS",
-["left"] = "DETAILS_STATUSBAR_PLUGIN_PSEGMENT",
-["center"] = "DETAILS_STATUSBAR_PLUGIN_CLOCK",
 },
 ["row_show_animation"] = {
 ["anim"] = "Fade",
 ["options"] = {
 },
 },
-["menu_alpha"] = {
-["enabled"] = false,
-["onenter"] = 1,
-["iconstoo"] = true,
-["ignorebars"] = false,
-["onleave"] = 1,
-},
+["sessionType_user"] = 1,
 ["switch_tank_in_combat"] = false,
 ["bg_alpha"] = 0.6901,
 ["show_interrupt_casts"] = false,
 ["__locked"] = false,
-["sessionType_user"] = 1,
+["__snapH"] = false,
 ["segmento"] = 0,
 ["show_statusbar"] = false,
 ["rowareaborder_size"] = 0.5,
@@ -4299,7 +4376,13 @@ false,
 0.333333333333333,
 },
 },
-["__snapH"] = false,
+["menu_alpha"] = {
+["enabled"] = false,
+["onenter"] = 1,
+["iconstoo"] = true,
+["ignorebars"] = false,
+["onleave"] = 1,
+},
 ["__snapV"] = false,
 ["version"] = 3,
 ["instance_button_anchor"] = {
@@ -4698,7 +4781,7 @@ false,
 ["boss_mods_timers"] = {
 ["encounter_timers_bw"] = {
 },
-["latest_boss_mods_access"] = 1795587825,
+["latest_boss_mods_access"] = 1796189763,
 ["encounter_timers_dbm"] = {
 },
 },
@@ -4715,11 +4798,17 @@ false,
 ["class_time_played"] = {
 [0] = {
 ["WARLOCK"] = 228.2140000000018,
-["WARRIOR"] = 669151.4210000001,
+["WARRIOR"] = 787726.528,
 },
 },
-["auto_change_to_standard"] = true,
-["slash_me_used"] = false,
+["show_warning_id1"] = true,
+["aura_tracker_frame"] = {
+["scaletable"] = {
+["scale"] = 1,
+},
+["position"] = {
+},
+},
 ["exit_errors"] = {
 },
 ["debug_options_panel"] = {
@@ -4729,7 +4818,7 @@ false,
 ["scale"] = 1,
 },
 },
-["show_warning_id1"] = true,
+["spell_category_latest_save"] = 0,
 ["mythic_plus"] = {
 ["make_overall_boss_only"] = false,
 ["mythicrun_chart_frame"] = {
@@ -4758,7 +4847,7 @@ false,
 0.0549,
 0.934,
 },
-["latest_npcid_pool_access"] = 1795587825,
+["latest_npcid_pool_access"] = 1796189763,
 ["run_code"] = {
 ["on_groupchange"] = "\n-- this code runs when the player enter or leave a group",
 ["on_zonechanged"] = "\n-- when the player changes zone, this code will run",
@@ -4771,95 +4860,11 @@ false,
 },
 ["createauraframe"] = {
 },
-["switchSaved"] = {
-["slots"] = 10,
-["table"] = {
-{
-["atributo"] = 1,
-["sub_atributo"] = 1,
-},
-{
-["atributo"] = 2,
-["sub_atributo"] = 1,
-},
-{
-["atributo"] = 4,
-["sub_atributo"] = 3,
-},
-{
-["atributo"] = 4,
-["sub_atributo"] = 4,
-},
-{
-["atributo"] = 1,
-["sub_atributo"] = 3,
-},
-{
-["atributo"] = 2,
-["sub_atributo"] = 3,
-},
-{
-["atributo"] = "plugin",
-["sub_atributo"] = "DETAILS_PLUGIN_TINY_THREAT",
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
-{
-},
+["item_level_pool"] = {
+["Player-6940-0032F848"] = {
+["time"] = 1796221523,
+["name"] = "Gon-Jabbar",
+["ilvl"] = 50.6,
 },
 },
 ["spell_category_latest_query"] = 0,
@@ -4986,13 +4991,13 @@ false,
 ["damage_scroll_auto_open"] = true,
 }
 __details_backup = {
-["_general_logs"] = {
-},
 ["_exit_error"] = {
 "2026-11-09 23:53:11 | Saving Play Time: Interface/AddOns/Details/core/gears.lua:1395: attempt to call a nil value",
 "2026-11-09 23:49:51 | Saving Play Time: Interface/AddOns/Details/core/gears.lua:1395: attempt to call a nil value",
 },
 ["_instance_backup"] = {
+},
+["_general_logs"] = {
 },
 }
 __details_debug = {

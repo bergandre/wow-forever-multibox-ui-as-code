@@ -1788,7 +1788,7 @@ step
     >>Mata a los |cRXP_ENEMY_Jabalíes del risco anciano|r. Despójalos para obtener sus |T133970:0|t|cRXP_LOOT_[Trozos de carne de jabalí]|r
     >>|cRXP_WARN_Esto se usará para subir tu|r |T133971:0|t[Cocina] |cRXP_WARN_más tarde|r
     >>|cRXP_WARN_Necesitas 50 de|r |T133971:0|t[Cocina] |cRXP_WARN_para una misión en Villa Oscura más tarde|r
-    >>|cRXP_WARN_No hagas esfuerzo extra por farmear esto ahora. Simplemente mata y despoja a todos los jabalíes que pases|r
+    >>|cRXP_WARN_No te desvíes para farmear esto ahora. Simplemente mata y despoja todos los jabalíes que encuentres|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
     .mob Elder Crag Boar
 --  .skill cooking,<10,1
@@ -1849,7 +1849,7 @@ step
     #completewith QuarryStart
     .goto 1426/0,-1465.95,-5552.24,0--c:1426,66.356,51.02
     >>Mata |cRXP_ENEMY_Jabalíes del risco grande|r. Despójalos para obtener sus |T133970:0|t|cRXP_LOOT_[Trozos de carne de jabalí]|r
-    >>|cRXP_WARN_No hagas esfuerzo extra por farmear esto ahora. Simplemente mata y despoja a todos los jabalíes que pases|r
+    >>|cRXP_WARN_No te desvíes para farmear esto ahora. Simplemente mata y despoja todos los jabalíes que encuentres|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
     .mob Large Crag Boar
 --  .skill cooking,<10,1
@@ -2022,7 +2022,7 @@ step
     .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
     .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Mata |cRXP_ENEMY_Jabalíes del risco cicatríceo|r y |cRXP_ENEMY_Jabalíes del risco anciano|r. Despójalos para obtener sus |T133970:0|t|cRXP_LOOT_[Trozos de carne de jabalí]|r
-    >>|cRXP_WARN_No hagas esfuerzo extra por farmear esto ahora. Simplemente mata y despoja a todos los jabalíes que pases|r
+    >>|cRXP_WARN_No te desvíes para farmear esto ahora. Simplemente mata y despoja todos los jabalíes que encuentres|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
     .mob Scarred Crag Boar
     .mob Elder Crag Boar
@@ -2076,20 +2076,20 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Videnterra Farsen|r
     .turnin 96390 >> Entrega la misión Párteles el coco
     .turnin 96391 >> Entrega la misión Mapa subterráneo
-    .accept 96393 >> Acepta la misión Old Ironforge Incursion
+    .accept 96393 >> Acepta la misión Incursión a Antigua Forjaz
     .target Earthseer Farsen
 step
     .isOnQuest 95213
     .goto 1426/0,-1606.02,-5676.35
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con el |cRXP_FRIENDLY_Capataz de cantera Thesten|r
-    .turnin 95213 >> Entrega la misión Stolen Reventar Powder
-    .accept 95214 >> Acepta la misión Stolen Reventar Powder
+    .turnin 95213 >> Entrega la misión Pólvora explosiva robada
+    .accept 95214 >> Acepta la misión Pólvora explosiva robada
     .target Quarrymaster Thesten
 step
     .isQuestTurnedIn 95213
     .goto 1426/0,-1606.02,-5676.35
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con el |cRXP_FRIENDLY_Capataz de cantera Thesten|r
-    .accept 95214 >> Acepta la misión Stolen Reventar Powder
+    .accept 95214 >> Acepta la misión Pólvora explosiva robada
     .target Quarrymaster Thesten
 step
     .isOnQuest 95214
@@ -2254,7 +2254,7 @@ step
     >>Mata a los |cRXP_ENEMY_Jabalíes monteses|r. Despójalos para obtener sus |T133970:0|t|cRXP_LOOT_[Trozo de carne de jabalí]|r
     >>|cRXP_WARN_Esto se usará para subir tu|r |T133971:0|t[Cocina] |cRXP_WARN_más tarde|r
     >>|cRXP_WARN_Necesitas 50 de|r |T133971:0|t[Cocina] |cRXP_WARN_para una misión en Villa Oscura más tarde|r
-    >>|cRXP_WARN_No hagas esfuerzo extra por farmear esto ahora. Simplemente mata y despoja a todos los jabalíes que pases|r
+    >>|cRXP_WARN_No te desvíes para farmear esto ahora. Simplemente mata y despoja todos los jabalíes que encuentres|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
     .mob Mountain Boar
 --  .skill cooking,<10,1
@@ -2833,7 +2833,7 @@ step << skip
     .target William Pestle
     .goto 1429/0,31.92,-9460.38
     .accept 60 >> Acepta la misión Las velas de los kóbolds
-step << Mage/Rogue
+step << Mage/Rogue/Priest
     #completewith next
     .goto 1429/0,12.52,-9479.85,9 >> Sube al piso de arriba de la Posada
 step << Mage
@@ -2847,6 +2847,11 @@ step << Rogue
     .target Keryn Sylvius
     .goto 1429/0,12.69,-9465.75
     .trainer >> Aprende tus hechizos de clase
+step << Priest
+    .goto 1429/0,33.14,-9460.75
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con la |cRXP_FRIENDLY_Sacerdotisa Josetta|r
+    .trainer >> Aprende tus hechizos de clase
+    .target Priestess Josetta
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Remy "Dos Veces"|r
     .target Remy "Two Times"
@@ -3658,7 +3663,7 @@ step
     .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
     .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Mata a los |cRXP_ENEMY_Jabalíes monteses|r. Despójalos para obtener sus |T133970:0|t|cRXP_LOOT_[Trozo de carne de jabalí]|r
-    >>|cRXP_WARN_No hagas esfuerzo extra por farmear esto ahora. Simplemente mata y despoja a todos los jabalíes que pases|r
+    >>|cRXP_WARN_No te desvíes para farmear esto ahora. Simplemente mata y despoja todos los jabalíes que encuentres|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
     .mob Mountain Boar
 --  .skill cooking,<10,1
@@ -3682,7 +3687,6 @@ step
 step
     .goto 1432/0,-3146.73,-4837.02
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Norric Lochthane|r
-    >>|cRXP_WARN_Asegúrate de entregar esto antes de que expiren los 10 minutos del|r |T1387609:0|t[Tarro de nieve]
     .turnin 86667 >> Entrega la misión Bajo nieve
     .target Norric Lochthane
 step << Shaman
@@ -3828,7 +3832,7 @@ step
     .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
     .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Mata a los |cRXP_ENEMY_Jabalíes monteses|r. Despójalos para obtener sus |T133970:0|t|cRXP_LOOT_[Trozo de carne de jabalí]|r
-    >>|cRXP_WARN_No hagas esfuerzo extra por farmear esto ahora. Simplemente mata y despoja a todos los jabalíes que pases|r
+    >>|cRXP_WARN_No te desvíes para farmear esto ahora. Simplemente mata y despoja todos los jabalíes que encuentres|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
     .mob Mountain Boar
 --  .skill cooking,<10,1
@@ -3893,7 +3897,7 @@ step
     .goto 1426/0,-2189.14,-5303.89,0--c:1426,81.040,43.456
     .goto 1426/0,-2166.63,-5060.40,0--c:1426,80.583,36.040
     >>Mata a los |cRXP_ENEMY_Jabalíes monteses|r. Despójalos para obtener sus |T133970:0|t|cRXP_LOOT_[Trozo de carne de jabalí]|r
-    >>|cRXP_WARN_No hagas esfuerzo extra por farmear esto ahora. Simplemente mata y despoja a todos los jabalíes que pases|r
+    >>|cRXP_WARN_No te desvíes para farmear esto ahora. Simplemente mata y despoja todos los jabalíes que encuentres|r
     .collect 769,50,2178,1,0x20,cooking --Chunk of Boar Meat (10-50)
     .mob Mountain Boar
 --  .skill cooking,<10,1
@@ -4754,7 +4758,6 @@ step
 step
     .goto 1432/0,-3146.73,-4837.02
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tHabla con |cRXP_FRIENDLY_Norric Lochthane|r
-    >>|cRXP_WARN_Asegúrate de entregar esto antes de que expiren los 10 minutos del|r |T1387609:0|t[Tarro de nieve]
     .turnin 86667 >> Entrega la misión Bajo nieve
     .target Norric Lochthane
 step

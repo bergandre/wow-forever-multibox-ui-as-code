@@ -1,12 +1,5 @@
 
 AtlasLootDB = {
-["profileKeys"] = {
-["Gniloe - CAMWOW EU4 Realm 4 PvP"] = "Gniloe - CAMWOW EU4 Realm 4 PvP",
-["Gniloe Forever"] = "Gniloe Forever",
-["Karums Priest"] = "Karums Priest",
-["Hypr Land"] = "Hypr Land",
-["Karums - CAMWOW EU4 Realm 4 PvP"] = "Karums - CAMWOW EU4 Realm 4 PvP",
-},
 ["global"] = {
 ["themeChoiceShown"] = true,
 ["legacyHintShown"] = true,
@@ -14,6 +7,13 @@ AtlasLootDB = {
 ["Changelog"] = {
 ["lastSeen"] = 5,
 },
+},
+["profileKeys"] = {
+["Gniloe - CAMWOW EU4 Realm 4 PvP"] = "Gniloe - CAMWOW EU4 Realm 4 PvP",
+["Gniloe Forever"] = "Gniloe Forever",
+["Karums Priest"] = "Karums Priest",
+["Hypr Land"] = "Hypr Land",
+["Karums - CAMWOW EU4 Realm 4 PvP"] = "Karums - CAMWOW EU4 Realm 4 PvP",
 },
 ["profiles"] = {
 ["Gniloe - CAMWOW EU4 Realm 4 PvP"] = {

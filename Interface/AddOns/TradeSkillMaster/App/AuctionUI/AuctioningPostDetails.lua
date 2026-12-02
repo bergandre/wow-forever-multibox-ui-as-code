@@ -227,7 +227,7 @@ function AuctioningPostDetails.__private:_ActionHandler(manager, state, action, 
 			return
 		end
 		self:GetBaseElement():ShowDialogFrame(UIElements.New("AuctioningEditDialog", "frame")
-			:SetSize(328, 364)
+			:SetSize(336, 360)
 			:AddAnchor("CENTER")
 			:SetAuction(state.itemString, state.duration, state.itemBid, state.itemBuyout, state.numStacks, state.stackSize)
 			:SetManager(manager)

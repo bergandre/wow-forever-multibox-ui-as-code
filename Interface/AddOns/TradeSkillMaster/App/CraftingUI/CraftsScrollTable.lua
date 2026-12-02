@@ -95,32 +95,14 @@ CraftsScrollTable:_AddActionScripts("OnQueueChanged")
 function CraftsScrollTable:__init()
 	self.__super:__init(COL_INFO)
 	self._customSourceItemStringDataCol = "craftName_tooltip"
-	self._query = nil ---@type DatabaseQuery!
-end
-
-function CraftsScrollTable:Release()
-	local query = self._query
-	self._query = nil
-	self.__super:Release()
-	if query then
-		query:Release()
-	end
 end
 
 ---Sets the query used to populate the table.
 ---@param query DatabaseQuery The query object
 ---@return self
 function CraftsScrollTable:SetQuery(query)
-	assert(self._settings)
-	assert(not self._query)
-	self._query = query
-	query
-		:ResetFilters()
-		:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_DrawSortFlag()
-	self:_AddQueryUpdatePublisher(query, self:__closure("_HandleQueryUpdate"))
-	return self
+	query:ResetFilters()
+	return self:_SetSortedQuery(query, true)
 end
 
 ---Sets the filters.
@@ -152,7 +134,7 @@ end
 -- Protected/Private Class Methods
 -- ============================================================================
 
-function CraftsScrollTable.__private:_HandleQueryUpdate()
+function CraftsScrollTable.__protected:_HandleQueryUpdate()
 	-- TODO: Optimize this using diffs
 	for _, tbl in pairs(self._data) do
 		wipe(tbl)
@@ -194,13 +176,4 @@ function CraftsScrollTable.__protected:_HandleRowClick(row, mouseButton)
 	elseif mouseButton == "RightButton" then
 		self:_SendActionScript("OnQueueChanged", craftString, -1)
 	end
-end
-
-function CraftsScrollTable.__protected:_HandleHeaderCellClick(button, mouseButton)
-	if not self.__super:_HandleHeaderCellClick(button, mouseButton) then
-		return
-	end
-	self._query:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_HandleQueryUpdate()
 end

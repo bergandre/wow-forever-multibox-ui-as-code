@@ -126,8 +126,9 @@ function Auctioning.DoProcess(scanType)
 	end
 end
 
----Skips the current row of an ongoing scan.
+---Skips the current row of an ongoing scan and returns if the scan is done or not.
 ---@param scanType EnumValue The scan type
+---@return boolean
 function Auctioning.DoSkip(scanType)
 	if scanType == EnumTypes.AUCTIONING_SCAN_TYPE.POST then
 		PostScan.DoSkip()
@@ -136,6 +137,7 @@ function Auctioning.DoSkip(scanType)
 	else
 		error("Invalid scan type: "..tostring(scanType))
 	end
+	return private.HandleQueueStatus(scanType)
 end
 
 ---Handles confirmation of the previous process and returns if the scan is done or not.
@@ -144,12 +146,27 @@ end
 ---@param canRetry boolean Whether or not the process can be retried if it failed
 ---@return boolean
 function Auctioning.HandleConfirm(scanType, success, canRetry)
-	local isDone, numFailed = nil, nil
 	if scanType == EnumTypes.AUCTIONING_SCAN_TYPE.POST then
 		PostScan.HandleConfirm(success, canRetry)
-		isDone, numFailed = PostScan.GetQueueStatus()
 	elseif scanType == EnumTypes.AUCTIONING_SCAN_TYPE.CANCEL then
 		CancelScan.HandleConfirm(success, canRetry)
+	else
+		error("Invalid scan type: "..tostring(scanType))
+	end
+	return private.HandleQueueStatus(scanType)
+end
+
+
+
+-- ============================================================================
+-- Private Helper Functions
+-- ============================================================================
+
+function private.HandleQueueStatus(scanType)
+	local isDone, numFailed = nil, nil
+	if scanType == EnumTypes.AUCTIONING_SCAN_TYPE.POST then
+		isDone, numFailed = PostScan.GetQueueStatus()
+	elseif scanType == EnumTypes.AUCTIONING_SCAN_TYPE.CANCEL then
 		isDone, numFailed = CancelScan.GetQueueStatus()
 	else
 		error("Invalid scan type: "..tostring(scanType))
@@ -174,12 +191,6 @@ function Auctioning.HandleConfirm(scanType, success, canRetry)
 	end
 	return false
 end
-
-
-
--- ============================================================================
--- Private Helper Functions
--- ============================================================================
 
 function private.GetSavedSearchName(filter, searchType)
 	local filterSep = AuctioningSavedSearches.GetFilterSeparator()

@@ -469,7 +469,7 @@ end
 ---@param typeFilter LedgerTransactionType The type to query for
 ---@return number
 function Transactions.GetQuantity(itemString, timeFilter, typeFilter)
-	return private.GetItemAutoReleaseQuery(itemString)
+	return private.GetFilteredItemAutoReleaseQuery(itemString)
 		:Equal("type", typeFilter)
 		:If(timeFilter ~= nil)
 			:GreaterThan("time", LibTSMService.GetTime() - (timeFilter or 0))
@@ -483,7 +483,7 @@ end
 ---@param typeFilter LedgerTransactionType The type to query for
 ---@return number
 function Transactions.GetAveragePrice(itemString, timeFilter, typeFilter)
-	local query = private.GetItemAutoReleaseQuery(itemString)
+	local query = private.GetFilteredItemAutoReleaseQuery(itemString)
 		:Equal("type", typeFilter)
 		:If(timeFilter ~= nil)
 			:GreaterThan("time", LibTSMService.GetTime() - (timeFilter or 0))
@@ -503,7 +503,7 @@ end
 ---@param typeFilter LedgerTransactionType The type to query for
 ---@return number
 function Transactions.GetTotalPrice(itemString, timeFilter, typeFilter)
-	return private.GetItemAutoReleaseQuery(itemString)
+	return private.GetFilteredItemAutoReleaseQuery(itemString)
 		:Equal("type", typeFilter)
 		:If(timeFilter ~= nil)
 			:GreaterThan("time", LibTSMService.GetTime() - (timeFilter or 0))
@@ -600,7 +600,6 @@ end
 function Transactions.GetCharacters(characters)
 	private.db:NewAutoReleaseQuery()
 		:Distinct("player")
-		:Equal("isCurrentRealm", true)
 		:AsTable(characters, "player")
 	return characters
 end
@@ -978,6 +977,13 @@ function private.GetItemAutoReleaseQuery(itemString)
 	else
 		return query:Equal("itemString", itemString)
 	end
+end
+
+function private.GetFilteredItemAutoReleaseQuery(itemString)
+	return private.db:NewAutoReleaseQuery()
+		:VirtualSmartMapField("filteredItemString", private.filteredItemStringSmartMap, "itemString")
+		:Equal("baseItemString", ItemString.GetBaseFast(itemString))
+		:Equal("filteredItemString", itemString)
 end
 
 function private.FilteredItemStringLookup(itemString)

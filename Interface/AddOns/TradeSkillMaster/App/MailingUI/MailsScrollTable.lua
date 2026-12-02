@@ -62,7 +62,6 @@ MailsScrollTable:_AddActionScripts("OnRowClick")
 function MailsScrollTable:__init()
 	self.__super:__init(COL_INFO)
 	self._customSourceItemStringDataCol = "items_tooltip"
-	self._query = nil ---@type DatabaseQuery!
 	self._filter = nil
 	self._itemsQuery = nil ---@type DatabaseQuery!
 	self._soldItemStrings = {} ---@type table<string,string>
@@ -78,7 +77,6 @@ function MailsScrollTable:Acquire()
 end
 
 function MailsScrollTable:Release()
-	self._query = nil
 	self._filter = nil
 	self._itemsQuery:Release()
 	self._itemsQuery = nil
@@ -92,6 +90,8 @@ end
 function MailsScrollTable:SetQuery(query)
 	assert(self._settings)
 	assert(not self._query)
+	self._query = query
+	query:ResetFilters()
 	if self._filter then
 		query
 			:Or()
@@ -99,8 +99,6 @@ function MailsScrollTable:SetQuery(query)
 				:Matches("subject", self._filter)
 			:End()
 	end
-	self._query = query
-	query:ResetFilters()
 	self:_AddQueryUpdatePublisher(query, self:__closure("_HandleQueryUpdate"))
 	return self
 end
@@ -139,7 +137,7 @@ end
 -- Protected/Private Class Methods
 -- ============================================================================
 
-function MailsScrollTable.__private:_HandleQueryUpdate()
+function MailsScrollTable.__protected:_HandleQueryUpdate()
 	-- TODO: Optimize this using diffs
 	for _, tbl in pairs(self._data) do
 		wipe(tbl)

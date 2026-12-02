@@ -29,7 +29,7 @@ Bagnonium_Sets = {
 ["x"] = -262.435237244978,
 ["borderColor"] = {
 },
-["height"] = 500.00146484375,
+["height"] = 500.0015258789063,
 ["activeRules"] = {
 ["tabs"] = "all",
 ["sidebar"] = "all",

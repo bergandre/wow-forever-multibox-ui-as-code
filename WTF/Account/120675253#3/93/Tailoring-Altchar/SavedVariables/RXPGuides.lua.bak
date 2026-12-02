@@ -1801,14 +1801,14 @@ RXPCComms = {
 ["Tailoring Altchar"] = {
 ["players"] = {
 ["Karums Warrior"] = {
-["isRxp"] = true,
 ["level"] = 25,
+["isRxp"] = true,
 ["version"] = 1,
 ["lastSeen"] = 2401.244,
-["xpPercentage"] = 37,
+["timePlayed"] = 0,
 ["class"] = "WARRIOR",
 ["xp"] = 0,
-["timePlayed"] = 0,
+["xpPercentage"] = 37,
 },
 },
 },

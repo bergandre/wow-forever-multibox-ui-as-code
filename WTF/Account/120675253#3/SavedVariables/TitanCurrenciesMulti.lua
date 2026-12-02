@@ -47,19 +47,19 @@ TitanCurrenciesMultiDb = {
 ["TITAN_OUROM"] = {
 ["charTable"] = {
 ["Invited-Undead"] = {
-["value"] = 11267,
+["value"] = 111555,
 ["faction"] = "Horde",
 ["name"] = "|cff8788eeInvited",
 ["realm"] = "Undead",
 },
 ["Herbalism-Altchair"] = {
-["value"] = 8441,
+["value"] = 7676,
 ["faction"] = "Horde",
 ["name"] = "|cffff7c0aHerbalism",
 ["realm"] = "Altchair",
 },
 ["Cooking-Altchar"] = {
-["value"] = 10131,
+["value"] = 8028,
 ["realm"] = "Altchar",
 ["name"] = "|cff0070ddCooking",
 ["faction"] = "Horde",
@@ -71,25 +71,25 @@ TitanCurrenciesMultiDb = {
 ["realm"] = "Friend",
 },
 ["Tailoring-Altchar"] = {
-["value"] = 3021,
+["value"] = 5065,
 ["realm"] = "Altchar",
 ["name"] = "|cffff7c0aTailoring",
 ["faction"] = "Horde",
 },
 ["Skinning-Altchar"] = {
-["value"] = 8838,
+["value"] = 8778,
 ["realm"] = "Altchar",
 ["name"] = "|cff0070ddSkinning",
 ["faction"] = "Horde",
 },
 ["Mining-Altchar"] = {
-["value"] = 10157,
+["value"] = 8317,
 ["faction"] = "Horde",
 ["name"] = "|cffff7c0aMining",
 ["realm"] = "Altchar",
 },
 ["Scarcemats-Altchar"] = {
-["value"] = 0,
+["value"] = 10000,
 ["realm"] = "Altchar",
 ["name"] = "|cffff7c0aScarcemats",
 ["faction"] = "Horde",

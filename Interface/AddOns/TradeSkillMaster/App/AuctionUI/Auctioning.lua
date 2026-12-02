@@ -29,7 +29,6 @@ local UIElements = App:From("LibTSMUI"):Include("UIElements")
 local UIUtils = App:From("LibTSMUI"):Include("Util.UIUtils")
 local AuctioningApp = App:From("LibTSMApp"):Include("Auctioning")
 local AddonSettings = App:From("LibTSMApp"):Include("Service.AddonSettings")
-local PlayerInfo = App:From("LibTSMApp"):Include("Service.PlayerInfo")
 local private = {
 	manager = nil,
 	settings = nil,
@@ -273,7 +272,6 @@ function private.GetPostScanFrame(state)
 				)
 				:AddChild(UIElements.New("Text", "totalText")
 					:SetWidth("AUTO")
-					:SetMargin(0, 24, 0, 0)
 					:SetFont("body/regular/small")
 					:SetText(state:Publisher("saleTotal"):MapNonNil(Money.ToStringForUI):CoalesceNil("---"))
 				)
@@ -449,7 +447,6 @@ function private.ScanNavCallback(frame, path)
 				:SetCreatedGroupName(L["Auctioning"].." - "..L["All Auctions"])
 				:SetBrowseResultsVisible(true)
 				:SetMarketValueFunction(private.MarketValueFunction)
-				:SetIsPlayerFunction(PlayerInfo.AuctionOwnerIsPlayer)
 				:SetAuctionScan(state.auctionScan)
 			)
 	else
@@ -613,8 +610,7 @@ function private.ActionHandler(manager, state, action, ...)
 		end
 	elseif action == "ACTION_SKIP_AUCTION" then
 		assert(state.scanType)
-		AuctioningApp.DoSkip(state.scanType)
-		local isDone = state.statusNumConfirmed == state.statusTotalNum and state.statusNumFailed == 0
+		local isDone = AuctioningApp.DoSkip(state.scanType)
 		if isDone and state.scanIsPaused then
 			-- Unpause the scan now that we're done
 			assert(state.pausePending == nil)

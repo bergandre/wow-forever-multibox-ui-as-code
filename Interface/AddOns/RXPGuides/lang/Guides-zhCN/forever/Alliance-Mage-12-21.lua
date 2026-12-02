@@ -742,7 +742,7 @@ step
 step
     .goto 1438/1,841.05,8641.122
     .fp Teldrassil >> 开启泰达希尔的飞行路径
-    .fly Auberdine >> 飞往奥伯丁
+    .fly Auberdine >> 飞往奥伯丁，黑海岸
 step
     .goto 1439/1,818.16,6422.92,50,0
     .zone Wetlands >> 乘船前往米奈希尔
@@ -950,7 +950,7 @@ step
     #completewith hsLakeshire
     #label WFFP
     .goto 1436/0,1037.42,-10628.50
-    .fp Westfall >> 开启西部荒野的飞行路径 << Gnome
+    .fp Westfall >> 解锁西部荒野飞行路线 << Gnome
     .fly Redridge >> 飞往 Redridge
 step
     #requires WFFP

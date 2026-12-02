@@ -17,7 +17,7 @@ TitanCurrenciesMultiDb = {
 ["TITAN_OUROM"] = {
 ["charTable"] = {
 ["Karums-Warrior"] = {
-["value"] = 86768,
+["value"] = 218321,
 ["realm"] = "Warrior",
 ["name"] = "|cffc69b6dKarums",
 ["faction"] = "Horde",
@@ -75,7 +75,7 @@ TitanCurrenciesMultiDb = {
 ["TITAN_PVHNRM"] = {
 ["charTable"] = {
 ["Karums-Warrior"] = {
-["currency"] = 214,
+["currency"] = 251,
 ["name"] = "|cffc69b6dKarums",
 ["faction"] = "Horde",
 },

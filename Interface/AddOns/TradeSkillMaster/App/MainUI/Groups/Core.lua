@@ -73,11 +73,8 @@ end)
 
 AddonSettings.RegisterOnLoad(Groups, function(db)
 	private.settings = db:NewView("GroupsSettings")
-		:AddKey("global", "coreOptions", "groupPriceSource")
 		:AddKey("global", "mainUIContext", "groupsDividedContainer")
-		:AddKey("global", "userData", "ungroupedItemMode")
 		:AddKey("char", "mainUIContext", "groupsManagementGroupTree")
-		:AddKey("global", "userData", "customPriceSources")
 		:Commit()
 
 	-- Create the state / manager

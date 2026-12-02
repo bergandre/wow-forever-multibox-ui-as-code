@@ -14,6 +14,11 @@ nil,
 0,
 },
 },
+["paste"] = {
+["button"] = {
+["showInCompartment"] = true,
+},
+},
 ["block"] = {
 ["position"] = {
 "BOTTOMRIGHT",
@@ -23,20 +28,15 @@ nil,
 287.0982666015625,
 },
 },
-["paste"] = {
-["button"] = {
-["showInCompartment"] = true,
-},
-},
 },
 },
 }
 TomTomWaypointsM = {
-["profileKeys"] = {
-["Karums Priest"] = "Karums Priest",
-},
 ["global"] = {
 ["pinFlagsLive"] = true,
+},
+["profileKeys"] = {
+["Karums Priest"] = "Karums Priest",
 },
 ["profiles"] = {
 ["Karums Priest"] = {

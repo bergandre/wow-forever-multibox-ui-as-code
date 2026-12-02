@@ -14,10 +14,11 @@ local private = {
 	storage = nil,
 	callbacks = CallbackRegistry.NewList(),
 }
+local SECONDS_PER_HOUR = 60 * 60
 local DURATION_ENUM_VALUES = {
-	[1] = 0.5 * 60 * 60,
-	[2] = 2 * 60 * 60,
-	[3] = 12 * 60 * 60,
+	[1] = AuctionHouse.TIME_LEFT_HOURS[1] * SECONDS_PER_HOUR,
+	[2] = AuctionHouse.TIME_LEFT_HOURS[2] * SECONDS_PER_HOUR,
+	[3] = AuctionHouse.TIME_LEFT_HOURS[3] * SECONDS_PER_HOUR,
 }
 
 
@@ -82,19 +83,13 @@ function private.HandleThrottledAuctionsUpdate()
 end
 
 function private.PostAuctionHookHandler(duration)
-	local days = nil
-	if duration == 1 then
-		days = 0.5
-	elseif duration == 2 then
-		days = 1
-	elseif duration == 3 then
-		days = 2
-	else
+	local hours = AuctionHouse.DURATION_HOURS[duration]
+	if not hours then
 		error("Invalid duration: "..tostring(duration))
 	end
 
 	local characterName = SessionInfo.GetCharacterName()
-	local nextExpire = floor(LibTSMService.GetTime() + (days * 24 * 60 * 60))
+	local nextExpire = floor(LibTSMService.GetTime() + hours * SECONDS_PER_HOUR)
 	if (private.storage[characterName] or math.huge) < nextExpire then
 		return
 	end

@@ -11,9 +11,9 @@ Grid2DB = {
 },
 ["Opikol Forever"] = {
 ["iconSize"] = 18,
-["frameHeight"] = 62,
 ["displayZoomedIcons"] = true,
 ["frameWidth"] = 62,
+["frameHeight"] = 62,
 },
 },
 },

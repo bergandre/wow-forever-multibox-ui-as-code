@@ -18,7 +18,6 @@ local Container = LibTSMUI:From("LibTSMWoW"):Include("API.Container")
 local TradeSkill = LibTSMUI:From("LibTSMWoW"):Include("API.TradeSkill")
 local ItemInfo = LibTSMUI:From("LibTSMService"):Include("Item.ItemInfo")
 local BagTracking = LibTSMUI:From("LibTSMService"):Include("Inventory.BagTracking")
-local WarbankTracking = LibTSMUI:From("LibTSMService"):Include("Inventory.WarbankTracking")
 local Profession = LibTSMUI:From("LibTSMService"):Include("Profession")
 local private = {
 	itemsTemp = {},
@@ -439,7 +438,7 @@ function private.OptionalMatTypeToTitle(optionalMatType)
 end
 
 function private.IsOwned(itemString)
-	return BagTracking.GetCraftingMatQuantity(itemString) + WarbankTracking.GetQuantity(itemString) > 0
+	return Profession.GetMatQuantity(itemString) > 0
 end
 
 function private.GetBagSlotId(itemString, requiredQuantity)

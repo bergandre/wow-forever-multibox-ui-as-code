@@ -2938,11 +2938,19 @@ step << Priest
     .trainer >> Train your class spells
     .target Brother Joshua
 step
+    #optional
+    .isOnQuest 97914
     .goto 1453/0,719.67,-8550.30
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Baros Alexston|r
-    .turnin -97914 >> Turn in Expanding Horizons
+    .turnin 97914 >> Turn in Expanding Horizons
     .accept 97926 >> Accept Making Do
---    .accept 399 >> Accept Humble Beginnings
+    .target Baros Alexston
+step
+    #optional
+    .isQuestTurnedIn 97914
+    .goto 1453/0,719.67,-8550.30
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Baros Alexston|r
+    .accept 97926 >> Accept Making Do
     .target Baros Alexston
 step << Rogue/Warrior/Hunter
     .goto 1453/0,613.12,-8795.96
@@ -2982,6 +2990,11 @@ step << Hunter
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Karrina Mekenda|r
     .trainer >> Train your pet spells
     .target Karrina Mekenda
+step
+    .goto StormwindClassic,51.757,12.091
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Grimand Elmore|r
+    .accept 353 >> Accept Stormpike's Delivery
+    .target Grimand Elmore
 step
     #label DeeprunEnter
     #completewith next
@@ -3226,6 +3239,7 @@ step
     .goto 1432/0,-2676.82,-4825.93
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Mountaineer Stormpike|r inside the bunker
     .turnin 1339 >> Turn in Mountaineer Stormpike's Task
+    .turnin 353 >> Turn in Stormpike's Delivery
     .accept 307 >> Accept Filthy Paws
     .target Mountaineer Stormpike
 step

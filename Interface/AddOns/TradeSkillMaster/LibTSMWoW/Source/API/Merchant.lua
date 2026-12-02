@@ -155,6 +155,22 @@ function Merchant.UpdateDefaultUIFrame()
 	MerchantFrame_Update()
 end
 
+---Adds a tab after the default UI frame's own tabs (retail only).
+---@param text string The text to display within the tab
+---@param onClickHandler fun() The "OnClick" script handler
+function Merchant.AddDefaultUITab(text, onClickHandler)
+	assert(LibTSMWoW.IsRetail())
+	local tabParent = CreateFrame("Frame", "TSMMerchantFrameTabParent", MerchantFrame)
+	local tab = CreateFrame("Button", "TSMMerchantFrameTab", tabParent, "PanelTabButtonTemplate")
+	tab:SetPoint("TOPLEFT", MerchantFrameTab2, "TOPRIGHT", 3, 0)
+	tab:SetText(text)
+	PanelTemplates_TabResize(tab)
+	PanelTemplates_DeselectTab(tab)
+	tab:SetScript("OnClick", function()
+		onClickHandler()
+	end)
+end
+
 ---Closes the merchant UI.
 function Merchant.Close()
 	CloseMerchant()

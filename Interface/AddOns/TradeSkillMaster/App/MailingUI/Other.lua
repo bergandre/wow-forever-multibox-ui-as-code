@@ -230,7 +230,7 @@ function private.ActionHandler(manager, state, action, ...)
 		if next(private.itemsTemp) then
 			state.sending = SEND_TYPE.DISENCHANT
 			Mailing.PrintSendMessage(0, private.itemsTemp, state.disenchantChar)
-			Mail.SendItems(private.itemsTemp, state.disenchantChar, "TSM Mailing: Dsenchantables", manager:CallbackToProcessAction("ACTION_DONE_SENDING"))
+			Mail.SendItems(private.itemsTemp, state.disenchantChar, "TSM Mailing: Disenchantables", manager:CallbackToProcessAction("ACTION_DONE_SENDING"))
 		else
 			ChatMessage.PrintUser(L["Nothing to send."])
 		end

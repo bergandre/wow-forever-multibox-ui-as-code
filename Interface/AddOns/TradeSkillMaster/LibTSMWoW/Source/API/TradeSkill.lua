@@ -24,6 +24,7 @@ local private = {
 	iteratorContext = {},
 	categoryInfoTemp = {},
 	craftingOrderFulfilledCallbacks = CallbackRegistry.NewList(),
+	defaultUITabSystem = nil,
 }
 local TYPE = EnumType.New("TRADE_SKILL_TYPE", {
 	PLAYER = EnumType.NewValue(),
@@ -194,14 +195,6 @@ function TradeSkill.GetQualitiesForRecipe(spellId)
 	return C_TradeSkillUI.GetQualitiesForRecipe(spellId)
 end
 
----Gets the maximum crafting quality for a given recipe.
----@param spellId number The recipe spell to check.
----@return number?
-function TradeSkill.GetMaxQualityForRecipe(spellId)
-	local qualityIDs = TradeSkill.GetQualitiesForRecipe(spellId)
-	return qualityIDs and #qualityIDs or nil
-end
-
 ---Gets whether the recipe belongs to the Midnight expansion.
 ---@param spellId number The recipe spell to check.
 ---@return boolean
@@ -221,16 +214,6 @@ function TradeSkill.IsClassicCrafting()
 	else
 		return false
 	end
-end
-
----Gets the name of the player who linked the current trade skill (for TYPE.LINKED).
----@return string?
-function TradeSkill.GetLinkedPlayer()
-	if LibTSMWoW.IsVanillaClassic() or LibTSMWoW.IsBCClassic() or LibTSMWoW.IsRetail() or LibTSMWoW.IsForever() then
-		return nil
-	end
-	local _, playerName = IsTradeSkillLinked()
-	return playerName
 end
 
 ---Returns whether or not the trade skill data is ready.
@@ -693,12 +676,13 @@ end
 ---@return string?
 function TradeSkill.GetRequiredTool(spellId)
 	if LibTSMWoW.IsRetail() or LibTSMWoW.IsForever() then
+		local missingTools = nil
 		for _, requirement in ipairs(C_TradeSkillUI.GetRecipeRequirements(spellId)) do
-			if requirement.type == Enum.RecipeRequirementType.Totem and not requirement.met then
-				return requirement.name
+			if not requirement.met then
+				missingTools = missingTools and (missingTools..", "..requirement.name) or requirement.name
 			end
 		end
-		return nil
+		return missingTools
 	elseif TradeSkill.IsClassicCrafting() then
 		return private.GetMissingClassicTools(GetCraftSpellFocus(spellId))
 	else
@@ -969,6 +953,28 @@ function TradeSkill.RegisterDefaultUIBookPageCallback(callback)
 	local bookPage = ProfessionsFrame.BookPage ---@diagnostic disable-line: undefined-field
 	bookPage:HookScript("OnShow", callback)
 	bookPage:HookScript("OnHide", callback)
+end
+
+---Adds a tab after the default UI frame's own tabs (retail only).
+---@param text string The text to display within the tab
+---@param onClickHandler fun() The "OnClick" script handler
+function TradeSkill.AddDefaultUITab(text, onClickHandler)
+	assert(LibTSMWoW.IsRetail() and not private.defaultUITabSystem)
+	local defaultTabSystem = ProfessionsFrame.TabSystem
+	local tabSystem = CreateFrame("Frame", "TSMProfessionsFrameTabSystem", ProfessionsFrame, "TabSystemTemplate")
+	tabSystem.minTabWidth, tabSystem.maxTabWidth = defaultTabSystem:GetTabWidthConstraints()
+	tabSystem:SetPoint("TOPLEFT", defaultTabSystem, "TOPRIGHT", defaultTabSystem.spacing, 0)
+	local tab = tabSystem:GetTabButton(tabSystem:AddTab(text))
+	tab:SetScript("OnClick", function()
+		onClickHandler()
+	end)
+	private.defaultUITabSystem = tabSystem
+end
+
+---Shows or hides the tab added by `TradeSkill.AddDefaultUITab()`.
+---@param shown boolean Whether or not the tab is shown
+function TradeSkill.SetDefaultUITabShown(shown)
+	private.defaultUITabSystem:SetShown(shown)
 end
 
 ---Shows or hides the default UI's craft button as based on the current crafting state.

@@ -2797,7 +2797,16 @@ step << Druid
     .xp 16 >> Farmt bis Stufe 16
     .mob Blackwood Pathfinder
     .mob Blackwood Windtalker
-step << Druid
+step << Skyborne Druid
+    .goto 1439/1,766.22,6591.78--c:1439,33.213,39.883
+    .zone Teldrassil >> Nehmt das Boot nach Darnassus
+    .zoneskip Darnassus
+step << Skyborne Druid
+    .goto 1438/1,841.56,8640.79
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Vesprystus|r
+    .fp Teldrassil >> Erlernt die Flugroute nach Teldrassil
+    .target Vesprystus
+step << NightElf Druid
     #optional
     #completewith DruidLesson
     .goto 1439/1,561.66,6343.27
@@ -2974,6 +2983,11 @@ step << Hunter
     .trainer >> Erlernt eure Begleiterfähigkeiten
     .target Karrina Mekenda
 step
+    .goto StormwindClassic,51.757,12.091
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Grimand Elmore|r
+    .accept 353 >> Akzeptiert die Quest Stormpikes Lieferung
+    .target Grimand Elmore
+step
     #label DeeprunEnter
     #completewith next
     .goto 1453/0,562.300,-8385.300,20,0
@@ -3015,7 +3029,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Gryth Thurden|r
     .fp Ironforge >> Holt euch den Flugpunkt in Eisenschmiede
     .target Gryth Thurden
-step Warrior
+step << Warrior
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bilban Tosslespanner|r
     .goto 1455/0,-1234.65,-5035.67
     .trainer >> Trainiere deine Klassenfähigkeiten
@@ -3217,6 +3231,7 @@ step
     .goto 1432/0,-2676.82,-4825.93
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Gebirgsjäger Stormpike|r im Bunker
     .turnin 1339 >> Gebt die Quest Gebirgsjäger Stormpikes Aufgabe ab
+    .turnin 353 >> Gebt die Quest Stormpikes Lieferung ab
     .accept 307 >> Akzeptiert die Quest Schmutzige Pfoten
     .target Mountaineer Stormpike
 step
@@ -3648,7 +3663,7 @@ RXPGuides.RegisterGuide([[
 #subgroup Schnellste Route 1-20
 --#groupid RXP-SRGCE-A1
 #name 16-19 Dunkelküste
-#next 19-20 Rotkammgebirge;20-21 Dunkelküste/Eschental << !Hunter
+#next 19-20 Rotkammgebirge;20-21 Dunkelküste/Ashenvale << !Hunter
 #next 19-21 Dunkelküste/Eschental << Hunter
 
 -- step << NightElf !Druid
@@ -4920,7 +4935,7 @@ RXPGuides.RegisterGuide([[
 #subgroup Schnellste Route 1-20
 --#groupid RXP-SRGCE-A1
 #name 19-20 Rotkammgebirge
-#next 20-21 Dunkelküste/Eschental
+#next 20-21 Dunkelküste/Ashenvale
 
 step << Shaman
     .goto 1453/0,638.8,-8341.95
@@ -5898,7 +5913,7 @@ step << Rogue
 step << !Dwarf Rogue
     #sticky
     #label AntiVenomStart
-    .collect 6452,1 >> Stelle ein |T134437:0|t[Gegengift] her
+    .collect 6452,1 >> Crafte ein |T134437:0|t[Gegengift]
     .aura -9991
     .itemcount 6452,<1 --Anti-Venom (<1)
     .train 7934,3 --Anti Venom spell trained
@@ -5951,7 +5966,7 @@ step << !Dwarf Rogue
 step << !Dwarf Rogue
     #sticky
     #label AntiVenomStart2
-    .collect 6452,1 >> Stelle ein |T134437:0|t[Gegengift] her
+    .collect 6452,1 >> Crafte ein |T134437:0|t[Gegengift]
     .aura -9991
     .itemcount 6452,<1 --Anti-Venom (<1)
     .train 7934,3 --Anti Venom spell trained
@@ -6150,7 +6165,7 @@ RXPGuides.RegisterGuide([[
 #subgroup Schnellste Route 1-20
 --#groupid RXP-SRGCE-A1
 #name 19-21 Dunkelküste/Eschental
-#next RestedXP Forever Route (A)\21-23 Eschental/Stonetalon
+#next RestedXP Forever Route (A)\21-23 Ashenvale/Steinkrallengebirge
 
 step
     #optional
@@ -6775,7 +6790,7 @@ RXPGuides.RegisterGuide([[
 #group RestedXP Forever Route (A)
 #subgroup Schnellste Route 1-20
 --#groupid RXP-SRGCE-A1
-#name 20-21 Dunkelküste/Eschental
+#name 20-21 Dunkelküste/Ashenvale
 #next RestedXP Forever Route (A)\21-23 Steinkrallengebirge/Ashenvale
 
 

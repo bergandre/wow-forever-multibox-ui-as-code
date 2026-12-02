@@ -23,21 +23,21 @@ TitanCurrenciesMultiDb = {
 ["charTable"] = {
 ["Gniloe-Forever"] = {
 ["value"] = 0,
-["realm"] = "Forever",
-["name"] = "|cff3fc7ebGniloe",
 ["faction"] = "Horde",
+["name"] = "|cff3fc7ebGniloe",
+["realm"] = "Forever",
 },
 ["Hypr-Land"] = {
 ["value"] = 0,
-["realm"] = "Land",
-["name"] = "|cffffffffHypr",
 ["faction"] = "Horde",
+["name"] = "|cffffffffHypr",
+["realm"] = "Land",
 },
 ["Karums-Priest"] = {
-["value"] = 55576,
-["faction"] = "Horde",
-["name"] = "|cffffffffKarums",
+["value"] = 894064,
 ["realm"] = "Priest",
+["name"] = "|cffffffffKarums",
+["faction"] = "Horde",
 },
 },
 },
@@ -111,7 +111,7 @@ TitanCurrenciesMultiDb = {
 ["faction"] = "Horde",
 },
 ["Karums-Priest"] = {
-["currency"] = 190,
+["currency"] = 207,
 ["name"] = "|cffffffffKarums",
 ["faction"] = "Horde",
 },

@@ -197,7 +197,7 @@ step
 	.goto Westfall,56.04,31.23
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprecht mit |cRXP_FRIENDLY_Bauer Saldean|r
     .vendor
-    >>|cRXP_WARN_Do NOT sell |T133884:0|t[Murloc Augen], |T135997:0|t[Geiferzahn Snouts], |T134341:0|t[Geiferzahn Livers] oder |T133972:0|t[Stringy Vulture Fleisch]|r
+    >>|cRXP_WARN_Verkauft KEINE |T133884:0|t[Murlocaugen], |T135997:0|t[Geiferzahnschnauzen], |T134341:0|t[Geiferzahnlebern] oder |T133972:0|t[Sehniges Geierfleisch]|r
 	.target Farmer Saldean
 step
     #label HarvestW
@@ -1652,7 +1652,7 @@ RXPGuides.RegisterGuide([[
 #classic
 #tbc
 << Alliance
-#name 20-21 Dunkelküste/Eschental
+#name 20-21 Dunkelküste/Ashenvale
 #version 1
 #group RestedXP Überlebens-Guide (A)
 #subgroup RXP Überlebens-Guide 1-20
@@ -1993,7 +1993,7 @@ step
     .goto Ashenvale,29.7,13.6
 step
     .goto Ashenvale,27.26,35.58
-    >>|cRXP_WARN_Begleitet |cRXP_FRIENDLY_Kerlonian|r zu Maestras Posten im Eschental|r
+    >>|cRXP_WARN_Begleitet |cRXP_FRIENDLY_Kerlonian|r zu Maestras Posten in Ashenvale|r
     .use 13536 >> |cRXP_WARN_Benutzt das|r |T134229:0|t[|cRXP_LOOT_Horn der Erweckung|r] |cRXP_WARN_wenn |cRXP_FRIENDLY_Kerlonian|r neben euch einschläft|r
     >>|cRXP_WARN_Vermeidet es so weit wie möglich, auf der Hauptstraße zu laufen. Feinde spawnen nur, wenn ihr auf der Straße seid|r
     .complete 5321,2
@@ -2136,12 +2136,12 @@ step
     .goto The Barrens,53.87,21.52,120,0
     .goto The Barrens,59.15,25.48,120,0
     .goto The Barrens,63.087,37.607
-    .subzone 392 >> Reist nach Ratschet im Brachland. Folgt dem Pfeil, um die |cRXP_ENEMY_Brachland-Wachen|r zu vermeiden
+    .subzone 392 >> Reist nach Ratchet im Brachland. Folgt dem Pfeil, um die |cRXP_ENEMY_Wachen des Brachlandes|r zu vermeiden
 step
 .dungeon WC
     .goto The Barrens,63.084,37.163
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tSprich mit |cRXP_FRIENDLY_Bragok|r
-    .fp Ratchet >> Erlernt die Ratschet-Flugroute
+    .fp Ratchet >> Erlernt die Flugroute nach Ratchet
     .target Bragok
 step
 .dungeon WC
@@ -2243,7 +2243,7 @@ step
 .dungeon WC
     #completewith RatchetTurnin
     .goto The Barrens,62.984,37.218
-    .subzone 392 >> Reist nach Ratschet. Ihr werdet die oben genannten Quests bald abgeben
+    .subzone 392 >> Reist nach Ratchet. Ihr werdet die Quests über HDW bald abgeben
     .isOnQuest 6981,959
 step
 .dungeon WC

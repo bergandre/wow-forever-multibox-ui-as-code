@@ -8,7 +8,7 @@ RXPData = {
 ["locale"] = "enUS",
 },
 ["trainGenericSpells"] = true,
-["release"] = "v4.11.37",
+["release"] = "v4.11.40",
 ["defaultProfile"] = false,
 ["realmData"] = {
 [""] = {
@@ -176,12 +176,12 @@ RXPSettings = {
 ["activeTheme"] = "DarkMode",
 ["enableTrainerAutomation"] = true,
 ["autoSellJunk"] = true,
-["guideFontSize"] = 11,
-["arrowText"] = 11,
 ["enableCollectStepAnnouncements"] = true,
+["arrowText"] = 11,
+["guideFontSize"] = 11,
 ["frameHeight"] = 271.9621276855469,
 ["macroAnnounced"] = true,
-["shareQuests"] = true,
+["hardcore"] = false,
 ["framePositions"] = {
 ["activeItemFrame"] = {
 {
@@ -234,7 +234,7 @@ nil,
 ["arrowScale"] = 1.55,
 ["tbcStart"] = 2,
 ["soloSelfFound"] = false,
-["hardcore"] = false,
+["shareQuests"] = true,
 ["enablelevelSplits"] = true,
 ["frameSizes"] = {
 ["activeItemFrame"] = {
@@ -336,32 +336,8 @@ nil,
 ["tbcWBF"] = true,
 },
 ["Scarcemats Altchar"] = {
-["tbcStart"] = 2,
-["hardcore"] = false,
-["season"] = 0,
-["frameSizes"] = {
-["arrowFrame"] = {
-31.99991798400879,
-32.00002670288086,
-},
-["RXPFrame"] = {
-235.0000152587891,
-124.9999084472656,
-},
-["activeItemFrame"] = {
-77.89068603515625,
-43.00006866455078,
-},
-["activeTargetFrame"] = {
-86.62165069580078,
-18,
-},
-},
-["phase"] = 5,
-["goblinTele"] = false,
-["tbcWBF"] = true,
 ["gnomeTele"] = false,
-["portalTele"] = false,
+["hardcore"] = false,
 ["framePositions"] = {
 ["activeItemFrame"] = {
 {
@@ -409,6 +385,30 @@ nil,
 },
 },
 },
+["season"] = 0,
+["tbcStart"] = 2,
+["portalTele"] = false,
+["phase"] = 5,
+["frameSizes"] = {
+["arrowFrame"] = {
+31.99991798400879,
+32.00002670288086,
+},
+["RXPFrame"] = {
+235.0000152587891,
+124.9999084472656,
+},
+["activeItemFrame"] = {
+77.89068603515625,
+43.00006866455078,
+},
+["activeTargetFrame"] = {
+86.62165069580078,
+18,
+},
+},
+["goblinTele"] = false,
+["tbcWBF"] = true,
 },
 ["Invited Undead"] = {
 ["gnomeTele"] = false,
@@ -572,11 +572,11 @@ nil,
 ["windowScale"] = 1.25,
 ["autoSellJunk"] = true,
 ["enableTrainerAutomation"] = true,
-["enableCollectStepAnnouncements"] = true,
+["guideFontSize"] = 10,
 ["hardcore"] = false,
 ["arrowScale"] = 1.25,
-["guideFontSize"] = 10,
-["frameHeight"] = 230.8327331542969,
+["enableCollectStepAnnouncements"] = true,
+["disableArrow"] = false,
 ["macroAnnounced"] = true,
 ["shareQuests"] = true,
 ["framePositions"] = {
@@ -607,15 +607,6 @@ nil,
 173,
 },
 },
-["RXPV2GuideConfigurator"] = {
-{
-"TOP",
-"UIParent",
-"TOP",
-399.9999084472656,
--59.99968338012695,
-},
-},
 ["RXPFrame"] = {
 {
 "LEFT",
@@ -623,6 +614,15 @@ nil,
 "LEFT",
 109,
 -67,
+},
+},
+["RXPV2GuideConfigurator"] = {
+{
+"TOP",
+"UIParent",
+"TOP",
+399.9999084472656,
+-59.99968338012695,
 },
 },
 ["activeTargetFrame"] = {
@@ -655,7 +655,7 @@ nil,
 ["ZF"] = true,
 },
 ["soloSelfFound"] = false,
-["disableArrow"] = false,
+["frameHeight"] = 230.8327331542969,
 ["enablelevelSplits"] = true,
 ["frameSizes"] = {
 ["activeItemFrame"] = {
@@ -683,7 +683,7 @@ nil,
 ["tbcWBF"] = true,
 },
 ["Tailoring Altchar"] = {
-["gnomeTele"] = false,
+["tbcStart"] = 2,
 ["hardcore"] = false,
 ["framePositions"] = {
 ["activeItemFrame"] = {
@@ -709,7 +709,7 @@ nil,
 "TOPRIGHT",
 nil,
 "TOPRIGHT",
--123.8091888427734,
+-123.8091812133789,
 -59.99995803833008,
 },
 },
@@ -719,7 +719,7 @@ nil,
 "UIParent",
 "LEFT",
 0,
-34.99999237060547,
+34.9999885559082,
 },
 },
 ["arrowFrame"] = {
@@ -733,29 +733,22 @@ nil,
 },
 },
 ["season"] = 0,
-["tbcStart"] = 2,
 ["phase"] = 5,
-["portalTele"] = false,
 ["frameSizes"] = {
-["activeTargetFrame"] = {
-86.62132263183594,
-18.00010681152344,
-},
 ["RXPFrame"] = {
 235.0000762939453,
 124.9999084472656,
 },
-["activeItemFrame"] = {
-77.89057159423828,
-43.00006866455078,
-},
 ["arrowFrame"] = {
-31.99991798400879,
-32.00002670288086,
+31.99996757507324,
+31.99996757507324,
 },
 },
+["itemUpgradeSpec"] = "Feral Combat",
 ["goblinTele"] = false,
 ["tbcWBF"] = true,
+["gnomeTele"] = false,
+["portalTele"] = false,
 },
 ["Skinning Altchar"] = {
 ["gnomeTele"] = false,

@@ -27,7 +27,6 @@ OperationLinkedNumberInputLine._STATE_SCHEMA = OperationLinkedNumberInputLine._S
 
 function OperationLinkedNumberInputLine:Acquire()
 	self.__super:Acquire()
-	self:SetHeight(46)
 	for _ in self._state:WithAutoStorePaused() do
 		self:AddChild(UIElements.New("CustomStringSingleLineInput", "input")
 			:SetHeight(24)
@@ -48,14 +47,6 @@ function OperationLinkedNumberInputLine:SetOperationSetting(typeName, operationN
 	self._state.input
 		:SetSettingInfo(operationSettings, settingKey)
 		:SetIsNumber(true)
-	return self
-end
-
----Sets the bad sources for the custom string input.
----@param badSources? table<string,any> The bad sources as keys
----@return self
-function OperationLinkedNumberInputLine:SetBadSources(badSources)
-	self._state.input:SetBadSources(badSources)
 	return self
 end
 

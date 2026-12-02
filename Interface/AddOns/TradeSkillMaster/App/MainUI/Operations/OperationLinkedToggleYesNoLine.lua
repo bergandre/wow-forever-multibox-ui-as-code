@@ -26,14 +26,8 @@ OperationLinkedToggleYesNoLine:_AddActionScripts("OnValueChanged")
 -- Public Class Methods
 -- ============================================================================
 
-function OperationLinkedToggleYesNoLine:__init()
-	self.__super:__init()
-	self._isOptionalStringSetting = false
-end
-
 function OperationLinkedToggleYesNoLine:Acquire()
 	self.__super:Acquire()
-	self:SetHeight(40)
 	for _ in self._state:WithAutoStorePaused() do
 		self:AddChild(UIElements.New("ToggleYesNo", "toggle")
 			:SetHeight(18)
@@ -45,26 +39,14 @@ function OperationLinkedToggleYesNoLine:Acquire()
 	end
 end
 
-function OperationLinkedToggleYesNoLine:Release()
-	self._isOptionalStringSetting = false
-	self.__super:Release()
-end
-
 ---Sets the operation setting to display in the toggle.
 ---@param typeName string The type of the operation
 ---@param operationName string The name of the operation
 ---@param settingKey string The setting key
----@param isOptionalStringSetting? boolean Treat an empty string as the "no" state of the toggle
 ---@return self
-function OperationLinkedToggleYesNoLine:SetOperationSetting(typeName, operationName, settingKey, isOptionalStringSetting)
+function OperationLinkedToggleYesNoLine:SetOperationSetting(typeName, operationName, settingKey)
 	self.__super:SetOperationSetting(typeName, operationName, settingKey)
-	local operationSettings = Operation.GetSettings(typeName, operationName)
-	self._isOptionalStringSetting = isOptionalStringSetting or false
-	if isOptionalStringSetting then
-		self._state.toggle:SetValue(operationSettings[settingKey] ~= "")
-	else
-		self._state.toggle:SetSettingInfo(operationSettings, settingKey)
-	end
+	self._state.toggle:SetSettingInfo(Operation.GetSettings(typeName, operationName), settingKey)
 	return self
 end
 
@@ -96,10 +78,5 @@ end
 
 function OperationLinkedToggleYesNoLine.__protected:_HandleRelationshipChanged()
 	self.__super:_HandleRelationshipChanged()
-	local value = Operation.GetSettings(self._typeName, self._operationName)[self._settingKey]
-	if self._isOptionalStringSetting then
-		self._state.toggle:SetValue(value ~= "")
-	else
-		self._state.toggle:SetValue(value --[[@as boolean]])
-	end
+	self._state.toggle:SetValue(Operation.GetSettings(self._typeName, self._operationName)[self._settingKey] --[[@as boolean]])
 end

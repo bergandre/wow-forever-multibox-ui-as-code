@@ -9,6 +9,7 @@ local ComponentRegistry = LibTSMUI:Include("ComponentRegistry")
 local BagTracking = LibTSMUI:From("LibTSMService"):Include("Inventory.BagTracking")
 local WarbankTracking = LibTSMUI:From("LibTSMService"):Include("Inventory.WarbankTracking")
 local ItemInfo = LibTSMUI:From("LibTSMService"):Include("Item.ItemInfo")
+local Profession = LibTSMUI:From("LibTSMService"):Include("Profession")
 local TradeSkill = LibTSMUI:From("LibTSMWoW"):Include("API.TradeSkill")
 local private = {}
 local HIGHLIGHT_TEXTURE = 130718
@@ -77,7 +78,7 @@ end
 ---@return self
 function ItemIconButton:SetItem(itemString)
 	self._state.itemString = itemString
-	self._state.bagQuantity = BagTracking.GetCraftingMatQuantity(itemString) + WarbankTracking.GetQuantity(itemString)
+	self._state.bagQuantity = Profession.GetMatQuantity(itemString)
 	self:SetTooltip(itemString)
 	return self
 end
@@ -98,7 +99,7 @@ function ItemIconButton.__private:_ActionHandler(manager, state, action, ...)
 		if not state.itemString or not itemsChanged[state.itemString] then
 			return
 		end
-		state.bagQuantity = BagTracking.GetCraftingMatQuantity(state.itemString) + WarbankTracking.GetQuantity(state.itemString)
+		state.bagQuantity = Profession.GetMatQuantity(state.itemString)
 	else
 		error("Unknown action: "..tostring(action))
 	end

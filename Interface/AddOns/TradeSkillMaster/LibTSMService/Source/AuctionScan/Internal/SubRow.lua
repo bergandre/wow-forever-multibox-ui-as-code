@@ -383,7 +383,7 @@ function AuctionSubRow:_SetRawData(data, browseId, itemLink)
 				self._isHighBidder = false
 				self._numOwnerItems = data.numOwnerItems or 0
 				-- Convert the timeLeftSeconds to regular timeLeft
-				if data.timeLeftSeconds < 60 * 60 then
+				if data.timeLeftSeconds < 30 * 60 then
 					self._timeLeft = 1
 				elseif data.timeLeftSeconds < 2 * 60 * 60 then
 					self._timeLeft = 2

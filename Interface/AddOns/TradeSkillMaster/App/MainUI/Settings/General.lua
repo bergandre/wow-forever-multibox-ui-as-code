@@ -113,6 +113,8 @@ AddonSettings.RegisterOnLoad(General, function(db)
 		:AddKey("factionrealm", "coreOptions", "ignoreGuilds")
 		:AddKey("factionrealm", "internalData", "pendingMail")
 		:AddKey("factionrealm", "internalData", "characterGuilds")
+		:AddKey("factionrealm", "internalData", "expiringMail")
+		:AddKey("factionrealm", "internalData", "expiringAuction")
 		:AddKey("realm", "coreOptions", "auctionDBAltRealm")
 		:Commit()
 
@@ -451,11 +453,7 @@ function private.ActionHandler(manager, state, action, ...)
 	elseif action == "ACTION_NEW_PROFILE" then
 		local profile = state.newProfile
 		state.newProfile = ""
-		if not private.settingsDB:IsValidProfileName(profile) then
-			ChatMessage.PrintUser(L["This is not a valid profile name. Profile names must be at least one character long and may not contain '@' characters."])
-			return
-		elseif private.settingsDB:ProfileExists(profile) then
-			ChatMessage.PrintUser(L["A profile with this name already exists."])
+		if not private.ValidateProfileName(profile) then
 			return
 		end
 		state.profilesList:AddProfile(profile)
@@ -535,13 +533,11 @@ end
 function private.ForgetCharacter(key)
 	local character, factionrealm = strsplit(CHARACTER_SEP, key)
 	private.settingsDB:RemoveSyncCharacter(character, factionrealm)
-	local pendingMail = private.settings:GetForScopeKey("pendingMail", factionrealm)
-	if pendingMail then
-		pendingMail[character] = nil
-	end
-	local characterGuilds = private.settings:GetForScopeKey("characterGuilds", factionrealm)
-	if characterGuilds then
-		characterGuilds[character] = nil
+	for _, settingKey in ipairs({ "pendingMail", "characterGuilds", "expiringMail", "expiringAuction" }) do
+		local characterData = private.settings:GetForScopeKey(settingKey, factionrealm)
+		if characterData then
+			characterData[character] = nil
+		end
 	end
 	ChatMessage.PrintfUser(L["%s removed."], SessionInfo.FormatCharacterName(character, factionrealm))
 	local index = Table.KeyByValue(private.characterKeys, key)

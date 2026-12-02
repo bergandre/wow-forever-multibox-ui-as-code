@@ -14,11 +14,11 @@ local Professions = LibTSMData:Init("Professions")
 -- ============================================================================
 
 Professions.IgnoredSpellIds = {
-	[2366] = true, -- Herb Gathering
+	[2366] = not LibTSMData.IsForever() or nil, -- Herb Gathering
 	[2787] = true, -- Abominable Stitching
 	[5149] = true, -- Beast Training
-	[7620] = true, -- Fishing Skills (shows up as Fishing)
-	[8613] = true, -- Skinning
+	[7620] = not LibTSMData.IsForever() or nil, -- Fishing Skills (shows up as Fishing)
+	[8613] = not LibTSMData.IsForever() or nil, -- Skinning
 	[53428] = true, -- Runeforging
 	[158756] = true, -- Skinning Skills
 	[193290] = true, -- Herbalism Skills

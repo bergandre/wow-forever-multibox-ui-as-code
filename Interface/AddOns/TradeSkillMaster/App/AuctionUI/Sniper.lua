@@ -13,7 +13,6 @@ local UIManager = App:From("LibTSMReactive"):IncludeClassType("UIManager")
 local UIElements = App:From("LibTSMUI"):Include("UIElements")
 local UIUtils = App:From("LibTSMUI"):Include("Util.UIUtils")
 local AddonSettings = App:From("LibTSMApp"):Include("Service.AddonSettings")
-local PlayerInfo = App:From("LibTSMApp"):Include("Service.PlayerInfo")
 local SniperApp = App:From("LibTSMApp"):Include("Sniper")
 local private = {
 	manager = nil,
@@ -62,7 +61,7 @@ AddonSettings.RegisterOnLoad(Sniper, function(db)
 	)
 
 	-- Create the auction buy scan
-	state.auctionBuyScan = AuctionBuyScan.NewSniper(L["Sniper"], private.IsPlayer)
+	state.auctionBuyScan = AuctionBuyScan.NewSniper(L["Sniper"])
 	private.manager:AddCancellable(state:Publisher("scrollTable")
 		:CallMethod(state.auctionBuyScan, "SetAuctionScrollTable")
 	)
@@ -201,7 +200,6 @@ function private.GetScanFrame(state, isBuyout)
 			:AddChild(UIElements.New("SniperScrollTable", "auctions")
 				:SetSettings(private.settings, "sniperScrollingTable")
 				:SetCreatedGroupName(L["Sniper"].." - "..L["Scan Results"])
-				:SetIsPlayerFunction(PlayerInfo.AuctionOwnerIsPlayer)
 				:BindElement(state, "scrollTable")
 			)
 		)
@@ -243,19 +241,5 @@ function private.ActionHandler(manager, state, action, ...)
 		state.auctionBuyScan:EndSearch()
 	else
 		error("Unknown action: "..tostring(action))
-	end
-end
-
-
-
--- ============================================================================
--- Private Helper Functions
--- ============================================================================
-
-function private.IsPlayer(character, includeAlts)
-	if includeAlts then
-		return PlayerInfo.IsPlayer(character, true, true, true)
-	else
-		return PlayerInfo.IsPlayer(character)
 	end
 end

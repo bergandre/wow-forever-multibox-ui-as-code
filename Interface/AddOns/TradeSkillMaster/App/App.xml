@@ -146,11 +146,9 @@
     <Script file="MainUI\Operations\OperationLinkedCustomStringInputLine.lua" />
     <Script file="MainUI\Operations\OperationLinkedNumberInputLine.lua" />
     <Script file="MainUI\Operations\OperationLinkedToggleYesNoLine.lua" />
-    <Script file="MainUI\Operations\OperationLinkedListDropdownLine.lua" />
     <Script file="MainUI\Operations\OperationLinkedSelectionDropdownLine.lua" />
     <Script file="MainUI\Operations\OperationLinkedMultiselectionDropdownLine.lua" />
     <Script file="MainUI\Operations\OperationLinkedAuctioningBidPercentInput.lua" />
-    <Script file="MainUI\Operations\OperationLinkedAuctioningIgnoreDuration.lua" />
     <Script file="MainUI\Operations\OperationLinkedCraftingPrice.lua" />
     <Script file="MainUI\Operations\MailContactsDialog.lua" />
     <Script file="MainUI\Operations\OperationLinkedMailingTargetInput.lua" />

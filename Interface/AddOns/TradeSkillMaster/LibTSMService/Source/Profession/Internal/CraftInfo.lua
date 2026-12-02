@@ -12,7 +12,6 @@ local WarbankTracking = LibTSMService:Include("Inventory.WarbankTracking")
 local CraftString = LibTSMService:From("LibTSMTypes"):Include("Crafting.CraftString")
 local CustomString = LibTSMService:From("LibTSMTypes"):Include("CustomString")
 local TradeSkill = LibTSMService:From("LibTSMWoW"):Include("API.TradeSkill")
-local private = {}
 
 
 
@@ -31,6 +30,16 @@ function CraftInfo.GetNumMats(craftString)
 	return TradeSkill.GetNumMats(spellId, CraftString.GetLevel(craftString))
 end
 
+---Gets the quantity of a mat which is available for crafting.
+---@param itemString string The item string
+---@return number
+function CraftInfo.GetMatQuantity(itemString)
+	if not LibTSMService.IsRetail() then
+		return BagTracking.GetBagQuantity(itemString)
+	end
+	return BagTracking.GetTotalQuantity(itemString) + WarbankTracking.GetQuantity(itemString)
+end
+
 ---Returns whether or not all mats are available for a craft.
 ---@param craftString string The craft string
 ---@return boolean
@@ -40,7 +49,7 @@ function CraftInfo.HasMaterials(craftString)
 		if not itemString or not quantity then
 			return false
 		end
-		if floor(private.GetMatQuantity(itemString) / quantity) == 0 then
+		if floor(CraftInfo.GetMatQuantity(itemString) / quantity) == 0 then
 			return false
 		end
 	end
@@ -59,21 +68,11 @@ function CraftInfo.GetNumCraftable(craftString)
 		if not quantity or totalQuantity == 0 then
 			return 0, 0
 		end
-		num = min(num, floor(private.GetMatQuantity(itemString) / quantity))
+		num = min(num, floor(CraftInfo.GetMatQuantity(itemString) / quantity))
 		numAll = min(numAll, floor(totalQuantity / quantity))
 	end
 	if num == math.huge or numAll == math.huge then
 		return 0, 0
 	end
 	return num, numAll
-end
-
-
-
--- ============================================================================
--- Private Helper Functions
--- ============================================================================
-
-function private.GetMatQuantity(itemString)
-	return BagTracking.GetCraftingMatQuantity(itemString) + WarbankTracking.GetQuantity(itemString)
 end

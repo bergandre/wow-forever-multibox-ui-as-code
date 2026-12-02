@@ -10,6 +10,8 @@ PawnCommon = {
 ["ColorTooltipBorder"] = true,
 ["IgnoreGemsWhileLeveling"] = true,
 ["ShowTooltipIcons"] = true,
+["ShowSpecIcons"] = true,
+["ShowSocketingAdvisor"] = true,
 ["Scales"] = {
 ["\"Classic\":WARRIOR2"] = {
 ["Color"] = "c69b6d",
@@ -471,8 +473,6 @@ PawnCommon = {
 ["SpecID"] = 2,
 },
 },
-["ShowSocketingAdvisor"] = true,
-["ShowSpecIcons"] = true,
 ["LastVersion"] = 2.1408,
 ["ButtonPosition"] = 2,
 ["Digits"] = 1,

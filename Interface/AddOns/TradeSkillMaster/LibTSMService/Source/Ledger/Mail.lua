@@ -19,12 +19,16 @@ local DelayTimer = LibTSMService:From("LibTSMWoW"):IncludeClassType("DelayTimer"
 local TooltipScanning = LibTSMService:From("LibTSMWoW"):Include("Service.TooltipScanning")
 local DefaultUI = LibTSMService:From("LibTSMWoW"):Include("UI.DefaultUI")
 local ItemString = LibTSMService:From("LibTSMTypes"):Include("Item.ItemString")
-local Vararg = LibTSMService:From("LibTSMUtil"):Include("Lua.Vararg")
 local Log = LibTSMService:From("LibTSMUtil"):Include("Util.Log")
 local private = {
 	sellersTimer = nil,
 	rescanTimer = nil,
-	rescanContext = {},
+	rescanContext = {
+		func = nil,
+		attempt = nil,
+		index = nil,
+		subIndex = nil,
+	},
 }
 local SECONDS_PER_DAY = 24 * 60 * 60
 
@@ -48,9 +52,7 @@ Mail:OnModuleLoad(function()
 	end
 	private.rescanTimer = DelayTimer.New("ACCOUNTING_MAIL_RESCAN", private.RescanHandler)
 	-- Hook certain mail functions
-	Inbox.HookLootFunctions(function(origFunc, ...)
-		private.ScanCollectedMail(origFunc, 1, ...)
-	end)
+	Inbox.HookLootFunctions(private.HandleLootCall)
 	Inbox.HookSendMail(private.CheckSendMail)
 end)
 
@@ -125,6 +127,18 @@ function private.CanLootMailIndex(index, copper)
 	end
 end
 
+function private.HandleLootCall(origFunc, index, subIndex)
+	local context = private.rescanContext
+	if context.func then
+		if context.func == origFunc and context.index == index and context.subIndex == subIndex then
+			return
+		end
+		private.rescanTimer:Cancel()
+		wipe(context)
+	end
+	private.ScanCollectedMail(origFunc, 1, index, subIndex)
+end
+
 -- Scans the mail that the player just attempted to collect (Pre-Hook)
 function private.ScanCollectedMail(oFunc, attempt, index, subIndex)
 	local _, _, _, _, subject, _, _, _, _, texture = Inbox.GetHeaderInfo(index)
@@ -134,8 +148,11 @@ function private.ScanCollectedMail(oFunc, attempt, index, subIndex)
 	local success, shouldRetry = private.RecordMail(index, subIndex, attempt <= 2)
 	if not success and attempt <= 5 and (not texture or shouldRetry) then
 		-- Try again
-		wipe(private.rescanContext)
-		Vararg.IntoTable(private.rescanContext, oFunc, attempt + 1, index, subIndex)
+		local context = private.rescanContext
+		context.func = oFunc
+		context.attempt = attempt + 1
+		context.index = index
+		context.subIndex = subIndex
 		private.rescanTimer:RunForTime(0.2)
 	else
 		oFunc(index, subIndex)
@@ -324,7 +341,10 @@ function private.ValidateAuctionItemMail(index, subIndex)
 end
 
 function private.RescanHandler()
-	private.ScanCollectedMail(unpack(private.rescanContext))
+	local context = private.rescanContext
+	local func, attempt, index, subIndex = context.func, context.attempt, context.index, context.subIndex
+	wipe(context)
+	private.ScanCollectedMail(func, attempt, index, subIndex)
 end
 
 -- scans the mail that the player just attempted to send (Pre-Hook) to see if COD

@@ -1,6 +1,9 @@
 VER 3 0000000000000002 "/follow" "134357"
 /follow Karums Warrior
 END
+VER 3 0000000000000025 "assist" "134400"
+/assist Karums Warrior
+END
 VER 3 0000000000000006 "assist focus" "134400"
 #showtooltip
 /target [nomod:rctrl,@focustarget,harm,nodead]
@@ -67,13 +70,11 @@ VER 3 000000000000000C "RXP ITEM" "3615911"
 /click RXPItemFrameButton1 LeftButton
 END
 VER 3 0000000000000024 "RXPFollow" "Inv_boots_02"
-/targetexact Karums
-/follow
+/target [@party1]
+/follow party1
 END
 VER 3 0000000000000001 "RXPTargeting" "Ability_eyeoftheowl"
-/targetexact Gordunni Brute
-/targetexact Gordunni Ogre Mage
-/targetexact Gordunni Ogre
+/targetexact Gorkas
 /tm !7
 /targetlasttarget [dead]
 END

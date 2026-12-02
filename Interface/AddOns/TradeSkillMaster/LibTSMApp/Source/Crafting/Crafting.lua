@@ -13,13 +13,20 @@ local CustomPrice = LibTSMApp:Include("Price.CustomPrice")
 local AddonSettings = LibTSMApp:Include("Service.AddonSettings")
 local SlashCommands = LibTSMApp:Include("Service.SlashCommands")
 local CraftingOperation = LibTSMApp:From("LibTSMSystem"):Include("CraftingOperation")
+local Table = LibTSMApp:From("LibTSMUtil"):Include("Lua.Table")
+local MatString = LibTSMApp:From("LibTSMTypes"):Include("Crafting.MatString")
 local CustomString = LibTSMApp:From("LibTSMTypes"):Include("CustomString")
+local Group = LibTSMApp:From("LibTSMTypes"):Include("Group")
+local GroupOperation = LibTSMApp:From("LibTSMTypes"):Include("GroupOperation")
 local Addon = LibTSMApp:From("LibTSMWoW"):Include("API.Addon")
+local Item = LibTSMApp:From("LibTSMWoW"):Include("API.Item")
 local CraftingService = LibTSMApp:From("LibTSMService"):Include("Crafting")
+local ItemInfo = LibTSMApp:From("LibTSMService"):Include("Item.ItemInfo")
 local Profession = LibTSMApp:From("LibTSMService"):Include("Profession")
 local ChatMessage = LibTSMApp:From("LibTSMService"):Include("UI.ChatMessage")
 local private = {
 	settings = nil,
+	handledMatStringTemp = {},
 }
 local BAD_CRAFTING_PRICE_SOURCES = {
 	crafting = true,
@@ -151,6 +158,60 @@ end
 ---@param alts table<string,true> The result table populated with alts being used
 function Crafting.GatheringSourcesStrToTable(sourcesStr, info, alts)
 	return Gathering.SourcesStrToTable(sourcesStr, info, alts)
+end
+
+---Creates the groups for the current profession and adds its items and materials which aren't already in a group to them.
+---@return string? profName
+---@return number numItems
+---@return number numMats
+function Crafting.CreateProfessionGroups()
+	local profName = Profession.GetCurrentProfession()
+	if not profName then
+		return nil, 0, 0
+	end
+	local itemsGroupPath = Group.JoinPath(profName, L["Items"])
+	local matsGroupPath = Group.JoinPath(profName, L["Materials"])
+	for _ in GroupOperation.WithDBRebuildPaused() do
+		if not Group.Exists(profName) then
+			GroupOperation.CreateGroup(profName)
+		end
+		if not Group.Exists(itemsGroupPath) then
+			GroupOperation.CreateGroup(itemsGroupPath)
+		end
+		if not Group.Exists(matsGroupPath) then
+			GroupOperation.CreateGroup(matsGroupPath)
+		end
+	end
+
+	local numItems, numMats = 0, 0
+	assert(not next(private.handledMatStringTemp))
+	local query = Profession.CreateScannerQuery()
+		:AutoRelease()
+	for _, craftString in query:Iterator("craftString") do
+		local itemString = Profession.GetItemStringByCraftString(craftString)
+		if itemString and not Group.IsItemInGroup(itemString) and not ItemInfo.IsSoulbound(itemString) then
+			Group.SetItemGroup(itemString, itemsGroupPath)
+			numItems = numItems + 1
+		end
+		for _, matString in Profession.MatIterator(craftString) do
+			if not private.handledMatStringTemp[matString] then
+				private.handledMatStringTemp[matString] = true
+				local matType = MatString.GetType(matString)
+				if matType == MatString.TYPE.NORMAL or matType == MatString.TYPE.QUALITY then
+					for matItemString in MatString.ItemIterator(matString) do
+						local classId = ItemInfo.GetClassId(matItemString)
+						assert(classId)
+						if not Group.IsItemInGroup(matItemString) and not ItemInfo.IsSoulbound(matItemString) and not Item.VariationImpactsQualityByClass(classId) then
+							Group.SetItemGroup(matItemString, matsGroupPath)
+							numMats = numMats + 1
+						end
+					end
+				end
+			end
+		end
+	end
+	Table.WipeAndDeallocate(private.handledMatStringTemp)
+	return profName, numItems, numMats
 end
 
 

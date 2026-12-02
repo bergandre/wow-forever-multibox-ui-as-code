@@ -1939,7 +1939,7 @@ step
     >>|cRXP_WARN_Use o |T134085:0|t[|cRXP_LOOT_Olho da Sombra Ardente|r] para iniciar a missão|r
     >>|cRXP_WARN_Use LoS (linha de visão) para evitar |cRXP_ENEMY_Gazz'uz|r suas Setas das Sombras|r
     >>|cRXP_WARN_Você pode correr até as poças de água dentro da caverna para despistar o|r |cRXP_ENEMY_Emissário do Caos|r |cRXP_WARN_depois de matar|r |cRXP_ENEMY_Gazz'uz|r
-    >>|cRXP_WARN_Tenha cuidado, pois ele é difícil. Você pode pular esta missão se precisar.|r
+    >>|cRXP_WARN_Tome cuidado, pois ele é difícil. Você pode pular esta missão se precisar|r
     .collect 4903,1,832,1 --Collect Eye of Burning Shadow
     .accept 832 >>Aceite Sombras incandescentes
     .use 4903
@@ -2055,7 +2055,7 @@ step
     .target Neeru Fireblade
 step
     .goto 1454/1,-4374.75,1800.93
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Neeru|r
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Neeru Cortafogo|r
     .turnin 832 >>Entregue Sombras incandescentes
     .target Neeru Fireblade
     .isOnQuest 832
@@ -2445,6 +2445,8 @@ step
     #completewith EnterRoL
     .zone Undercity >>Vá à Cidade Baixa
 step
+    .goto 1458/0,344.000,1423.800,50,0
+    .goto 1458/0,373.200,1362.100,50,0
     .goto 1458/0,404.500,1434.700
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Master Apothecary Faranell::2055|r
     >>|cRXP_WARN_Esta é uma missão preliminar para "A nova peste"|r
@@ -2452,9 +2454,7 @@ step
     .turnin 451 >>Entregue Receita mortal
     .isQuestComplete 451
 step
-    .goto 1458/0,344.000,1423.800,50,0
-    .goto 1458/0,373.200,1362.100,50,0
-    .goto 1458/0,428.400,1417.700
+    .goto 1458/0,428.400,1417.70
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Theodore Griffs::11835|r
     .accept 95216 >>Aceite A Nova Peste
     .target Theodore Griffs::11835
@@ -2472,7 +2472,7 @@ step
 .enabledungeon ROL
     #label EnterRoL
     .goto 1458/0,188.400,1804.500
-    .subzone 16611 >>Entre em Ruins of Lordaeron
+    .subzone 16611 >>Entre nas Ruínas de Lordaeron acima de Undercity
 step
     #completewith RuinsRathma
     .isOnQuest 92421
@@ -4017,7 +4017,7 @@ step
     .target Jorn Skyseer
 step
     #optional
-    .xp 20 >>Suba até o nível 20
+    .xp 20 >>Mate inimigos até o nível 20
 step << !Tauren !Skyborne
     .goto 1413/1,-1891.48,-2391.93
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Denterroto|r
@@ -4979,7 +4979,7 @@ step
     >>Mate |cRXP_ENEMY_Senhor da Guerra Krom'zar|r quando aparecer. Pegue o |cRXP_PICK_Estandarte|r que ele deixa no chão
     >>|cRXP_WARN_Cuidado! Ele é um elite forte e protegido por pelo menos dois|r |cRXP_ENEMY_inimigos|r |cRXP_WARN_Kolkar|r
     >>|cRXP_WARN_Ele pode levar até 3 minutos para aparecer|r
-    .link https://www.youtube.com/watch?v=xrm0PWe5wf4 >>|cRXP_WARN_Clique aqui para um vídeo de guia sobre como você pode kitar|r |cRXP_ENEMY_Senhor da Guerra Krom'zar|r
+    .link https://www.youtube.com/watch?v=xrm0PWe5wf4 >>|cRXP_WARN_Clique aqui para ver como atrair e manter à distância o|r |cRXP_ENEMY_Senhor da Guerra Krom'zar|r
     .complete 4021,1 --Piece of Krom'zar's Banner (1)
     .unitscan Warlord Krom'zar
     .isQuestTurnedIn 852

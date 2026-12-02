@@ -62,35 +62,21 @@ function AuctioningBagScrollTable:__init()
 	self.__super:__init(COL_INFO)
 	self._customSourceItemStringDataCol = "item_tooltip"
 	self._data.slotId = {}
-	self._query = nil ---@type DatabaseQuery!
 	self._selectedItems = {}
 	self._dragDataIndex = nil
 end
 
 function AuctioningBagScrollTable:Release()
-	local query = self._query
-	self._query = nil
 	self._dragDataIndex = nil
 	wipe(self._selectedItems)
 	self.__super:Release()
-	if query then
-		query:Release()
-	end
 end
 
 ---Sets the query used to populate the table.
 ---@param query DatabaseQuery The query object
 ---@return self
 function AuctioningBagScrollTable:SetQuery(query)
-	assert(self._settings)
-	assert(not self._query)
-	self._query = query
-	query
-		:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_DrawSortFlag()
-	self:_AddQueryUpdatePublisher(query, self:__closure("_HandleQueryUpdate"))
-	return self
+	return self:_SetSortedQuery(query, true)
 end
 
 ---Iterates over the selected items.
@@ -141,7 +127,7 @@ end
 -- Protected/Private Class Methods
 -- ============================================================================
 
-function AuctioningBagScrollTable.__private:_HandleQueryUpdate()
+function AuctioningBagScrollTable.__protected:_HandleQueryUpdate()
 	-- TODO: Optimize this using diffs
 	for _, tbl in pairs(self._data) do
 		wipe(tbl)
@@ -223,20 +209,4 @@ function AuctioningBagScrollTable.__private:_UpdateSelectionState()
 	end
 	self._bindings:Process("NONE_SELECTED", noneSelected)
 	self._bindings:Process("ALL_SELECTED", allSelected)
-end
-
----@param button ButtonExtended
----@param mouseButton MouseButton
-function AuctioningBagScrollTable.__protected:_HandleHeaderCellClick(button, mouseButton)
-	local id = Table.GetDistinctKey(self._header.cells, button)
-	if not COL_INFO[id] or not COL_INFO[id].sortField then
-		-- Don't allow sorting by this row
-		return
-	end
-	if not self.__super:_HandleHeaderCellClick(button, mouseButton) then
-		return
-	end
-	self._query:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_HandleQueryUpdate()
 end

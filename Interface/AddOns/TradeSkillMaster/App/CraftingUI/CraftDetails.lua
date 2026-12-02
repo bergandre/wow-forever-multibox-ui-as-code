@@ -6,13 +6,12 @@
 
 local App = select(2, ...).App
 local L = App.Locale.GetTable()
-local Table = App:From("LibTSMUtil"):Include("Lua.Table")
 local Money = App:From("LibTSMUtil"):Include("UI.Money")
 local CraftString = App:From("LibTSMTypes"):Include("Crafting.CraftString")
-local MatQuantityString = App:From("LibTSMTypes"):Include("Crafting.MatQuantityString")
 local MatString = App:From("LibTSMTypes"):Include("Crafting.MatString")
 local RecipeString = App:From("LibTSMTypes"):Include("Crafting.RecipeString")
 local TradeSkill = App:From("LibTSMWoW"):Include("API.TradeSkill")
+local Event = App:From("LibTSMWoW"):Include("Service.Event")
 local TimeFormat = App:From("LibTSMWoW"):Include("UI.TimeFormat")
 local Crafting = App:From("LibTSMService"):Include("Crafting")
 local BagTracking = App:From("LibTSMService"):Include("Inventory.BagTracking")
@@ -24,14 +23,8 @@ local CraftingUIUtils = App:From("LibTSMUI"):Include("Crafting.CraftingUIUtils")
 local UIElements = App:From("LibTSMUI"):Include("UIElements")
 local UIUtils = App:From("LibTSMUI"):Include("Util.UIUtils")
 local private = {
-	matsTemp = {},
-	qualityMatsTemp = {},
-	optionalMatsTemp = {},
 	rankDropdownTemp = {},
 }
-local MAX_CRAFT_RANK = 3
-local MAX_CRAFT_LEVEL = 4
-local MAX_CRAFT_QUALITY = 5
 local CRAFT_TYPE_BUTTON_TEXT_LOOKUP = {
 	ITEM = L["Craft"],
 	RESEARCH = L["Craft"],
@@ -79,8 +72,7 @@ CraftDetails._STATE_SCHEMA = CraftDetails._STATE_SCHEMA:Extend("CraftDetailsStat
 	:AddOptionalStringField("recipeString")
 	:AddNumberField("numCraftable", 0)
 	:AddBooleanField("hasVellum", false)
-	:AddOptionalStringField("neededTools")
-	:AddOptionalNumberField("remainingCooldown")
+	:AddOptionalEnumField("craftBlocker", Crafting.CRAFT_BLOCKER)
 	:AddOptionalEnumField("craftingSource", CraftingUIUtils.CRAFTING_SOURCE)
 	:AddBooleanField("canCraft", false)
 	:AddStringField("craftType", "NONE")
@@ -100,13 +92,17 @@ CraftDetails:_AddActionScripts("OnQueueButtonClick", "OnCraftButtonMouseDown", "
 function CraftDetails:__init()
 	self.__super:__init()
 	BagTracking.RegisterCallback(self:__closure("_HandleCraftableUpdate"))
+	if App.IsRetail() or App.IsForever() then
+		Event.Register("TRADE_SKILL_LIST_UPDATE", self:__closure("_HandleTradeSkillUpdate"))
+	else
+		Event.Register("TRADE_SKILL_UPDATE", self:__closure("_HandleTradeSkillUpdate"))
+		Event.Register("CRAFT_UPDATE", self:__closure("_HandleTradeSkillUpdate"))
+	end
 	self._childManager = self:_CreateUIManager(self:__closure("_ActionHandler"))
 		:SuppressActionLog("ACTION_SEND_CRAFT_BUTTON_ACTION_SCRIPT")
 		:SuppressActionLog("ACTION_HANDLE_ITEM_SELECTED_CHANGED")
 
-	self._state:PublisherForFunctionWithKeys(private.CraftStringToNeededTools, "craftString")
-		:AssignToTableKey(self._state, "neededTools")
-	self._state:Publisher([[not neededTools and not remainingCooldown and numCraftable > 0 and craftingSource == nil]])
+	self._state:Publisher([[craftBlocker == nil and craftingSource == nil]])
 		:Share()
 		:AssignToTableKey(self._state, "canCraft")
 		:CallFunction(self:__closure("_UpdateClassicCraftingButton"))
@@ -184,17 +180,17 @@ function CraftDetails:Acquire()
 				:SetMargin(16, 0, 0, 0)
 				:SetFont("body/medium/small")
 				:SetTextColor("error/main")
-				:SetText(self._state:PublisherForFunctionWithKeys(private.StateToErrStr, "craftString", "neededTools", "remainingCooldown", "numCraftable"))
+				:SetText(self._state:PublisherForFunctionWithKeys(private.StateToErrStr, "craftString", "craftBlocker"))
 			)
 			:AddChild(UIElements.New("Text", "costLabel")
 				:SetWidth("AUTO")
 				:SetMargin(24, 4, 0, 0)
-				:SetFont("body/regular/small")
+				:SetFont("body/medium/small")
 				:SetText(L["Crafting Cost"]..":")
 			)
 			:AddChild(UIElements.New("Text", "costText")
 				:SetWidth("AUTO")
-				:SetFont("numeric/regular/x-small")
+				:SetFont("body/regular/small")
 				:BindElement(self._state, "costText")
 				:SetText(craftingCostPublisher:MapNonNil(Money.ToStringForUI):CoalesceNil("---"))
 			)
@@ -323,10 +319,7 @@ function CraftDetails:Acquire()
 		self:AddCancellable(craftingSourcePublisher:EndShare())
 	end
 
-	craftStringPublisher
-		:MapNonNil(Profession.GetRemainingCooldown)
-		:AssignToTableKey(self._state, "remainingCooldown")
-		:EndShare()
+	craftStringPublisher:EndShare()
 	recipeStringPublisher
 		:MapNonNil(Profession.HasVellum)
 		:CoalesceNil(false)
@@ -343,31 +336,11 @@ end
 function CraftDetails:SetSpellId(value)
 	if value == nil or type(value) == "number" then
 		assert(#private.rankDropdownTemp == 0)
-		local knownRank, lowestQuality = nil, nil
-		if value then
-			for i = 1, MAX_CRAFT_RANK do
-				if Profession.GetIndexByCraftString(CraftString.Get(value, i)) then
-					knownRank = i
-					break
-				end
-			end
-			for i = 1, MAX_CRAFT_LEVEL do
-				if Profession.GetIndexByCraftString(CraftString.Get(value, nil, i)) then
-					tinsert(private.rankDropdownTemp, format(L["Rank %d"], i))
-				else
-					break
-				end
-			end
-			for i = 1, MAX_CRAFT_QUALITY do
-				if Profession.GetIndexByCraftString(CraftString.Get(value, nil, nil, i)) then
-					lowestQuality = i
-					break
-				end
-			end
+		local craftString = value and Profession.GetDefaultCraftString(value) or nil
+		local highestLevel = craftString and CraftString.GetLevel(craftString) or nil
+		for i = 1, highestLevel or 0 do
+			tinsert(private.rankDropdownTemp, format(L["Rank %d"], i))
 		end
-		local highestLevel = #private.rankDropdownTemp
-		highestLevel = highestLevel > 0 and highestLevel or nil
-		local craftString = value and CraftString.Get(value, knownRank, highestLevel, lowestQuality) or nil
 		self._state.rankDropdown
 			:SetItems(private.rankDropdownTemp)
 			:SetSelectedItem(highestLevel and private.rankDropdownTemp[highestLevel] or nil, true)
@@ -475,8 +448,8 @@ function CraftDetails.__private:_ActionHandler(manager, state, action, ...)
 			return
 		end
 		assert(state.craftString)
-		state.neededTools = private.CraftStringToNeededTools(state.craftString)
 		state.numCraftable = Profession.IsSalvage(state.craftString) and self:_GetSalvageCraftNum() or Crafting.GetNumCraftableRecipeString(state.recipeString)
+		state.craftBlocker = Crafting.GetCraftBlocker(state.recipeString, state.itemSelector:GetNextSalvageSlotId())
 		state.hasVellum = Profession.HasVellum(state.recipeString)
 	elseif action == "ACTION_SET_RECIPE_STRING" then
 		state.recipeString = ...
@@ -524,8 +497,15 @@ function CraftDetails.__private:_HandleCraftableUpdate()
 		self._state.numCraftable = Crafting.GetNumCraftableRecipeString(self._state.recipeString)
 	end
 
-	self._state.neededTools = private.CraftStringToNeededTools(self._state.craftString)
+	self._state.craftBlocker = Crafting.GetCraftBlocker(self._state.recipeString, self._state.itemSelector:GetNextSalvageSlotId())
 	self._state.hasVellum = Profession.HasVellum(self._state.recipeString)
+end
+
+function CraftDetails.__private:_HandleTradeSkillUpdate()
+	if not self._state.acquired or not self._state.recipeString then
+		return
+	end
+	self._state.craftBlocker = Crafting.GetCraftBlocker(self._state.recipeString, self._state.itemSelector:GetNextSalvageSlotId())
 end
 
 function CraftDetails.__private:_UpdateRecipeString(wipeExisting)
@@ -533,44 +513,10 @@ function CraftDetails.__private:_UpdateRecipeString(wipeExisting)
 		self._state.recipeString = nil
 		return
 	end
-	assert(not next(private.optionalMatsTemp))
-	if self._state.recipeString and not wipeExisting then
-		-- Ensure the existing optional mats are valid for the selected recipe and can be used with the selected craft level
-		for _, slotId, matQuantityString in RecipeString.OptionalMatIterator(self._state.recipeString) do
-			if Profession.IsValidOptionalMat(self._state.craftString, slotId, matQuantityString) then
-				private.optionalMatsTemp[slotId] = matQuantityString
-			end
-		end
-	end
-
+	local prevRecipeString = not wipeExisting and self._state.recipeString or nil
 	-- Clear the salvage Item Selector
 	self._state.itemSelector:SetSelection(nil)
-	-- Populate the quality mats
-	assert(not next(private.matsTemp) and not next(private.qualityMatsTemp))
-	for _, matString, quantity in Profession.MatIterator(self._state.craftString) do
-		private.matsTemp[matString] = quantity
-	end
-	if not Crafting.GetQualityMats(self._state.craftString, private.matsTemp, private.qualityMatsTemp) then
-		wipe(private.qualityMatsTemp)
-	end
-	for _, matString in Profession.MatIterator(self._state.craftString) do
-		local matType = MatString.GetType(matString)
-		local quantity = private.matsTemp[matString]
-		assert(quantity)
-		if matType == MatString.TYPE.QUALITY then
-			local slotId = MatString.GetSlotId(matString)
-			local matQuantityString = Table.KeyByValue(private.qualityMatsTemp, matString)
-			private.optionalMatsTemp[slotId] = private.optionalMatsTemp[slotId] or matQuantityString or MatQuantityString.GetForSingleItem(MatString.GetQualityItem(matString, 1), quantity)
-		elseif matType == MatString.TYPE.REQUIRED and not Profession.IsSalvage(self._state.craftString) then
-			local slotId = MatString.GetSlotId(matString)
-			private.optionalMatsTemp[slotId] = private.optionalMatsTemp[slotId] or MatQuantityString.GetForSingleItem(MatString.GetRequiredItem(matString, 1), quantity)
-		end
-	end
-	wipe(private.matsTemp)
-	wipe(private.qualityMatsTemp)
-
-	self._state.recipeString = RecipeString.FromCraftString(self._state.craftString, private.optionalMatsTemp, self._state.useConcentration and 1 or nil)
-	wipe(private.optionalMatsTemp)
+	self._state.recipeString = Crafting.GetDefaultRecipeString(self._state.craftString, prevRecipeString, self._state.useConcentration)
 end
 
 function CraftDetails.__private:_GetSalvageCraftNum()
@@ -578,34 +524,12 @@ function CraftDetails.__private:_GetSalvageCraftNum()
 	if not slotId then
 		return 0, 0
 	end
-	assert(self._state.craftString and self._state.recipeString)
-	local requiredQty = Profession.GetCraftedQuantityRange(self._state.craftString)
-	local craftable = floor(BagTracking.GetQuantityBySlotId(slotId) / requiredQty)
-	local _, _, hasQualityMats = Profession.GetRecipeQualityInfo(self._state.craftString)
-	if hasQualityMats then
-		local qualityCraftable = min(craftable, Crafting.GetNumCraftableRecipeString(self._state.recipeString))
-		if qualityCraftable > 0 then
-			self._state.quantityInputValue = qualityCraftable
-		end
-		return qualityCraftable, craftable
-	else
-		if craftable > 0 then
-			self._state.quantityInputValue = craftable
-		end
-		return craftable, 0
+	assert(self._state.recipeString)
+	local num, numFromSlot = Crafting.GetNumSalvageCraftable(self._state.recipeString, slotId)
+	if num > 0 then
+		self._state.quantityInputValue = num
 	end
-end
-
-function CraftDetails.__private:_HandleDialogRecipeStringChanged(_, recipeString)
-	self._state.recipeString = recipeString
-end
-
-function CraftDetails.__private:_HandleItemClick()
-	assert(self._state.craftString)
-	local itemString = Profession.GetResultInfo(self._state.craftString)
-	if itemString then
-		UIUtils.HandleModifiedItemClick(itemString)
-	end
+	return num, numFromSlot
 end
 
 function CraftDetails.__private:_UpdateClassicCraftingButton(canCraft)
@@ -633,22 +557,18 @@ end
 -- Private Helper Functions
 -- ============================================================================
 
-function private.StateToErrStr(craftString, neededTools, remainingCooldown, numCraftable)
+function private.StateToErrStr(craftString, craftBlocker)
 	if not craftString then
 		return ""
-	elseif neededTools then
-		return REQUIRES_LABEL.." "..neededTools
-	elseif remainingCooldown then
-		return format(L["On Cooldown for %s"], TimeFormat.Duration(remainingCooldown))
-	elseif numCraftable == 0 then
+	elseif craftBlocker == Crafting.CRAFT_BLOCKER.TOOLS then
+		return REQUIRES_LABEL.." "..(Profession.NeededTools(craftString) or "")
+	elseif craftBlocker == Crafting.CRAFT_BLOCKER.COOLDOWN then
+		return format(L["On Cooldown for %s"], TimeFormat.Duration(Profession.GetRemainingCooldown(craftString) or 0))
+	elseif craftBlocker == Crafting.CRAFT_BLOCKER.MATS then
 		return L["Missing Materials"]
 	else
 		return ""
 	end
-end
-
-function private.CraftStringToNeededTools(craftString)
-	return craftString and Profession.NeededTools(craftString) or nil
 end
 
 function private.CraftStringToRankText(craftString)

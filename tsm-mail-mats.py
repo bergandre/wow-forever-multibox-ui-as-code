@@ -124,7 +124,10 @@ AH_MIN = "10s"
 # IDs from the TSM item cache; 213548 / 213564 are in AppData near them but unnamed - not added.
 AH_ITEMS_PREFIX, AH_ITEMS_OP = "AH - ", "Items to AH"
 AH_ITEMS = {"Mage Scrolls": [211780, 211784, 211785, 211786, 211787, 211853, 211854, 211855,
-                             213543, 213544, 213545, 213546, 213547, 281015, 281016, 281017, 281018]}
+                             213543, 213544, 213545, 213546, 213547, 281015, 281016, 281017, 281018],
+            # Ornate Bronze, Heavy Bronze, Iron, Strong Iron, Steel, Reinforced Steel, Mithril, Thorium, Eternium
+            "Lockboxes": [4632, 4633, 4634, 4636, 4637, 4638, 5758, 5759, 5760]}
+AH_ITEMS_MAIL_ONLY = ["Lockboxes"]  # mailed to the AH char but not posted (no Auctioning op)
 # Auctioning op on the storage groups of professions the user chose to sell (Tailoring postponed,
 # 2026-11-20). #Default undercuts down to 25% of market - too cheap for dumping 500 Silk.
 SELL_OP, SELL_ROUTES = "Sell Mats", ["Tailoring"]
@@ -180,15 +183,26 @@ def ah_keep_qty(outgrown_level):
 
 
 def account_mains():
-    """account dir -> (highest-level character, its level) from BagBrother."""
-    lua = ('dofile(arg[1]) local m, who = 0, "" for _, chars in pairs(BrotherBags or {}) do if type(chars) == "table" then '
-           'for n, d in pairs(chars) do if type(d) == "table" and tonumber(d.level) and d.level > m then m, who = d.level, n end '
-           'end end end print(who .. "\\t" .. m)')
+    """account dir -> (highest-level character, its level).
+
+    Characters come from BagBrother, levels from NovaInstanceTracker: on a real logout BagBrother saves a
+    wrong level on Forever (warrior 66 / priest 42 at real level 48, 2026-11-28), right only after /reload.
+    BagBrother's level is the fallback when NovaInstanceTracker doesn't know the character."""
+    lua = ('dofile(arg[1]) for _, chars in pairs(BrotherBags or {}) do if type(chars) == "table" then '
+           'for n, d in pairs(chars) do if type(d) == "table" and tonumber(d.level) then print(n .. "\\t" .. d.level) end '
+           'end end end')
     mains = {}
     for bb in ROOT.glob("WTF/Account/*/SavedVariables/BagBrother.lua"):
-        out = subprocess.run(["lua", "-", str(bb)], input=lua, capture_output=True, text=True).stdout.strip()
-        name, _, lvl = out.partition("\t")
-        mains[bb.parent.parent.name] = (name, int(lvl or 0))
+        out = subprocess.run(["lua", "-", str(bb)], input=lua, capture_output=True, text=True).stdout
+        chars = {n: int(l) for n, _, l in (line.partition("\t") for line in out.splitlines())}
+        nit = bb.with_name("NovaInstanceTracker.lua")
+        if nit.exists():
+            txt = nit.read_text(encoding="utf-8", errors="ignore")
+            for m in re.finditer(r'\["level"\] = (\d+),', txt):
+                names = re.findall(r'\n\["([A-Z][^"]+)"\] = \{', txt[max(0, m.start() - 4000):m.start()])
+                if names and names[-1] in chars:
+                    chars[names[-1]] = int(m.group(1))
+        mains[bb.parent.parent.name] = max(chars.items(), key=lambda c: c[1], default=("", 0))
     return mains
 
 
@@ -382,6 +396,7 @@ for group, ids in pairs(plan.ah_items.groups) do
   groups[group] = { Mailing = { plan.ah_items.op, override = true }, Sniper = { override = true },
     Shopping = { override = true }, Auctioning = { plan.sell.op, override = true }, Crafting = { override = true },
     Warehousing = { override = true }, Vendoring = { override = true } }
+  for _, g in pairs(plan.ah_items.mail_only) do if g == group then groups[group].Auctioning = { override = true } end end
   for _, id in pairs(ids) do items["i:" .. id] = group; ah_items = ah_items + 1 end
 end
 print(string.format("AH items: %d grouped -> %s", ah_items, plan.ah.target))
@@ -477,6 +492,7 @@ def main():
                 "ah": {"op": AH_OP, "target": AH_TARGET, "keep_qty": ah_keep_qty(outgrown),
                        "groups": {n + 1: g for n, g in enumerate(AH_GROUPS)}},
                 "ah_items": {"prefix": AH_ITEMS_PREFIX, "op": AH_ITEMS_OP,
+                             "mail_only": {n + 1: AH_ITEMS_PREFIX + g for n, g in enumerate(AH_ITEMS_MAIL_ONLY)},
                              "groups": {AH_ITEMS_PREFIX + g: {n + 1: i for n, i in enumerate(ids)}
                                         for g, ids in AH_ITEMS.items()}}}
         tmp = tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False)  # plan as a Lua table literal

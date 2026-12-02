@@ -260,7 +260,7 @@ end
 function CraftingMatList.__private:_HandleBagUpdate(itemsChanged)
 	for i, itemString in ipairs(self._itemString) do
 		if itemsChanged[itemString] then
-			self._playerQuantity[i] = BagTracking.GetCraftingMatQuantity(itemString) + WarbankTracking.GetQuantity(itemString)
+			self._playerQuantity[i] = Profession.GetMatQuantity(itemString)
 			local row = self:_GetRow(i)
 			if row then
 				self:_HandleRowDraw(row)
@@ -311,7 +311,7 @@ function CraftingMatList.__private:_AddMaterial(itemString, quantity, matString,
 	tinsert(self._text, displayName or Theme.GetColor("error/main"):ColorText("?"))
 	tinsert(self._icon, ItemInfo.GetTexture(itemString) or ItemInfo.GetTexture(ItemString.GetUnknown()))
 	tinsert(self._quantity, quantity)
-	tinsert(self._playerQuantity, BagTracking.GetCraftingMatQuantity(itemString) + WarbankTracking.GetQuantity(itemString))
+	tinsert(self._playerQuantity, Profession.GetMatQuantity(itemString))
 	tinsert(self._isQualityMat, isQualityMat)
 	tinsert(self._matString, matString)
 	tinsert(self._matQuantityString, matQuantityString)

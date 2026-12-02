@@ -53,12 +53,10 @@ VendorSellScrollTable:_AddActionScripts("OnIgnoreItem", "OnSellItem")
 function VendorSellScrollTable:__init()
 	self.__super:__init(COL_INFO)
 	self._customSourceItemStringDataCol = "item_tooltip"
-	self._query = nil ---@type DatabaseQuery!
-	self._queryResetFiltersFunc = nil
+	self._queryResetFiltersFunc = nil ---@type fun(query: DatabaseQuery)!
 end
 
 function VendorSellScrollTable:Release()
-	self._query = nil
 	self._queryResetFiltersFunc = nil
 	self.__super:Release()
 end
@@ -68,16 +66,9 @@ end
 ---@param resetFiltersFunc fun(query: DatabaseQuery) Function to reset the filters on the query
 ---@return self
 function VendorSellScrollTable:SetQuery(query, resetFiltersFunc)
-	assert(self._settings)
-	assert(not self._query)
-	self._query = query
 	self._queryResetFiltersFunc = resetFiltersFunc
 	resetFiltersFunc(query)
-	query:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_DrawSortFlag()
-	self:_AddQueryUpdatePublisher(query, self:__closure("_HandleQueryUpdate"))
-	return self
+	return self:_SetSortedQuery(query, false)
 end
 
 ---Sets the filter.
@@ -86,6 +77,7 @@ end
 function VendorSellScrollTable:SetFilters(nameValue)
 	if nameValue == nil or type(nameValue) == "string" then
 		---@cast nameValue string|nil
+		self._queryResetFiltersFunc(self._query)
 		if nameValue then
 			self._query:Matches("name", String.Escape(nameValue))
 		end
@@ -102,7 +94,7 @@ end
 -- Protected/Private Class Methods
 -- ============================================================================
 
-function VendorSellScrollTable.__private:_HandleQueryUpdate()
+function VendorSellScrollTable.__protected:_HandleQueryUpdate()
 	-- TODO: Optimize this using diffs
 	for _, tbl in pairs(self._data) do
 		wipe(tbl)
@@ -149,15 +141,6 @@ end
 
 function VendorSellScrollTable.__protected:_HandleRowLeave()
 	SetCursor(nil)
-end
-
-function VendorSellScrollTable.__protected:_HandleHeaderCellClick(button, mouseButton)
-	if not self.__super:_HandleHeaderCellClick(button, mouseButton) then
-		return
-	end
-	self._query:ResetOrderBy()
-		:OrderBy(self:_GetSortFieldInfo())
-	self:_HandleQueryUpdate()
 end
 
 function VendorSellScrollTable.__private:_GetActionIconTooltip()

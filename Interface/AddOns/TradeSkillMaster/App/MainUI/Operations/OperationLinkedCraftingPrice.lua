@@ -39,9 +39,6 @@ function OperationLinkedCraftingPrice:Acquire()
 	for _ in self._state:WithAutoStorePaused() do
 		local disablePublisher = self._state:Publisher([[relationshipSet or disabled]])
 			:Share()
-		local toggleValuePublisher = self._state:Publisher("toggleValue")
-			:Share()
-		self:SetHeight(toggleValuePublisher:ReplaceBooleanWith(76, 40))
 		self:AddChild(UIElements.New("ToggleYesNo", "toggle")
 			:SetHeight(18)
 			:BindElement(self._state, "toggle")
@@ -55,10 +52,9 @@ function OperationLinkedCraftingPrice:Acquire()
 			:SetMargin(0, 0, 12, 0)
 			:BindElement(self._state, "input")
 			:SetDisabled(disablePublisher)
-			:SetShown(toggleValuePublisher)
+			:SetShown(self._state:Publisher("toggleValue"))
 		)
 		self:AddCancellable(disablePublisher:EndShare())
-		self:AddCancellable(toggleValuePublisher:EndShare())
 	end
 end
 
@@ -120,14 +116,16 @@ function OperationLinkedCraftingPrice.__protected:_ActionHandler(manager, state,
 		if not state.isConfigured then
 			return
 		end
-		if value then
-			if self._defaultValue ~= nil then
-				Operation.GetSettings(self._typeName, self._operationName)[self._settingKey] = self._defaultValue
+		if not state.relationshipSet then
+			if value then
+				if self._defaultValue ~= nil then
+					Operation.GetSettings(self._typeName, self._operationName)[self._settingKey] = self._defaultValue
+				else
+					Operation.Reset(self._typeName, self._operationName, self._settingKey)
+				end
 			else
-				Operation.Reset(self._typeName, self._operationName, self._settingKey)
+				Operation.GetSettings(self._typeName, self._operationName)[self._settingKey] = ""
 			end
-		else
-			Operation.GetSettings(self._typeName, self._operationName)[self._settingKey] = ""
 		end
 		self:_UpdateValue()
 		self:_SendActionScript("OnValueChanged", value)
