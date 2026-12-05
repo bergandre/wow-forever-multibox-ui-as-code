@@ -1,0 +1,17 @@
+
+HandyNotes_ClassTrainersDB = {
+["profileKeys"] = {
+["Karums Priest"] = "Default",
+},
+["global"] = {
+["setupDone"] = true,
+},
+["profiles"] = {
+["Default"] = {
+["portal"] = false,
+["pet"] = false,
+["demon"] = false,
+["myClassOnly"] = true,
+},
+},
+}

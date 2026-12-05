@@ -421,6 +421,6 @@ PawnCommon = {
 ["ButtonPosition"] = 2,
 ["Digits"] = 1,
 ["ShowQuestUpgradeAdvisor"] = true,
-["LastVersion"] = 2.1408,
+["LastVersion"] = 2.1411,
 ["ShownGettingStarted"] = true,
 }

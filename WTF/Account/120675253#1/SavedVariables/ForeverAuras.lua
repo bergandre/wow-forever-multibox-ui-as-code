@@ -9,16 +9,16 @@ ForeverAurasSaved = {
 ["minimap"] = {
 ["hide"] = false,
 },
-["lastUpgrade"] = 1794403479,
-["dbVersion"] = 91,
+["historyCutoff"] = 730,
+["dbVersion"] = 93,
 ["migrationCutoff"] = 730,
-["registered"] = {
+["features"] = {
 },
 ["displays"] = {
 },
-["historyCutoff"] = 730,
+["lastUpgrade"] = 1796230630,
 ["totemNames"] = {
 },
-["features"] = {
+["registered"] = {
 },
 }

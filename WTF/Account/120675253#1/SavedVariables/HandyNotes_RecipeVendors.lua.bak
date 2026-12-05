@@ -1,0 +1,13 @@
+
+HandyNotes_RecipeVendorsDB = {
+["global"] = {
+["setupDone"] = true,
+},
+["profileKeys"] = {
+["Karums Warrior"] = "Default",
+},
+["profiles"] = {
+["Default"] = {
+},
+},
+}

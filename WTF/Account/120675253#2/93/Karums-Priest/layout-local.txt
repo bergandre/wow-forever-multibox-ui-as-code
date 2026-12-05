@@ -8,9 +8,9 @@ W: 50
 H: 50
 Frame: RXPFrame
 FrameLevel: 1
-Anchor: BOTTOMRIGHT
-X: -198
-Y: 150
+Anchor: RIGHT
+X: -196
+Y: -254
 W: 515
 H: 28
 Frame: Grid2LayoutFrame

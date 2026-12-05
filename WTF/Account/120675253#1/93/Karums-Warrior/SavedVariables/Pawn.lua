@@ -1,6 +1,6 @@
 
 PawnOptions = {
-["LastVersion"] = 2.1408,
+["LastVersion"] = 2.1411,
 ["LastPlayerFullName"] = "Karums Warrior",
 ["AutoSelectScales"] = false,
 ["ItemLevels"] = {
@@ -19,10 +19,22 @@ PawnOptions = {
 ["Level"] = 53,
 ["Link"] = "|cnIQ2:|Hitem:12428::::::::50:1491:::::::::|h[Imperial Plate Shoulders]|h|r",
 },
+[13] = {
+["ID"] = 270225,
+["Level"] = 51,
+["AlsoFitsIn"] = 14,
+["Link"] = "|cnIQ2:|Hitem:270225::::::::51:1491::11:::::::|h[Jewel of the Guard Captain]|h|r",
+},
 [7] = {
 ["ID"] = 19117,
 ["Level"] = 50,
 ["Link"] = "|cnIQ2:|Hitem:19117::::::::51:1491::11:::::::|h[Laquered Wooden Plate Legplates]|h|r",
+},
+[14] = {
+["ID"] = 19120,
+["Level"] = 51,
+["AlsoFitsIn"] = 13,
+["Link"] = "|cnIQ2:|Hitem:19120::::::::51:1491::11:::::::|h[Rune of the Guard Captain]|h|r",
 },
 [15] = {
 ["ID"] = 10174,
@@ -50,15 +62,14 @@ PawnOptions = {
 ["Link"] = "|cnIQ2:|Hitem:277221::::::::46:1491::11:::::::|h[Grimtotem Naturalist's Tunic]|h|r",
 },
 [10] = {
-["ID"] = 9632,
-["Level"] = 45,
-["Link"] = "|cnIQ2:|Hitem:9632::::::::46:1491::11:::::::|h[Jangdor's Handcrafted Gloves]|h|r",
+["ID"] = 19126,
+["Level"] = 49,
+["Link"] = "|cnIQ2:|Hitem:19126::::::::52:1491::11:::::::|h[Slagplate Gauntlets]|h|r",
 },
 [17] = {
-["ID"] = 6802,
-["Level"] = 44,
-["AlsoFitsIn"] = 16,
-["Link"] = "|cnIQ3:|Hitem:6802::::::::41:1491::11:::::::|h[Sword of Omen]|h|r",
+["ID"] = 9643,
+["Level"] = 51,
+["Link"] = "|cnIQ2:|Hitem:9643::::::::52:1491::11:::::::|h[Optomatic Deflector]|h|r",
 },
 [11] = {
 ["ID"] = 9533,

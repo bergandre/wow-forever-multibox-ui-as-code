@@ -1,7 +1,7 @@
 
 Bagnonium_Sets = {
 ["latest"] = {
-["id"] = "12.1.12",
+["id"] = "12.1.15",
 ["who"] = "Karums Warrior",
 },
 ["global"] = {
@@ -29,12 +29,15 @@ Bagnonium_Sets = {
 ["x"] = -262.435237244978,
 ["borderColor"] = {
 },
-["height"] = 500.0015258789063,
+["height"] = 500.00146484375,
+["showBags"] = true,
 ["activeRules"] = {
 ["tabs"] = "all",
 ["sidebar"] = "all",
 },
-["showBags"] = true,
+["breaks"] = {
+0,
+},
 },
 ["guild"] = {
 ["rules"] = {
@@ -50,18 +53,22 @@ Bagnonium_Sets = {
 "miscellaneous",
 },
 },
+["width"] = 637,
 ["borderColor"] = {
 },
 ["color"] = {
 },
-["height"] = 448.0000305175781,
+["height"] = 448.0000610351563,
 ["activeRules"] = {
 ["tabs"] = "all",
 ["sidebar"] = "all",
 },
-["width"] = 637,
+["breaks"] = {
+0,
+},
 },
 ["bank"] = {
+["width"] = 926.9995727539062,
 ["rules"] = {
 ["tabs"] = {
 "all",
@@ -87,7 +94,9 @@ Bagnonium_Sets = {
 ["tabs"] = "all",
 ["sidebar"] = "all",
 },
-["width"] = 926.9995727539062,
+["breaks"] = {
+0,
+},
 },
 },
 ["customRules"] = {
@@ -101,15 +110,15 @@ Bagnonium_Sets = {
 },
 ["soul"] = {
 },
-["leather"] = {
+["inscribe"] = {
 },
 ["mine"] = {
 },
 ["gem"] = {
 },
-["inscribe"] = {
+["leather"] = {
 },
-["reagent"] = {
+["fridge"] = {
 },
 ["engineer"] = {
 },
@@ -117,7 +126,7 @@ Bagnonium_Sets = {
 },
 ["tackle"] = {
 },
-["fridge"] = {
+["reagent"] = {
 },
 ["enchant"] = {
 },

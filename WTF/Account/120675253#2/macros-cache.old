@@ -74,8 +74,7 @@ VER 3 0000000000000024 "RXPFollow" "Inv_boots_02"
 /follow party1
 END
 VER 3 0000000000000001 "RXPTargeting" "Ability_eyeoftheowl"
-/targetexact Primal Torntusk
-/targetexact Huntsman Markhor
+/targetexact Incendosaur
 /tm !7
 /targetlasttarget [dead]
 END

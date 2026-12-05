@@ -1,12 +1,24 @@
 
 AtlasLootDB = {
 ["global"] = {
-["themeChoiceShown"] = true,
-["legacyHintShown"] = true,
-["__addonrevision"] = 12987,
-["Changelog"] = {
-["lastSeen"] = 5,
+["profileChoice"] = {
+["Karums"] = "Karums Priest",
 },
+["legacyHintShown"] = true,
+["minimapMigrated"] = true,
+["Changelog"] = {
+["lastSeen"] = 14,
+},
+["minimap"] = {
+["minimapPos"] = 197.1880540290187,
+},
+["__addonrevision"] = 13046,
+["NewMarkers"] = {
+["seen"] = {
+},
+["since"] = "",
+},
+["themeChoiceShown"] = true,
 },
 ["profileKeys"] = {
 ["Gniloe - CAMWOW EU4 Realm 4 PvP"] = "Gniloe - CAMWOW EU4 Realm 4 PvP",

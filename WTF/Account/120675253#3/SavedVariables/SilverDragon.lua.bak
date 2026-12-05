@@ -8,8 +8,8 @@ SilverDragon3DB = {
 ["Cooking Altchar"] = "Default",
 ["Invited Friend"] = "Default",
 ["Skinning Altchar"] = "Default",
-["Tailoring Altchar"] = "Default",
 ["Invited Undead"] = "Default",
+["Tailoring Altchar"] = "Default",
 },
 ["namespaces"] = {
 ["ClickTarget"] = {

@@ -1,9 +1,12 @@
 
 Bagnonium_Sets = {
 ["latest"] = {
+["id"] = "12.1.15",
+["who"] = "Karums Warrior",
 },
 ["global"] = {
 ["inventory"] = {
+["width"] = 400.0014953613281,
 ["rules"] = {
 ["tabs"] = {
 "all",
@@ -24,16 +27,16 @@ Bagnonium_Sets = {
 ["showBags"] = true,
 ["color"] = {
 },
-["height"] = 500.0018615722656,
+["height"] = 500.0020141601563,
 ["activeRules"] = {
 ["tabs"] = "all",
 ["sidebar"] = "all",
 },
-["width"] = 400.0015258789063,
+["breaks"] = {
+0,
+},
 },
 ["guild"] = {
-["color"] = {
-},
 ["rules"] = {
 ["tabs"] = {
 "all",
@@ -47,12 +50,18 @@ Bagnonium_Sets = {
 "miscellaneous",
 },
 },
+["borderColor"] = {
+},
+["color"] = {
+},
 ["activeRules"] = {
 },
-["borderColor"] = {
+["breaks"] = {
+0,
 },
 },
 ["bank"] = {
+["width"] = 927.0000610351562,
 ["rules"] = {
 ["tabs"] = {
 "all",
@@ -78,7 +87,9 @@ Bagnonium_Sets = {
 ["tabs"] = "all",
 ["sidebar"] = "all",
 },
-["width"] = 927.0000610351562,
+["breaks"] = {
+0,
+},
 },
 },
 ["customRules"] = {

@@ -7,9 +7,8 @@ RXPData = {
 ["questNames"] = {
 ["locale"] = "enUS",
 },
-["trainGenericSpells"] = true,
 ["release"] = "v4.11.40",
-["defaultProfile"] = false,
+["trainGenericSpells"] = true,
 ["realmData"] = {
 [""] = {
 },
@@ -18,6 +17,7 @@ RXPData = {
 ["CAMWOW EU4 Realm 8 PvP"] = {
 },
 },
+["defaultProfile"] = false,
 }
 RXPDB = {
 ["profileKeys"] = {
@@ -29,9 +29,9 @@ RXPDB = {
 ["Invited Friend"] = "global",
 ["Karums - PvP"] = "global",
 ["Tailoring Altchar"] = "global",
-["Skinning Altchar"] = "global",
-["Opikol - PvP"] = "global",
 ["Cooking Altchar"] = "global",
+["Opikol - PvP"] = "global",
+["Skinning Altchar"] = "global",
 },
 ["profiles"] = {
 ["global"] = {
@@ -39,15 +39,10 @@ RXPDB = {
 ["splits"] = {
 ["Karums Warrior|WARRIOR|CAMWOW EU5 Realm 4 PvP"] = {
 ["current"] = {
-["text"] = "Level Time: 29:16",
 ["duration"] = 1756,
+["text"] = "Level Time: 29:16",
 },
 ["title"] = "Karums Warrior (WARRIOR) - CAMWOW EU5 Realm 4 PvP",
-["total"] = {
-["text"] = "Total Time: 24:57:28",
-["duration"] = 89848,
-},
-["reportKey"] = "Karums Warrior|WARRIOR|CAMWOW EU5 Realm 4 PvP",
 ["history"] = {
 ["levels"] = {
 [11] = {
@@ -65,6 +60,11 @@ RXPDB = {
 },
 },
 },
+["reportKey"] = "Karums Warrior|WARRIOR|CAMWOW EU5 Realm 4 PvP",
+["total"] = {
+["duration"] = 89848,
+["text"] = "Total Time: 24:57:28",
+},
 },
 },
 },
@@ -81,9 +81,9 @@ RXPSettings = {
 ["Invited Friend"] = "Invited Friend",
 ["Karums - PvP"] = "Karums - PvP",
 ["Tailoring Altchar"] = "Tailoring Altchar",
-["Skinning Altchar"] = "Skinning Altchar",
-["Opikol - PvP"] = "Opikol - PvP",
 ["Cooking Altchar"] = "Cooking Altchar",
+["Opikol - PvP"] = "Opikol - PvP",
+["Skinning Altchar"] = "Skinning Altchar",
 },
 ["profiles"] = {
 ["Herbalism Altchair"] = {
@@ -99,11 +99,11 @@ RXPSettings = {
 0,
 },
 },
-["activeTargetFrame"] = {
+["arrowFrame"] = {
 {
-"CENTER",
+"TOP",
 "UIParent",
-"CENTER",
+"TOP",
 0,
 0,
 },
@@ -126,11 +126,11 @@ RXPSettings = {
 35,
 },
 },
-["arrowFrame"] = {
+["activeTargetFrame"] = {
 {
-"TOP",
+"CENTER",
 "UIParent",
-"TOP",
+"CENTER",
 0,
 0,
 },
@@ -140,9 +140,9 @@ RXPSettings = {
 ["tbcStart"] = 2,
 ["portalTele"] = false,
 ["frameSizes"] = {
-["activeTargetFrame"] = {
-86.62165069580078,
-18,
+["arrowFrame"] = {
+31.99991798400879,
+32.00002670288086,
 },
 ["RXPFrame"] = {
 235.0000152587891,
@@ -152,33 +152,54 @@ RXPSettings = {
 77.89068603515625,
 43.00006866455078,
 },
-["arrowFrame"] = {
-31.99991798400879,
-32.00002670288086,
+["activeTargetFrame"] = {
+86.62165069580078,
+18,
 },
 },
 ["goblinTele"] = false,
 ["tbcWBF"] = true,
 },
 ["Karums Warrior"] = {
-["enableCompleteStepAnnouncements"] = true,
+["tbcWBF"] = true,
 ["gnomeTele"] = false,
 ["groupMode"] = true,
 ["levelSplitsFontSize"] = 17,
-["goblinTele"] = false,
+["openTrackerReportOnCharOpen"] = true,
 ["hideCompletedSteps"] = true,
 ["season"] = 0,
-["enableQuestRewardAutomation"] = true,
+["frameSizes"] = {
+["activeItemFrame"] = {
+78.25634765625,
+42.99990463256836,
+},
+["levelSplits"] = {
+153.8462524414063,
+112.1538467407227,
+},
+["RXPFrame"] = {
+445.1025695800781,
+271.9621276855469,
+},
+["activeTargetFrame"] = {
+118.000244140625,
+42.9999885559082,
+},
+["arrowFrame"] = {
+49.59989929199219,
+49.59999084472656,
+},
+},
 ["portalTele"] = false,
 ["enableGroupQuests"] = true,
 ["autoDiscardItems"] = true,
 ["windowScale"] = 1.05,
 ["activeTheme"] = "DarkMode",
 ["enableTrainerAutomation"] = true,
-["autoSellJunk"] = true,
-["enableCollectStepAnnouncements"] = true,
+["enablelevelSplits"] = true,
+["shareQuests"] = true,
 ["arrowText"] = 11,
-["guideFontSize"] = 11,
+["enableCollectStepAnnouncements"] = true,
 ["frameHeight"] = 271.9621276855469,
 ["macroAnnounced"] = true,
 ["hardcore"] = false,
@@ -192,13 +213,13 @@ nil,
 -179.0000152587891,
 },
 },
-["arrowFrame"] = {
+["levelSplits"] = {
 {
-"TOP",
+"BOTTOMRIGHT",
 nil,
-"TOP",
-15.33306694030762,
--95.8204116821289,
+"BOTTOMRIGHT",
+-46.15357971191406,
+85.46186828613281,
 },
 },
 ["RXPFrame"] = {
@@ -219,13 +240,13 @@ nil,
 -133.8205413818359,
 },
 },
-["levelSplits"] = {
+["arrowFrame"] = {
 {
-"BOTTOMRIGHT",
+"TOP",
 nil,
-"BOTTOMRIGHT",
--46.15357971191406,
-85.46186828613281,
+"TOP",
+15.33306694030762,
+-95.8204116821289,
 },
 },
 },
@@ -234,32 +255,11 @@ nil,
 ["arrowScale"] = 1.55,
 ["tbcStart"] = 2,
 ["soloSelfFound"] = false,
-["shareQuests"] = true,
-["enablelevelSplits"] = true,
-["frameSizes"] = {
-["activeItemFrame"] = {
-78.25634765625,
-42.99990463256836,
-},
-["arrowFrame"] = {
-49.59989929199219,
-49.59999084472656,
-},
-["RXPFrame"] = {
-445.1025695800781,
-271.9621276855469,
-},
-["activeTargetFrame"] = {
-118.000244140625,
-42.9999885559082,
-},
-["levelSplits"] = {
-153.8462524414063,
-112.1538467407227,
-},
-},
-["openTrackerReportOnCharOpen"] = true,
-["tbcWBF"] = true,
+["guideFontSize"] = 11,
+["autoSellJunk"] = true,
+["enableQuestRewardAutomation"] = true,
+["goblinTele"] = false,
+["enableCompleteStepAnnouncements"] = true,
 },
 ["Mining Altchar"] = {
 ["gnomeTele"] = false,
@@ -274,11 +274,11 @@ nil,
 0,
 },
 },
-["arrowFrame"] = {
+["activeTargetFrame"] = {
 {
-"TOP",
+"CENTER",
 "UIParent",
-"TOP",
+"CENTER",
 0,
 0,
 },
@@ -301,11 +301,11 @@ nil,
 35,
 },
 },
-["activeTargetFrame"] = {
+["arrowFrame"] = {
 {
-"CENTER",
+"TOP",
 "UIParent",
-"CENTER",
+"TOP",
 0,
 0,
 },
@@ -315,9 +315,9 @@ nil,
 ["tbcStart"] = 2,
 ["portalTele"] = false,
 ["frameSizes"] = {
-["arrowFrame"] = {
-31.99991226196289,
-31.99998664855957,
+["activeTargetFrame"] = {
+84.24335479736328,
+17.99995994567871,
 },
 ["RXPFrame"] = {
 234.9999847412109,
@@ -327,9 +327,9 @@ nil,
 77.84147644042969,
 43.00000762939453,
 },
-["activeTargetFrame"] = {
-84.24335479736328,
-17.99995994567871,
+["arrowFrame"] = {
+31.99991226196289,
+31.99998664855957,
 },
 },
 ["goblinTele"] = false,
@@ -348,11 +348,11 @@ nil,
 0,
 },
 },
-["arrowFrame"] = {
+["activeTargetFrame"] = {
 {
-"TOP",
+"CENTER",
 "UIParent",
-"TOP",
+"CENTER",
 0,
 0,
 },
@@ -375,11 +375,11 @@ nil,
 35,
 },
 },
-["activeTargetFrame"] = {
+["arrowFrame"] = {
 {
-"CENTER",
+"TOP",
 "UIParent",
-"CENTER",
+"TOP",
 0,
 0,
 },
@@ -390,9 +390,9 @@ nil,
 ["portalTele"] = false,
 ["phase"] = 5,
 ["frameSizes"] = {
-["arrowFrame"] = {
-31.99991798400879,
-32.00002670288086,
+["activeTargetFrame"] = {
+86.62165069580078,
+18,
 },
 ["RXPFrame"] = {
 235.0000152587891,
@@ -402,9 +402,9 @@ nil,
 77.89068603515625,
 43.00006866455078,
 },
-["activeTargetFrame"] = {
-86.62165069580078,
-18,
+["arrowFrame"] = {
+31.99991798400879,
+32.00002670288086,
 },
 },
 ["goblinTele"] = false,
@@ -423,11 +423,11 @@ nil,
 0,
 },
 },
-["arrowFrame"] = {
+["activeTargetFrame"] = {
 {
-"TOP",
+"CENTER",
 "UIParent",
-"TOP",
+"CENTER",
 0,
 0,
 },
@@ -450,11 +450,11 @@ nil,
 34.99996948242188,
 },
 },
-["activeTargetFrame"] = {
+["arrowFrame"] = {
 {
-"CENTER",
+"TOP",
 "UIParent",
-"CENTER",
+"TOP",
 0,
 0,
 },
@@ -464,9 +464,9 @@ nil,
 ["tbcStart"] = 2,
 ["portalTele"] = false,
 ["frameSizes"] = {
-["arrowFrame"] = {
-31.99991798400879,
-32.00002670288086,
+["activeTargetFrame"] = {
+86.62165069580078,
+18,
 },
 ["RXPFrame"] = {
 234.9999542236328,
@@ -476,9 +476,9 @@ nil,
 77.89057159423828,
 42.99996185302734,
 },
-["activeTargetFrame"] = {
-86.62165069580078,
-18,
+["arrowFrame"] = {
+31.99991798400879,
+32.00002670288086,
 },
 },
 ["goblinTele"] = false,
@@ -497,11 +497,11 @@ nil,
 0,
 },
 },
-["arrowFrame"] = {
+["activeTargetFrame"] = {
 {
-"TOP",
+"CENTER",
 "UIParent",
-"TOP",
+"CENTER",
 0,
 0,
 },
@@ -524,11 +524,11 @@ nil,
 136.9999694824219,
 },
 },
-["activeTargetFrame"] = {
+["arrowFrame"] = {
 {
-"CENTER",
+"TOP",
 "UIParent",
-"CENTER",
+"TOP",
 0,
 0,
 },
@@ -538,9 +538,9 @@ nil,
 ["tbcStart"] = 2,
 ["portalTele"] = false,
 ["frameSizes"] = {
-["arrowFrame"] = {
-31.99991798400879,
-32.00002670288086,
+["activeTargetFrame"] = {
+0,
+40,
 },
 ["RXPFrame"] = {
 235.0000152587891,
@@ -550,9 +550,9 @@ nil,
 77.89057159423828,
 43.00006866455078,
 },
-["activeTargetFrame"] = {
-0,
-40,
+["arrowFrame"] = {
+31.99991798400879,
+32.00002670288086,
 },
 },
 ["goblinTele"] = false,
@@ -562,23 +562,44 @@ nil,
 ["activeTargetScale"] = 1.15,
 ["gnomeTele"] = false,
 ["groupMode"] = true,
-["enableCompleteStepAnnouncements"] = true,
-["tbcStart"] = 2,
-["season"] = 0,
-["enableQuestRewardAutomation"] = true,
+["tbcWBF"] = true,
 ["portalTele"] = false,
+["season"] = 0,
+["frameSizes"] = {
+["activeItemFrame"] = {
+78.16057586669922,
+42.99994277954102,
+},
+["activeTargetFrame"] = {
+85.80768585205078,
+18.00002479553223,
+},
+["RXPFrame"] = {
+383.0000305175781,
+230.8327331542969,
+},
+["arrowFrame"] = {
+40.00001525878906,
+39.99998474121094,
+},
+["levelSplits"] = {
+109.8978118896484,
+160.5401458740234,
+},
+},
+["tbcStart"] = 2,
 ["enableGroupQuests"] = true,
 ["autoDiscardItems"] = true,
 ["windowScale"] = 1.25,
-["autoSellJunk"] = true,
+["enablelevelSplits"] = true,
 ["enableTrainerAutomation"] = true,
-["guideFontSize"] = 10,
-["hardcore"] = false,
+["frameHeight"] = 230.8327331542969,
+["shareQuests"] = true,
 ["arrowScale"] = 1.25,
-["enableCollectStepAnnouncements"] = true,
+["guideFontSize"] = 10,
 ["disableArrow"] = false,
 ["macroAnnounced"] = true,
-["shareQuests"] = true,
+["hardcore"] = false,
 ["framePositions"] = {
 ["activeItemFrame"] = {
 {
@@ -587,42 +608,6 @@ nil,
 "BOTTOMRIGHT",
 -450.0000305175781,
 184,
-},
-},
-["levelSplits"] = {
-{
-"TOPRIGHT",
-nil,
-"TOPRIGHT",
--327.0000305175781,
--146,
-},
-},
-["arrowFrame"] = {
-{
-"RIGHT",
-nil,
-"RIGHT",
--185.0000152587891,
-173,
-},
-},
-["RXPFrame"] = {
-{
-"LEFT",
-nil,
-"LEFT",
-109,
--67,
-},
-},
-["RXPV2GuideConfigurator"] = {
-{
-"TOP",
-"UIParent",
-"TOP",
-399.9999084472656,
--59.99968338012695,
 },
 },
 ["activeTargetFrame"] = {
@@ -634,10 +619,45 @@ nil,
 -68.99999237060547,
 },
 },
+["RXPV2GuideConfigurator"] = {
+{
+"TOP",
+"UIParent",
+"TOP",
+399.9999084472656,
+-59.99968338012695,
+},
+},
+["RXPFrame"] = {
+{
+"LEFT",
+nil,
+"LEFT",
+109,
+-67,
+},
+},
+["arrowFrame"] = {
+{
+"RIGHT",
+nil,
+"RIGHT",
+-185.0000152587891,
+173,
+},
+},
+["levelSplits"] = {
+{
+"TOPRIGHT",
+nil,
+"TOPRIGHT",
+-327.0000305175781,
+-146,
+},
+},
 },
 ["enableLevelUpAnnounceGroup"] = true,
 ["createFollowMacro"] = true,
-["compareNextLevelSplit"] = true,
 ["dungeons"] = {
 ["ULDA"] = true,
 ["SFK"] = true,
@@ -654,33 +674,13 @@ nil,
 ["ST"] = true,
 ["ZF"] = true,
 },
+["compareNextLevelSplit"] = true,
 ["soloSelfFound"] = false,
-["frameHeight"] = 230.8327331542969,
-["enablelevelSplits"] = true,
-["frameSizes"] = {
-["activeItemFrame"] = {
-78.16057586669922,
-42.99994277954102,
-},
-["levelSplits"] = {
-109.8978118896484,
-160.5401458740234,
-},
-["RXPFrame"] = {
-383.0000305175781,
-230.8327331542969,
-},
-["arrowFrame"] = {
-40.00001525878906,
-39.99998474121094,
-},
-["activeTargetFrame"] = {
-85.80768585205078,
-18.00002479553223,
-},
-},
+["enableCollectStepAnnouncements"] = true,
+["autoSellJunk"] = true,
+["enableQuestRewardAutomation"] = true,
 ["goblinTele"] = false,
-["tbcWBF"] = true,
+["enableCompleteStepAnnouncements"] = true,
 },
 ["Tailoring Altchar"] = {
 ["tbcStart"] = 2,
@@ -695,11 +695,11 @@ nil,
 0,
 },
 },
-["activeTargetFrame"] = {
+["arrowFrame"] = {
 {
-"CENTER",
+"TOP",
 "UIParent",
-"CENTER",
+"TOP",
 0,
 0,
 },
@@ -719,14 +719,14 @@ nil,
 "UIParent",
 "LEFT",
 0,
-34.9999885559082,
+34.99998474121094,
 },
 },
-["arrowFrame"] = {
+["activeTargetFrame"] = {
 {
-"TOP",
+"CENTER",
 "UIParent",
-"TOP",
+"CENTER",
 0,
 0,
 },
@@ -740,8 +740,8 @@ nil,
 124.9999084472656,
 },
 ["arrowFrame"] = {
-31.99996757507324,
-31.99996757507324,
+31.99991798400879,
+32.00002670288086,
 },
 },
 ["itemUpgradeSpec"] = "Feral Combat",
@@ -750,7 +750,7 @@ nil,
 ["gnomeTele"] = false,
 ["portalTele"] = false,
 },
-["Skinning Altchar"] = {
+["Cooking Altchar"] = {
 ["gnomeTele"] = false,
 ["hardcore"] = false,
 ["framePositions"] = {
@@ -828,12 +828,31 @@ nil,
 ["tbcStart"] = 2,
 ["gnomeTele"] = false,
 ["portalTele"] = false,
-["framePositions"] = {
+["frameSizes"] = {
+["arrowFrame"] = {
+31.99995231628418,
+31.99995231628418,
+},
+["RXPFrame"] = {
+235.0000152587891,
+125.0000610351563,
+},
+["activeItemFrame"] = {
+0,
+43.00000381469727,
+},
 ["activeTargetFrame"] = {
+83.9999008178711,
+17.99993896484375,
+},
+},
+["hardcore"] = false,
+["framePositions"] = {
+["arrowFrame"] = {
 {
-"CENTER",
+"TOP",
 "UIParent",
-"CENTER",
+"TOP",
 0,
 0,
 },
@@ -856,39 +875,20 @@ nil,
 0,
 },
 },
-["arrowFrame"] = {
-{
-"TOP",
-"UIParent",
-"TOP",
-0,
-0,
-},
-},
-},
-["hardcore"] = false,
-["frameSizes"] = {
 ["activeTargetFrame"] = {
-83.9999008178711,
-17.99993896484375,
-},
-["RXPFrame"] = {
-235.0000152587891,
-125.0000610351563,
-},
-["activeItemFrame"] = {
+{
+"CENTER",
+"UIParent",
+"CENTER",
 0,
-43.00000381469727,
+0,
 },
-["arrowFrame"] = {
-31.99995231628418,
-31.99995231628418,
 },
 },
 ["goblinTele"] = false,
 ["tbcWBF"] = true,
 },
-["Cooking Altchar"] = {
+["Skinning Altchar"] = {
 ["gnomeTele"] = false,
 ["hardcore"] = false,
 ["framePositions"] = {

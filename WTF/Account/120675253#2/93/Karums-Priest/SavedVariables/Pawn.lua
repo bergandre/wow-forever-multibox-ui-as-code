@@ -1,6 +1,6 @@
 
 PawnOptions = {
-["LastVersion"] = 2.1408,
+["LastVersion"] = 2.1411,
 ["LastPlayerFullName"] = "Karums Priest",
 ["AutoSelectScales"] = false,
 ["ItemLevels"] = {
@@ -26,9 +26,9 @@ PawnOptions = {
 ["Link"] = "|cnIQ3:|Hitem:273643::::::::26:1487::1::1:28:5249:::::|h[Worgenbane Talisman]|h|r",
 },
 [7] = {
-["ID"] = 7469,
-["Level"] = 44,
-["Link"] = "|cnIQ2:|Hitem:7469::::::::45:1487::1:1:12720::::::|h[Regal Leggings of the Owl]|h|r",
+["ID"] = 281298,
+["Level"] = 49,
+["Link"] = "|cnIQ2:|Hitem:281298::::::::51:1487::11:::::::|h[Ti'ik's Tattered Trousers]|h|r",
 },
 [14] = {
 ["ID"] = 273643,
@@ -89,9 +89,9 @@ PawnOptions = {
 ["Link"] = "|cnIQ3:|Hitem:275043::::::::46:1487::11:::::::|h[Bloodmaster's Ring]|h|r",
 },
 [5] = {
-["ID"] = 274946,
-["Level"] = 40,
-["Link"] = "|cnIQ2:|Hitem:274946::::::::42:1487::11:::::::|h[Gnollblood Robe]|h|r",
+["ID"] = 20642,
+["Level"] = 47,
+["Link"] = "|cnIQ2:|Hitem:20642::::::::51:1487::11:::::::|h[Antiquated Nobleman's Tunic]|h|r",
 },
 },
 ["LastKeybindingsSet"] = 1,

@@ -9,9 +9,9 @@ TipTac_Config = {
 ["Invited Friend"] = "Default",
 ["Karums - PvP"] = "Default",
 ["Tailoring Altchar"] = "Default",
-["Skinning Altchar"] = "Default",
-["Opikol - PvP"] = "Default",
 ["Cooking Altchar"] = "Default",
+["Opikol - PvP"] = "Default",
+["Skinning Altchar"] = "Default",
 },
 ["profiles"] = {
 ["Default"] = {

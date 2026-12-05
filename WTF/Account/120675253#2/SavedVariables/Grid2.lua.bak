@@ -5,9 +5,9 @@ Grid2DB = {
 ["profiles"] = {
 ["Hypr Land"] = {
 ["iconSize"] = 18,
-["frameHeight"] = 62,
 ["displayZoomedIcons"] = true,
 ["frameWidth"] = 62,
+["frameHeight"] = 62,
 },
 ["Karums Priest"] = {
 ["iconSize"] = 18,
@@ -21,9 +21,9 @@ Grid2DB = {
 ["profiles"] = {
 ["Karums Priest"] = {
 ["BackgroundTexture"] = "None",
-["PosX"] = -35.80603658947439,
+["PosX"] = -49.12383547842183,
 ["anchor"] = "CENTER",
-["PosY"] = -211.5724854112591,
+["PosY"] = -209.9075919405277,
 ["Spacing"] = 9,
 },
 },

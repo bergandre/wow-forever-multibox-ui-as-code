@@ -1,12 +1,24 @@
 
 AtlasLootDB = {
 ["global"] = {
-["themeChoiceShown"] = true,
-["legacyHintShown"] = true,
-["__addonrevision"] = 12987,
-["Changelog"] = {
-["lastSeen"] = 5,
+["profileChoice"] = {
+["Karums"] = "Karums Warrior",
 },
+["legacyHintShown"] = true,
+["minimapMigrated"] = true,
+["Changelog"] = {
+["lastSeen"] = 14,
+},
+["minimap"] = {
+["minimapPos"] = 196.0086576447222,
+},
+["__addonrevision"] = 13046,
+["NewMarkers"] = {
+["seen"] = {
+},
+["since"] = "",
+},
+["themeChoiceShown"] = true,
 },
 ["profileKeys"] = {
 ["Karums Warrior"] = "Karums Warrior",

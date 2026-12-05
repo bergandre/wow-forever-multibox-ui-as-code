@@ -71,7 +71,7 @@ AccWideUIAceDB = {
 ["locked"] = true,
 ["opacity"] = 0.7,
 ["position"] = {
-["y"] = 336.000732421875,
+["y"] = 336.0008850097656,
 ["x"] = 2441.9541015625,
 },
 ["showPlayers"] = true,
@@ -1535,6 +1535,35 @@ AccWideUIAceDB = {
 },
 },
 },
+["minimap"] = {
+["cvars"] = {
+["minimapTrackingShowAll"] = "0",
+["minimapZoom"] = "0",
+["minimapInsideZoom"] = "0",
+},
+},
+["uiMisc"] = {
+["cvars"] = {
+["guildRewardsUsable"] = "0",
+["equipmentManager"] = "1",
+["guildRewardsCategory"] = "0",
+["showCustomSetDetails"] = "1",
+["AutoPushSpellToActionBar"] = "1",
+["missingTransmogSourceInItemTooltips"] = "0",
+["miniCommunitiesFrame"] = "0",
+["characterFrameCollapsed"] = "0",
+["showQuestDifficultyColor"] = "1",
+["showQuestLevel"] = "0",
+["showHonorAsExperience"] = "0",
+["miniDressUpFrame"] = "0",
+["wardrobeShowAllRaces"] = "0",
+["collapseExpandBuffs"] = "1",
+["showOutfitDetails"] = "1",
+["displayFreeBagSlots"] = "0",
+["guildNewsFilter"] = "0",
+["wardrobeShowAllFactions"] = "0",
+},
+},
 ["raidFrames"] = {
 ["cvars"] = {
 ["raidFramesHealthBarColor"] = "FF2B9305",
@@ -1570,19 +1599,10 @@ AccWideUIAceDB = {
 ["raidFramesDisplayOnlyDispellableDebuffs"] = "0",
 },
 },
-["blockChannelInvites"] = {
+["autoLoot"] = {
 ["cvars"] = {
-["blockChannelInvites"] = "0",
-},
-},
-["lossOfControl"] = {
-["cvars"] = {
-["lossOfControlInterrupt"] = "2",
-["lossOfControl"] = "1",
-["lossOfControlSilence"] = "2",
-["lossOfControlFull"] = "2",
-["lossOfControlRoot"] = "2",
-["lossOfControlDisarm"] = "2",
+["autoLootRate"] = "150",
+["autoLootDefault"] = "0",
 },
 },
 ["softTarget"] = {
@@ -1594,26 +1614,6 @@ AccWideUIAceDB = {
 ["SoftTargetFriend"] = "0",
 ["SoftTargetFriendArc"] = "2",
 ["SoftTargetEnemy"] = "1",
-},
-},
-["uiMisc"] = {
-["cvars"] = {
-["guildRewardsUsable"] = "0",
-["equipmentManager"] = "1",
-["guildRewardsCategory"] = "0",
-["showCustomSetDetails"] = "1",
-["AutoPushSpellToActionBar"] = "1",
-["missingTransmogSourceInItemTooltips"] = "0",
-["miniCommunitiesFrame"] = "0",
-["characterFrameCollapsed"] = "0",
-["showQuestDifficultyColor"] = "1",
-["showQuestLevel"] = "0",
-["showHonorAsExperience"] = "0",
-["collapseExpandBuffs"] = "1",
-["showOutfitDetails"] = "1",
-["displayFreeBagSlots"] = "0",
-["guildNewsFilter"] = "0",
-["miniDressUpFrame"] = "0",
 },
 },
 ["damageMeter"] = {
@@ -1633,22 +1633,24 @@ AccWideUIAceDB = {
 ["displaySpellActivationOverlays"] = "1",
 },
 },
-["mouseoverCast"] = {
+["lossOfControl"] = {
 ["cvars"] = {
-["enableMouseoverCast"] = "0",
+["lossOfControlInterrupt"] = "2",
+["lossOfControl"] = "1",
+["lossOfControlSilence"] = "2",
+["lossOfControlFull"] = "2",
+["lossOfControlRoot"] = "2",
+["lossOfControlDisarm"] = "2",
 },
 },
-["minimap"] = {
+["blockChannelInvites"] = {
 ["cvars"] = {
-["minimapTrackingShowAll"] = "0",
-["minimapZoom"] = "0",
-["minimapInsideZoom"] = "0",
+["blockChannelInvites"] = "0",
 },
 },
-["autoLoot"] = {
+["blockTrades"] = {
 ["cvars"] = {
-["autoLootRate"] = "150",
-["autoLootDefault"] = "0",
+["blockTrades"] = "0",
 },
 },
 ["camera"] = {
@@ -1673,23 +1675,23 @@ AccWideUIAceDB = {
 ["questPOIWQ"] = "1",
 ["scrollToLogQuest"] = "0",
 ["dragonRidingRacesFilter"] = "0",
-["worldQuestFilterResources"] = "1",
+["questLogOpen"] = "1",
 ["worldQuestFilterEquipment"] = "1",
 ["primaryProfessionsFilter"] = "1",
 ["questPOI"] = "1",
 ["showDelveEntrancesOnMap"] = "1",
 ["dragonRidingRacesFilterWQ"] = "1",
 ["contentTrackingFilter"] = "1",
-["digSites"] = "1",
+["worldQuestFilterProfessionMaterials"] = "1",
 ["worldQuestFilterReputation"] = "1",
 ["worldQuestFilterAnima"] = "1",
+["worldQuestFilterResources"] = "1",
 ["miniWorldMap"] = "0",
-["questLogOpen"] = "1",
 ["showQuestObjectivesInLog"] = "1",
-["worldQuestFilterProfessionMaterials"] = "1",
+["secondaryProfessionsFilter"] = "1",
 ["worldQuestFilterGold"] = "1",
 ["showTamersWQ"] = "1",
-["secondaryProfessionsFilter"] = "1",
+["digSites"] = "1",
 ["showTamers"] = "1",
 ["worldQuestFilterArtifactPower"] = "1",
 },
@@ -1716,7 +1718,7 @@ AccWideUIAceDB = {
 ["nameplateShowEnemyMinions"] = "1",
 ["nameplateShowEnemyPets"] = "1",
 ["nameplateMinScaleDistance"] = "10.000000",
-["nameplateSelectedScale"] = "1.15",
+["nameplateGameObjectMaxDistance"] = "30.000000",
 ["nameplateMaxAlphaDistance"] = "40.000000",
 ["nameplateForceShowUnitName"] = "1",
 ["nameplateMinAlphaDistance"] = "10.000000",
@@ -1725,14 +1727,14 @@ AccWideUIAceDB = {
 ["nameplateMinScale"] = "1",
 ["nameplateMaxAlpha"] = "1.000000",
 ["nameplateShowCastBars"] = "1",
-["nameplateUseClassColorForFriendlyPlayerUnitNames"] = "0",
+["nameplateSelectedScale"] = "1.15",
 ["nameplateShowEnemyTotems"] = "1",
 ["nameplatePlayerMaxDistance"] = "40.000000",
 ["nameplateShowFriendlyNPCs"] = "0",
 ["nameplateShowEnemyGuardians"] = "1",
 ["nameplateTopInset"] = "0.080000",
 ["nameplateShowAllPersonalAuras"] = "0",
-["nameplateGameObjectMaxDistance"] = "30.000000",
+["nameplateUseClassColorForFriendlyPlayerUnitNames"] = "0",
 ["nameplateCheckDistanceForTarget"] = "0",
 },
 },
@@ -1758,9 +1760,9 @@ AccWideUIAceDB = {
 ["GamepadRaidTargetingHoverMode"] = "0",
 },
 },
-["blockTrades"] = {
+["mouseoverCast"] = {
 ["cvars"] = {
-["blockTrades"] = "0",
+["enableMouseoverCast"] = "0",
 },
 },
 ["cooldownViewer"] = {
@@ -1770,7 +1772,7 @@ AccWideUIAceDB = {
 },
 },
 ["lastSaved"] = {
-["unixTime"] = 1796195835,
+["unixTime"] = 1796431875,
 ["character"] = "Karums Priest",
 },
 ["profileSaveVer"] = 6,

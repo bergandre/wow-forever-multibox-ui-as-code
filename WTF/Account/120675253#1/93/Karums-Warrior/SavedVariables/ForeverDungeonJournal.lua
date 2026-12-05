@@ -27,6 +27,22 @@ ForeverDungeonJournalCharacterDB = {
 },
 ["trackerFolded"] = {
 },
+["lootFilter"] = {
+["armorTypes"] = {
+},
+["stats"] = {
+},
+["recipes"] = false,
+["schools"] = {
+},
+["matchAll"] = true,
+["resists"] = {
+},
+["weaponTypes"] = {
+},
+["enabled"] = false,
+["classOnly"] = false,
+},
 ["runLog"] = {
 ["nextID"] = 30,
 ["runs"] = {
@@ -1463,8 +1479,8 @@ ForeverDungeonJournalCharacterDB = {
 ["created"] = 1794540456,
 ["deaths"] = 0,
 ["lastBoss"] = 1794542899,
-["money"] = 2561,
 ["id"] = 2,
+["money"] = 2561,
 ["firstKill"] = 1794540456,
 ["needs"] = {
 {
@@ -2485,8 +2501,8 @@ ForeverDungeonJournalCharacterDB = {
 ["Karums-Priest"] = "PRIEST",
 ["Kerghan-Ironfist"] = "WARLOCK",
 ["Rusty-Failure"] = "SHAMAN",
-["Minx-Xd"] = "ROGUE",
 ["Karums-Warrior"] = "WARRIOR",
+["Minx-Xd"] = "ROGUE",
 },
 ["instanceName"] = "Razorfen Kraul",
 ["otherXP"] = 0,
@@ -7016,7 +7032,7 @@ ForeverDungeonJournalCharacterDB = {
 ["deaths"] = 2,
 ["firstTrash"] = 1794732177,
 ["seenN"] = 135,
-["money"] = 4937,
+["id"] = 9,
 ["firstKill"] = 1794732177,
 ["needs"] = {
 {
@@ -7050,7 +7066,7 @@ ForeverDungeonJournalCharacterDB = {
 ["exits"] = {
 },
 ["map"] = 47,
-["id"] = 9,
+["money"] = 4937,
 ["lastBoss"] = 1794734598,
 },
 {
@@ -8024,7 +8040,7 @@ ForeverDungeonJournalCharacterDB = {
 ["deaths"] = 0,
 ["firstTrash"] = 1794770026,
 ["seenN"] = 138,
-["id"] = 11,
+["money"] = 3751,
 ["firstKill"] = 1794770026,
 ["needs"] = {
 },
@@ -8042,7 +8058,7 @@ ForeverDungeonJournalCharacterDB = {
 ["exits"] = {
 },
 ["map"] = 47,
-["money"] = 3751,
+["id"] = 11,
 ["lastBoss"] = 1794772066,
 },
 {
@@ -9809,8 +9825,8 @@ ForeverDungeonJournalCharacterDB = {
 ["party"] = {
 ["Kaiju-Eight"] = "MAGE",
 ["Karums-Priest"] = "PRIEST",
-["Strongbow-Man"] = "HUNTER",
 ["Karums-Warrior"] = "WARRIOR",
+["Strongbow-Man"] = "HUNTER",
 ["Hiawatha-Onondaga"] = "SHAMAN",
 },
 ["exits"] = {
@@ -11878,7 +11894,7 @@ ForeverDungeonJournalCharacterDB = {
 ["deaths"] = 0,
 ["firstTrash"] = 1794953757,
 ["seenN"] = 136,
-["id"] = 16,
+["money"] = 242,
 ["firstKill"] = 1794953757,
 ["needs"] = {
 },
@@ -11896,7 +11912,7 @@ ForeverDungeonJournalCharacterDB = {
 ["exits"] = {
 },
 ["map"] = 2959,
-["money"] = 242,
+["id"] = 16,
 ["lastBoss"] = 1794956184,
 },
 {
@@ -14015,10 +14031,10 @@ ForeverDungeonJournalCharacterDB = {
 ["id"] = 18,
 ["party"] = {
 ["Karums-Priest"] = "PRIEST",
-["Tsukiko-Moongrow"] = "DRUID",
-["Иллидан-Яростьдури"] = "PALADIN",
-["Karums-Warrior"] = "WARRIOR",
 ["Giiz-Moo"] = "WARRIOR",
+["Иллидан-Яростьдури"] = "PALADIN",
+["Tsukiko-Moongrow"] = "DRUID",
+["Karums-Warrior"] = "WARRIOR",
 },
 ["lastBoss"] = 1795266314,
 },
@@ -15019,8 +15035,8 @@ ForeverDungeonJournalCharacterDB = {
 ["Totem-Sucker"] = "SHAMAN",
 ["Karums-Priest"] = "PRIEST",
 ["De-Danko"] = "ROGUE",
-["Karums-Warrior"] = "WARRIOR",
 ["Stray-Cat"] = "DRUID",
+["Karums-Warrior"] = "WARRIOR",
 },
 ["money"] = 4861,
 ["otherXP"] = 0,
@@ -16516,8 +16532,8 @@ ForeverDungeonJournalCharacterDB = {
 ["Gideon-Ghastly"] = "PALADIN",
 ["Karums-Priest"] = "PRIEST",
 ["Gat-Stormhammer"] = "SHAMAN",
-["Karums-Warrior"] = "WARRIOR",
 ["Muk-Windwalker"] = "SHAMAN",
+["Karums-Warrior"] = "WARRIOR",
 },
 ["money"] = 5906,
 ["firstKill"] = 1795280312,
@@ -17062,8 +17078,8 @@ ForeverDungeonJournalCharacterDB = {
 ["Gideon-Ghastly"] = "PALADIN",
 ["Karums-Priest"] = "PRIEST",
 ["Gat-Stormhammer"] = "SHAMAN",
-["Karums-Warrior"] = "WARRIOR",
 ["Muk-Windwalker"] = "SHAMAN",
+["Karums-Warrior"] = "WARRIOR",
 },
 ["seenN"] = 72,
 ["lastBoss"] = 1795282918,
@@ -18632,7 +18648,7 @@ ForeverDungeonJournalCharacterDB = {
 ["deaths"] = 1,
 ["firstTrash"] = 1795363696,
 ["seenN"] = 239,
-["money"] = 15958,
+["id"] = 26,
 ["firstKill"] = 1795363696,
 ["needs"] = {
 {
@@ -18679,7 +18695,7 @@ ForeverDungeonJournalCharacterDB = {
 },
 },
 ["map"] = 2970,
-["id"] = 26,
+["money"] = 15958,
 ["lastBoss"] = 1795367972,
 },
 {
@@ -22655,17 +22671,22 @@ ForeverDungeonJournalCharacterDB = {
 },
 ["favouriteItems"] = {
 },
-["lastBossKilled"] = {
-["The Deadmines"] = true,
+["rpgOwner"] = {
+["class"] = "WARRIOR",
+["race"] = "Troll",
+["faction"] = "Horde",
 },
-["flightPointsVersion"] = 2,
+["journalMode"] = "gamer",
+["exportKey"] = "cCbIvAZMpecdYDuitZnrzHqTeZBT4czeP3UxyAmG01i3aSmJ",
 ["trackerSlots"] = {
 },
 ["trackerChains"] = {
 },
 ["arrowDone"] = {
 },
-["journalMode"] = "gamer",
+["lastBossKilled"] = {
+["The Deadmines"] = true,
+},
 ["rpgTrash"] = {
 ["City of Dalaran"] = {
 ["seen"] = {
@@ -22696,14 +22717,14 @@ ForeverDungeonJournalCharacterDB = {
 },
 ["Uldaman"] = {
 ["seen"] = {
-["Creature-0-42046-70-16644669-4852-90AD9717F5"] = true,
+["Creature-0-38528-70-4815575-7078-04D17F8E2A"] = true,
 ["Creature-0-2342-70-10017955-4855-DB45EA0D56"] = true,
-["Creature-0-50343-70-16523-7011-01BF36B67A"] = true,
+["Creature-0-42046-70-16644669-4852-90AD9717F5"] = true,
 ["Creature-0-38822-70-4465303-4857-4AFFACF841"] = true,
 ["Creature-0-55286-70-13632090-4851-17F14AF014"] = true,
 ["Creature-0-26896-70-6289392-4852-7814C5DC38"] = true,
 ["Creature-0-57528-70-13557705-4852-B08D63BC73"] = true,
-["Creature-0-38528-70-4815575-7078-04D17F8E2A"] = true,
+["Creature-0-50343-70-16523-7011-01BF36B67A"] = true,
 },
 ["n"] = 8,
 },
@@ -22712,8 +22733,8 @@ ForeverDungeonJournalCharacterDB = {
 ["Creature-0-16900-36-2204105-1725-30EDF2C993"] = true,
 ["Creature-0-63109-36-2558613-1731-22743B0F8D"] = true,
 ["Creature-0-18679-36-11800307-1729-9BA508225D"] = true,
-["Creature-0-59235-36-15214192-636-4662F1A314"] = true,
 ["Creature-0-4822-36-5238936-622-4D304CA2F6"] = true,
+["Creature-0-59235-36-15214192-636-4662F1A314"] = true,
 ["Creature-0-60836-36-11487131-657-6C7E3F0B11"] = true,
 },
 ["n"] = 6,
@@ -22722,9 +22743,9 @@ ForeverDungeonJournalCharacterDB = {
 ["seen"] = {
 ["Creature-0-40738-209-5234161-7276-7375661A9F"] = true,
 ["Creature-0-5587-209-2133972-5650-7FB36BEC9E"] = true,
-["Creature-0-46327-209-9954604-7276-9E09D1E03F"] = true,
-["Creature-0-51998-209-16101996-7286-92DF7FD8A5"] = true,
 ["Creature-0-61554-209-12392767-5649-2CCC3E25CA"] = true,
+["Creature-0-51998-209-16101996-7286-92DF7FD8A5"] = true,
+["Creature-0-46327-209-9954604-7276-9E09D1E03F"] = true,
 ["Creature-0-14235-209-13792989-7246-A5C1CF6DC1"] = true,
 ["Creature-0-16893-209-2973913-5650-6179229AFE"] = true,
 ["Creature-0-1641-209-183132-7286-CA4EE7C7CB"] = true,
@@ -22762,9 +22783,9 @@ ForeverDungeonJournalCharacterDB = {
 ["Creature-0-22525-2970-2304196-258792-8A3CD8E18A"] = true,
 ["Creature-0-15093-2970-7316797-258792-CA2A8A04DE"] = true,
 ["Creature-0-6850-2970-52-258799-9FDE567BBE"] = true,
-["Creature-0-14276-2970-13592803-258799-B550D517D7"] = true,
-["Creature-0-34818-2970-13315069-258792-D35611505D"] = true,
 ["Creature-0-6850-2970-52-258797-682EEAD82B"] = true,
+["Creature-0-34818-2970-13315069-258792-D35611505D"] = true,
+["Creature-0-14276-2970-13592803-258799-B550D517D7"] = true,
 ["Creature-0-41910-2970-16016919-250187-F33138BD6F"] = true,
 ["Creature-0-6850-2970-52-259987-3E1317B8D3"] = true,
 },
@@ -22814,22 +22835,22 @@ ForeverDungeonJournalCharacterDB = {
 },
 ["rpgBosses"] = {
 ["City of Dalaran"] = {
-[246008] = true,
+["arcane anomaly"] = true,
 ["atrexis the grave knight"] = true,
 ["fel ancient"] = true,
 [245999] = true,
-["lyn the ignored"] = true,
+["unstable sentinel"] = true,
 [246017] = true,
 [247126] = true,
 ["mana devourer"] = true,
-["arcane anomaly"] = true,
+[246008] = true,
 ["shade of the archmage"] = true,
 [247032] = true,
 ["arcanic enigma"] = true,
 [246016] = true,
 [246003] = true,
 [246020] = true,
-["unstable sentinel"] = true,
+["lyn the ignored"] = true,
 },
 ["Shadowfang Keep"] = {
 ["baron silverlaine"] = true,
@@ -22860,12 +22881,12 @@ ForeverDungeonJournalCharacterDB = {
 ["charlga razorflank"] = true,
 ["death speaker jargba"] = true,
 [4420] = true,
-[4421] = true,
+["overlord ramtusk"] = true,
 [4422] = true,
 ["aggem thorncurse"] = true,
 [4424] = true,
 ["roogug"] = true,
-["overlord ramtusk"] = true,
+[4421] = true,
 },
 ["Uldaman"] = {
 [7291] = true,
@@ -22893,11 +22914,11 @@ ForeverDungeonJournalCharacterDB = {
 ["cookie"] = true,
 [1763] = true,
 [639] = true,
-[645] = true,
-[643] = true,
-["sneed's shredder"] = true,
-[647] = true,
 ["mr. smite"] = true,
+[643] = true,
+[645] = true,
+[647] = true,
+["sneed's shredder"] = true,
 ["sneed"] = true,
 ["captain greenskin"] = true,
 },
@@ -22991,13 +23012,15 @@ ForeverDungeonJournalCharacterDB = {
 ["splintertree post, ashenvale"] = true,
 ["rog'mar, riverglades"] = true,
 ["shadowprey village, desolace"] = true,
+["kargath, badlands"] = true,
+["zoram'gar outpost, ashenvale"] = true,
 ["stonard, swamp of sorrows"] = true,
 ["hammerfall, arathi"] = true,
-["zoram'gar outpost, ashenvale"] = true,
-["undercity, tirisfal"] = true,
 ["thunder bluff, mulgore"] = true,
+["undercity, tirisfal"] = true,
+["thorium point, searing gorge"] = true,
 },
-["exportKey"] = "cCbIvAZMpecdYDuitZnrzHqTeZBT4czeP3UxyAmG01i3aSmJ",
+["flightPointsVersion"] = 2,
 ["rpgQuests"] = {
 [6981] = true,
 [2904] = true,
@@ -23051,26 +23074,28 @@ ForeverDungeonJournalCharacterDB = {
 [95216] = true,
 [2770] = true,
 [1013] = true,
-[97288] = true,
+[96775] = true,
 [2865] = true,
+[97288] = true,
 [3042] = true,
-[94972] = true,
-[1394] = true,
-[709] = true,
 [95682] = true,
 [4788] = true,
+[1394] = true,
+[709] = true,
 [96986] = true,
-[96987] = true,
-[1109] = true,
 [95697] = true,
+[1109] = true,
+[8425] = true,
+[96987] = true,
 [2841] = true,
 [1098] = true,
 [2950] = true,
 [5725] = true,
 [6922] = true,
+[94972] = true,
 [1221] = true,
 [1491] = true,
 [95789] = true,
-[96775] = true,
+[4024] = true,
 },
 }

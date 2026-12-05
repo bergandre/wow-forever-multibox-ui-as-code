@@ -1,0 +1,14 @@
+
+HandyNotes_ProfessionTrainersDB = {
+["profileKeys"] = {
+["Karums Priest"] = "Default",
+},
+["global"] = {
+["setupDone"] = true,
+},
+["profiles"] = {
+["Default"] = {
+["mine"] = true,
+},
+},
+}

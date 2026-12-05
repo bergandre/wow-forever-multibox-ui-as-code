@@ -1,0 +1,18 @@
+
+HandyNotes_ClassTrainersDB = {
+["global"] = {
+["setupDone"] = true,
+},
+["profileKeys"] = {
+["Karums Warrior"] = "Default",
+},
+["profiles"] = {
+["Default"] = {
+["portal"] = false,
+["pet"] = false,
+["demon"] = false,
+["myClassOnly"] = true,
+["icon_scale"] = 1.2,
+},
+},
+}

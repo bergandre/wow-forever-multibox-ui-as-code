@@ -10,9 +10,21 @@ AtlasLootDB = {
 ["global"] = {
 ["themeChoiceShown"] = true,
 ["legacyHintShown"] = true,
-["__addonrevision"] = 12987,
+["minimapMigrated"] = true,
 ["Changelog"] = {
-["lastSeen"] = 5,
+["lastSeen"] = 14,
+},
+["minimap"] = {
+["minimapPos"] = 197.1880540290187,
+},
+["__addonrevision"] = 13046,
+["NewMarkers"] = {
+["seen"] = {
+},
+["since"] = "",
+},
+["profileChoice"] = {
+["Karums"] = "Karums Priest",
 },
 },
 ["profiles"] = {

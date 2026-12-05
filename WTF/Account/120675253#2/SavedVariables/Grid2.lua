@@ -5,9 +5,9 @@ Grid2DB = {
 ["profiles"] = {
 ["Hypr Land"] = {
 ["iconSize"] = 18,
-["frameWidth"] = 62,
 ["frameHeight"] = 62,
 ["displayZoomedIcons"] = true,
+["frameWidth"] = 62,
 },
 ["Karums Priest"] = {
 ["iconSize"] = 18,

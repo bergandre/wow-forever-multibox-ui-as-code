@@ -10,13 +10,13 @@ ForeverAurasSaved = {
 ["hide"] = false,
 },
 ["historyCutoff"] = 730,
-["dbVersion"] = 91,
+["dbVersion"] = 93,
 ["migrationCutoff"] = 730,
 ["features"] = {
 },
 ["displays"] = {
 },
-["lastUpgrade"] = 1794404535,
+["lastUpgrade"] = 1796237590,
 ["totemNames"] = {
 },
 ["registered"] = {

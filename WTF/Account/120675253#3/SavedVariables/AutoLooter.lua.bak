@@ -10,9 +10,9 @@ AutoLooterDB = {
 ["Invited Undead"] = "Default",
 ["Invited Friend"] = "Default",
 ["Skinning Altchar"] = "Default",
-["Karums - CAMWOW EU5 Realm 4 PvP"] = "Default",
-["Tailoring Altchar"] = "Default",
 ["Cooking Altchar"] = "Default",
+["Tailoring Altchar"] = "Default",
+["Karums - CAMWOW EU5 Realm 4 PvP"] = "Default",
 },
 ["profiles"] = {
 ["Default"] = {
@@ -89,29 +89,29 @@ AutoLooterDB = {
 ["Battle Pets"] = {
 ["(Legacy Types)"] = true,
 },
-["Money(OBSOLETE)"] = {
-["Money(OBSOLETE)"] = false,
+["Glyph"] = {
+["(Legacy Types)"] = true,
 },
 ["Miscellaneous"] = {
 ["Other"] = true,
 ["Reagent"] = true,
-["Pet"] = true,
-["Mount"] = true,
-["Junk"] = true,
-["(Legacy Types)"] = true,
 ["Holiday"] = true,
+["Mount"] = true,
+["(Legacy Types)"] = true,
+["Pet"] = true,
+["Junk"] = true,
 },
-["Jewelry(OBSOLETE)"] = {
-["Jewelry(OBSOLETE)"] = false,
+["Item Enhancement"] = {
+["(Legacy Types)"] = true,
 },
 ["Consumable"] = {
 ["Other"] = true,
 ["Temporary"] = true,
 ["Draughts"] = true,
 ["Devices"] = true,
-["Food & Drink"] = false,
-["Elixirs"] = true,
 ["Explosives"] = true,
+["Elixirs"] = true,
+["Food & Drink"] = false,
 ["Potions"] = true,
 ["Flasks"] = true,
 ["Scrolls"] = true,
@@ -125,24 +125,24 @@ AutoLooterDB = {
 ["Other"] = true,
 ["Elemental"] = true,
 ["Cooking"] = true,
-["Parts"] = true,
-["Metal & Stone"] = true,
-["Leather"] = true,
-["Cloth"] = true,
-["Herb"] = true,
-["(Legacy Types)"] = true,
 ["Enchanting"] = true,
+["(Legacy Types)"] = true,
+["Herb"] = true,
+["Cloth"] = true,
+["Leather"] = true,
+["Metal & Stone"] = true,
+["Parts"] = true,
 },
 ["Projectile"] = {
 ["Bullet"] = true,
 ["(Legacy Types)"] = true,
 ["Arrow"] = true,
 },
-["Item Enhancement"] = {
-["(Legacy Types)"] = true,
+["Jewelry(OBSOLETE)"] = {
+["Jewelry(OBSOLETE)"] = false,
 },
-["Glyph"] = {
-["(Legacy Types)"] = true,
+["Money(OBSOLETE)"] = {
+["Money(OBSOLETE)"] = false,
 },
 ["Weapon"] = {
 ["One-Handed Axes"] = true,

@@ -1,0 +1,13 @@
+
+HandyNotes_MailboxesDB = {
+["profileKeys"] = {
+["Karums Priest"] = "Default",
+},
+["global"] = {
+["setupDone"] = true,
+},
+["profiles"] = {
+["Default"] = {
+},
+},
+}

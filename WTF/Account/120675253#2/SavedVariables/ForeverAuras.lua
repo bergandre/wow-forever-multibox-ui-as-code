@@ -10,8 +10,8 @@ ForeverAurasSaved = {
 ["minimap"] = {
 ["hide"] = false,
 },
-["lastUpgrade"] = 1794404535,
-["dbVersion"] = 91,
+["lastUpgrade"] = 1796237590,
+["dbVersion"] = 93,
 ["migrationCutoff"] = 730,
 ["features"] = {
 },

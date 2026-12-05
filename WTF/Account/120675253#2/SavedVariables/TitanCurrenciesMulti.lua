@@ -34,7 +34,7 @@ TitanCurrenciesMultiDb = {
 ["realm"] = "Land",
 },
 ["Karums-Priest"] = {
-["value"] = 894064,
+["value"] = 1240450,
 ["realm"] = "Priest",
 ["name"] = "|cffffffffKarums",
 ["faction"] = "Horde",

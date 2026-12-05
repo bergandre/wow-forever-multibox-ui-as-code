@@ -33,8 +33,8 @@ Prat3DB = {
 ["profiles"] = {
 ["Default"] = {
 ["initialized"] = true,
-["minchatwidthdefault"] = 250,
 ["maxchatheightdefault"] = 800,
+["minchatwidthdefault"] = 250,
 },
 },
 },

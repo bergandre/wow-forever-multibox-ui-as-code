@@ -14173,10 +14173,10 @@ ForeverDungeonJournalCharacterDB = {
 ["lastBoss"] = 1795266314,
 ["party"] = {
 ["Karums-Priest"] = "PRIEST",
-["Tsukiko-Moongrow"] = "DRUID",
-["Иллидан-Яростьдури"] = "PALADIN",
 ["Karums-Warrior"] = "WARRIOR",
+["Иллидан-Яростьдури"] = "PALADIN",
 ["Giiz-Moo"] = "WARRIOR",
+["Tsukiko-Moongrow"] = "DRUID",
 },
 ["money"] = 1698,
 ["firstKill"] = 1795265158,
@@ -22715,90 +22715,54 @@ ForeverDungeonJournalCharacterDB = {
 },
 ["favouriteItems"] = {
 },
+["lootFilter"] = {
+["armorTypes"] = {
+},
+["stats"] = {
+},
+["recipes"] = false,
+["schools"] = {
+},
+["matchAll"] = true,
+["resists"] = {
+},
+["weaponTypes"] = {
+},
+["enabled"] = false,
+["classOnly"] = false,
+},
 ["trackerSlots"] = {
+},
+["rpgOwner"] = {
+["class"] = "PRIEST",
+["race"] = "Troll",
+["faction"] = "Horde",
 },
 ["arrowDone"] = {
 },
-["rpgTrash"] = {
-["Excavation Site: Wetlands"] = {
-["seen"] = {
-["Creature-0-6858-2998-15-260801-0D0F260B42"] = true,
-},
-["n"] = 1,
-},
-["Shadowfang Keep"] = {
-["seen"] = {
-["Creature-0-7101-33-13-3875-4C14E45C03"] = true,
-},
-["n"] = 1,
-},
-["Scarlet Monastery: Library"] = {
-["seen"] = {
-["Creature-0-21757-189-5403740-4287-8A2E442B17"] = true,
-["Creature-0-15450-189-940874-4296-5799863B6B"] = true,
-["Creature-0-38844-189-10173858-4540-98417AE674"] = true,
-["Creature-0-11200-189-2673291-4299-442D742857"] = true,
-},
-["n"] = 4,
-},
-["Uldaman"] = {
-["seen"] = {
-["Creature-0-43140-70-10562170-7078-B55F02F8D0"] = true,
-["Creature-0-37307-70-10820425-4851-6FD7E85734"] = true,
-["Creature-0-18327-70-13280396-7078-9E04905BE6"] = true,
-["Creature-0-46307-70-5251853-4855-B007D504E7"] = true,
-},
-["n"] = 4,
-},
-["The Deadmines"] = {
-["seen"] = {
-["Creature-0-43440-36-13653780-657-DE401CCDE0"] = true,
-["Creature-0-39204-36-241820-636-2B41708491"] = true,
-["Creature-0-33228-36-2356346-657-A7BDBC50C4"] = true,
-},
-["n"] = 3,
-},
-["Zul'Farrak"] = {
-["seen"] = {
-["Creature-0-61541-209-795330-7286-AC179753FD"] = true,
-["Creature-0-12791-209-4899670-7269-59F50E00C9"] = true,
-},
-["n"] = 2,
-},
-["City of Dalaran"] = {
-["seen"] = {
-["Creature-0-6858-2959-16-269134-B1CF1D81AA"] = true,
-["Creature-0-6858-2959-16-247016-68045FF621"] = true,
-},
-["n"] = 2,
-},
-["Scarlet Monastery: Cathedral"] = {
-["seen"] = {
-["Creature-0-57106-189-8889027-4294-287DFBDC20"] = true,
-["Creature-0-23438-189-14360590-4540-C4500BB96D"] = true,
-["Creature-0-55308-189-15898123-4295-5F58E8071B"] = true,
-},
-["n"] = 3,
-},
-["Blackfathom Deeps"] = {
-["seen"] = {
-["Creature-0-7087-48-7-4978-8DFC1AE6B9"] = true,
-},
-["n"] = 1,
-},
-["The Drowned City"] = {
-["seen"] = {
-["Creature-0-11498-2970-13245635-250187-FC9417477A"] = true,
-["Creature-0-6850-2970-41-259987-1634CD4944"] = true,
-["Creature-0-48731-2970-3229330-263196-4FC60C30E9"] = true,
-["Creature-0-6850-2970-41-259987-CD9B021B42"] = true,
-["Creature-0-6850-2970-41-259987-7BBFA2851A"] = true,
-["Creature-0-6850-2970-41-258897-6606C7AD1E"] = true,
-["Creature-0-60921-2970-9436373-258799-DBA84C93C3"] = true,
-["Creature-0-6850-2970-41-258818-A298A2D785"] = true,
-},
-["n"] = 8,
-},
+["flightPoints"] = {
+["revantusk village, the hinterlands"] = true,
+["brackenwall village, dustwallow marsh"] = true,
+["gadgetzan, tanaris"] = true,
+["orgrimmar, durotar"] = true,
+["freewind post, thousand needles"] = true,
+["ratchet, the barrens"] = true,
+["thunder bluff, mulgore"] = true,
+["tarren mill, hillsbrad"] = true,
+["booty bay, stranglethorn"] = true,
+["camp mojache, feralas"] = true,
+["crossroads, the barrens"] = true,
+["grom'gol, stranglethorn"] = true,
+["camp taurajo, the barrens"] = true,
+["splintertree post, ashenvale"] = true,
+["rog'mar, riverglades"] = true,
+["thorium point, searing gorge"] = true,
+["kargath, badlands"] = true,
+["stonard, swamp of sorrows"] = true,
+["the sepulcher, silverpine forest"] = true,
+["zoram'gar outpost, ashenvale"] = true,
+["undercity, tirisfal"] = true,
+["hammerfall, arathi"] = true,
 },
 ["rpgBosses"] = {
 ["City of Dalaran"] = {
@@ -22881,11 +22845,11 @@ ForeverDungeonJournalCharacterDB = {
 ["cookie"] = true,
 ["sneed"] = true,
 [639] = true,
-[645] = true,
-[643] = true,
 ["sneed's shredder"] = true,
-[647] = true,
+[643] = true,
 ["mr. smite"] = true,
+[647] = true,
+[645] = true,
 [1763] = true,
 [642] = true,
 },
@@ -22963,27 +22927,86 @@ ForeverDungeonJournalCharacterDB = {
 ["runTracker"] = {
 ["dismissedRun"] = 2,
 },
-["flightPoints"] = {
-["revantusk village, the hinterlands"] = true,
-["brackenwall village, dustwallow marsh"] = true,
-["gadgetzan, tanaris"] = true,
-["orgrimmar, durotar"] = true,
-["freewind post, thousand needles"] = true,
-["ratchet, the barrens"] = true,
-["thunder bluff, mulgore"] = true,
-["tarren mill, hillsbrad"] = true,
-["booty bay, stranglethorn"] = true,
-["camp mojache, feralas"] = true,
-["crossroads, the barrens"] = true,
-["grom'gol, stranglethorn"] = true,
-["camp taurajo, the barrens"] = true,
-["splintertree post, ashenvale"] = true,
-["rog'mar, riverglades"] = true,
-["stonard, swamp of sorrows"] = true,
-["the sepulcher, silverpine forest"] = true,
-["zoram'gar outpost, ashenvale"] = true,
-["undercity, tirisfal"] = true,
-["hammerfall, arathi"] = true,
+["rpgTrash"] = {
+["Excavation Site: Wetlands"] = {
+["seen"] = {
+["Creature-0-6858-2998-15-260801-0D0F260B42"] = true,
+},
+["n"] = 1,
+},
+["Shadowfang Keep"] = {
+["seen"] = {
+["Creature-0-7101-33-13-3875-4C14E45C03"] = true,
+},
+["n"] = 1,
+},
+["Scarlet Monastery: Library"] = {
+["seen"] = {
+["Creature-0-21757-189-5403740-4287-8A2E442B17"] = true,
+["Creature-0-15450-189-940874-4296-5799863B6B"] = true,
+["Creature-0-38844-189-10173858-4540-98417AE674"] = true,
+["Creature-0-11200-189-2673291-4299-442D742857"] = true,
+},
+["n"] = 4,
+},
+["Uldaman"] = {
+["seen"] = {
+["Creature-0-43140-70-10562170-7078-B55F02F8D0"] = true,
+["Creature-0-37307-70-10820425-4851-6FD7E85734"] = true,
+["Creature-0-18327-70-13280396-7078-9E04905BE6"] = true,
+["Creature-0-46307-70-5251853-4855-B007D504E7"] = true,
+},
+["n"] = 4,
+},
+["The Deadmines"] = {
+["seen"] = {
+["Creature-0-43440-36-13653780-657-DE401CCDE0"] = true,
+["Creature-0-39204-36-241820-636-2B41708491"] = true,
+["Creature-0-33228-36-2356346-657-A7BDBC50C4"] = true,
+},
+["n"] = 3,
+},
+["Zul'Farrak"] = {
+["seen"] = {
+["Creature-0-61541-209-795330-7286-AC179753FD"] = true,
+["Creature-0-12791-209-4899670-7269-59F50E00C9"] = true,
+},
+["n"] = 2,
+},
+["City of Dalaran"] = {
+["seen"] = {
+["Creature-0-6858-2959-16-269134-B1CF1D81AA"] = true,
+["Creature-0-6858-2959-16-247016-68045FF621"] = true,
+},
+["n"] = 2,
+},
+["Scarlet Monastery: Cathedral"] = {
+["seen"] = {
+["Creature-0-57106-189-8889027-4294-287DFBDC20"] = true,
+["Creature-0-23438-189-14360590-4540-C4500BB96D"] = true,
+["Creature-0-55308-189-15898123-4295-5F58E8071B"] = true,
+},
+["n"] = 3,
+},
+["Blackfathom Deeps"] = {
+["seen"] = {
+["Creature-0-7087-48-7-4978-8DFC1AE6B9"] = true,
+},
+["n"] = 1,
+},
+["The Drowned City"] = {
+["seen"] = {
+["Creature-0-11498-2970-13245635-250187-FC9417477A"] = true,
+["Creature-0-6850-2970-41-259987-1634CD4944"] = true,
+["Creature-0-48731-2970-3229330-263196-4FC60C30E9"] = true,
+["Creature-0-6850-2970-41-259987-CD9B021B42"] = true,
+["Creature-0-6850-2970-41-259987-7BBFA2851A"] = true,
+["Creature-0-6850-2970-41-258897-6606C7AD1E"] = true,
+["Creature-0-60921-2970-9436373-258799-DBA84C93C3"] = true,
+["Creature-0-6850-2970-41-258818-A298A2D785"] = true,
+},
+["n"] = 8,
+},
 },
 ["hiddenDungeons"] = {
 },
@@ -23041,6 +23064,7 @@ ForeverDungeonJournalCharacterDB = {
 [5761] = true,
 [95216] = true,
 [2770] = true,
+[4024] = true,
 [97288] = true,
 [98823] = true,
 [2865] = true,
@@ -23054,8 +23078,8 @@ ForeverDungeonJournalCharacterDB = {
 [96987] = true,
 [95697] = true,
 [95682] = true,
-[2841] = true,
 [1109] = true,
+[2841] = true,
 [6922] = true,
 [2950] = true,
 [1221] = true,

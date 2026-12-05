@@ -6,17 +6,17 @@ AccWideUIAceDB = {
 ["hasBeenPrepared"] = true,
 },
 },
-["Invited Undead"] = {
-["useEditModeLayout"] = {
-["hasBeenPrepared"] = true,
-},
-},
-["Skinning Altchar"] = {
+["Cooking Altchar"] = {
 ["useEditModeLayout"] = {
 ["hasBeenPrepared"] = true,
 },
 },
 ["Tailoring Altchar"] = {
+["useEditModeLayout"] = {
+["hasBeenPrepared"] = true,
+},
+},
+["Skinning Altchar"] = {
 ["useEditModeLayout"] = {
 ["hasBeenPrepared"] = true,
 },
@@ -36,24 +36,24 @@ AccWideUIAceDB = {
 ["hasBeenPrepared"] = true,
 },
 },
-["Cooking Altchar"] = {
+["Invited Undead"] = {
 ["useEditModeLayout"] = {
 ["hasBeenPrepared"] = true,
 },
 },
 },
+["global"] = {
+["hasDoneFirstTimeSetup"] = true,
+},
 ["profileKeys"] = {
 ["Invited Friend"] = "Default",
-["Invited Undead"] = "Default",
-["Skinning Altchar"] = "Default",
+["Cooking Altchar"] = "Default",
 ["Tailoring Altchar"] = "Default",
+["Skinning Altchar"] = "Default",
 ["Herbalism Altchair"] = "Default",
 ["Mining Altchar"] = "Default",
 ["Scarcemats Altchar"] = "Default",
-["Cooking Altchar"] = "Default",
-},
-["global"] = {
-["hasDoneFirstTimeSetup"] = true,
+["Invited Undead"] = "Default",
 },
 ["profiles"] = {
 ["Default"] = {
@@ -100,11 +100,11 @@ AccWideUIAceDB = {
 ["options"] = {
 ["locked"] = true,
 ["opacity"] = 0.7,
-["showPlayers"] = true,
 ["position"] = {
 ["y"] = 335.9996032714844,
 ["x"] = 1690.6845703125,
 },
+["showPlayers"] = true,
 },
 ["cvars"] = {
 ["showBattlefieldMinimap"] = "0",
@@ -124,11 +124,24 @@ AccWideUIAceDB = {
 ["enableMultiActionBars"] = "0",
 },
 },
-["minimap"] = {
+["uiMisc"] = {
 ["cvars"] = {
-["minimapTrackingShowAll"] = "0",
-["minimapZoom"] = "0",
-["minimapInsideZoom"] = "0",
+["guildRewardsUsable"] = "0",
+["missingTransmogSourceInItemTooltips"] = "0",
+["miniCommunitiesFrame"] = "0",
+["equipmentManager"] = "1",
+["guildRewardsCategory"] = "0",
+["showQuestLevel"] = "0",
+["showCustomSetDetails"] = "1",
+["characterFrameCollapsed"] = "0",
+["AutoPushSpellToActionBar"] = "1",
+["miniDressUpFrame"] = "0",
+["showHonorAsExperience"] = "0",
+["collapseExpandBuffs"] = "1",
+["showOutfitDetails"] = "1",
+["displayFreeBagSlots"] = "0",
+["guildNewsFilter"] = "0",
+["showQuestDifficultyColor"] = "1",
 },
 },
 ["chat"] = {
@@ -470,14 +483,14 @@ AccWideUIAceDB = {
 },
 ["BN_BROADCAST"] = {
 {
-["flashTabOnGeneral"] = false,
+["b"] = 1,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
 ["r"] = 1,
 ["id"] = 0,
 ["sticky"] = 0,
+["flashTabOnGeneral"] = false,
 ["g"] = 1,
-["b"] = 1,
 },
 },
 ["SYSTEM"] = {
@@ -508,14 +521,14 @@ AccWideUIAceDB = {
 },
 ["BN_ALERT"] = {
 {
-["flashTabOnGeneral"] = false,
+["b"] = 1,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
 ["r"] = 1,
 ["id"] = 0,
 ["sticky"] = 0,
+["flashTabOnGeneral"] = false,
 ["g"] = 1,
-["b"] = 1,
 },
 },
 ["CHANNEL7"] = {
@@ -882,17 +895,17 @@ AccWideUIAceDB = {
 ["b"] = 0.6235294342041016,
 },
 },
-["TRADESKILLS"] = {
+["VOICE_TEXT"] = {
 {
 ["colorNameByClass"] = false,
-["r"] = 1,
-["id"] = 31,
+["r"] = 0.6196078658103943,
+["id"] = 67,
 ["g"] = 1,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
 ["sticky"] = 0,
 ["flashTabOnGeneral"] = false,
-["b"] = 1,
+["b"] = 0.988235354423523,
 },
 },
 ["BG_SYSTEM_NEUTRAL"] = {
@@ -973,17 +986,17 @@ AccWideUIAceDB = {
 ["b"] = 0.250980406999588,
 },
 },
-["OPENING"] = {
+["COMMUNITIES_CHANNEL"] = {
 {
 ["colorNameByClass"] = false,
-["r"] = 0.501960813999176,
-["id"] = 30,
-["g"] = 0.501960813999176,
+["r"] = 1,
+["id"] = 66,
+["g"] = 0.7529412508010864,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
 ["sticky"] = 0,
 ["flashTabOnGeneral"] = false,
-["b"] = 1,
+["b"] = 0.7529412508010864,
 },
 },
 ["GUILD"] = {
@@ -999,17 +1012,17 @@ AccWideUIAceDB = {
 ["b"] = 0.250980406999588,
 },
 },
-["COMMUNITIES_CHANNEL"] = {
+["OPENING"] = {
 {
 ["colorNameByClass"] = false,
-["r"] = 1,
-["id"] = 66,
-["g"] = 0.7529412508010864,
+["r"] = 0.501960813999176,
+["id"] = 30,
+["g"] = 0.501960813999176,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
 ["sticky"] = 0,
 ["flashTabOnGeneral"] = false,
-["b"] = 0.7529412508010864,
+["b"] = 1,
 },
 },
 ["PING"] = {
@@ -1038,16 +1051,17 @@ AccWideUIAceDB = {
 ["b"] = 0,
 },
 },
-["BN_BROADCAST_INFORM"] = {
+["RESTRICTED"] = {
 {
-["flashTabOnGeneral"] = false,
+["colorNameByClass"] = false,
+["r"] = 1,
+["id"] = 45,
+["g"] = 0,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
-["r"] = 1,
-["id"] = 0,
 ["sticky"] = 0,
-["g"] = 1,
-["b"] = 1,
+["flashTabOnGeneral"] = false,
+["b"] = 0,
 },
 },
 ["COMBAT_FACTION_CHANGE"] = {
@@ -1089,17 +1103,17 @@ AccWideUIAceDB = {
 ["b"] = 0.501960813999176,
 },
 },
-["RAID"] = {
+["CHANNEL15"] = {
 {
 ["colorNameByClass"] = false,
 ["r"] = 1,
-["id"] = 4,
-["g"] = 0.4980392456054688,
+["id"] = 88,
+["g"] = 0.7529412508010864,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
 ["sticky"] = 1,
 ["flashTabOnGeneral"] = false,
-["b"] = 0,
+["b"] = 0.7529412508010864,
 },
 },
 ["GUILD_DISCORD"] = {
@@ -1154,17 +1168,17 @@ AccWideUIAceDB = {
 ["b"] = 0.7529412508010864,
 },
 },
-["COMBAT_XP_GAIN"] = {
+["BN_WHISPER_INFORM"] = {
 {
 ["colorNameByClass"] = false,
-["r"] = 0.4352941513061523,
-["id"] = 34,
-["g"] = 0.4352941513061523,
+["r"] = 0,
+["id"] = 53,
+["g"] = 1,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
 ["sticky"] = 0,
 ["flashTabOnGeneral"] = false,
-["b"] = 1,
+["b"] = 0.9647059440612793,
 },
 },
 ["ACHIEVEMENT"] = {
@@ -1193,17 +1207,17 @@ AccWideUIAceDB = {
 ["b"] = 0,
 },
 },
-["CHANNEL18"] = {
+["BN_WHISPER"] = {
 {
 ["colorNameByClass"] = false,
-["r"] = 1,
-["id"] = 91,
-["g"] = 0.7529412508010864,
-["flashTab"] = false,
+["r"] = 0,
+["id"] = 52,
+["g"] = 1,
+["flashTab"] = true,
 ["ignoreChatTypeProcessing"] = false,
 ["sticky"] = 1,
-["flashTabOnGeneral"] = false,
-["b"] = 0.7529412508010864,
+["flashTabOnGeneral"] = true,
+["b"] = 0.9647059440612793,
 },
 },
 ["EMOTE"] = {
@@ -1219,12 +1233,12 @@ AccWideUIAceDB = {
 ["b"] = 0.250980406999588,
 },
 },
-["REPLY"] = {
+["COMBAT_XP_GAIN"] = {
 {
 ["colorNameByClass"] = false,
-["r"] = 1,
-["id"] = 0,
-["g"] = 0.501960813999176,
+["r"] = 0.4352941513061523,
+["id"] = 34,
+["g"] = 0.4352941513061523,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
 ["sticky"] = 0,
@@ -1258,17 +1272,17 @@ AccWideUIAceDB = {
 ["b"] = 0.7529412508010864,
 },
 },
-["INSTANCE_CHAT_LEADER"] = {
+["CHANNEL20"] = {
 {
 ["colorNameByClass"] = false,
 ["r"] = 1,
-["id"] = 64,
-["g"] = 0.2823529541492462,
+["id"] = 93,
+["g"] = 0.7529412508010864,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
-["sticky"] = 0,
+["sticky"] = 1,
 ["flashTabOnGeneral"] = false,
-["b"] = 0.03529411926865578,
+["b"] = 0.7529412508010864,
 },
 },
 ["BG_SYSTEM_ALLIANCE"] = {
@@ -1310,17 +1324,17 @@ AccWideUIAceDB = {
 ["b"] = 1,
 },
 },
-["AFK"] = {
+["CHANNEL16"] = {
 {
 ["colorNameByClass"] = false,
 ["r"] = 1,
-["id"] = 24,
-["g"] = 0.501960813999176,
+["id"] = 89,
+["g"] = 0.7529412508010864,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
-["sticky"] = 0,
+["sticky"] = 1,
 ["flashTabOnGeneral"] = false,
-["b"] = 1,
+["b"] = 0.7529412508010864,
 },
 },
 ["CHANNEL_NOTICE"] = {
@@ -1349,17 +1363,17 @@ AccWideUIAceDB = {
 ["b"] = 0,
 },
 },
-["RAID_LEADER"] = {
+["AFK"] = {
 {
 ["colorNameByClass"] = false,
 ["r"] = 1,
-["id"] = 40,
-["g"] = 0.2823529541492462,
+["id"] = 24,
+["g"] = 0.501960813999176,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
 ["sticky"] = 0,
 ["flashTabOnGeneral"] = false,
-["b"] = 0.03529411926865578,
+["b"] = 1,
 },
 },
 ["CHANNEL17"] = {
@@ -1388,19 +1402,6 @@ AccWideUIAceDB = {
 ["b"] = 0,
 },
 },
-["CHANNEL11"] = {
-{
-["colorNameByClass"] = false,
-["r"] = 1,
-["id"] = 84,
-["g"] = 0.7529412508010864,
-["flashTab"] = false,
-["ignoreChatTypeProcessing"] = false,
-["sticky"] = 1,
-["flashTabOnGeneral"] = false,
-["b"] = 0.7529412508010864,
-},
-},
 ["CHANNEL13"] = {
 {
 ["colorNameByClass"] = false,
@@ -1414,11 +1415,11 @@ AccWideUIAceDB = {
 ["b"] = 0.7529412508010864,
 },
 },
-["CHANNEL16"] = {
+["CHANNEL11"] = {
 {
 ["colorNameByClass"] = false,
 ["r"] = 1,
-["id"] = 89,
+["id"] = 84,
 ["g"] = 0.7529412508010864,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
@@ -1427,55 +1428,68 @@ AccWideUIAceDB = {
 ["b"] = 0.7529412508010864,
 },
 },
-["CHANNEL20"] = {
+["RAID_LEADER"] = {
 {
 ["colorNameByClass"] = false,
 ["r"] = 1,
-["id"] = 93,
-["g"] = 0.7529412508010864,
+["id"] = 40,
+["g"] = 0.2823529541492462,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
-["sticky"] = 1,
+["sticky"] = 0,
 ["flashTabOnGeneral"] = false,
-["b"] = 0.7529412508010864,
+["b"] = 0.03529411926865578,
+},
+},
+["INSTANCE_CHAT_LEADER"] = {
+{
+["colorNameByClass"] = false,
+["r"] = 1,
+["id"] = 64,
+["g"] = 0.2823529541492462,
+["flashTab"] = false,
+["ignoreChatTypeProcessing"] = false,
+["sticky"] = 0,
+["flashTabOnGeneral"] = false,
+["b"] = 0.03529411926865578,
 },
 },
 ["SMART_WHISPER"] = {
 {
-["flashTabOnGeneral"] = true,
+["b"] = 1,
 ["flashTab"] = true,
 ["ignoreChatTypeProcessing"] = false,
 ["r"] = 1,
 ["id"] = 0,
 ["sticky"] = 1,
-["g"] = 1,
-["b"] = 1,
-},
-},
-["BN_WHISPER"] = {
-{
-["colorNameByClass"] = false,
-["r"] = 0,
-["id"] = 52,
-["g"] = 1,
-["flashTab"] = true,
-["ignoreChatTypeProcessing"] = false,
-["sticky"] = 1,
 ["flashTabOnGeneral"] = true,
-["b"] = 0.9647059440612793,
+["g"] = 1,
 },
 },
-["BN_WHISPER_INFORM"] = {
+["REPLY"] = {
 {
 ["colorNameByClass"] = false,
-["r"] = 0,
-["id"] = 53,
-["g"] = 1,
+["r"] = 1,
+["id"] = 0,
+["g"] = 0.501960813999176,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
 ["sticky"] = 0,
 ["flashTabOnGeneral"] = false,
-["b"] = 0.9647059440612793,
+["b"] = 1,
+},
+},
+["CHANNEL18"] = {
+{
+["colorNameByClass"] = false,
+["r"] = 1,
+["id"] = 91,
+["g"] = 0.7529412508010864,
+["flashTab"] = false,
+["ignoreChatTypeProcessing"] = false,
+["sticky"] = 1,
+["flashTabOnGeneral"] = false,
+["b"] = 0.7529412508010864,
 },
 },
 ["BN_INLINE_TOAST_BROADCAST"] = {
@@ -1491,30 +1505,29 @@ AccWideUIAceDB = {
 ["b"] = 1,
 },
 },
-["CHANNEL15"] = {
+["RAID"] = {
 {
 ["colorNameByClass"] = false,
 ["r"] = 1,
-["id"] = 88,
-["g"] = 0.7529412508010864,
+["id"] = 4,
+["g"] = 0.4980392456054688,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
 ["sticky"] = 1,
 ["flashTabOnGeneral"] = false,
-["b"] = 0.7529412508010864,
+["b"] = 0,
 },
 },
-["RESTRICTED"] = {
+["BN_BROADCAST_INFORM"] = {
 {
-["colorNameByClass"] = false,
-["r"] = 1,
-["id"] = 45,
-["g"] = 0,
+["b"] = 1,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
+["r"] = 1,
+["id"] = 0,
 ["sticky"] = 0,
 ["flashTabOnGeneral"] = false,
-["b"] = 0,
+["g"] = 1,
 },
 },
 ["PET_BATTLE_COMBAT_LOG"] = {
@@ -1556,96 +1569,58 @@ AccWideUIAceDB = {
 ["b"] = 0,
 },
 },
-["VOICE_TEXT"] = {
+["TRADESKILLS"] = {
 {
 ["colorNameByClass"] = false,
-["r"] = 0.6196078658103943,
-["id"] = 67,
+["r"] = 1,
+["id"] = 31,
 ["g"] = 1,
 ["flashTab"] = false,
 ["ignoreChatTypeProcessing"] = false,
 ["sticky"] = 0,
 ["flashTabOnGeneral"] = false,
-["b"] = 0.988235354423523,
+["b"] = 1,
 },
 },
 },
 },
-["raidFrames"] = {
+["blockChannelInvites"] = {
 ["cvars"] = {
-["raidFramesHealthBarColor"] = "FF2B9305",
-["raidFramesPosition"] = "",
-["showDispelDebuffs"] = "1",
-["raidFramesDispelIndicatorAnimatedBorder"] = "0",
-["raidFramesCenterBigDefensive"] = "1",
-["threatWarning"] = "3",
-["raidFramesDisplayIncomingHeals"] = "1",
-["raidOptionDisplayMainTankAndAssist"] = "1",
-["raidFramesHealthBarColorBG"] = "FF141414",
-["raidFramesDispelIndicatorType"] = "2",
-["raidFramesDisplayDebuffs"] = "1",
-["raidFramesDisplayClassColor"] = "0",
-["noBuffDebuffFilterOnTarget"] = "1",
-["raidOptionSortMode"] = "role",
-["raidOptionLocked"] = "lock",
-["raidFramesDisplayPowerBars"] = "0",
-["raidFramesHeight"] = "36",
-["showPartyPets"] = "0",
-["raidFramesDisplayAggroHighlight"] = "1",
-["raidFramesDisplayLargerRoleSpecificDebuffs"] = "1",
-["showCastableBuffs"] = "0",
-["raidFramesDispelIndicatorOverlayAnimation"] = "0",
-["raidFramesHealthText"] = "none",
-["raidFramesWidth"] = "72",
-["raidFramesDisplayOnlyDispellableDebuffs"] = "0",
-["raidFramesDispelIndicatorOverlay"] = "1",
-["raidOptionKeepGroupsTogether"] = "0",
-["raidFramesDisplayOnlyHealerPowerBars"] = "0",
-["raidOptionIsShown"] = "1",
-["raidOptionDisplayPets"] = "0",
-["raidOptionShowBorders"] = "1",
+["blockChannelInvites"] = "0",
 },
 },
-["externalDefensives"] = {
+["autoLoot"] = {
 ["cvars"] = {
-["externalDefensivesEnabled"] = "0",
+["autoLootRate"] = "150",
+["autoLootDefault"] = "0",
 },
 },
 ["softTarget"] = {
 ["cvars"] = {
 ["SoftTargetEnemyArc"] = "2",
 ["SoftTargetEnemyRange"] = "45.000000",
-["SoftTargetEnemy"] = "1",
+["SoftTargetForce"] = "1",
 ["SoftTargetFriendRange"] = "45.000000",
 ["SoftTargetFriend"] = "0",
 ["SoftTargetFriendArc"] = "2",
-["SoftTargetForce"] = "1",
+["SoftTargetEnemy"] = "1",
 },
 },
-["uiMisc"] = {
+["minimap"] = {
 ["cvars"] = {
-["guildRewardsCategory"] = "0",
-["missingTransmogSourceInItemTooltips"] = "0",
-["miniCommunitiesFrame"] = "0",
-["equipmentManager"] = "1",
-["showQuestDifficultyColor"] = "1",
-["showQuestLevel"] = "0",
-["showCustomSetDetails"] = "1",
-["characterFrameCollapsed"] = "0",
-["AutoPushSpellToActionBar"] = "1",
-["displayFreeBagSlots"] = "0",
-["showHonorAsExperience"] = "0",
-["collapseExpandBuffs"] = "1",
-["showOutfitDetails"] = "1",
-["miniDressUpFrame"] = "0",
-["guildNewsFilter"] = "0",
-["guildRewardsUsable"] = "0",
+["minimapTrackingShowAll"] = "0",
+["minimapZoom"] = "0",
+["minimapInsideZoom"] = "0",
 },
 },
-["damageMeter"] = {
+["lossOfControl"] = {
 ["cvars"] = {
-["damageMeterResetOnNewInstance"] = "0",
-["damageMeterEnabled"] = "0",
+["lossOfControlInterrupt"] = "2",
+["lossOfControl"] = "1",
+["lossOfControlSilence"] = "2",
+["lossOfControlFull"] = "2",
+["lossOfControlRoot"] = "2",
+["lossOfControlDisarm"] = "2",
 },
 },
 ["blockGuildInvites"] = {
@@ -1659,24 +1634,49 @@ AccWideUIAceDB = {
 ["displaySpellActivationOverlays"] = "1",
 },
 },
+["empowerTap"] = {
+["cvars"] = {
+["empowerTapControls"] = "0",
+},
+},
+["raidFrames"] = {
+["cvars"] = {
+["raidFramesHealthBarColor"] = "FF2B9305",
+["raidFramesPosition"] = "",
+["raidOptionShowBorders"] = "1",
+["raidFramesDispelIndicatorAnimatedBorder"] = "0",
+["raidFramesCenterBigDefensive"] = "1",
+["threatWarning"] = "3",
+["raidFramesDisplayIncomingHeals"] = "1",
+["raidFramesDisplayDebuffs"] = "1",
+["raidFramesHealthBarColorBG"] = "FF141414",
+["showDispelDebuffs"] = "1",
+["raidOptionLocked"] = "lock",
+["raidFramesDisplayClassColor"] = "0",
+["noBuffDebuffFilterOnTarget"] = "1",
+["raidOptionSortMode"] = "role",
+["raidFramesDisplayOnlyHealerPowerBars"] = "0",
+["raidFramesHealthText"] = "none",
+["raidOptionDisplayMainTankAndAssist"] = "1",
+["showPartyPets"] = "0",
+["raidFramesDisplayAggroHighlight"] = "1",
+["raidFramesDisplayLargerRoleSpecificDebuffs"] = "1",
+["showCastableBuffs"] = "0",
+["raidFramesDispelIndicatorOverlayAnimation"] = "0",
+["raidFramesDisplayPowerBars"] = "0",
+["raidFramesWidth"] = "72",
+["raidFramesDispelIndicatorOverlay"] = "1",
+["raidFramesDisplayOnlyDispellableDebuffs"] = "0",
+["raidOptionKeepGroupsTogether"] = "0",
+["raidFramesHeight"] = "36",
+["raidOptionIsShown"] = "1",
+["raidOptionDisplayPets"] = "0",
+["raidFramesDispelIndicatorType"] = "2",
+},
+},
 ["blockTrades"] = {
 ["cvars"] = {
 ["blockTrades"] = "0",
-},
-},
-["blockChannelInvites"] = {
-["cvars"] = {
-["blockChannelInvites"] = "0",
-},
-},
-["lossOfControl"] = {
-["cvars"] = {
-["lossOfControlInterrupt"] = "2",
-["lossOfControl"] = "1",
-["lossOfControlDisarm"] = "2",
-["lossOfControlFull"] = "2",
-["lossOfControlRoot"] = "2",
-["lossOfControlSilence"] = "2",
 },
 },
 ["camera"] = {
@@ -1688,10 +1688,9 @@ AccWideUIAceDB = {
 ["cameraSavedVehicleDistance"] = "-1.000000",
 },
 },
-["autoLoot"] = {
+["externalDefensives"] = {
 ["cvars"] = {
-["autoLootRate"] = "150",
-["autoLootDefault"] = "0",
+["externalDefensivesEnabled"] = "0",
 },
 },
 ["worldMap"] = {
@@ -1712,13 +1711,13 @@ AccWideUIAceDB = {
 ["worldQuestFilterReputation"] = "1",
 ["worldQuestFilterAnima"] = "1",
 ["worldQuestFilterProfessionMaterials"] = "1",
-["miniWorldMap"] = "1",
+["secondaryProfessionsFilter"] = "1",
 ["showQuestObjectivesInLog"] = "1",
 ["digSites"] = "1",
 ["worldQuestFilterResources"] = "1",
 ["worldQuestFilterGold"] = "1",
 ["showTamersWQ"] = "1",
-["secondaryProfessionsFilter"] = "1",
+["miniWorldMap"] = "1",
 ["showTamers"] = "1",
 ["worldQuestFilterArtifactPower"] = "1",
 },
@@ -1750,18 +1749,18 @@ AccWideUIAceDB = {
 ["nameplateForceShowUnitName"] = "1",
 ["nameplateMinAlphaDistance"] = "10.000000",
 ["nameplateSimplifiedScale"] = "0.300000",
-["nameplateUseClassColorForFriendlyPlayerUnitNames"] = "0",
+["nameplateSelectedScale"] = "1.200000",
 ["nameplateMinScale"] = "0.800000",
 ["nameplateTargetBehindMaxDistance"] = "30",
 ["nameplateMinScaleDistance"] = "10.000000",
-["nameplateShowEnemyGuardians"] = "0",
-["nameplateMotionSpeed"] = "0.025000",
-["nameplateShowEnemyTotems"] = "0",
-["nameplatePlayerMaxDistance"] = "40.000000",
 ["nameplateOccludedAlphaMult"] = "0.400000",
+["nameplatePlayerMaxDistance"] = "40.000000",
+["nameplateShowEnemyTotems"] = "0",
+["nameplateMotionSpeed"] = "0.025000",
+["nameplateShowEnemyGuardians"] = "0",
 ["nameplateTopInset"] = "0.080000",
 ["nameplateShowAllPersonalAuras"] = "0",
-["nameplateSelectedScale"] = "1.200000",
+["nameplateUseClassColorForFriendlyPlayerUnitNames"] = "0",
 ["nameplateCheckDistanceForTarget"] = "0",
 },
 },
@@ -1779,17 +1778,18 @@ AccWideUIAceDB = {
 ["GamepadPreferScreenTargeting"] = "0",
 ["GamepadFocusStateOpacity"] = "0.500000",
 ["GamepadFocusStateColor"] = "1",
-["GamepadRaidTargetingHoverMode"] = "0",
-["GamepadTargetingModifierVisualDelay"] = "0.350000",
+["GamepadCompassCustomFilterFriendly"] = "0",
+["GamepadPossessBarOverride"] = "1",
 ["GamepadCameraSavedPetBattleDistance"] = "10.000000",
 ["GamepadCompassCustomFilterBoss"] = "0",
-["GamepadPossessBarOverride"] = "1",
-["GamepadCompassCustomFilterFriendly"] = "0",
+["GamepadTargetingModifierVisualDelay"] = "0.350000",
+["GamepadRaidTargetingHoverMode"] = "0",
 },
 },
-["empowerTap"] = {
+["damageMeter"] = {
 ["cvars"] = {
-["empowerTapControls"] = "0",
+["damageMeterResetOnNewInstance"] = "0",
+["damageMeterEnabled"] = "0",
 },
 },
 ["cooldownViewer"] = {
