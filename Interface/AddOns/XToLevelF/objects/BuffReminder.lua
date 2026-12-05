@@ -1,8 +1,16 @@
 
 
 local _, addonTable = ...
+local ns = addonTable or (XToLevel and XToLevel._ns) or {}
 local XToLevel = XToLevel or _G.XToLevel or {}
-local L = XToLevel and XToLevel.L or {}
+local L = setmetatable({}, {
+    __index = function(_, k)
+        if ns and ns.L and ns.L[k] ~= nil then return ns.L[k] end
+        if XToLevel and XToLevel.L and XToLevel.L[k] ~= nil then return XToLevel.L[k] end
+        if _G and _G.L and _G.L[k] ~= nil then return _G.L[k] end
+        return k
+    end
+})
 
 XToLevel.BuffReminder = {
     initialized = false,
@@ -32,6 +40,19 @@ function BR:Initialize()
     self:CheckBuffs()
 end
 
+function BR:QueueCheckBuffs(delay)
+    if self._checkBuffsQueued then return end
+    if not C_Timer or not C_Timer.After then
+        self:CheckBuffs()
+        return
+    end
+    self._checkBuffsQueued = true
+    C_Timer.After(delay or 0.1, function()
+        self._checkBuffsQueued = false
+        self:CheckBuffs()
+    end)
+end
+
 function BR:CheckBuffs()
     if InCombatLockdown and InCombatLockdown() then
         return
@@ -39,9 +60,17 @@ function BR:CheckBuffs()
 
     local now = (GetTime and GetTime()) or 0
 
+    local prevFood = self.state.food.hasBuff
+    local prevBag = self.state.sleepingBag.hasBag
+    local prevOnCd = self.state.sleepingBag.onCooldown
+    local prevStacks = self.state.sleepingBag.stacks
+
     
     local hasFood = false
     local foodExp = 0
+    local bagStacks = 0
+    local bagExp = 0
+    local foundBagBuff = false
 
     local index = 1
     while true do
@@ -62,12 +91,17 @@ function BR:CheckBuffs()
 
         local sid = aura.spellId
         local name = aura.name
-        if (sid and self.FOOD_SPELL_IDS[sid]) or (name and name == "Well Fed") then
+        if not hasFood and ((sid and self.FOOD_SPELL_IDS[sid]) or (name and name == "Well Fed")) then
             hasFood = true
             foodExp = aura.expirationTime or 0
-            break
+        elseif not foundBagBuff and (sid == self.SLEEPING_BAG_SPELL_ID or name == "Well-Rested") then
+            foundBagBuff = true
+            bagStacks = aura.applications or 1
+            if bagStacks < 1 then bagStacks = 1 end
+            bagExp = aura.expirationTime or 0
         end
 
+        if hasFood and foundBagBuff then break end
         index = index + 1
         if index > 60 then break end
     end
@@ -77,10 +111,13 @@ function BR:CheckBuffs()
     self.state.food.secondsLeft = (foodExp > now) and (foodExp - now) or 0
 
     
+    local getItemCount = (C_Item and C_Item.GetItemCount) or GetItemCount
+    local getItemCooldown = (C_Container and C_Container.GetItemCooldown) or (C_Item and C_Item.GetItemCooldown) or GetItemCooldown
+
     local hasBag = false
     local bagItemID = nil
     for itemID in pairs(self.SLEEPING_BAG_ITEMS) do
-        local count = (GetItemCount and GetItemCount(itemID)) or 0
+        local count = (getItemCount and getItemCount(itemID)) or 0
         if count > 0 then
             hasBag = true
             bagItemID = itemID
@@ -91,8 +128,8 @@ function BR:CheckBuffs()
     local onCd = false
     local cdRem = 0
     local cdEnd = 0
-    if hasBag and bagItemID and GetItemCooldown then
-        local start, dur = GetItemCooldown(bagItemID)
+    if hasBag and bagItemID and getItemCooldown then
+        local start, dur = getItemCooldown(bagItemID)
         if start and dur and start > 0 and dur > 0 then
             cdEnd = start + dur
             local rem = cdEnd - now
@@ -101,39 +138,6 @@ function BR:CheckBuffs()
                 cdRem = rem
             end
         end
-    end
-
-    
-    local bagStacks = 0
-    local bagExp = 0
-    index = 1
-    while true do
-        local aura = nil
-        if C_UnitAuras and C_UnitAuras.GetAuraDataByIndex then
-            local ok, a = pcall(C_UnitAuras.GetAuraDataByIndex, "player", index, "HELPFUL")
-            if ok and a and not (issecretvalue and issecretvalue(a)) then
-                aura = a
-            end
-        elseif UnitBuff then
-            local ok, name, _, count, _, duration, exp, _, _, _, spellId = pcall(UnitBuff, "player", index, "HELPFUL")
-            if ok and name and not (issecretvalue and issecretvalue(name)) then
-                aura = { name = name, spellId = spellId, applications = count, expirationTime = exp }
-            end
-        end
-
-        if not aura then break end
-
-        local sid = aura.spellId
-        local name = aura.name
-        if sid == self.SLEEPING_BAG_SPELL_ID or name == "Well-Rested" then
-            bagStacks = aura.applications or 1
-            if bagStacks < 1 then bagStacks = 1 end
-            bagExp = aura.expirationTime or 0
-            break
-        end
-
-        index = index + 1
-        if index > 60 then break end
     end
 
     self.state.sleepingBag.hasBag = hasBag
@@ -325,7 +329,7 @@ function BR:OnCombatExit()
     self.state.lastAlertTime = now
 
     local tag = "|ce5cc80ff[XToLevelF]|r "
-    local locL = (XToLevel and XToLevel.L) or _G.L or L or {}
+    local locL = (ns and ns.L) or (XToLevel and XToLevel.L) or L
 
     if p.chatAlert and foodWarn and DEFAULT_CHAT_FRAME then
         local msg = locL["Missing Food Buff Chat Alert"] or "Missing Well Fed (+5% kill XP)!"
@@ -388,7 +392,7 @@ function BR:CreateBadges()
 
     foodBtn:SetScript("OnEnter", function(self)
         if not GameTooltip then return end
-        local locL = (XToLevel and XToLevel.L) or _G.L or L or {}
+        local locL = (ns and ns.L) or (XToLevel and XToLevel.L) or L
         GameTooltip:SetOwner(self, "ANCHOR_TOPRIGHT")
         GameTooltip:ClearLines()
         GameTooltip:AddLine(locL["Missing Food Buff"] or "Missing Food Buff", 1.0, 0.82, 0.0)
@@ -416,7 +420,7 @@ function BR:CreateBadges()
 
     bagBtn:SetScript("OnEnter", function(self)
         if not GameTooltip then return end
-        local locL = (XToLevel and XToLevel.L) or _G.L or L or {}
+        local locL = (ns and ns.L) or (XToLevel and XToLevel.L) or L
         local bag = BR:GetSleepingBagStatus()
         local now = (GetTime and GetTime()) or 0
         local cdRem = (bag.cooldownEnd and bag.cooldownEnd > now) and (bag.cooldownEnd - now) or 0
@@ -438,12 +442,14 @@ function BR:CreateBadges()
     self.bagBadge = bagBtn
 end
 
-function BR:UpdateDisplay(dockParent)
+function BR:UpdateDisplay(dockParent, skipBlockyRestack)
     local p = XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.buffReminder
     local enabled = p and p.enabled and p.showBadges
     if XToLevel.Player and XToLevel.Player.IsMaxLevel and XToLevel.Player:IsMaxLevel() then
         enabled = false
     end
+
+    local mode = XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.averageDisplay and XToLevel.db.profile.averageDisplay.mode
 
     
     local blocky = XToLevel.AverageFrameAPI and XToLevel.AverageFrameAPI["Blocky"]
@@ -451,22 +457,35 @@ function BR:UpdateDisplay(dockParent)
         if not blocky.buffFrame and blocky.InitializeBuffFrame then
             blocky:InitializeBuffFrame()
         end
+        local oldVisible = blocky.playerBoxes and blocky.playerBoxes[8] and blocky.playerBoxes[8].visible
+        local oldWidth = blocky.buffFrame and blocky.buffFrame.GetWidth and blocky.buffFrame:GetWidth()
         if blocky.UpdateBuffBlock then
             blocky:UpdateBuffBlock()
         end
-        local isBlockyShown = XToLevel_AverageFrame_Blocky_PlayerFrame and (
-            (XToLevel_AverageFrame_Blocky_PlayerFrame.IsShown and XToLevel_AverageFrame_Blocky_PlayerFrame:IsShown()) or
-            (XToLevel_AverageFrame_Blocky_PlayerFrame.IsVisible and XToLevel_AverageFrame_Blocky_PlayerFrame:IsVisible())
-        )
-        if blocky.StackPlayer and isBlockyShown then
-            blocky:StackPlayer()
+        local anyWarning = self:IsAnyWarningActive()
+        local newVisible = not not anyWarning
+        local newWidth = blocky.buffFrame and blocky.buffFrame.GetWidth and blocky.buffFrame:GetWidth()
+        local layoutChanged = (oldVisible ~= newVisible) or (oldWidth ~= newWidth)
+
+        if not skipBlockyRestack and layoutChanged then
+            local isBlockyShown = XToLevel_AverageFrame_Blocky_PlayerFrame and (
+                (XToLevel_AverageFrame_Blocky_PlayerFrame.IsShown and XToLevel_AverageFrame_Blocky_PlayerFrame:IsShown()) or
+                (XToLevel_AverageFrame_Blocky_PlayerFrame.IsVisible and XToLevel_AverageFrame_Blocky_PlayerFrame:IsVisible())
+            )
+            if blocky.StackPlayer and isBlockyShown then
+                blocky:StackPlayer()
+            end
         end
     end
 
     
+    local blockyHandling = (mode == 1 and blocky and blocky.buffFrame ~= nil)
+    if not blockyHandling and enabled and not self.badgeContainer and self.CreateBadges then
+        self:CreateBadges()
+    end
+
     if self.badgeContainer then
-        local mode = XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.averageDisplay and XToLevel.db.profile.averageDisplay.mode
-        if mode == 1 then
+        if blockyHandling then
             self.badgeContainer:Hide()
             return
         end

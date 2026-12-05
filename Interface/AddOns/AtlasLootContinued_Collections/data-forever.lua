@@ -168,8 +168,10 @@ data["MiscSetsForever"] = {
 			name = ALIL["Cloth"],
 			[NORMAL_DIFF] = {
 				{ 1,  421 }, -- Bloodvine Garb / 65
+				{ 2,  520 }, -- Ironweave Battlesuit / 61-63
+				{ 3,  122 }, -- Necropile Raiment / 61
+				{ 4,  81 }, -- Twilight Trappings / 61
 				{ 5,  492 }, -- Twilight Trappings / 60
-				{ 16,  536 }, -- Regalia of Undead Cleansing / 63
 			},
 		},
 		{ -- Leather
@@ -177,11 +179,13 @@ data["MiscSetsForever"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  442 }, -- Blood Tiger Harness / 65
 				{ 2,  441 }, -- Primal Batskin / 65
+				{ 3,  121 }, -- Cadaverous Garb / 61
 				{ 4,  142 }, -- Stormshroud Armor / 55-62
 				{ 5,  141 }, -- Volcanic Armor / 54-61
 				{ 6,  143 }, -- Devilsaur Armor / 58-60
 				{ 7,  144 }, -- Ironfeather Armor / 54-58
-				{ 8,  534 }, -- Undead Slayer's Armor / 63
+				{ 9,  161 }, -- Defias Leather / 18-24
+				{ 10,  162 }, -- Embrace of the Viper / 19-23
 				{ 16,  221 }, -- Garb of Thero-shan / 32-42
 			},
 		},
@@ -189,11 +193,12 @@ data["MiscSetsForever"] = {
 			name = ALIL["Mail"],
 			[NORMAL_DIFF] = {
 				{ 1,  443 }, -- Bloodsoul Embrace / 65
+				{ 2,  123 }, -- Bloodmail Regalia / 61
 				{ 3,  489 }, -- Black Dragon Mail / 58-62
 				{ 4,  491 }, -- Blue Dragon Mail / 57-60
 				{ 5,  1 }, -- The Gladiator / 57
 				{ 6,  490 }, -- Green Dragon Mail / 52-56
-				{ 16,  535 }, -- Garb of the Undead Slayer / 63
+				{ 7,  163 }, -- Chain of the Scarlet Crusade / 35-43
 			},
 		},
 		{ -- Plate
@@ -202,7 +207,17 @@ data["MiscSetsForever"] = {
 				{ 1,  444 }, -- The Darksoul / 65
 				{ 2,  124 }, -- Deathbone Guardian / 61
 				{ 3,  321 }, -- Imperial Plate / 53-61
-				{ 16,  533 }, -- Battlegear of Undead Slaying / 63
+			},
+		},
+		{ -- Misc
+			name = format(AL["%s Sets"], AL["Misc"]),
+			[NORMAL_DIFF] = {
+				-- Fist weapons
+				-- Swords
+				{ 3,  41 }, -- Dal'Rend's Arms
+				-- Dagger / Mace
+				{ 5,  65 }, -- Spider's Kiss
+				-- Trinket
 			},
 		},
 	},
@@ -220,27 +235,56 @@ data["WorldEpicsForever"] = {
 			name = AL["One-Handed Weapons"],
 			[NORMAL_ITTYPE] = {
 				-- Mace
+				{ 1, 2243 }, -- Hand of Edward the Odd
 				{ 2, 810 }, -- Hammer of the Northern Wind
+				{ 3, 868 }, -- Ardent Custodian
 				-- Axe
+				{ 7, 811 }, -- Axe of the Deep Woods
+				{ 8, 871 }, -- Flurry Axe
 				-- Sword
+				{ 16, 1728 }, -- Teebu's Blazing Longsword
+				{ 18, 2244 }, -- Krol Blade
+				{ 19, 809 }, -- Bloodrazor
+				{ 20, 869 }, -- Dazzling Longsword
 				-- Dagger
+				{ 22, 14555 }, -- Alcor's Sunrazor
+				{ 23, 2163 }, -- Shadowblade
+				{ 24, 2164 }, -- Gut Ripper
 			},
 		},
 		{
 			name = AL["Two-Handed Weapons"],
 			[NORMAL_ITTYPE] = {
 				-- Axe
+				{ 1, 2801 }, -- Blade of Hanna
+				{ 2, 647 }, -- Destiny
+				{ 3, 2291 }, -- Kang the Decapitator
+				{ 4, 870 }, -- Fiery War Axe
 				-- Mace
+				{ 6, 2915 }, -- Taran Icebreaker
 				-- Sword
+				{ 16, 1263 }, -- Brain Hacker
+				{ 17, 1982 }, -- Nightblade
 				-- Staff
+				{ 21, 944 }, -- Elemental Mage Staff
+				{ 22, 812 }, -- Glowing Brightwood Staff
+				{ 23, 943 }, -- Warden Staff
+				{ 24, 873 }, -- Staff of Jordan
 			},
 		},
 		{
 			name = AL["Ranged Weapons"].." & "..ALIL["Shield"],
 			[NORMAL_ITTYPE] = {
 				-- Bow
+				{ 1, 2824 }, -- Hurricane
+				{ 2, 2825 }, -- Bow of Searing Arrows
 				-- Gun
+				{ 4, 2099 }, -- Dwarven Hand Cannon
+				{ 5, 2100 }, -- Precisely Calibrated Boomstick
 				-- Shield
+				{ 16, 1168 }, -- Skullflame Shield
+				{ 17, 1979 }, -- Wall of the Dead
+				{ 18, 1169 }, -- Blackskull Shield
 				{ 19, 1204 }, -- The Green Tower
 			},
 		},
@@ -248,18 +292,662 @@ data["WorldEpicsForever"] = {
 			name = ALIL["Trinket"].." & "..ALIL["Finger"].." & "..ALIL["Neck"],
 			[NORMAL_ITTYPE] = {
 				-- Trinket
+				{ 1, 14557 }, -- The Lion Horn of Stormwind
+				{ 2, 833 }, -- Lifestone
 				-- Neck
+				{ 6,  14558 }, -- Lady Maye's Pendant
+				{ 7,  1443 }, -- Jeweled Amulet of Cainwyn
+				{ 8,  1315 }, -- Lei of Lilies
 				--Finger
+				{ 16,  2246 }, -- Myrmidon's Signet
+				{ 17,  942 }, -- Freezing Band
+				{ 18,  1447 }, -- Ring of Saviors
+				{ 19,  1980 }, -- Underworld Band
 			},
 		},
 		{
 			name = AL["Equip"],
 			[NORMAL_ITTYPE] = {
 				-- Cloth
+				{ 1,  3075 }, -- Eye of Flame
+				{ 2,  940 }, -- Robes of Insight
 				-- Mail
+				{ 4,  2245 }, -- Helm of Narv
+				{ 5,  17007 }, -- Stonerender Gauntlets
+				{ 6,  14551 }, -- Edgemaster's Handguards
+				{ 7,  1981 }, -- Icemail Jerkin
 				-- Back
+				{ 9,  3475 }, -- Cloak of Flames
 				-- Leather
+				{ 16,  14553 }, -- Sash of Mercy
+				{ 17,  867 }, -- Gloves of Holy Might
 				-- Plate
+				{ 19,  14554 }, -- Cloudkeeper Legplates
+				{ 20,  14552 }, -- Stockade Pauldrons
+				{ 21,  14549 }, -- Boots of Avoidance
+			},
+		},
+	},
+}
+
+-- Rare (blue) items that drop in the open world, not from a dungeon or raid boss: from many mobs, or from one named NPC
+-- (its name is in the comment). By type, sorted by required level. Source: the Wowhead Forever item pages (dropped-by).
+-- Epic world drops are on the World Epics page.
+data["WorldBluesForever"] = {
+	name = AL["World Blues"],
+	ContentType = COLLECTIONS_CONTENT,
+	LoadDifficulty = LOAD_DIFF,
+	TableType = NORMAL_ITTYPE,
+	gameVersion = AtlasLoot.FOREVER_VERSION_NUM,
+	items = {
+		{
+			name = ALIL["Cloth"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 4768 }, -- Adept's Gloves (level 12, Elder Mystic Razorsnout)
+				{ 2, 12977 }, -- Magefist Gloves (level 15)
+				{ 3, 285345 }, -- Feather Padded Treads (level 16, Sister Rathtalon)
+				{ 4, 12979 }, -- Firebane Cloak (level 16)
+				{ 5, 285329 }, -- Raptor Hide Cloak (level 16, Takk the Leaper)
+				{ 6, 12987 }, -- Darkweave Breeches (level 17)
+				{ 7, 2911 }, -- Keller's Girdle (level 18)
+				{ 8, 2059 }, -- Sentry Cloak (level 19)
+				{ 9, 277213 }, -- Dro'zem's Tunic (level 20, Dro'zem the Blasphemous)
+				{ 10, 12998 }, -- Magician's Mantle (level 20)
+				{ 11, 2800 }, -- Black Velvet Robes (level 21)
+				{ 12, 13005 }, -- Amy's Blanket (level 23)
+				{ 13, 13099 }, -- Moccasins of the White Hare (level 24)
+				{ 14, 284401 }, -- Sorrow's Shroud (level 24, Sorrow Wing)
+				{ 15, 284399 }, -- Seared Grove Shoulderpads (level 25, Sister Riven)
+				{ 16, 13106 }, -- Glowing Magical Bracelets (level 26)
+				{ 17, 284383 }, -- Faerie Dragon's Skin (level 27, Nal'taszar)
+				{ 18, 2721 }, -- Holy Shroud (level 27)
+				{ 19, 9395 }, -- Gloves of Old (level 29)
+				{ 20, 13108 }, -- Tigerstrike Mantle (level 29)
+				{ 21, 2277 }, -- Necromancer Leggings (level 30)
+				{ 22, 13105 }, -- Sutarn's Ring (level 32)
+				{ 23, 286639 }, -- Ambassador's Bloodrobes (level 33, Ambassador Bloodrage)
+				{ 24, 13103 }, -- Pads of the Venom Spider (level 33)
+				{ 25, 13121 }, -- Wing of the Whelpling (level 33)
+				{ 26, 5257 }, -- Dark Hooded Cape (level 34, Nimar the Slayer)
+				{ 27, 9434 }, -- Elemental Raiment (level 36)
+				{ 28, 282704 }, -- Shadow Council Apprentice's Mantle (level 36, Darbel Montrose)
+				{ 29, 13100 }, -- Furen's Boots (level 39)
+				{ 30, 13102 }, -- Cassandra's Grace (level 42)
+				{ 101, 286552 }, -- Sandcaster's Mantle (level 43, Jin'Zallah the Sandbringer)
+				{ 102, 17050 }, -- Chan's Imperial Robes (level 47, Mith'rethis the Enchanter)
+				{ 103, 13008 }, -- Dalewind Trousers (level 47)
+				{ 104, 282633 }, -- Mastrogonde's Sinister Gown (level 48, Highlord Mastrogonde)
+				{ 105, 13144 }, -- Serenity Belt (level 48)
+				{ 106, 13122 }, -- Dark Phantom Cape (level 50)
+				{ 107, 13013 }, -- Elder Wizard's Mantle (level 51)
+				{ 108, 282558 }, -- Firebird's Cowl (level 53, Zaricotl)
+				{ 109, 13007 }, -- Mageflame Cloak (level 53)
+				{ 110, 13101 }, -- Wolfrunner Shoes (level 54)
+				{ 111, 13107 }, -- Magiskull Cuffs (level 57)
+				{ 112, 278570 }, -- Mardenholde Armbands (level 58, Scarlet Interrogator)
+			},
+		},
+		{
+			name = ALIL["Leather"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 12988 }, -- Starsight Tunic (level 17)
+				{ 2, 1121 }, -- Feet of the Lynx (level 19)
+				{ 3, 12999 }, -- Drakewing Bands (level 20)
+				{ 4, 13011 }, -- Silver-lined Belt (level 22)
+				{ 5, 285338 }, -- Kodohide Legguards (level 24, Brontus)
+				{ 6, 284403 }, -- Shapeshifting Sentinel's Strides (level 24, Sentinel Amarassan)
+				{ 7, 13114 }, -- Troll's Bane Leggings (level 25)
+				{ 8, 2278 }, -- Forest Tracker Epaulets (level 26)
+				{ 9, 3020 }, -- Enduring Cap (level 28)
+				{ 10, 13110 }, -- Wolffear Harness (level 31)
+				{ 11, 285177 }, -- Nature's Sting Legguards (level 32, Vile Sting)
+				{ 12, 2276 }, -- Swampwalker Boots (level 32)
+				{ 13, 13119 }, -- Enchanted Kodo Bracers (level 34)
+				{ 14, 9375 }, -- Expert Goldminer's Helmet (level 35, Digmaster Shovelphlange)
+				{ 15, 13117 }, -- Ogron's Sash (level 37)
+				{ 16, 13115 }, -- Sheepshear Mantle (level 40)
+				{ 17, 13112 }, -- Winged Helm (level 43)
+				{ 18, 2564 }, -- Elven Spirit Claws (level 45)
+				{ 19, 13009 }, -- Cow King's Hide (level 46)
+				{ 20, 13111 }, -- Sandals of the Insurgent (level 49)
+				{ 21, 13118 }, -- Serpentine Sash (level 52)
+				{ 22, 284215 }, -- Ancient Lichen Vestments (level 53, Dessecus)
+				{ 23, 9402 }, -- Earthborn Kilt (level 55)
+				{ 24, 13116 }, -- Spaulders of the Unseen (level 56)
+				{ 25, 284086 }, -- Scarlet Executioner's Guise (level 57, Scarlet Executioner)
+				{ 26, 13113 }, -- Feathermoon Headdress (level 58)
+			},
+		},
+		{
+			name = ALIL["Mail"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 285339 }, -- Centaur War Chain (level 14, Rocklance)
+				{ 2, 12978 }, -- Stormbringer Belt (level 15)
+				{ 3, 12982 }, -- Silver-linked Footguards (level 16)
+				{ 4, 12994 }, -- Thorbia's Gauntlets (level 18)
+				{ 5, 13010 }, -- Dreamsinger Legguards (level 21)
+				{ 6, 284400 }, -- Foreman's Helm (level 21, Foreman Rigger)
+				{ 7, 13012 }, -- Yorgen Bracers (level 22)
+				{ 8, 13131 }, -- Sparkleshell Mantle (level 24)
+				{ 9, 13127 }, -- Frostreaver Crown (level 27)
+				{ 10, 9405 }, -- Girdle of Golem Strength (level 28)
+				{ 11, 13124 }, -- Ravasaur Scale Boots (level 30)
+				{ 12, 9435 }, -- Reticulated Bone Gauntlets (level 31)
+				{ 13, 13129 }, -- Firemane Leggings (level 34)
+				{ 14, 13199 }, -- Crushridge Bindings (level 36)
+				{ 15, 13132 }, -- Skeletal Shoulders (level 38)
+				{ 16, 282560 }, -- Earth-Infused Rockguards (level 42, Anathemus)
+				{ 17, 13128 }, -- High Bergg Helm (level 42)
+				{ 18, 13134 }, -- Belt of the Gladiator (level 44)
+				{ 19, 13125 }, -- Elven Chain Boots (level 45)
+				{ 20, 13126 }, -- Battlecaller Gauntlets (level 48)
+				{ 21, 13130 }, -- Windrunner Legguards (level 51)
+				{ 22, 280084 }, -- Furbolg Rib Protector (level 52, Sabella No-Eyes)
+				{ 23, 13135 }, -- Lordly Armguards (level 54)
+				{ 24, 13133 }, -- Drakesfire Epaulets (level 56)
+				{ 25, 13123 }, -- Dreamwalker Armor (level 57)
+			},
+		},
+		{
+			name = ALIL["Plate"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 13145 }, -- Enormous Ogre Belt (level 40)
+				{ 2, 13068 }, -- Obsidian Greaves (level 40)
+				{ 3, 13071 }, -- Plated Fist of Hakoo (level 40)
+				{ 4, 13074 }, -- Golem Shard Leggings (level 41)
+				{ 5, 285063 }, -- Black Brood Battleguards (level 42, Brimgore)
+				{ 6, 282008 }, -- Wyrmak's Cuirass (level 42, Lord Captain Wyrmak)
+				{ 7, 13076 }, -- Giantslayer Bracers (level 43)
+				{ 8, 13066 }, -- Wyrmslayer Spaulders (level 46)
+				{ 9, 284064 }, -- Cliffbreaker's Pauldrons (level 47, Grimungous)
+				{ 10, 13073 }, -- Mugthol's Helm (level 47)
+				{ 11, 13067 }, -- Hydralick Armor (level 49)
+				{ 12, 13077 }, -- Girdle of Uther (level 52)
+				{ 13, 13070 }, -- Sapphiron's Scale Boots (level 53)
+				{ 14, 13072 }, -- Stonegrip Gauntlets (level 55)
+				{ 15, 284261 }, -- Magically Fortified Legguards (level 56, Azurous)
+				{ 16, 286590 }, -- Silithid Queen's Husk (level 56, Zora)
+				{ 17, 13075 }, -- Direwing Legguards (level 58)
+				{ 18, 284091 }, -- Scarlet Forgemaster's Bindings (level 59, Foreman Jerris)
+			},
+		},
+		{
+			name = AL["One-Handed Weapons"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 12976 }, -- Ironpatch Blade (level 15)
+				{ 2, 282639 }, -- Emogg's "Crusher" (level 16, Emogg the Crusher)
+				{ 3, 5426 }, -- Serpent's Kiss (level 16, Trigore the Lasher)
+				{ 4, 12990 }, -- Razor's Edge (level 18)
+				{ 5, 2256 }, -- Skeletal Club (level 19)
+				{ 6, 284386 }, -- Whipfang's Skinsearer (level 19, Taskmaster Whipfang)
+				{ 7, 2236 }, -- Blackfang (level 20)
+				{ 8, 2194 }, -- Diamond Hammer (level 20)
+				{ 9, 2011 }, -- Twisted Sabre (level 21)
+				{ 10, 285346 }, -- Alliance Outrunner's Sword (level 22, Thora Feathermoon)
+				{ 11, 1493 }, -- Heavy Marauder Scimitar (level 22, Galak Marauder)
+				{ 12, 4446 }, -- Blackvenom Blade (level 23, Rohh the Silent)
+				{ 13, 4454 }, -- Talon of Vultros (level 23, Vultros)
+				{ 14, 13024 }, -- Beazel's Basher (level 24)
+				{ 15, 2878 }, -- Bearded Boneaxe (level 25)
+				{ 16, 13048 }, -- Looming Gavel (level 26)
+				{ 17, 12974 }, -- The Black Knight (level 26)
+				{ 18, 2912 }, -- Claw of the Shadowmancer (level 27)
+				{ 19, 13033 }, -- Zealot Blade (level 29)
+				{ 20, 13025 }, -- Deadwood Sledge (level 32)
+				{ 21, 6331 }, -- Howling Blade (level 33, Skhowl)
+				{ 22, 936 }, -- Midnight Mace (level 33)
+				{ 23, 8223 }, -- Blade of the Basilisk (level 34, Ironeye the Invincible)
+				{ 24, 1265 }, -- Scorpion Sting (level 34)
+				{ 25, 8006 }, -- The Ziggler (level 34)
+				{ 26, 9378 }, -- Shovelphlange's Mining Axe (level 35, Digmaster Shovelphlange)
+				{ 27, 13034 }, -- Speedsteel Rapier (level 36)
+				{ 28, 2815 }, -- Curve-bladed Ripper (level 40)
+				{ 29, 13026 }, -- Heaven's Light (level 40)
+				{ 30, 4090 }, -- Mug O' Hurt (level 41)
+				{ 101, 281665 }, -- Twilight Forgehammer (level 41, Twilight Forgemaster)
+				{ 102, 4091 }, -- Widowmaker (level 42)
+				{ 103, 13035 }, -- Serpent Slicer (level 44)
+				{ 104, 17055 }, -- Changuk Smasher (level 47, Omgorn the Lost)
+				{ 105, 13014 }, -- Axe of Rin'ji (level 48)
+				{ 106, 13027 }, -- Bonesnapper (level 48)
+				{ 107, 8190 }, -- Hanzo Sword (level 50)
+				{ 108, 6660 }, -- Julie's Dagger (level 50)
+				{ 109, 13036 }, -- Assassination Blade (level 52)
+				{ 110, 284101 }, -- Blade of Senseless Slaughter (level 57, Duke Ragereaver)
+				{ 111, 286613 }, -- King Mosh's Tooth (level 57, King Mosh)
+				{ 112, 5267 }, -- Scarlet Kris (level 58)
+				{ 113, 6622 }, -- Sword of Zeal (level 58)
+			},
+		},
+		{
+			name = AL["Two-Handed Weapons"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 12975 }, -- Prospector Axe (level 15)
+				{ 2, 12983 }, -- Rakzur Club (level 16)
+				{ 3, 5423 }, -- Boahn's Fang (level 17, Boahn)
+				{ 4, 12992 }, -- Searing Blade (level 18)
+				{ 5, 285332 }, -- Puncturing Spear (level 19, Swinegart Spearhide)
+				{ 6, 12989 }, -- Gargoyle's Bite (level 20)
+				{ 7, 285350 }, -- Alliance Outrunner Staff (level 21, Marcus Bel)
+				{ 8, 13041 }, -- Guardian Blade (level 21)
+				{ 9, 13016 }, -- Killmaim (level 21)
+				{ 10, 286540 }, -- The Skyblade (level 22, Azzere the Skyblade)
+				{ 11, 13057 }, -- Bloodpike (level 23)
+				{ 12, 3203 }, -- Dense Triangle Mace (level 23)
+				{ 13, 285328 }, -- Taurenbane's Family Cleaver (level 23, Hagg Taurenbane)
+				{ 14, 13049 }, -- Deanship Claymore (level 26)
+				{ 15, 284459 }, -- Dendweller's Hammer (level 26, Brother Ravenoak)
+				{ 16, 2299 }, -- Burning War Axe (level 28)
+				{ 17, 2877 }, -- Combatant Claymore (level 28)
+				{ 18, 13045 }, -- Viscous Hammer (level 30)
+				{ 19, 9385 }, -- Archaic Defender (level 31)
+				{ 20, 13054 }, -- Grim Reaper (level 35)
+				{ 21, 13017 }, -- Hellslayer Battle Axe (level 35)
+				{ 22, 13042 }, -- Sword of the Magistrate (level 36)
+				{ 23, 6327 }, -- The Pacifier (level 36, Lo'Grosh)
+				{ 24, 13058 }, -- Khoo's Point (level 39)
+				{ 25, 13051 }, -- Witchfury (level 39)
+				{ 26, 13055 }, -- Bonechewer (level 43)
+				{ 27, 13018 }, -- Executioner's Cleaver (level 43)
+				{ 28, 13043 }, -- Blade of the Titans (level 44)
+				{ 29, 282007 }, -- Emerald Watcher's Dreamstaff (level 44, Jade)
+				{ 30, 281648 }, -- Gul'gash's Greathammer (level 44, Gul'gash)
+				{ 101, 13046 }, -- Blanchard's Stout (level 45)
+				{ 102, 13059 }, -- Stoneraven (level 47)
+				{ 103, 13052 }, -- Warmonger (level 47)
+				{ 104, 13056 }, -- Frenzied Striker (level 51)
+				{ 105, 13003 }, -- Lord Alexander's Battle Axe (level 51)
+				{ 106, 13044 }, -- Demonslayer (level 52)
+				{ 107, 13047 }, -- Twig of the World Tree (level 53)
+				{ 108, 284257 }, -- Icesworn Decapitator (level 54, General Colbatann)
+				{ 109, 16039 }, -- Ta'Kierthan Songblade (level 54, Lord Darkscythe)
+				{ 110, 13060 }, -- The Needler (level 55)
+				{ 111, 13000 }, -- Staff of Hale Magefire (level 57)
+			},
+		},
+		{
+			name = AL["Ranged Weapons"].." & "..ALIL["Shield"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 13136 }, -- Lil Timmy's Peashooter (level 16)
+				{ 2, 12984 }, -- Skycaller (level 16)
+				{ 3, 12997 }, -- Redbeard Crest (level 19)
+				{ 4, 3021 }, -- Ranger Bow (level 20)
+				{ 5, 285347 }, -- Alliance Outrunner Bow (level 22, Aean Swiftriver)
+				{ 6, 2098 }, -- Double-barreled Shotgun (level 22)
+				{ 7, 13062 }, -- Thunderwood (level 22)
+				{ 8, 285344 }, -- Guard Captain's Barrier (level 24, Captain Gerogg Hammertoe)
+				{ 9, 282710 }, -- Dun Garok Rifle (level 25, Tamra Stormpike)
+				{ 10, 13079 }, -- Shield of Thorsen (level 25)
+				{ 11, 13037 }, -- Crystalpine Stinger (level 27)
+				{ 12, 13019 }, -- Harpyclaw Short Bow (level 27)
+				{ 13, 13137 }, -- Ironweaver (level 29)
+				{ 14, 13063 }, -- Starfaller (level 29)
+				{ 15, 13081 }, -- Skullance Shield (level 33)
+				{ 16, 13038 }, -- Swiftwind (level 35)
+				{ 17, 13064 }, -- Jaina's Firestarter (level 37)
+				{ 18, 282561 }, -- Siegebreaker's Blaster (level 37, Siege Golem)
+				{ 19, 13138 }, -- The Silencer (level 37)
+				{ 20, 281650 }, -- Dragonscale Buckler (level 38, Scaldaron)
+				{ 21, 287070 }, -- Skypierce Javelin (level 40)
+				{ 22, 13082 }, -- Mountainside Buckler (level 41)
+				{ 23, 13021 }, -- Needle Threader (level 42)
+				{ 24, 13039 }, -- Skull Splitting Crossbow (level 43)
+				{ 25, 13139 }, -- Guttbuster (level 45)
+				{ 26, 13065 }, -- Wand of Allistarj (level 45)
+				{ 27, 1203 }, -- Aegis of Stormwind (level 49)
+				{ 28, 13022 }, -- Gryphonwing Long Bow (level 50)
+				{ 29, 13040 }, -- Heartseeking Crossbow (level 51)
+				{ 30, 280083 }, -- Truesight Rifle (level 52, Sabella No-Eyes)
+				{ 101, 13146 }, -- Shell Launcher Shotgun (level 53)
+				{ 102, 13004 }, -- Torch of Austen (level 53)
+				{ 103, 13083 }, -- Garrett Family Crest (level 57)
+				{ 104, 13023 }, -- Eaglehorn Long Bow (level 58)
+			},
+		},
+		{
+			name = AL["Misc"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 2879 }, -- Antipodean Rod (level 17)
+				{ 2, 5183 }, -- Pulsating Hydra Heart (level 17, Gesharahan)
+				{ 3, 12985 }, -- Ring of Defense (level 17)
+				{ 4, 12996 }, -- Band of Purification (level 18)
+				{ 5, 285330 }, -- Signet of the Zhevra (level 18, Swiftmane)
+				{ 6, 6332 }, -- Black Pearl Ring (level 19, Lady Vespira)
+				{ 7, 285331 }, -- Mark of the Pack Leader (level 20, Humar the Pridelord)
+				{ 8, 285348 }, -- Alliance Outrunner Healing Rod (level 21, Hannah Bladeleaf)
+				{ 9, 13097 }, -- Thunderbrow Ring (level 24)
+				{ 10, 13094 }, -- The Queen's Jewel (level 25)
+				{ 11, 13087 }, -- River Pride Choker (level 28)
+				{ 12, 285190 }, -- Wyvern Heart Band (level 29, Heartrazor)
+				{ 13, 13084 }, -- Kaleidoscope Chain (level 30)
+				{ 14, 2565 }, -- Rod of Molten Fire (level 30)
+				{ 15, 2951 }, -- Ring of the Underwood (level 31)
+				{ 16, 13093 }, -- Blush Ember Ring (level 32)
+				{ 17, 281657 }, -- Corrupted Riverglades Pendant (level 36, Mad Marrius)
+				{ 18, 13088 }, -- Gazlowe's Charm (level 36)
+				{ 19, 282705 }, -- Ruul's Secondstone (level 36, Ruul Onestone)
+				{ 20, 2802 }, -- Blazing Emblem (level 38)
+				{ 21, 13095 }, -- Assault Band (level 39)
+				{ 22, 282706 }, -- Rotting Meat (level 39, Foulbelly)
+				{ 23, 282778 }, -- Mark of the Red Flight (level 41, Narillasanz)
+				{ 24, 286554 }, -- Warleader's Signet (level 42, Warleader Krazzilak)
+				{ 25, 13089 }, -- Skibi's Pendant (level 44)
+				{ 26, 284282 }, -- Queen Guard's Royal Seal (level 45, Varo'then's Ghost)
+				{ 27, 13085 }, -- Horizon Choker (level 46)
+				{ 28, 7734 }, -- Six Demon Bag (level 46)
+				{ 29, 11302 }, -- Uther's Strength (level 47)
+				{ 30, 286556 }, -- Winds of Tanaris (level 48, Soul of Tanaris)
+				{ 101, 286614 }, -- Gruff's Tough Tongue (level 54, Gruff)
+				{ 102, 13002 }, -- Lady Alizabeth's Pendant (level 54)
+				{ 103, 4696 }, -- Lapidis Tankard of Tidesippe (level 54)
+				{ 104, 1973 }, -- Orb of Deception (level 54)
+				{ 105, 13096 }, -- Band of the Hierophant (level 55)
+				{ 106, 13001 }, -- Maiden's Circle (level 55)
+				{ 107, 284253 }, -- Eternally Frozen Band (level 57, Kashoch the Reaver)
+				{ 108, 284102 }, -- Signet of the Soulless Rider (level 57, Death Knight Soulbearer)
+				{ 109, 284231 }, -- Sayaad Charm (level 58, Lady Hederine)
+				{ 110, 284079 }, -- High Clerist's Seal (level 60, Scarlet High Clerist)
+			},
+		},
+	},
+}
+
+-- Rare (blue) items that quests reward and that no other page lists. By type, sorted by required level; the comment names the
+-- quest that rewards it (the one of the lowest level when there are several). The item tooltip lists the quests with
+-- their status (Data/source-forever-quest.lua). Source: the Wowhead Forever item pages (reward-from-q).
+data["QuestBluesForever"] = {
+	name = AL["Quest Blues"],
+	ContentType = COLLECTIONS_CONTENT,
+	LoadDifficulty = LOAD_DIFF,
+	TableType = NORMAL_ITTYPE,
+	NewPage = "2026-12-02",
+	gameVersion = AtlasLoot.FOREVER_VERSION_NUM,
+	items = {
+		{
+			name = ALIL["Cloth"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 16975 }, -- Warsong Sash (Warsong Supplies)
+				{ 2, 270036 }, -- Magistrate's Pantaloons (The Fury Runs Deep)
+				{ 3, 277205 }, -- Cloak of the Divine Storm (Return to Delgren)
+				{ 4, 271716 }, -- Explorer's League Dustcover (Prehistoric Prism)
+				{ 5, 271719 }, -- Furs of the Earthen Ring (Earthen Echo)
+				{ 6, 281319 }, -- Golem War Cloak (Gleaning Our Future)
+				{ 7, 279843 }, -- Enchanted Sandals (Heart of Disruption)
+				{ 8, 9623 }, -- Civinad Robes (Rig Wars +1 more)
+				{ 9, 6900 }, -- Enchanted Gold Bloodrobe (The Completed Robe)
+				{ 10, 279878 }, -- Apprentice Sorcerer's Slacks (The Web of Magic)
+				{ 11, 6832 }, -- Cloak of Blight (Nothing But The Truth)
+				{ 12, 275023 }, -- Bolder'ok Loincloth (Dunston Checks Out)
+				{ 13, 275021 }, -- Prisoner Handwraps (Dunston Checks Out)
+				{ 14, 271810 }, -- Corpsefeeder's Shedding (Corpsefeeder's Carapace)
+				{ 15, 271812 }, -- Discarded Circlet (Corpsefeeder's Carapace)
+				{ 16, 270099 }, -- Magister Cowl (Divino-matic Rod)
+				{ 17, 219343 }, -- Filcher's Cowl (Biding Our Time)
+				{ 18, 19121 }, -- Deep Woodlands Cloak (WANTED: Vile Priestess Hexx and Her Minions)
+				{ 19, 10751 }, -- Gemburst Circlet (The God Hakkar)
+				{ 20, 11123 }, -- Rainstrider Leggings (Jammal'an the Prophet)
+				{ 21, 270118 }, -- Cindercloth Gown (Abandoned Hope)
+				{ 22, 11962 }, -- Manacle Cuffs (The Love Potion)
+				{ 23, 260212 }, -- Bad Hat (Deadliest Catch +1 more)
+				{ 24, 20218 }, -- Faded Hakkari Cloak (Confront Yeh'kinya)
+				{ 25, 20219 }, -- Tattered Hakkari Cape (Confront Yeh'kinya)
+				{ 26, 13958 }, -- Wyrmthalak's Shackles (Warlord's Command +1 more)
+				{ 27, 275711 }, -- Chimaera Wing Cape (Bait the Beast)
+				{ 28, 279931 }, -- Lost Researcher's Hood (Digestible Research)
+				{ 29, 279932 }, -- Slime-Resistant Shroud (Essence of Seeping Slimes)
+				{ 30, 13986 }, -- Crown of Caer Darrow (The Lich, Ras Frostwhisper)
+				{ 101, 15421 }, -- Shroud of the Exile (In Dreams)
+			},
+		},
+		{
+			name = ALIL["Leather"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 16977 }, -- Warsong Boots (Warsong Supplies)
+				{ 2, 270032 }, -- Cultist's Armguards (Blackfathom Villainy +1 more)
+				{ 3, 270031 }, -- Dark Ritual Leggings (Blackfathom Villainy +1 more)
+				{ 4, 270043 }, -- Dreamer's Chestguard (Baron Aquanis)
+				{ 5, 279840 }, -- Renewing Footpads (Heart of Disruption)
+				{ 6, 9624 }, -- Triprunner Dungarees (Rig Wars +1 more)
+				{ 7, 279879 }, -- Rune-Etched Epaulets (The Web of Magic)
+				{ 8, 9534 }, -- Engineer's Guild Headpiece (Divino-matic Rod)
+				{ 9, 272186 }, -- Overgrown Cuffs (Rot and Regret)
+				{ 10, 270117 }, -- Shapeshifter's Helm (The God Hakkar)
+				{ 11, 270115 }, -- Leggings of Freedom and Sorrow (Jammal'an the Prophet)
+				{ 12, 12041 }, -- Windshear Leggings (Abandoned Hope)
+				{ 13, 11866 }, -- Nagmara's Whipping Belt (The Love Potion)
+				{ 14, 260183 }, -- Sacred Bangle (Blackmaw Counter-Offensive)
+				{ 15, 260211 }, -- Panic Hands (Deadliest Catch +1 more)
+				{ 16, 270124 }, -- Warpwood Bracers (Lethtendris's Web +1 more)
+				{ 17, 18368 }, -- Gordok's Gloves (Unfinished Gordok Business +1 more)
+				{ 18, 13961 }, -- Halycon's Muzzle (Warlord's Command +1 more)
+				{ 19, 13962 }, -- Vosh'gajin's Strand (Warlord's Command +1 more)
+				{ 20, 275708 }, -- Ghansurok Hide Tunic (Bait the Beast)
+				{ 21, 275739 }, -- Wild Wristguards (Work Well Done)
+				{ 22, 279906 }, -- Potent Treads (Crystalline Elements)
+				{ 23, 279905 }, -- Ravasaur Hide Footpads (Panic at the Digsite)
+			},
+		},
+		{
+			name = ALIL["Mail"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 6087 }, -- Chausses of Westfall (The Defias Brotherhood)
+				{ 2, 6972 }, -- Fire Hardened Hauberk (Furen's Armor)
+				{ 3, 279842 }, -- Battle Spaulders (Heart of Disruption)
+				{ 4, 279839 }, -- Spellguard Pauldrons (Heart of Disruption)
+				{ 5, 6742 }, -- Stonefist Girdle (The Crone of the Kraul +1 more)
+				{ 6, 9625 }, -- Dual Reinforced Leggings (Rig Wars +1 more)
+				{ 7, 279881 }, -- Intrepid Explorer's Chainmail (Findings for the Explorer's League)
+				{ 8, 271811 }, -- Clacking Carapace Spaulders (Corpsefeeder's Carapace)
+				{ 9, 11124 }, -- Helm of Exile (Jammal'an the Prophet)
+				{ 10, 270120 }, -- Boots of Requite (The Love Potion)
+				{ 11, 260185 }, -- Hippogryph Hide Boots (Blackmaw Counter-Offensive)
+				{ 12, 270125 }, -- Satyrhide Armbands (Lethtendris's Web +1 more)
+				{ 13, 18367 }, -- Gordok's Gauntlets (Unfinished Gordok Business +1 more)
+				{ 14, 13963 }, -- Voone's Vice Grips (Warlord's Command +1 more)
+				{ 15, 275737 }, -- Hermit's Pauldron (Work Well Done)
+				{ 16, 275741 }, -- Ketharas' Linked Belt (Work Well Done)
+				{ 17, 279904 }, -- Crystalline Pauldrons (Crystalline Elements)
+				{ 18, 279903 }, -- Diemetradon Scale Spaulders (Panic at the Digsite)
+				{ 19, 18807 }, -- Helm of Latent Power (The Darkreaver Menace)
+			},
+		},
+		{
+			name = ALIL["Plate"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 277236 }, -- Pauldrons of Vindication (Aeonas the Vindicated)
+				{ 2, 272187 }, -- Thornplated Cord (Rot and Regret)
+				{ 3, 20517 }, -- Razorsteel Shoulders (Voodoo Feathers)
+				{ 4, 10749 }, -- Avenguard Helm (The God Hakkar)
+				{ 5, 12021 }, -- Shieldplate Sabatons (Abandoned Hope)
+				{ 6, 270121 }, -- Private Rocknot's Spare Bracers (The Love Potion)
+				{ 7, 260184 }, -- Cliff Walker's Cinch (Blackmaw Counter-Offensive)
+				{ 8, 18366 }, -- Gordok's Handguards (Unfinished Gordok Business +1 more)
+				{ 9, 13959 }, -- Omokk's Girth Restrainer (Warlord's Command +1 more)
+				{ 10, 279901 }, -- Expeditionary Legplates (Digestible Research)
+				{ 11, 279902 }, -- Reinforced Muck Protectors (Essence of Seeping Slimes)
+				{ 12, 15413 }, -- Ornate Adamantium Breastplate (In Dreams)
+			},
+		},
+		{
+			name = AL["One-Handed Weapons"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 15445 }, -- Hammer of Orgrimmar (Hidden Enemies)
+				{ 2, 15443 }, -- Kris of Orgrimmar (Hidden Enemies)
+				{ 3, 6504 }, -- Wingblade (Leaders of the Fang)
+				{ 4, 281314 }, -- Subdued Dragon's Fang (Stopping the Cycle)
+				{ 5, 277246 }, -- Ruby-Adorned Blade (The Eye of Bhossca)
+				{ 6, 271802 }, -- Bludgeon of Betrayed Virtues (Khan Jehn)
+				{ 7, 271804 }, -- Soulsplatter Mace (Khan Jehn)
+				{ 8, 280607 }, -- Lightning's Grasp (The Tempest's Weapons +1 more)
+				{ 9, 280605 }, -- Tidebringer's Claw (The Tempest's Weapons +1 more)
+				{ 10, 279887 }, -- I'lalai Flayer (A Tale Spun Around the Fire)
+				{ 11, 279886 }, -- Sacrificial Sword (A Tale Spun Around the Fire)
+				{ 12, 6831 }, -- Black Menace (In the Name of the Light)
+				{ 13, 6829 }, -- Sword of Serenity (In the Name of the Light)
+				{ 14, 6802 }, -- Sword of Omen (Into The Scarlet Monastery)
+				{ 15, 10823 }, -- Vanquisher's Sword (Bring the End +1 more)
+				{ 16, 275025 }, -- Dunston's Ogre Duster (Dunston Checks Out)
+				{ 17, 279852 }, -- Rock on Stick (Eye of Mugg +1 more)
+				{ 18, 17705 }, -- Thrash Blade (Corruption of Earth and Seed +1 more)
+				{ 19, 10750 }, -- Lifeforce Dirk (The God Hakkar)
+				{ 20, 279474 }, -- Dustwallow Dirk (Shaw Needs To Know +1 more)
+				{ 21, 18491 }, -- Lorespinner (Lethtendris's Web +1 more)
+				{ 22, 227935 }, -- Hammer of the Fallen Thane (A Thane's Gratitude)
+				{ 23, 281586 }, -- Elderwild Construction Hammer (Head Scratcher)
+				{ 24, 281587 }, -- Greatflank Flayer (Head Scratcher)
+				{ 25, 15806 }, -- Mirah's Song (Kirtonos the Herald)
+				{ 26, 13246 }, -- Argent Avenger (The Argent Hold)
+				{ 27, 279908 }, -- Crystal-Infused Cleaver (Mapping the Way Forward +1 more)
+				{ 28, 13984 }, -- Darrowspike (The Lich, Ras Frostwhisper)
+				{ 29, 20648 }, -- Cold Forged Hammer (Hero of the Stormpike +1 more)
+			},
+		},
+		{
+			name = AL["Two-Handed Weapons"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 15424 }, -- Axe of Orgrimmar (Hidden Enemies)
+				{ 2, 279895 }, -- Ironforge Greathammer (Old Ironforge Incursion)
+				{ 3, 15444 }, -- Staff of Orgrimmar (Hidden Enemies)
+				{ 4, 6505 }, -- Crescent Staff (Leaders of the Fang)
+				{ 5, 251533 }, -- Forsaken Greataxe (The Wrath of Rath'mael)
+				{ 6, 251534 }, -- Gnarled Necromancer's Staff (The Wrath of Rath'mael)
+				{ 7, 270018 }, -- Hammerbone (Leaders of the Fang)
+				{ 8, 6953 }, -- Verigan's Fist (The Test of Righteousness)
+				{ 9, 15109 }, -- Staff of Soran'ruk (The Orb of Soran'ruk)
+				{ 10, 267369 }, -- Wolfsbane (Old Fire-Eye)
+				{ 11, 1264 }, -- Headbasher (The Fury Runs Deep)
+				{ 12, 271767 }, -- Healer's Staff (Earthen Echo +1 more)
+				{ 13, 271766 }, -- Heavehammer (Earthen Echo +1 more)
+				{ 14, 279841 }, -- Defender of Dalaran (Heart of Disruption)
+				{ 15, 279844 }, -- Striking Staff (Heart of Disruption)
+				{ 16, 281312 }, -- Fallen Dragon's Scepter (Stopping the Cycle)
+				{ 17, 281313 }, -- Trusty Sword (Stopping the Cycle)
+				{ 18, 271801 }, -- Abandoned Ferocity (Khan Jehn)
+				{ 19, 271803 }, -- Greatstaff of the Necrokhans (Khan Jehn)
+				{ 20, 271800 }, -- Scavenged Magram Armament (Khan Jehn)
+				{ 21, 9517 }, -- Celestial Stave (Celestial Power)
+				{ 22, 280604 }, -- Rage of the Storm (The Tempest's Weapons +1 more)
+				{ 23, 6975 }, -- Whirlwind Axe (Whirlwind Weapon)
+				{ 24, 6977 }, -- Whirlwind Sword (Whirlwind Weapon)
+				{ 25, 6976 }, -- Whirlwind Warhammer (Whirlwind Weapon)
+				{ 26, 279885 }, -- Ceremonial Mallet (A Tale Spun Around the Fire)
+				{ 27, 6830 }, -- Bonebiter (In the Name of the Light)
+				{ 28, 11265 }, -- Cragwood Maul (Nothing But The Truth)
+				{ 29, 279480 }, -- Bigger Rock on Bigger Stick (Eye of Mugg +1 more)
+				{ 30, 279853 }, -- Stick No Rock (Eye of Mugg +1 more)
+				{ 101, 17743 }, -- Resurgence Rod (Corruption of Earth and Seed +1 more)
+				{ 102, 221518 }, -- Whisper (The Price of Hope)
+				{ 103, 286408 }, -- Sword of Mourning (The Reliquary of Tyr)
+				{ 104, 208222 }, -- Old Guard Retaliator (Legacy of Valor)
+				{ 105, 15854 }, -- Dancing Sliver (Dawn's Gambit)
+				{ 106, 281588 }, -- Nature's Cull (Head Scratcher)
+				{ 107, 13249 }, -- Argent Crusader (The Argent Hold)
+				{ 108, 279910 }, -- Beastslayer's Trident (Mapping the Way Forward +1 more)
+				{ 109, 15418 }, -- Shimmering Platinum Warhammer (In Dreams)
+				{ 110, 13982 }, -- Warblade of Caer Darrow (The Lich, Ras Frostwhisper)
+				{ 111, 19106 }, -- Ice Barbed Spear (The Legend of Korrak +3 more)
+			},
+		},
+		{
+			name = AL["Ranged Weapons"].." & "..ALIL["Shield"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 279894 }, -- Calibrated Blunderbuss (Old Ironforge Incursion)
+				{ 2, 279896 }, -- Deepblaze (Old Ironforge Incursion)
+				{ 3, 7002 }, -- Arctic Buckler (Blackfathom Villainy +1 more)
+				{ 4, 7001 }, -- Gravestone Scepter (Blackfathom Villainy +1 more)
+				{ 5, 6725 }, -- Marbled Buckler (The Crone of the Kraul +1 more)
+				{ 6, 274084 }, -- Quilboar Blaster (The Crone of the Kraul +1 more)
+				{ 7, 17508 }, -- Forcestone Buckler (Compendium of the Fallen)
+				{ 8, 7747 }, -- Vile Protector (Compendium of the Fallen)
+				{ 9, 280696 }, -- Elementalist's Guard (The Tempest's Weapons +1 more)
+				{ 10, 11263 }, -- Nether Force Wand (Mage's Wand)
+				{ 11, 277258 }, -- Crest of Elucidation (Greater Friend of the Library)
+				{ 12, 277254 }, -- Truthseeker's Bow (Greater Friend of the Library)
+				{ 13, 17753 }, -- Verdant Keeper's Aim (Corruption of Earth and Seed +1 more)
+				{ 14, 279831 }, -- Fatebound Buckler (Shaw Needs To Know +1 more)
+				{ 15, 276754 }, -- Sunderbark Vigil (The Dying Ancients)
+				{ 16, 260210 }, -- A Bigger Shield (Deadliest Catch +1 more)
+				{ 17, 281637 }, -- Antique Bulwark (Greater Friend of the Library)
+				{ 18, 13243 }, -- Argent Defender (The Argent Hold)
+				{ 19, 16996 }, -- Gorewood Bow (The Scarlet Oracle, Demetria +1 more)
+				{ 20, 16998 }, -- Sacred Protector (The Scarlet Oracle, Demetria +1 more)
+				{ 21, 16997 }, -- Stormrager (The Scarlet Oracle, Demetria +1 more)
+				{ 22, 14002 }, -- Darrowshire Strongguard (The Lich, Ras Frostwhisper)
+				{ 23, 19108 }, -- Wand of Biting Cold (The Legend of Korrak +3 more)
+				{ 24, 19107 }, -- Bloodseeker (The Legend of Korrak +3 more)
+			},
+		},
+		{
+			name = AL["Misc"],
+			[NORMAL_ITTYPE] = {
+				{ 1, 281291 }, -- Mathystra Channeling Orb (Baron Marinous)
+				{ 2, 281292 }, -- Onu's Patience (Baron Marinous)
+				{ 3, 277210 }, -- Pyrewood Signet Ring (The Horn of Xelthos)
+				{ 4, 2933 }, -- Seal of Wrynn (An Audience with the King)
+				{ 5, 281321 }, -- Giantstone Medallion (Gleaning Our Future)
+				{ 6, 281320 }, -- Rune-Etched Ring (Gleaning Our Future)
+				{ 7, 281634 }, -- Field Researcher's Loop (Greater Friend of the Library)
+				{ 8, 281635 }, -- Philanthropist's Ring (Greater Friend of the Library)
+				{ 9, 9538 }, -- Talvash's Gold Ring (Gnome Improvement)
+				{ 10, 271805 }, -- Thrice-Damned Effigy (Khan Jehn)
+				{ 11, 276899 }, -- Knucklebound Thimble (Past Due)
+				{ 12, 276898 }, -- Salve and Salvation (Past Due)
+				{ 13, 7746 }, -- Explorers' League Commendation (Mythology of the Titans)
+				{ 14, 18585 }, -- Band of Allegiance (Service to the Horde)
+				{ 15, 18586 }, -- Lonetree's Circle (Service to the Horde)
+				{ 16, 7515 }, -- Celestial Orb (Celestial Power)
+				{ 17, 15108 }, -- Orb of Dar'Orahil (The Completed Orb of Dar'Orahil)
+				{ 18, 15107 }, -- Orb of Noh'Orahil (The Completed Orb of Noh'Orahil)
+				{ 19, 279880 }, -- Ancient Voodoo Pouch (Findings for the Explorer's League)
+				{ 20, 11262 }, -- Orb of Lorica (In the Name of the Light)
+				{ 21, 277260 }, -- Researcher's Night Light (Greater Friend of the Library)
+				{ 22, 10824 }, -- Amberglow Talisman (Bring the End +1 more)
+				{ 23, 279850 }, -- Curio-Adorned Necklace (Curios of Curiosity)
+				{ 24, 6803 }, -- Prophetic Cane (Into The Scarlet Monastery)
+				{ 25, 270081 }, -- Purified Ring (Bring the End +1 more)
+				{ 26, 7888 }, -- Jarkal's Enhancing Necklace (Necklace Recovery, Take 3)
+				{ 27, 275043 }, -- Bloodmaster's Ring (Bloodmaster's Ring)
+				{ 28, 275044 }, -- Bloodsport Band (Bloodmaster's Ring)
+				{ 29, 275045 }, -- Ogre Horn Ring (Bloodmaster's Ring)
+				{ 30, 221344 }, -- Personal Spellbook (A Lesson in Literacy)
+				{ 101, 9533 }, -- Masons Fraternity Ring (Divino-matic Rod)
+				{ 102, 219345 }, -- Infernal Lasso (Brought to Heel)
+				{ 103, 19159 }, -- Woven Ivy Necklace (WANTED: Vile Priestess Hexx and Her Minions)
+				{ 104, 279833 }, -- Courier's Clasp (Shaw Needs To Know +1 more)
+				{ 105, 18762 }, -- Shard of the Green Flame (Kroshius' Infernal Core)
+				{ 106, 277559 }, -- Shen'dralar Relic (Maul or Nothing!)
+				{ 107, 221315 }, -- Traveler's Symbols (Ever After)
+				{ 108, 277202 }, -- Artifact Seeker's Pendant (Greater Friend of the Library)
+				{ 109, 270126 }, -- Conqueror's Pendant (Operation: Death to Angerforge)
+				{ 110, 281636 }, -- Museum Keeper's Chain (Greater Friend of the Library)
+				{ 111, 12548 }, -- Magni's Will (The Princess's Surprise)
+				{ 112, 18536 }, -- Milli's Lexicon (Shards of the Felvine)
+				{ 113, 12545 }, -- Eye of Orgrimmar (The Princess Saved?)
+				{ 114, 17907 }, -- Frostwolf Insignia Rank 4 (Earned Reverence)
+				{ 115, 17908 }, -- Frostwolf Insignia Rank 5 (Legendary Heroes)
+				{ 116, 15857 }, -- Magebane Scion (Hidden Treasures)
+				{ 117, 15873 }, -- Ragged John's Neverending Cup (Mother's Milk)
+				{ 118, 17902 }, -- Stormpike Insignia Rank 4 (Earned Reverence)
+				{ 119, 17903 }, -- Stormpike Insignia Rank 5 (Legendary Heroes)
+				{ 120, 12544 }, -- Thrall's Resolve (The Princess Saved?)
+				{ 121, 18602 }, -- Tome of Sacrifice (Suppression)
+				{ 122, 275736 }, -- Horn of Ve'han (Work Well Done)
+				{ 123, 275738 }, -- Jereman's Bauble (Return to Jereman)
+				{ 124, 15805 }, -- Penelope's Rose (Kirtonos the Herald)
+				{ 125, 275740 }, -- Ring of Nature's Cycles (Work Well Done)
+				{ 126, 13209 }, -- Seal of the Dawn (The Active Agent)
+				{ 127, 14022 }, -- Barov Peasant Caller (The Last Barov)
+				{ 128, 14023 }, -- Barov Peasant Caller (The Last Barov)
+				{ 129, 260217 }, -- Eagle's Head Signet (Blackmaw Reclamation)
+				{ 130, 17001 }, -- Elemental Circle (Ramstein)
+				{ 201, 260219 }, -- Engraved Band (Blackmaw Reclamation)
+				{ 202, 279912 }, -- Faintly Glowing Orb (Mapping the Way Forward +1 more)
+				{ 203, 260218 }, -- Malefactor's End (Blackmaw Reclamation)
+				{ 204, 260216 }, -- Ouroboros Ring (Blackmaw Reclamation)
+				{ 205, 18022 }, -- Royal Seal of Alexis (Ramstein)
+				{ 206, 15411 }, -- Mark of Fordring (In Dreams)
+				{ 207, 18399 }, -- Ocean's Breeze (A Hero's Reward)
+				{ 208, 18398 }, -- Tidal Loop (A Hero's Reward)
 			},
 		},
 	},
@@ -339,9 +1027,17 @@ data["MountsForever"] = {
 			name = AL["PvP"],
 			[ALLIANCE_DIFF] = {
 				{ 1,  19030 }, -- Stormpike Battle Charger
+				{ 3,  18244 }, -- Black War Ram
+				{ 4,  18243 }, -- Black Battlestrider
+				{ 5,  18241 }, -- Black War Steed Bridle
+				{ 6,  18242 }, -- Reins of the Black War Tiger
 			},
 			[HORDE_DIFF] = {
 				{ 1, 19029 }, -- Horn of the Frostwolf Howler
+				{ 3,  18245 }, -- Horn of the Black War Wolf
+				{ 4,  18247 }, -- Black War Kodo
+				{ 5,  18246 }, -- Whistle of the Black War Raptor
+				{ 6,  18248 }, -- Red Skeletal Warhorse
 			},
 		},
 		{ -- Drops
@@ -373,6 +1069,41 @@ data["MountsForever"] = {
 				{ 2, 21323 }, -- Green Qiraji Resonating Crystal
 				{ 3, 21321 }, -- Red Qiraji Resonating Crystal
 				{ 4, 21324 }, -- Yellow Qiraji Resonating Crystal
+			},
+		},
+		{
+			name = AL["Quest"],
+			[NORMAL_DIFF] = {
+				{ 1, 269671 }, -- Swift Empyrean Galestrider
+				{ 2, 269678 }, -- Swift Stormy Galestrider
+				{ 3, 274933 }, -- Swift Umber Galestrider
+				{ 4, 269681 }, -- Empyrean Galestrider
+				{ 5, 269683 }, -- Stormy Galestrider
+				{ 6, 274930 }, -- Umber Galestrider
+				{ 7, 274706 }, -- Reins of the Striped Dawnsaber
+				{ 8, 274799 }, -- Ochre Skeletal Warhorse
+				{ 9, 276063 }, -- Black Skeletal Horse
+				{ 10, 275993 }, -- White Kodo
+				{ 11, 277960 }, -- Lavender Kodo
+			},
+		},
+		{
+			name = AL["Vendor"],
+			[NORMAL_DIFF] = {
+				{ 1, 262766 }, -- Reins of the Pack Kodo
+			},
+		},
+		{
+			name = AL["Misc"],
+			[NORMAL_DIFF] = {
+				{ 1, 265838 }, -- Green Skeletal Horse
+				{ 2, 265839 }, -- Dark Skeletal Horse
+				{ 3, 265840 }, -- Purple Skeletal Horse
+				{ 4, 269673 }, -- Swift Regal Galestrider
+				{ 5, 269682 }, -- Regal Galestrider
+				{ 6, 277718 }, -- Reins of the Spectral Bear
+				{ 7, 280544 }, -- Cerulean Prideclaw
+				{ 8, 280611 }, -- Veteran Adventurer's Loyal Companion
 			},
 		},
 	},
@@ -408,6 +1139,10 @@ data["CompanionsForever"] = {
 				{ 9, 8491 }, -- Cat Carrier (Black Tabby)
 				{ 16, 20769 }, -- Disgusting Oozeling
 				{ 17, 11110 }, -- Chicken Egg
+				{ 10, 268503 }, -- Tiny Azure Whelpling
+				{ 11, 282047 }, -- Baby Crocolisk
+				{ 12, 282637 }, -- Shaking Egg
+				{ 13, 284176 }, -- Tallstrider Hatchling
 			},
 		},
 		{
@@ -417,6 +1152,9 @@ data["CompanionsForever"] = {
 				{ 2, 11474 }, -- Sprite Darter Egg
 				{ 3, 12529 }, -- Smolderweb Carrier
 				{ 4, 10398 }, -- Mechanical Chicken
+				{ 5, 275682 }, -- Excitable Slime
+				{ 6, 277714 }, -- Spectral Bear Cub
+				{ 7, 280456 }, -- Weevil K. Neevil
 			},
 		},
 		{
@@ -441,6 +1179,18 @@ data["CompanionsForever"] = {
 				{ 24, 8495 }, -- Parrot Cage (Senegal)
 				{ 26, 11026 }, -- Tree Frog Box
 				{ 27, 11027 }, -- Wood Frog Box
+				{ 6, 276275 }, -- Bitter Baitling
+				{ 9, 277508 }, -- Prairie Wolf Pup Carrier
+				{ 12, 280347 }, -- Shadowgale Squirrel
+				{ 13, 280697 }, -- Plagued Cockroach
+				{ 14, 280699 }, -- Undercity Cockroach
+				{ 15, 280703 }, -- Jungle Boa
+				{ 22, 280794 }, -- Brown Ground Squirrel Whistle
+				{ 25, 280795 }, -- Red Ground Squirrel Whistle
+				{ 28, 280797 }, -- Rabbit Crate (Arctic)
+				{ 29, 280801 }, -- Rabbit Crate (Brown)
+				{ 30, 280803 }, -- Eagle Owl
+				{ 101, 284664 }, -- Packmule Treat
 			},
 		},
 		{
@@ -470,6 +1220,25 @@ data["CompanionsForever"] = {
 				{ 19, 20371 }, -- Blue Murloc Egg
 			},
 		},
+		{
+			name = AL["Misc"],
+			[NORMAL_DIFF] = {
+				{ 1, 13342 }, -- Pet Fish
+				{ 2, 13343 }, -- Pet Stone
+				{ 3, 74610 }, -- Lunar Lantern
+				{ 4, 74611 }, -- Festival Lantern
+				{ 7, 268109 }, -- Musical Gustjumper
+				{ 8, 268502 }, -- Tiny Bronze Whelpling
+				{ 9, 269830 }, -- Snowy Wolf Pup
+				{ 10, 274956 }, -- Wild Chicken Egg
+				{ 12, 280614 }, -- Pachimari
+				{ 13, 280615 }, -- Galestrider Chick
+				{ 14, 281166 }, -- Panda Collar
+				{ 15, 284214 }, -- Minfernal
+				{ 16, 285354 }, -- Azurky
+				{ 17, 286604 }, -- Spawn of Grubthor
+			},
+		},
 	},
 }
 
@@ -481,6 +1250,41 @@ data["TabardsForever"] = {
 	gameVersion = AtlasLoot.FOREVER_VERSION_NUM,
 	CorrespondingFields = private.TABARDS,
 	items = {
+		{
+			name = ALIL["Tabard"],
+			[NORMAL_DIFF] = {
+				{ 1, 23192 }, -- Tabard of the Scarlet Crusade
+			},
+		},
+		{
+			name = AL["Quest"],
+			[NORMAL_DIFF] = {
+				{ 1, 275042 }, -- Farholde Keep Tabard
+			},
+		},
+		{
+			name = AL["Vendor"],
+			[NORMAL_DIFF] = {
+				{ 1, 262764 }, -- Durotar Supply and Logistics Tabard
+				{ 2, 262765 }, -- Azeroth Commerce Authority Tabard
+				{ 3, 272449 }, -- Scout's Tabard
+				{ 4, 274025 }, -- Guardians of Hyjal Tabard
+				{ 5, 285327 }, -- Kirin Tor Tabard
+			},
+		},
+		{
+			name = AL["Misc"],
+			[NORMAL_DIFF] = {
+				{ 1, 276502 }, -- Darkspear Battle Tabard
+				{ 2, 276504 }, -- Theramore Battle Tabard
+				{ 3, 277717 }, -- Spectral Bear Tabard
+				{ 4, 280404 }, -- Lordaeron Forever Tabard
+				{ 5, 280449 }, -- Skyborne Tabard
+				{ 6, 280729 }, -- Shen'dorei Tabard
+				{ 7, 281631 }, -- Collector's Edition Tabard
+				{ 8, 285352 }, -- Tabard of Eternal Exploration
+			},
+		},
 		{ -- PvP
 			name = AL["PvP"],
 			[ALLIANCE_DIFF] = {
@@ -510,6 +1314,57 @@ data["TabardsForever"] = {
 	},
 }
 
+-- Forever has a second, weaker version of these two legendaries beside the Classic ones (item level 45, no level
+-- requirement, added in build 1.60.1.70862). The tag tells the two apart on the Legendarys page.
+AtlasLoot.ItemTags[289294] = "Forever" -- Thunderfury, Blessed Blade of the Windseeker
+AtlasLoot.ItemTags[289295] = "Forever" -- Sulfuras, Hand of Ragnaros
+
+data["KeysForever"] = {
+	name = AL["Keys"],
+	ContentType = COLLECTIONS_CONTENT,
+	LoadDifficulty = NORMAL_DIFF,
+	TableType = NORMAL_ITTYPE,
+	gameVersion = AtlasLoot.FOREVER_VERSION_NUM,
+	NewPage = "2026-12-02",
+	items = {
+		{
+			name = AL["Keys"],
+			IgnoreAsSource = true,
+			[NORMAL_DIFF] = {
+				{ 1, "INV_Box_01", nil, AL["Key"], nil },
+				{ 2, 16309 }, -- Drakefire Amulet
+				{ 3, 12344 }, -- Seal of Ascension
+				{ 4, 17191 }, -- Scepter of Celebras
+				{ 5, 7146 }, -- The Scarlet Key
+				{ 6, 12382 }, -- Key to the City
+				{ 7, 6893 }, -- Workshop Key
+				{ 8, 11000 }, -- Shadowforge Key
+				{ 9, 11140 }, -- Prison Cell Key
+				{ 10, 18249 }, -- Crescent Key
+				{ 11, 13704 }, -- Skeleton Key
+				{ 12, 11197 }, -- Dark Keeper Key
+				{ 13, 18266 }, -- Gordok Courtyard Key
+				{ 14, 18268 }, -- Gordok Inner Door Key
+				{ 15, 13873 }, -- Viewing Room Key
+				{ 16, "INV_Box_01", nil, AL["Misc"], nil },
+				{ 17, 19931 }, -- Gurubashi Mojo Madness
+				{ 18, 18250 }, -- Gordok Shackle Key
+				{ 19, 9240 }, -- Mallet of Zul'Farrak
+				{ 20, 17333 }, -- Aqual Quintessence
+				{ 21, 22754 }, -- Eternal Quintessence
+				{ 22, 13523 }, -- Blood of Innocents
+				{ 23, 18746 }, -- Divination Scryer
+				{ 24, 18663 }, -- J'eevee's Jar
+				{ 25, 19974 }, -- Mudskunk Lure
+				{ 26, 7733 }, -- Staff of Prehistoria
+				{ 27, 10818 }, -- Yeh'kinya's Scroll
+				{ 29, 22057 }, -- Brazier of Invocation
+				{ 30, 21986 }, -- Banner of Provocation
+			},
+		},
+	},
+}
+
 data["LegendarysForever"] = {
 	name = AL["Legendarys"],
 	ContentType = COLLECTIONS_CONTENT,
@@ -522,6 +1377,7 @@ data["LegendarysForever"] = {
 			name = AL["Legendarys"],
 			[NORMAL_ITTYPE] = {
 				{ 1,  19019 }, -- Thunderfury, Blessed Blade of the Windseeker
+				{ 2,  289294 }, -- Thunderfury, Blessed Blade of the Windseeker (Forever version, item level 45)
 
 				{ 3,  22631 }, -- Atiesh, Greatstaff of the Guardian / Priest
 				{ 4,  22589 }, -- Atiesh, Greatstaff of the Guardian / Mage
@@ -529,8 +1385,10 @@ data["LegendarysForever"] = {
 				{ 6,  22632 }, -- Atiesh, Greatstaff of the Guardian / Druid
 
 				{ 16,  17182 }, -- Sulfuras, Hand of Ragnaros
+				{ 17,  289295 }, -- Sulfuras, Hand of Ragnaros (Forever version, item level 45)
 
 				{ 18,  21176 }, -- Black Qiraji Resonating Crystal
+				{ 20,  13262 }, -- Ashbringer (warcraftdb lists it as a quest reward; Wowhead Forever shows no source)
 			},
 		},
 		{
@@ -970,18 +1828,23 @@ data["ElementalInvasionsForever"] = {
 			name = AL["Elemental Invasions"],
 			[NORMAL_DIFF] = {
 				{ 1, "INV_Box_01", nil, AL["Baron Charr"] },
+				{ 2,  18671 }, -- Baron Charr's Sceptre
 				{ 3,  19268 }, -- Ace of Elementals
+				{ 4,  18672 }, -- Elemental Ember
 				{ 6, "INV_Box_01", nil, AL["Princess Tempestria"] },
 				{ 7,  18678 }, -- Tempestria's Frozen Necklace
 				{ 8,  19268 }, -- Ace of Elementals
 				{ 9,  21548 }, -- Pattern: Stormshroud Gloves
 				{ 10, 18679 }, -- Frigid Ring
 				{ 16, "INV_Box_01", nil, AL["Avalanchion"] },
+				{ 17, 18673 }, -- Avalanchion's Stony Hide
 				{ 18, 19268 }, -- Ace of Elementals
 				{ 19, 18674 }, -- Hardened Stone Band
 				{ 21, "INV_Box_01", nil, AL["The Windreaver"] },
+				{ 22, 18676 }, -- Sash of the Windreaver
 				{ 23, 19268 }, -- Ace of Elementals
 				{ 24, 21548 }, -- Pattern: Stormshroud Gloves
+				{ 25, 18677 }, -- Zephyr Cloak
 			},
 		},
 	},
@@ -1088,20 +1951,12 @@ data["ScourgeInvasionForever"] = {
 				{ 2,  23122 }, -- Consecrated Sharpening Stone
 				{ 3,  22999 }, -- Tabard of the Argent Dawn
 				{ 4,  22484 }, -- Necrotic Rune
-				{ 7,  23085 }, -- Robe of Undead Cleansing
-				{ 8,  23091 }, -- Bracers of Undead Cleansing
 				{ 9,  23084 }, -- Gloves of Undead Cleansing
-				{ 12, 23089 }, -- Tunic of Undead Slaying
-				{ 13, 23093 }, -- Wristwraps of Undead Slaying
 				{ 14, 23081 }, -- Handwraps of Undead Slaying
 				{ 16, 23194 }, -- Lesser Mark of the Dawn
 				{ 17, 23195 }, -- Mark of the Dawn
 				{ 18, 23196 }, -- Greater Mark of the Dawn
-				{ 22, 23088 }, -- Chestguard of Undead Slaying
-				{ 23, 23092 }, -- Wristguards of Undead Slaying
 				{ 24, 23082 }, -- Handguards of Undead Slaying
-				{ 27, 23087 }, -- Breastplate of Undead Slaying
-				{ 28, 23090 }, -- Bracers of Undead Slaying
 				{ 29, 23078 }, -- Gauntlets of Undead Slaying
 			},
 		},
@@ -1112,34 +1967,13 @@ data["ScourgeInvasionForever"] = {
 			}
 		},
 		{
-			name = C_Map_GetAreaInfo(2057).." - "..AL["Lord Blackwood"],
-			[NORMAL_DIFF] = {
-			}
-		},
-		{
-			name = C_Map_GetAreaInfo(2557).." - "..AL["Revanchion"],
-			[NORMAL_DIFF] = {
-			}
-		},
-		{
 			name = AL["Scarlet Monastery - Graveyard"].." - "..AL["Scorn"],
 			[NORMAL_DIFF] = {
 				{ 1, 23169 }, -- Scorn's Icy Choker
 			}
 		},
-		{
-			name = C_Map_GetAreaInfo(209).." - "..AL["Sever"],
-			[NORMAL_DIFF] = {
-			}
-		},
-		{
-			name = C_Map_GetAreaInfo(722).." - "..AL["Lady Falther'ess"],
-			[NORMAL_DIFF] = {
-			}
-		},
 	},
 }
-
 
 data["TarnishedUndermineRealForever"] = {
 	name = AL["Tarnished Undermine Real"],

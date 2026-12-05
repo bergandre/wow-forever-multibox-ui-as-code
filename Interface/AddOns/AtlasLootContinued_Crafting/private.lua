@@ -62,6 +62,10 @@ private.HERBALISM_LINK = {
     [AtlasLoot.FOREVER_VERSION_NUM]     = "HerbalismForever",
 }
 
+private.SKINNING_LINK = {
+    [AtlasLoot.FOREVER_VERSION_NUM]     = "SkinningForever",
+}
+
 private.COOKING_LINK = {
     [AtlasLoot.CLASSIC_VERSION_NUM]     = "Cooking",
     [AtlasLoot.BC_VERSION_NUM]          = "CookingBC",

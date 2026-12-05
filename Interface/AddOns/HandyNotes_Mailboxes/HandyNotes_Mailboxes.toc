@@ -1,0 +1,20 @@
+## Interface: 16001
+
+## Title: HandyNotes: Mailboxes
+## Version: 1.0.1
+## Notes: Shows every mailbox in WoW Forever on your world map and minimap: the Alliance's, the Horde's and the ones both factions can use.
+## Author: Frost Forever | EU Normal Ruleset
+## X-Curse-Project-ID: 1830049
+## IconTexture: Interface\ICONS\INV_Letter_15
+## Category: Map
+
+## AllowLoadGameType: camelot
+## DefaultState: enabled
+## RequiredDeps: HandyNotes
+## OptionalDeps: TomTom
+## SavedVariables: HandyNotes_MailboxesDB
+
+Data.lua
+Core.lua
+Pins.lua
+Setup.lua

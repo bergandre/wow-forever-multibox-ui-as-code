@@ -25,6 +25,15 @@ local CommandList = {
 	["slash"] = function()
 		SlashCommands:PrintSlash()
 	end,
+	-- the Upgrades module loads on demand (when its tab or the "Upgrades for you" entry of a page is first opened), so the
+	-- command loads it and then hands over the arguments
+	["upgrades"] = function(...)
+		local args, count = { ... }, select("#", ...)
+		AtlasLoot.Loader:LoadModule("AtlasLootContinued_Upgrades", function()
+			local upgrades = AtlasLoot.Upgrades
+			if upgrades and upgrades.SlashCommand then upgrades.SlashCommand(unpack(args, 1, count)) end
+		end)
+	end,
 	["reset"] = function(typ)
 		SlashCommands:Reset(typ or "all")
 	end,
@@ -33,6 +42,7 @@ local CommandList = {
 local HelpList = {
 	[""] = AL["/al - Open the AtlasLoot window."],
 	["slash"] = AL["/al slash - Prints a list of all slash commands."],
+	["upgrades"] = AL["/al upgrades - Settings of the Upgrades tab."],
 	["options"] = AL["/al options - Open AtlasLoot Options window."],
 
 	--["reset"] = AL["/al reset - ???."],

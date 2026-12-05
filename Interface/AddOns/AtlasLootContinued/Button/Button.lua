@@ -637,6 +637,12 @@ function Proto:SetContentTable(tab, formatTab, setOnlySec)
 	end
 
 	self.__atlaslootinfo.filterIgnore = tab[ATLASLOOT_IT_FILTERIGNORE]
+	-- A row can make a plain click do something of its own (the Upgrades tab opens the place an item drops): onClick is a
+	-- function(button), onClickHint the line the tooltip shows for it. See Item.OnMouseAction.
+	if not setOnlySec then
+		self.__atlaslootinfo.onClick = tab.onClick
+		self.__atlaslootinfo.onClickHint = tab.onClickHint
+	end
 
 	-- faction specific things must be replaced / set
 	if self.factionIcon then
@@ -834,7 +840,7 @@ end
 --################################
 -- Enhanced Description
 --################################
-local EnhancedDescriptionCache = { desc = {}, text = {}, icon = {} }
+local EnhancedDescriptionCache = { desc = {}, text = {}, icon = {} } -- cache: not registered (a pool of free description frames that are reused, not data: frames cannot be destroyed, so emptying it would lose them)
 
 local function getEnhancedDescription(typ)
 	local desc = next(EnhancedDescriptionCache[typ])

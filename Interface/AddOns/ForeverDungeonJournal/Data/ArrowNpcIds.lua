@@ -1,9 +1,20 @@
--- ForeverDungeonJournal: NPC IDs of the quest NPCs the waypoint arrow leads to (2.0.14),
--- for their portrait on the arrow. By name as the journal's map spots give it; the NPC
--- of that name standing nearest the spot (the client's npc and spawn tables).
+
+
+
 local _, FDJ = ...
 FDJ = FDJ or _G.ForeverDungeonJournal_NS
 FDJ.ARROW_NPC_IDS = {
+
+
+
+
+    ["Velarok Windblade"] = 8479,
+    ["Squire Maltrake"] = 8509,
+    ["Clubtoe"] = 260931,
+    ["Twilight Brute"] = 261208,
+    ["Klunk"] = 260973,
+    ["Overlord Kilgar"] = 256881,
+    ["Auctioneer Leeka"] = 8672,
     ["Abra Cadabra"] = 252019,
     ["Advisor Belgrum"] = 2918,
     ["Afadra Dunwall"] = 264943,
@@ -31,6 +42,7 @@ FDJ.ARROW_NPC_IDS = {
     ["Atal'ai Exile"] = 5598,
     ["Auld Stonespire"] = 4451,
     ["Aurora Skycaller"] = 10304,
+    ["Witherbark Broodguard"] = 2686,
     ["Azj'Tordin"] = 14355,
     ["Baros Alexston"] = 1646,
     ["Bashana Runetotem"] = 9087,
@@ -52,7 +64,7 @@ FDJ.ARROW_NPC_IDS = {
     ["Clugfist"] = 255829,
     ["Commander Aggro'gosh"] = 2464,
     ["Commander Ashlam Valorfist"] = 10838,
-    ["Commander Truesong"] = 239822, -- 2.0.39 (Blackmaw Hold quests)
+    ["Commander Truesong"] = 239822,
     ["Councilman Millstipe"] = 270,
     ["Count Remington Ridgewell"] = 2285,
     ["Crag'rog"] = 260993,
@@ -77,8 +89,8 @@ FDJ.ARROW_NPC_IDS = {
     ["Doctor Martin Felben"] = 11044,
     ["Dorin Songblade"] = 956,
     ["Dorn Plainstalker"] = 2986,
-    ["Grenka Bloodscreech"] = 4490, -- grenkaway (2.0.13)
-    ["Rok'Alim the Pounder"] = 4499, -- patrolline (2.0.13)
+    ["Grenka Bloodscreech"] = 4490,
+    ["Rok'Alim the Pounder"] = 4499,
     ["Dran Droffers"] = 6986,
     ["Duke Nicholas Zverenhoff"] = 11039,
     ["Duthorian Rall"] = 6171,
@@ -101,15 +113,15 @@ FDJ.ARROW_NPC_IDS = {
     ["Franclorn Forgewright"] = 8888,
     ["Furen Longbeard"] = 5413,
     ["Galamav the Marksman"] = 9081,
-    ["Gatekeeper Rageroar"] = 236573, -- 2.0.39 (Blackmaw Hold quests)
+    ["Gatekeeper Rageroar"] = 236573,
     ["General Marcus Jonathan"] = 466,
     ["Gerrig Bonegrip"] = 2786,
     ["Gershala Nightwhisper"] = 8997,
     ["Ghak Healtouch"] = 1470,
     ["Gnoarn"] = 6569,
-    ["Gorn One Eye"] = 11555, -- 2.0.43 (Blackmaw Reclamation chain)
+    ["Gorn One Eye"] = 11555,
     ["Gorzeeki Wildeyes"] = 14437,
-    ["Graal"] = 237007, -- 2.0.39 (Blackmaw Hold quests)
+    ["Graal"] = 237007,
     ["Grark Lorkrub"] = 9520,
     ["Gregan Brewspewer"] = 7775,
     ["Greta Mosshoof"] = 10922,
@@ -148,7 +160,7 @@ FDJ.ARROW_NPC_IDS = {
     ["King Magni Bronzebeard"] = 2784,
     ["Klockmort Spannerspan"] = 6169,
     ["Kog'thug the Brave"] = 253527,
-    ["Korsa"] = 236770, -- 2.0.39 (Blackmaw Hold quests)
+    ["Korsa"] = 236770,
     ["Krazek"] = 773,
     ["Kreza Darkthorn"] = 256657,
     ["Krom Stoutarm"] = 6294,
@@ -165,7 +177,7 @@ FDJ.ARROW_NPC_IDS = {
     ["Lord Banehollow"] = 9516,
     ["Lord Grayson Shadowbreaker"] = 928,
     ["Lord Jorach Ravenholdt"] = 6768,
-    ["Lorekeeper Nok"] = 249853, -- 2.0.39 (Blackmaw Hold quests)
+    ["Lorekeeper Nok"] = 249853,
     ["Loremaster Dibbs"] = 2277,
     ["Lothos Riftwaker"] = 14387,
     ["Lotwil Veriatus"] = 2921,
@@ -285,7 +297,7 @@ FDJ.ARROW_NPC_IDS = {
     ["Treshala Fallowbrook"] = 4521,
     ["Trevan Rol"] = 248840,
     ["Tsunaman"] = 11862,
-    ["Unele"] = 249855, -- 2.0.39 (Blackmaw Hold quests)
+    ["Unele"] = 249855,
     ["Uthel'nay"] = 7311,
     ["Varimathras"] = 2425,
     ["Vark Battlescar"] = 11823,
@@ -306,3 +318,112 @@ FDJ.ARROW_NPC_IDS = {
     ["Yuka Screwspigot"] = 9544,
     ["Zaruk"] = 2787,
 }
+
+
+
+
+FDJ.ARROW_NPC_ICONS = {
+    ["Shen'dralar Pylon"] = "Interface\\Icons\\INV_Enchant_ShardBrilliantLarge",
+}
+
+
+
+
+
+
+
+FDJ.CITY_DISTRICTS = {
+    [1458] = {
+        ["Andrew Brownell"] = "Magic Quarter",
+        ["Oran Snakewrithe"] = "Magic Quarter",
+        ["Owen Thadd"] = "Magic Quarter",
+        ["Apothecary Zinge"] = "The Apothecarium",
+        ["Chemist Fuely"] = "The Apothecarium",
+        ["Doctor Martin Felben"] = "The Apothecarium",
+        ["Keeper Bel'dugur"] = "The Apothecarium",
+        ["Master Apothecary Faranell"] = "The Apothecarium",
+        ["Parqual Fintallas"] = "The Apothecarium",
+        ["Theodore Griffs"] = "The Apothecarium",
+        ["Lady Sylvanas Windrunner"] = "Royal Quarter",
+        ["Morbin Lightbane"] = "Royal Quarter",
+        ["Varimathras"] = "Royal Quarter",
+        ["Patrick Garrett"] = "Trade Quarter",
+    },
+    [1453] = {
+        ["Auctioneer Chilton"] = "Trade District",
+        ["Aeonas the Vindicated"] = "Cathedral of Light",
+        ["Archbishop Benedictus"] = "Cathedral of Light",
+        ["Brother Crowley"] = "Cathedral of Light",
+        ["Duthorian Rall"] = "Cathedral of Light",
+        ["Katherine the Pure"] = "Cathedral of Light",
+        ["Lord Grayson Shadowbreaker"] = "Cathedral of Light",
+        ["Baros Alexston"] = "Cathedral Square",
+        ["Orphan Matron Nightingale"] = "Cathedral Square",
+        ["Argos Nightwhisper"] = "The Park",
+        ["Shylamiir"] = "The Park",
+        ["Garion Wendell"] = "Mage Quarter",
+        ["High Sorcerer Andromath"] = "Mage Quarter",
+        ["General Marcus Jonathan"] = "Valley of Heroes",
+        ["Brohann Caskbelly"] = "Dwarven District",
+        ["Furen Longbeard"] = "Dwarven District",
+        ["Grimand Elmore"] = "Dwarven District",
+        ["Shoni the Shilent"] = "Dwarven District",
+        ["Sprite Jumpsprocket"] = "Dwarven District",
+        ["Wilder Thistlenettle"] = "Dwarven District",
+        ["Count Remington Ridgewell"] = "Stormwind Keep",
+        ["Highlord Bolvar Fordragon"] = "Stormwind Keep",
+        ["Jasper Fel"] = "Old Town",
+        ["Master Mathias Shaw"] = "Old Town",
+        ["Nikova Raskol"] = "Old Town",
+    },
+    [1455] = {
+        ["Auctioneer Buckler"] = "The Commons",
+        ["Dinita Stonemantle"] = "The Commons",
+        ["Advisor Belgrum"] = "Hall of Explorers",
+        ["Curator Thorius"] = "Hall of Explorers",
+        ["High Explorer Magellas"] = "Hall of Explorers",
+        ["Historian Karnik"] = "Hall of Explorers",
+        ["Krom Stoutarm"] = "Hall of Explorers",
+        ["Librarian Mae Paledust"] = "Hall of Explorers",
+        ["Prospector Stormpike"] = "Hall of Explorers",
+        ["Gerrig Bonegrip"] = "The Forlorn Cavern",
+        ["High Priest Rohan"] = "The Mystic Ward",
+        ["Talvash del Kissel"] = "The Mystic Ward",
+        ["King Magni Bronzebeard"] = "The High Seat",
+        ["Royal Historian Archesonus"] = "The High Seat",
+        ["Gnoarn"] = "Tinker Town",
+        ["High Tinker Mekkatorque"] = "Tinker Town",
+        ["Klockmort Spannerspan"] = "Tinker Town",
+        ["Master Mechanic Castpipe"] = "Tinker Town",
+        ["Tinkmaster Overspark"] = "Tinker Town",
+    },
+    [1454] = {
+        ["Auctioneer Wabang"] = "Valley of Strength",
+        ["Borstan"] = "The Drag",
+        ["Dran Droffers"] = "The Drag",
+        ["Eitrigg"] = "Grommash Hold",
+        ["Nazgrel"] = "Grommash Hold",
+        ["Thrall"] = "Grommash Hold",
+        ["Sagorne Creststrider"] = "Valley of Wisdom",
+        ["Searn Firewarder"] = "Valley of Wisdom",
+        ["Neeru Fireblade"] = "Cleft of Shadow",
+        ["Nogg"] = "Valley of Honor",
+        ["Sovik"] = "Valley of Honor",
+        ["Uthel'nay"] = "Valley of Spirits",
+    },
+    [1456] = {
+        ["Apothecary Zamah"] = "The Pools of Vision",
+        ["Beram Skychaser"] = "Spirit Rise",
+        ["Arch Druid Hamuul Runetotem"] = "Elder Rise",
+        ["Bashana Runetotem"] = "Elder Rise",
+        ["Falla Sagewind"] = "Elder Rise",
+        ["Nara Wildmane"] = "Elder Rise",
+        ["Rahauro"] = "Elder Rise",
+    },
+    [1457] = {
+        ["Mathrengyl Bearwalker"] = "Cenarion Enclave",
+        ["Argent Guard Manados"] = "Craftsmen's Terrace",
+        ["Dawnwatcher Shaedlass"] = "Craftsmen's Terrace",
+    },
+}
+

@@ -1,7 +1,7 @@
 # TODO: World of Warcraft: Forever - set the real Interface number once known (in-game: /dump select(4, GetBuildInfo());)
 ## Interface: 16000, 16001, 120100
 ## Author: Okrah, Lag
-## Version: 12987
+## Version: 13046
 ## Dependencies: AtlasLootContinued
 ## LoadOnDemand: 0
 
@@ -14,3 +14,6 @@
 Favourites.lua
 Favourites_GUI.lua
 Favourites_Nav.lua
+Favourites_ItemIds.lua
+Favourites_Catalog.lua
+Favourites_Forever.lua

@@ -73,8 +73,14 @@ function addon.targeting:ConfigureTargetButton(button, targetName, kind, index, 
 end
 
 function addon.targeting:Setup()
-    if not addon.settings.profile.enableTargetMacro then DeleteMacro(self.macroName) end
-    if not addon.settings.profile.createFollowMacro then DeleteMacro(self.followMacroName) end
+    if not InCombatLockdown() then
+        if not addon.settings.profile.enableTargetMacro and GetMacroInfo(self.macroName) then
+            DeleteMacro(self.macroName)
+        end
+        if not addon.settings.profile.createFollowMacro and GetMacroInfo(self.followMacroName) then
+            DeleteMacro(self.followMacroName)
+        end
+    end
 
     self:CreateTargetFrame()
 
@@ -102,7 +108,7 @@ function addon.targeting:Setup()
     self:RegisterEvent("NAME_PLATE_UNIT_ADDED")
 
     -- If enabled, increase nameplate scanning distance to max allowed
-    if addon.settings.profile.enableMaxNameplateDistance then
+    if addon.settings.profile.enableMaxNameplateDistance and not InCombatLockdown() then
         if addon.gameVersion > 40000 then
             SetCVar("nameplateMaxDistance", "100")
         else
@@ -150,7 +156,6 @@ function addon.targeting:Setup()
     end
 
     if addon.rares then
-        self:LoadRares()
         self:RegisterEvent("ZONE_CHANGED_NEW_AREA")
     end
 end
@@ -276,11 +281,7 @@ function addon.targeting:UpdateFollowMacro()
 
     pendingLeaderUpdate = nil
 
-    if not addon.settings.profile.createFollowMacro then
-        DeleteMacro(self.followMacroName)
-
-        return
-    end
+    if not addon.settings.profile.createFollowMacro then return end
 
     if IsInRaid() then
         if GetMacroInfo(self.followMacroName) then
@@ -398,6 +399,7 @@ function addon.targeting:UpdateFollowTarget()
 end
 
 function addon.targeting:PLAYER_ENTERING_WORLD()
+    self:LoadRares()
     C_Timer.After(mrand(3), function() addon.targeting:UpdateFollowTarget() end)
 end
 
@@ -1277,8 +1279,10 @@ end
 function addon.targeting:ZONE_CHANGED_NEW_AREA() self:LoadRares() end
 
 function addon.targeting:LoadRares()
-    if not addon.settings.profile.scanForRares or not addon.settings.profile.showTargetingOnProximity or
-        not addon.settings.profile.enableTargetFrame or not addon.rares then return end
+    local profile = addon.settings.profile
+    if not addon.rares or not profile.showTargetingOnProximity then return end
+
+    if not profile.enableTargetAutomation or not profile.enableTargetFrame or not profile.scanForRares then return end
 
     -- Reset found rares
     for name, data in pairs(proxmityPolling.scannedTargets) do

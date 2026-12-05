@@ -1,6 +1,6 @@
 ﻿## Interface: 20506
 ## Author: Okrah, Lag
-## Version: 12987
+## Version: 13046
 ## Dependencies: AtlasLootContinued
 ## LoadOnDemand: 1
 
@@ -23,3 +23,4 @@ Locales\Locales.xml
 data.lua
 data-tbc.lua
 droprate.lua
+InstanceUpgrades.lua

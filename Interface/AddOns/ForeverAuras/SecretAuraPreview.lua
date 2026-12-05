@@ -65,8 +65,6 @@ function Display.CreateSampleNative(parent)
     native[area] = CreateFrame("Frame", nil, button)
     native[area]:SetPoint("CENTER", button, "CENTER")
   end
-  native.border = button:CreateTexture(nil, "BACKGROUND")
-  native.border:SetAllPoints(button)
   local base = CreateFrame("Frame", nil, button)
   base:SetAllPoints(button)
   native.elementFrames = {sharedBase = base}
@@ -223,11 +221,18 @@ function Display.PlaceOwnSample(region, data, button, index, count)
   end
 end
 
+-- Packed row cells can give filtered matches separate positions. An ordinary
+-- gate keeps its candidates on the same spot while the client evaluates them.
+function Display.PreviewUsesOnePosition(data)
+  return Display.DrawsOne(data) or (Display.UsesGate(data)
+    and not (Display.FlowGroup(data) and Display.FlowChain and Display.FlowChain(data)))
+end
+
 function Display.ShowPreview(region, data, StyleSample)
   local ids = Display.GetSpellIDs(Display.GetTrigger(data), false)
   if #ids == 0 then ids[1] = false end
   -- The single-aura settings preview one aura in the region's own rectangle.
-  local count = math.min(#ids, Display.MaxAuras(data))
+  local count = Display.PreviewUsesOnePosition(data) and 1 or math.min(#ids, Display.MaxAuras(data))
   local missingLook = Display.PreviewShowsMissing(data)
   region.secretAuraSamples = region.secretAuraSamples or {}
   -- In a Modern Aura Group on unit frames the editor box follows its first
@@ -239,9 +244,11 @@ function Display.ShowPreview(region, data, StyleSample)
   -- In a Modern Aura Group grouped by unit frame, one row per unit that has a
   -- frame, like a Dynamic Group's clones (the group lines them up).
   local previewUnits = Display.FlowPreviewUnits and Display.FlowPreviewUnits(data) or {false}
+  local rowOwner = data.regionType == "icon" and Display.FlowIndependent and Display.FlowIndependent(data) and region
   for slot = 1, count * #previewUnits do
     local index = (slot - 1) % count + 1
     local sample = region.secretAuraSamples[slot] or CreateSample(region)
+    sample.previewRowOwner = rowOwner or nil
     region.secretAuraSamples[slot] = sample
     sample.previewUnit = previewUnits[math.floor((slot - 1) / count) + 1]
     local button = sample.button

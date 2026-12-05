@@ -68,6 +68,9 @@ local FACTION_IMAGES = {
 	[749] = "Interface\\Icons\\spell_shadow_demonbreath",         --Hydraxian Waterlords
 	[910] = "Interface\\Icons\\inv_misc_head_dragon_bronze",      --Brood of Nozdormu
 
+	-- World of Warcraft: Forever
+	[2747] = "Interface\\Icons\\inv_misc_pelt_bear_03", --Barkskin Burrow
+
 	-- BC
 	[922] = "Interface\\Icons\\INV_Misc_Bandana_03",           -- Tranquillien
 	[932] = "Interface\\Icons\\Spell_Holy_SealOfSalvation",    -- The Aldor
@@ -115,6 +118,18 @@ local FACTION_KEY = {
 	[609] = "Cenarion Circle",
 	[749] = "Hydraxian Waterlords",
 	[910] = "Brood of Nozdormu",
+	-- World of Warcraft: Forever
+	[2747] = "Barkskin Burrow",
+	[21] = "Booty Bay",
+	[369] = "Gadgetzan",
+	[470] = "Ratchet",
+	[577] = "Everlook",
+	[2740] = "Kirin Tor",
+	[2758] = "Nightclaw Druids",
+	[2765] = "Guardians of Hyjal",
+	[2787] = "Earthen Ring",
+	[2819] = "The Watchers",
+	[2827] = "Powderfuse",
 	-- BC
 	[922] = AL["Tranquillien"],      -- Horde only
 	[941] = AL["The Mag'har"],       -- Horde only

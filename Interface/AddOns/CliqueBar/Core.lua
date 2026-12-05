@@ -34,7 +34,7 @@ local CAMELOT_SPELLBOOK = C_SpellBook
 local spellBook -- built lazily, dropped on every BuildEntries so new ranks are picked up
 
 local function BuildSpellBook()
-	local ranks, highest = {}, {}
+	local ranks, highest, subNames = {}, {}, {}
 	if CAMELOT_SPELLBOOK then
 		local bank = _G.Enum and _G.Enum.SpellBookSpellBank and _G.Enum.SpellBookSpellBank.Player or 0
 		for line = 1, C_SpellBook.GetNumSpellBookSkillLines() do
@@ -47,15 +47,16 @@ local function BuildSpellBook()
 					if item and item.itemType == 1 and item.name and item.spellID then
 						if item.subName and item.subName ~= "" then
 							ranks[item.name .. "\0" .. item.subName] = item.spellID
+							subNames[item.spellID] = item.subName
 						end
 						highest[item.name] = item.spellID -- ranks are listed ascending: the last one wins
 					end
 				end
 			end
 		end
-		return { ranks = ranks, highest = highest }
+		return { ranks = ranks, highest = highest, subNames = subNames }
 	end
-	if not RANKED_SPELLBOOK then return { ranks = ranks, highest = highest } end
+	if not RANKED_SPELLBOOK then return { ranks = ranks, highest = highest, subNames = subNames } end
 	local bookType = BOOKTYPE_SPELL or "spell"
 	for tab = 1, GetNumSpellTabs() do
 		local _, _, offset, numSpells = GetSpellTabInfo(tab)
@@ -67,13 +68,14 @@ local function BuildSpellBook()
 				if name then
 					if subName and subName ~= "" then
 						ranks[name .. "\0" .. subName] = spellID
+						subNames[spellID] = subName
 					end
 					highest[name] = spellID -- ranks are listed ascending: the last one wins
 				end
 			end
 		end
 	end
-	return { ranks = ranks, highest = highest }
+	return { ranks = ranks, highest = highest, subNames = subNames }
 end
 
 local function InvalidateSpellBook()
@@ -92,6 +94,18 @@ local function GetRankedSpellID(name, subName)
 		return spellBook.ranks[name .. "\0" .. subName]
 	end
 	return spellBook.highest[name]
+end
+
+-- Rank number of a resolved spellID; the subtext is localized ("Rank 3", "Rang 3"), so take
+-- its digits. Book subtext first (exact per rank), then the spell's own; nil when rankless.
+local GetSpellSubtext = (C_Spell and C_Spell.GetSpellSubtext) or _G.GetSpellSubtext
+local function GetSpellRankByID(spellID)
+	if not spellID then return nil end
+	spellBook = spellBook or BuildSpellBook()
+	local subName = spellBook.subNames[spellID]
+	if not subName and GetSpellSubtext then subName = GetSpellSubtext(spellID) end
+	local digits = type(subName) == "string" and string.match(subName, "%d+")
+	return digits and tonumber(digits) or nil
 end
 
 local function GetSpellIDByName(name)
@@ -155,6 +169,45 @@ local function IsSpellOverlayedByID(spellID)
 	return false
 end
 
+-- Reagent spells (Rebirth, Ankh, Portals on classic-ranked clients). IsConsumableSpell is
+-- the check Blizzard's own flyout buttons use and is never secret, so the classification
+-- holds in combat; the count itself is secret while cooldowns are restricted (Forever:
+-- every fight), which FontString:SetText still renders. Clients without the check fall
+-- back to "had a plain count above 0" and keep that answer through combat.
+local IsConsumableSpellAPI = (C_Spell and C_Spell.IsConsumableSpell) or _G.IsConsumableSpell
+local GetSpellDisplayCountAPI = C_Spell and C_Spell.GetSpellDisplayCount
+local GetSpellCastCountAPI = (C_Spell and C_Spell.GetSpellCastCount) or _G.GetSpellCount
+local issecretvalue = _G.issecretvalue
+local reagentSpells = {}
+
+local function IsReagentSpellByID(spellID)
+	if not spellID then return false end
+	local known = reagentSpells[spellID]
+	if known ~= nil then return known end
+	if IsConsumableSpellAPI then
+		local consumable = IsConsumableSpellAPI(spellID)
+		if issecretvalue and issecretvalue(consumable) then return false end
+		known = consumable == true
+		reagentSpells[spellID] = known
+		return known
+	end
+	if not GetSpellCastCountAPI then return false end
+	local count = GetSpellCastCountAPI(spellID)
+	if issecretvalue and issecretvalue(count) then return false end
+	if type(count) == "number" and count > 0 then
+		reagentSpells[spellID] = true
+		return true
+	end
+	return false
+end
+
+-- May return a secret value; only ever hand it to SetText.
+local function GetSpellReagentCountByID(spellID)
+	if GetSpellDisplayCountAPI then return GetSpellDisplayCountAPI(spellID) end
+	if GetSpellCastCountAPI then return GetSpellCastCountAPI(spellID) end
+	return nil
+end
+
 local SPELL_OVERLAY_SUPPORTED =
 	(C_SpellActivationOverlay and C_SpellActivationOverlay.IsSpellOverlayed) ~= nil
 	or _G.IsSpellOverlayed ~= nil
@@ -179,6 +232,8 @@ ns.util = {
 	GetSpellCooldownDurationByID = GetSpellCooldownDurationByID,
 	GetSpellChargesByID = GetSpellChargesByID,
 	IsSpellOverlayedByID = IsSpellOverlayedByID,
+	IsReagentSpellByID = IsReagentSpellByID,
+	GetSpellReagentCountByID = GetSpellReagentCountByID,
 	spellOverlaySupported = SPELL_OVERLAY_SUPPORTED,
 	SetTooltipSpell = SetTooltipSpell,
 }
@@ -204,10 +259,12 @@ local defaults = {
 		spacing = 4,
 		growth = "RIGHT_DOWN",
 		showKeys = true,
+		showRank = true,
 		keyDash = false,
 		tooltipKey = false,
 		showCooldown = true,
 		showGlow = true,
+		showReagentCount = true,
 		border = true,
 		masque = true,
 		whichBinds = "macros",
@@ -281,6 +338,35 @@ local function ParseMacroSpell(macrotext)
 	return nil
 end
 
+-- Clique can bind one key in several binding sets (friend/enemy/ooc/...), so the key
+-- alone is not unique: the id appends the sorted set names, plus "#n" if still taken.
+local setNames = {}
+local function EntryId(base, sets, taken)
+	local id = base
+	if type(sets) == "table" then
+		for name, on in pairs(sets) do
+			if on then setNames[#setNames + 1] = tostring(name) end
+		end
+		if #setNames > 0 then
+			table.sort(setNames)
+			id = base .. "@" .. table.concat(setNames, ",")
+			for i = #setNames, 1, -1 do setNames[i] = nil end
+		end
+	end
+	if taken[id] then
+		local n = 2
+		while taken[id .. "#" .. n] do n = n + 1 end
+		id = id .. "#" .. n
+	end
+	taken[id] = true
+	return id
+end
+
+-- The pre-set-suffix id ("SHIFT-BUTTON2"), which old saved manual orders hold.
+local function BaseId(id)
+	return (id:gsub("#%d+$", ""):gsub("@[%w_,]*$", ""))
+end
+
 function CliqueBar:BuildEntries()
 	local entries = {}
 	local binds = self:GetCliqueBindings()
@@ -288,6 +374,8 @@ function CliqueBar:BuildEntries()
 	InvalidateSpellBook()
 
 	local mode = self.db.profile.whichBinds -- "spells" | "macros" | "all"
+	local showRank = self.db.profile.showRank
+	local reagents = self.db.profile.showReagentCount
 	for _, bind in ipairs(binds) do
 		if type(bind) == "table" then
 			local key = bind.key or ""
@@ -298,10 +386,13 @@ function CliqueBar:BuildEntries()
 				entries[#entries + 1] = {
 					label = self:FormatKey(bind.key),
 					spellID = spellID,
+					reagent = reagents and IsReagentSpellByID(spellID),
 					texture = texture,
+					rank = showRank and GetSpellRankByID(spellID) or nil,
 					name = bind.spell,
 					key = key,
-					id = key ~= "" and key or ("n:" .. tostring(bind.spell)),
+					base = key ~= "" and key or ("n:" .. tostring(bind.spell)),
+					sets = bind.sets,
 					idx = #entries + 1,
 				}
 			elseif bind.type == "macro" and mode ~= "spells" then
@@ -313,10 +404,13 @@ function CliqueBar:BuildEntries()
 				entries[#entries + 1] = {
 					label = self:FormatKey(bind.key),
 					spellID = spellID,
+					reagent = reagents and IsReagentSpellByID(spellID),
 					texture = texture,
+					rank = showRank and GetSpellRankByID(spellID) or nil,
 					name = spellName or MACRO,
 					key = key,
-					id = key ~= "" and key or ("n:m:" .. tostring(bind.macrotext or #entries)),
+					base = key ~= "" and key or ("n:m:" .. tostring(bind.macrotext or #entries)),
+					sets = bind.sets,
 					idx = #entries + 1,
 				}
 			elseif mode == "all" then
@@ -326,11 +420,17 @@ function CliqueBar:BuildEntries()
 					texture = bind.icon,
 					name = bind.spell or bind.type,
 					key = key,
-					id = key ~= "" and key or ("n:" .. tostring(bind.spell or bind.type)),
+					base = key ~= "" and key or ("n:" .. tostring(bind.spell or bind.type)),
+					sets = bind.sets,
 					idx = #entries + 1,
 				}
 			end
 		end
+	end
+	local taken = {}
+	for _, e in ipairs(entries) do
+		e.id = EntryId(e.base, e.sets, taken)
+		e.sets = nil
 	end
 	return entries
 end
@@ -382,25 +482,45 @@ function CliqueBar:SortEntries(entries)
 		-- Assign each entry a grid slot from the saved order. The order array is
 		-- indexed by slot and may contain `false` for a deliberately empty cell;
 		-- stale ids (bind removed) also leave their slot empty. New binds append.
+		-- Exact ids claim first; an unmatched id then falls back to the first free
+		-- entry with the same base id (old bare-key orders, or a bind's sets edited)
+		-- and the saved order is rewritten to the new id.
+		local order = self.db.profile.order or {}
 		local byId = {}
 		for _, e in ipairs(entries) do byId[e.id] = e end
-		local used = {}
-		local slot = 0
-		for _, v in ipairs(self.db.profile.order or {}) do
-			if v and byId[v] and not used[v] then
-				byId[v].slot = slot
-				used[v] = true
+		local pending
+		for i, v in ipairs(order) do
+			local e = v and byId[v]
+			if e and not e.slot then
+				e.slot = i - 1
+			elseif v and not e then
+				pending = pending or {}
+				pending[#pending + 1] = i
 			end
-			slot = slot + 1
 		end
+		if pending then
+			for _, i in ipairs(pending) do
+				local base = BaseId(tostring(order[i]))
+				for _, e in ipairs(entries) do
+					if not e.slot and e.base == base then
+						e.slot = i - 1
+						order[i] = e.id
+						break
+					end
+				end
+			end
+		end
+		local slot = #order
 		for _, e in ipairs(entries) do
-			if not used[e.id] then
+			if not e.slot then
 				e.slot = slot
-				used[e.id] = true
 				slot = slot + 1
 			end
 		end
-		table.sort(entries, function(a, b) return a.slot < b.slot end)
+		table.sort(entries, function(a, b)
+			if a.slot ~= b.slot then return a.slot < b.slot end
+			return a.idx < b.idx
+		end)
 	end
 	-- "clique" keeps the order Clique itself stores.
 end
@@ -462,6 +582,20 @@ function CliqueBar:TryRegisterEvent(event, handler)
 	pcall(self.RegisterEvent, self, event, handler)
 end
 
+-- Reagent counts change with bag contents; listen only while a shown icon uses
+-- reagents and the option is on.
+function CliqueBar:SetReagentEventsEnabled(enabled)
+	if enabled == (self.reagentEvents or false) then return end
+	self.reagentEvents = enabled
+	if enabled then
+		self:TryRegisterEvent("BAG_UPDATE_DELAYED", "UpdateReagentCounts")
+		self:TryRegisterEvent("SPELL_UPDATE_USES", "UpdateReagentCounts")
+	else
+		pcall(self.UnregisterEvent, self, "BAG_UPDATE_DELAYED")
+		pcall(self.UnregisterEvent, self, "SPELL_UPDATE_USES")
+	end
+end
+
 -- The glow driver listens only while the feature is enabled and the client has the
 -- spell-overlay API; disabled means no event registrations at all (zero-cost-when-
 -- disabled). Toggling the option routes through here, then Refresh() re-syncs state.
@@ -513,6 +647,13 @@ function CliqueBar:Refresh()
 	self:UpdateVisibility()
 	self:UpdateCooldowns()
 	self:UpdateCharges()
+	local reagents = false
+	if self.db.profile.showReagentCount then
+		for _, e in ipairs(self.entries) do
+			if e.reagent then reagents = true break end
+		end
+	end
+	self:SetReagentEventsEnabled(reagents)
 	self:UpdateGlows()
 	self:UpdateBroker()
 end

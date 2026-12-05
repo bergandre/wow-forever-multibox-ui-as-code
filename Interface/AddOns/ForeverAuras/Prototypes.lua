@@ -826,17 +826,24 @@ do
     return valid
   end
 
-  function Private.CleanForeignTalents(data, allowView)
+  function Private.CleanForeignTalents(data, allowView, knownSpecs)
     local load = data and data.load
     if type(load) ~= "table" then return false end
     local specId = load.class_and_spec and load.class_and_spec.single
-    if load.use_class_and_spec == true and type(specId) == "number" and GetSpecializationInfoByID then
+    -- During the login sweep, reuse only confirmed spec IDs. Clearing a saved
+    -- spec still requires fresh checks of both the player's ID and the saved ID.
+    if load.use_class_and_spec == true and type(specId) == "number" and GetSpecializationInfoByID
+      and not (knownSpecs and knownSpecs[specId]) then
       local ownSpec = Private.ExecEnv.GetSpecialization()
       local ownSpecId = ownSpec and Private.ExecEnv.GetSpecializationInfo(ownSpec)
-      if ownSpecId and GetSpecializationInfoByID(ownSpecId) and not GetSpecializationInfoByID(specId) then
-        local changed = ClearLoadOption(load, "class_and_spec")
-        for _, key in ipairs(talentLoadKeys) do changed = ClearLoadOption(load, key) or changed end
-        return changed
+      if ownSpecId and GetSpecializationInfoByID(ownSpecId) then
+        if GetSpecializationInfoByID(specId) then
+          if knownSpecs then knownSpecs[specId] = true end
+        else
+          local changed = ClearLoadOption(load, "class_and_spec")
+          for _, key in ipairs(talentLoadKeys) do changed = ClearLoadOption(load, key) or changed end
+          return changed
+        end
       end
     end
     local hasTalents = false
@@ -892,8 +899,13 @@ do
     local ownSpecId = ownSpec and Private.ExecEnv.GetSpecializationInfo(ownSpec)
     if not (ownSpecId and ValidTalents(ownSpecId)) then return end
     talentCleanupDone = true
+    local knownSpecs = {}
     for _, data in pairs(Private.db and Private.db.displays or {}) do
-      if Private.CleanForeignTalents(data, false) then WeakAuras.Add(data) end
+      if Private.CleanForeignTalents(data, false, knownSpecs) then
+        WeakAuras.Add(data)
+        -- Rebuilding a display can run callbacks. Recheck spec IDs after it returns.
+        wipe(knownSpecs)
+      end
     end
   end
 end
@@ -1436,6 +1448,18 @@ local function valuesForHeroTalentFunction(trigger)
   end
 end
 
+-- Only built-in aura filters use the test selections. The spellbook,
+-- cooldown tracker and talent queries used by other code keep their real answers.
+function Private.ExecEnv.SpellKnownForLoad(spell, exact)
+  local test = Private.ExecEnv.testSpecSpells
+  return (test and test[spell]) or WeakAuras.IsSpellKnownForLoad(spell, exact)
+end
+
+function Private.ExecEnv.TalentSelectedForLoad(talent)
+  local test = Private.ExecEnv.testSpecTalents
+  return (test and test[talent]) or WeakAuras.CheckTalentId(talent)
+end
+
 ---helper to check if a condition is checked and have a single value, and return it
 ---@param trigger table
 ---@param name string
@@ -1676,7 +1700,8 @@ Private.load_prototype = {
       -- Forever 1.60 talents are a trait config: its updates and the switch
       -- between the Primary and Secondary builds re-evaluate the tree.
       events = {"SPELLS_CHANGED", "PLAYER_TALENT_UPDATE", "CHARACTER_POINTS_CHANGED", "PLAYER_ENTERING_WORLD",
-        "TRAIT_CONFIG_UPDATED", "ACTIVE_COMBAT_CONFIG_CHANGED", "PLAYER_SPECIALIZATION_CHANGED"},
+        "TRAIT_CONFIG_UPDATED", "ACTIVE_COMBAT_CONFIG_CHANGED", "PLAYER_SPECIALIZATION_CHANGED", "FA_TEST_SPECIALIZATION",
+        "FA_TEST_SPELL_KNOWLEDGE"},
       sorted = true,
       sortOrder = Private.forever_specs_sorted,
       -- Clicking cycles each tree: off, green (load for it), red (never load for it).
@@ -1697,7 +1722,7 @@ Private.load_prototype = {
       display = L["Talent"],
       type = "multiselect",
       values = valuesForTalentFunction,
-      test = "WeakAuras.CheckTalentId(%d) == (%d == 4)",
+      test = "Private.ExecEnv.TalentSelectedForLoad(%d) == (%d == 4)",
       enableTest = function(trigger, talent)
         return type(talent) == "number" and talent > 0
       end,
@@ -1710,7 +1735,7 @@ Private.load_prototype = {
           end
         end
       end or nil,
-      events = {"WA_TALENT_UPDATE"},
+      events = {"WA_TALENT_UPDATE", "FA_TEST_SPELL_KNOWLEDGE"},
       inverse = function(load)
         -- Check for multi select!
         return false
@@ -1735,7 +1760,7 @@ Private.load_prototype = {
       display = L["Or Talent"] or L["And Talent"],
       type = "multiselect",
       values = valuesForTalentFunction,
-      test = "WeakAuras.CheckTalentId(%d) == (%d == 4)",
+      test = "Private.ExecEnv.TalentSelectedForLoad(%d) == (%d == 4)",
       enableTest = function(trigger, talent)
         return type(talent) == "number" and talent > 0
       end,
@@ -1748,7 +1773,7 @@ Private.load_prototype = {
           end
         end
       end or nil,
-      events = {"WA_TALENT_UPDATE"},
+      events = {"WA_TALENT_UPDATE", "FA_TEST_SPELL_KNOWLEDGE"},
       inverse = function(load)
         return false
       end,
@@ -1775,7 +1800,7 @@ Private.load_prototype = {
       display = L["Or Talent"] or L["And Talent"],
       type = "multiselect",
       values = valuesForTalentFunction,
-      test = "WeakAuras.CheckTalentId(%d) == (%d == 4)",
+      test = "Private.ExecEnv.TalentSelectedForLoad(%d) == (%d == 4)",
       enableTest = function(trigger, talent)
         return type(talent) == "number" and talent > 0
       end,
@@ -1788,7 +1813,7 @@ Private.load_prototype = {
           end
         end
       end or nil,
-      events = {"WA_TALENT_UPDATE"},
+      events = {"WA_TALENT_UPDATE", "FA_TEST_SPELL_KNOWLEDGE"},
       inverse = function(load)
         return false
       end,
@@ -1864,16 +1889,16 @@ Private.load_prototype = {
       name = "spellknown",
       display = L["Spell Known"],
       type = "spell",
-      test = "WeakAuras.IsSpellKnownForLoad(%s, %s)",
-      events = {"SPELLS_CHANGED", "UNIT_PET"},
+      test = "Private.ExecEnv.SpellKnownForLoad(%s, %s)",
+      events = {"SPELLS_CHANGED", "UNIT_PET", "FA_TEST_SPELL_KNOWLEDGE"},
       showExactOption = true
     },
     {
       name = "not_spellknown",
       display = WeakAuras.newFeatureString .. L["|cFFFF0000Not|r Spell Known"],
       type = "spell",
-      test = "not WeakAuras.IsSpellKnownForLoad(%s, %s)",
-      events = {"SPELLS_CHANGED", "UNIT_PET"},
+      test = "not Private.ExecEnv.SpellKnownForLoad(%s, %s)",
+      events = {"SPELLS_CHANGED", "UNIT_PET", "FA_TEST_SPELL_KNOWLEDGE"},
       showExactOption = true
     },
     {
@@ -2498,6 +2523,13 @@ function Private.CastCombatStatus(trigger)
       .. ". |cffff9933" .. L["Another unit's spell is secret on this server, in and out of combat; only your own casts can be filtered by spell."] .. "|r"
   end
   return "|cffff9933" .. L["Another unit's casts are secret on this server, in and out of combat: they show with their bar and timer, but cannot be filtered by spell."] .. "|r"
+end
+
+local function CanShowCooldownSpellIdentity(trigger)
+  return trigger.genericShowOn == "showAlways"
+    and not (trigger.use_ignoreSpellKnown or trigger.use_remaining or trigger.use_trackcharge
+      or trigger.use_charges or trigger.use_spellCount or trigger.use_showlossofcontrol)
+    and (not trigger.track or trigger.track == "auto" or trigger.track == "cooldown")
 end
 
 Private.event_prototypes = {
@@ -3698,6 +3730,10 @@ Private.event_prototypes = {
       if includePets ~= "PetsOnly" then
         AddUnitRoleChangeInternalEvents(unit, result)
       end
+      if unit == "player" and trigger.use_powertype and trigger.powertype == 4 then
+        Private.WatchCOMBO_TARGET_CHANGED()
+        tinsert(result, "WA_COMBO_TARGET_CHANGED")
+      end
       AddUnitSpecChangeInternalEvents(unit, result)
       if trigger.use_powertype and trigger.powertype == 99 and trigger.unit == "player" then
         Private.WatchStagger()
@@ -3752,7 +3788,6 @@ Private.event_prototypes = {
           ]]):format(trigger.use_scaleStagger and trigger.scaleStagger or 1))
         elseif powerType == 4 and trigger.unit == 'player' then
           table.insert(ret, ([[
-            local comboPoint = UnitPower(unit, 4)
             local chargedComboPoint = GetUnitChargedPowerPoints('player') or {}
             local countCharged = #chargedComboPoint
             if state.countCharged ~= countCharged then
@@ -3760,7 +3795,9 @@ Private.event_prototypes = {
               state.changed = true
             end
 
-            local power = UnitPower(unit, powerType)
+            -- Forever keeps combo points on the target, as Classic does. UnitPower(unit, 4) still holds the
+            -- points of the last target built on after a target change; GetComboPoints is the current target.
+            local power = GetComboPoints(unit, 'target')
             local total = UnitPowerMax(unit, powerType)
             if not issecretvalue(total) then
               total = math.max(1, total)
@@ -4501,6 +4538,10 @@ Private.event_prototypes = {
         "COOLDOWN_REMAINING_CHECK:" .. spellName,
         "WA_DELAYED_PLAYER_ENTERING_WORLD",
       };
+      if CanShowCooldownSpellIdentity(trigger) then
+        tinsert(events, "FA_SPELL_COOLDOWN_DATA_UPDATE:" .. spellName)
+        tinsert(events, "FA_TEST_SPELL_KNOWLEDGE")
+      end
       if (trigger.use_showgcd) then
         tinsert(events, "GCD_START");
         tinsert(events, "GCD_CHANGE");
@@ -4532,12 +4573,25 @@ Private.event_prototypes = {
       local ret = {}
 
       local showOnCheck = "false";
+      local testIdentity = ""
       if (trigger.genericShowOn == "showOnReady") then
         showOnCheck = "(isSecret and cooldownData and cooldownData.onCooldown == false) or (not isSecret and startTime and startTime == 0 or gcdCooldown)";
       elseif (trigger.genericShowOn == "showOnCooldown") then
         showOnCheck = "(isSecret and cooldownData and cooldownData.onCooldown == true) or (not isSecret and startTime and startTime > 0 and not gcdCooldown)";
       elseif (trigger.genericShowOn == "showAlways") then
         showOnCheck = "startTime ~= nil or durationObject ~= nil";
+        -- An ordinary Always display can still draw its known spell when the
+        -- restricted cooldown has no timer. Filters that need timing or counts
+        -- keep their existing requirements.
+        if CanShowCooldownSpellIdentity(trigger) then
+          showOnCheck = showOnCheck .. " or (restricted and name ~= nil and icon ~= nil)"
+          testIdentity = [[
+            local test = Private.ExecEnv.testSpecSpells
+            if test and not spellKnown and (test[effectiveSpellId] or test[spellname]) then
+              genericShowOn = name ~= nil and icon ~= nil
+            end
+          ]]
+        end
       end
 
       local trackSpecificCharge = trigger.use_trackcharge and trigger.trackcharge and trigger.trackcharge ~= ""
@@ -4557,9 +4611,21 @@ Private.event_prototypes = {
         local track = %q
         local effectiveSpellId = Private.ExecEnv.GetEffectiveSpellId(spellname, useExact, followoverride)
         local name, _, icon = Private.ExecEnv.GetSpellInfo(effectiveSpellId)
-        local startTime, duration, gcdCooldown, readyTime, modRate, paused = WeakAuras.GetSpellCooldown(effectiveSpellId, ignoreRuneCD, showgcd, ignoreSpellKnown, track)
-        local charges, maxCharges, spellCount, chargeGainTime, chargeLostTime = WeakAuras.GetSpellCharges(effectiveSpellId, ignoreSpellKnown)
-        local isSecret = C_Secrets.ShouldSpellCooldownBeSecret(effectiveSpellId) or issecretvalue(maxCharges) or issecretvalue(spellCount)
+        local restricted = C_Secrets.ShouldSpellCooldownBeSecret(effectiveSpellId)
+        local spellKnown = ignoreSpellKnown or WeakAuras.IsSpellKnownIncludingPet(effectiveSpellId)
+        local startTime, duration, gcdCooldown, readyTime, modRate, paused
+        local charges, maxCharges, spellCount, chargeGainTime, chargeLostTime
+        if not restricted then
+          startTime, duration, gcdCooldown, readyTime, modRate, paused = WeakAuras.GetSpellCooldown(effectiveSpellId, ignoreRuneCD, showgcd, ignoreSpellKnown, track)
+          charges, maxCharges, spellCount, chargeGainTime, chargeLostTime = WeakAuras.GetSpellCharges(effectiveSpellId, ignoreSpellKnown)
+        end
+        local cooldownData = Private.ExecEnv.GetSpellCooldownData(effectiveSpellId, track, showgcd, showlossofcontrol, Private.ExecEnv.spellCooldownTriggerScratch)
+        -- Every track stores the same native charge fields. Reuse this trigger's
+        -- selected result when the numeric timing helpers would return no times.
+        if restricted and spellKnown and cooldownData then
+          charges, maxCharges, spellCount = cooldownData.charges, cooldownData.maxCharges, cooldownData.count
+        end
+        local isSecret = restricted or issecretvalue(maxCharges) or issecretvalue(spellCount)
         local stacks
         if maxCharges and maxCharges > 1 then
           stacks = charges
@@ -4568,7 +4634,6 @@ Private.event_prototypes = {
         elseif spellCount and spellCount > 0 then
           stacks = spellCount
         end
-        local cooldownData = Private.ExecEnv.GetSpellCooldownData(effectiveSpellId, track, showgcd, showlossofcontrol, Private.ExecEnv.spellCooldownTriggerScratch)
         local durationObject = cooldownData and cooldownData.duration
         local isReady = cooldownData and cooldownData.ready
         if showlossofcontrol and startTime and duration then
@@ -4587,7 +4652,8 @@ Private.event_prototypes = {
             charges = (duration == 0 or gcdCooldown) and 1 or 0
           end
         end
-        local genericShowOn = (ignoreSpellKnown or WeakAuras.IsSpellKnownIncludingPet(effectiveSpellId)) and (%s)
+        local genericShowOn = spellKnown and (%s)
+        %s
         local expirationTime = startTime and duration and startTime + duration
         state.spellname = spellname;
       ]=]):format(
@@ -4599,7 +4665,7 @@ Private.event_prototypes = {
         (trigger.use_exact_spellName and "true" or "false"),
         (not trigger.use_ignoreoverride and "true" or "false"),
         track,
-        showOnCheck
+        showOnCheck, testIdentity
       ))
 
       table.insert(ret, [=[
@@ -4616,7 +4682,7 @@ Private.event_prototypes = {
         -- to the ordinary condition engine. Clear it when readable tracking resumes.
         state.spellCooldownConditionDuration, state.spellCooldownConditionOnCooldown = nil, nil
         if isSecret then
-          local quietEntry = not wasSecret and state.progressType == "durationObject" and wasOnCooldown == false
+          local quietEntry = durationObject and not wasSecret and state.progressType == "durationObject" and wasOnCooldown == false
             and not state.paused and cooldownData and cooldownData.onCooldown == false
             and not cooldownData.gcdOnly and not cooldownData.paused
           if not quietEntry then state.changed = true end
@@ -4629,6 +4695,8 @@ Private.event_prototypes = {
           state.paused, state.remaining = nil, nil
           state.value, state.total = nil, nil
         else
+          -- Refresh the region when a previously unavailable timer can be read again.
+          if wasSecret and state.durationObject == nil then state.changed = true end
           state.durationObject = nil
       ]=])
       if (not trackSpecificCharge) then
@@ -6025,7 +6093,7 @@ Private.event_prototypes = {
       ]=]
 
       if trigger.use_ignoreSpellCooldown then
-        ret = ret .. [=[local active = Private.ExecEnv.IsUsableSpell(spellName or "")]=]
+        ret = ret .. [=[local active = Private.ExecEnv.IsUsableSpell(effectiveSpellId or "")]=]
       else
         ret = ret .. [=[
         local startTime, duration, gcdCooldown, readyTime, _, paused = WeakAuras.GetSpellCooldown(effectiveSpellId, nil, nil, nil, nil)
@@ -6047,7 +6115,7 @@ Private.event_prototypes = {
           end
           ready = (startTime == 0 and not paused) or charges > 0
         end
-        local active = Private.ExecEnv.IsUsableSpell(spellName or "") and ready
+        local active = Private.ExecEnv.IsUsableSpell(effectiveSpellId or "") and ready
         ]=]
       end
       if(trigger.use_targetRequired) then
@@ -10264,7 +10332,7 @@ local rangeState = inRange and "inRange" or (checksRange and "outOfRange") or "n
       }
     },
     internal_events = {
-      "WA_DELAYED_PLAYER_ENTERING_WORLD"
+      "WA_DELAYED_PLAYER_ENTERING_WORLD", "FA_TEST_SPELL_KNOWLEDGE"
     },
     force_events = "SPELLS_CHANGED",
     name = L["Spell Known"],
@@ -10283,22 +10351,28 @@ local rangeState = inRange and "inRange" or (checksRange and "outOfRange") or "n
         ]]):format(spellName))
       else
         local name = type(trigger.spellName) == "number" and Private.ExecEnv.GetSpellName(trigger.spellName) or trigger.spellName or "";
-        table.insert(ret, ([[
-          local spellName = select(7, Private.ExecEnv.GetSpellInfo(%q))
-          local name, _, icon = Private.ExecEnv.GetSpellInfo(spellName)
-        ]]):format(name))
+        table.insert(ret, ("local spellName = select(7, Private.ExecEnv.GetSpellInfo(%q))\n"):format(name))
+        local configured = tonumber(trigger.spellName)
+        if configured and not trigger.use_petspell then
+          -- Spellbook name lookup may miss a tree spell the player has never learned.
+          table.insert(ret, ([[
+            if Private.ExecEnv.testSpecSpells and Private.ExecEnv.testSpecSpells[%d]
+              and (not spellName or not WeakAuras.IsSpellKnown(spellName, false)) then
+              spellName = %d
+            end
+          ]]):format(configured, configured))
+        end
+        table.insert(ret, "local name, _, icon = Private.ExecEnv.GetSpellInfo(spellName)\n")
       end
-      if (trigger.use_inverse) then
-        table.insert(ret, ([[
-          local usePet = %s;
-          local active = not spellName or not WeakAuras.IsSpellKnown(spellName, usePet)
-        ]]):format(trigger.use_petspell and "true" or "false"))
+      if trigger.use_petspell then
+        table.insert(ret, "local active = spellName and WeakAuras.IsSpellKnown(spellName, true)\n")
       else
-        table.insert(ret, ([[
-          local usePet = %s;
-          local active = spellName and WeakAuras.IsSpellKnown(spellName, usePet)
-        ]]):format(trigger.use_petspell and "true" or "false"))
+        table.insert(ret, [[
+          local test = Private.ExecEnv.testSpecSpells
+          local active = spellName and ((test and test[spellName]) or WeakAuras.IsSpellKnown(spellName, false))
+        ]])
       end
+      if trigger.use_inverse then table.insert(ret, "\nactive = not active\n") end
       return table.concat(ret)
     end,
     GetNameAndIcon = function(trigger)

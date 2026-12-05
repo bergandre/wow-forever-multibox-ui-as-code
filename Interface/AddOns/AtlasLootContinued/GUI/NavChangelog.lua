@@ -33,11 +33,7 @@ local VIEW_H = WIN_H - HEAD_H - FOOT_H - 2 * 16
 local QUESTION_MARK_ICON = 134400
 local ITEM_ROW_H, ITEM_ICON = 32, 22
 
-local function Button(parent, w, h)
-	local b = CreateFrame("Button", nil, parent)
-	b:SetSize(w, h)
-	return b
-end
+local Button = Kit.Button
 
 local function WrappedText(parent, size, c)
 	local fs = parent:CreateFontString(nil, "OVERLAY")
@@ -128,6 +124,19 @@ function W:Create()
 	navLabel:SetPoint("TOPLEFT", nav, "TOPLEFT", 18, -18)
 	navLabel:SetText(string.upper(AL["Updates"]))
 	self.nav, self.navRows = nav, {}
+	-- the rows live in a scroll frame of their own: it clips them, so a long list never runs over the footer
+	local navScroll = CreateFrame("ScrollFrame", nil, nav)
+	navScroll:SetPoint("TOPLEFT", nav, "TOPLEFT", 0, -40)
+	navScroll:SetPoint("BOTTOMRIGHT", nav, "BOTTOMRIGHT", -1, 4)
+	local navChild = CreateFrame("Frame", nil, navScroll)
+	navChild:SetSize(NAV_W - 1, 1)
+	navScroll:SetScrollChild(navChild)
+	navScroll:EnableMouseWheel(true)
+	navScroll:SetScript("OnMouseWheel", function(s, delta)
+		local range = mmax(0, (self.navHeight or 0) - s:GetHeight())
+		s:SetVerticalScroll(mmin(mmax(s:GetVerticalScroll() - delta * 58, 0), range))
+	end)
+	self.navScroll, self.navChild = navScroll, navChild
 
 	-- the selected update: a scroll frame, with the cards below the text in a layer of their own
 	self.scroll = CreateFrame("ScrollFrame", nil, f)
@@ -206,7 +215,7 @@ function W:RefreshList()
 		local entry = self.entries[i]
 		local row = self.navRows[i]
 		if not row then
-			row = Button(self.nav, NAV_W - 20, 54)
+			row = Button(self.navChild, NAV_W - 20, 54)
 			row.hover = Panel(row, { r = 8, sub = 0 })
 			row.hover:SetColor(1, 1, 1, 0.05)
 			row.hover:Hide()
@@ -225,7 +234,7 @@ function W:RefreshList()
 		end
 		row.entry = entry
 		row:ClearAllPoints()
-		row:SetPoint("TOPLEFT", self.nav, "TOPLEFT", 10, -40 - (i - 1) * 58)
+		row:SetPoint("TOPLEFT", self.navChild, "TOPLEFT", 10, -(i - 1) * 58)
 		row.date:SetText(tostring(entry.date or ""))
 		row.title:SetText(tostring(entry.title or ""))
 		if entry == self.selected then
@@ -239,6 +248,8 @@ function W:RefreshList()
 		row:Show()
 	end
 	for i = #self.entries + 1, #self.navRows do self.navRows[i]:Hide() end
+	self.navHeight = #self.entries * 58
+	self.navChild:SetHeight(mmax(1, self.navHeight))
 end
 
 -- ----------------------------------------------------------------------------

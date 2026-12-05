@@ -1,5 +1,17 @@
 
 
+local addonName, addonTable = ...
+local ns = addonTable or (XToLevel and XToLevel._ns) or {}
+
+local L = setmetatable({}, {
+    __index = function(_, k)
+        if ns and ns.L and ns.L[k] ~= nil then return ns.L[k] end
+        if XToLevel and XToLevel.L and XToLevel.L[k] ~= nil then return XToLevel.L[k] end
+        if _G and _G.L and _G.L[k] ~= nil then return _G.L[k] end
+        return k
+    end
+})
+
 XToLevel.Pet = {
 	isActive = false,
 	hasBeenActive = false,
@@ -208,8 +220,8 @@ XToLevel.Pet = {
 	
 	ClearKillList = function (self, initialValue)
 		XToLevel.db.char.pet.killList = { }
-        if initialValue ~= nil and tonumber(initialValue) > 0 then
-            table.insert(XToLevel.db.char.pet.killList, tonumber(initialValue))
+        if self.name and initialValue ~= nil and tonumber(initialValue) > 0 then
+            XToLevel.db.char.pet.killList[self.name] = { tonumber(initialValue) }
         end
 	end,
 	

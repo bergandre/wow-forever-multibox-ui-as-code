@@ -11,8 +11,8 @@ Options.config.args.minimap = {
 	type = "group",
 	name = AL["Minimap Button"],
 	order = Options.orderNumber,
-	get = function(info) return AtlasLoot.db.minimap[info[#info]] end,
-	set = function(info, value) AtlasLoot.db.minimap[info[#info]] = value end,
+	get = function(info) return AtlasLoot:GetMinimapDB()[info[#info]] end,
+	set = function(info, value) AtlasLoot:GetMinimapDB()[info[#info]] = value end,
 	args = {
 		resetFrame = {
 			order = 1,
@@ -30,7 +30,7 @@ Options.config.args.minimap = {
 			width = "full",
 			name = AL["Show minimap button."],
 			set = function(info, value)
-				AtlasLoot.db.minimap[info[#info]] = value
+				AtlasLoot:GetMinimapDB()[info[#info]] = value
 				AtlasLoot.MiniMapButton.Options_Toggle()
 			end,
 		},
@@ -40,7 +40,7 @@ Options.config.args.minimap = {
 			width = "full",
 			name = AL["Lock minimap button."],
 			set = function(info, value)
-				AtlasLoot.db.minimap[info[#info]] = value
+				AtlasLoot:GetMinimapDB()[info[#info]] = value
 				AtlasLoot.MiniMapButton.Lock_Toggle()
 			end,
 		},

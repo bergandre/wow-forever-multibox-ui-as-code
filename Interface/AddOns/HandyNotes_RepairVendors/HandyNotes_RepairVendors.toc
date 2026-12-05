@@ -1,0 +1,20 @@
+## Interface: 16001
+
+## Title: HandyNotes: Repair Vendors
+## Version: 1.2.2
+## Notes: Shows every repair vendor in WoW Forever on your world map and minimap: the Alliance's, the Horde's and the ones who serve both.
+## Author: Frost Forever | EU Normal Ruleset
+## X-Curse-Project-ID: 1797412
+## IconTexture: Interface\ICONS\Ability_Repair
+## Category: Map
+
+## AllowLoadGameType: camelot
+## DefaultState: enabled
+## RequiredDeps: HandyNotes
+## OptionalDeps: TomTom
+## SavedVariables: HandyNotes_RepairVendorsDB
+
+Data.lua
+Core.lua
+Pins.lua
+Setup.lua

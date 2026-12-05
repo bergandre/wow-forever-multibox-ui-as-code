@@ -96,44 +96,6 @@ local PURP = "|cff9900ff%s|r"
 local NAME_COLOR_BOSS = "|cffC0C0C0"
 local NAME_BRD_RING_OF_LAW = NAME_COLOR_BOSS..AL["Ring of Law"]..":|r %s"
 
-local KEYS = {	-- Keys
-	name = AL["Keys"],
-	TableType = NORMAL_ITTYPE,
-	ExtraList = true,
-	IgnoreAsSource = true,
-	[NORMAL_DIFF] = {
-		{ 1, "INV_Box_01", nil, AL["Key"], nil },
-		{ 2, 16309,},
-		{ 3, 12344,},
-		{ 4, 17191,},
-		{ 5, 7146, },
-		{ 6, 12382,},
-		{ 7, 6893, },
-		{ 8, 11000,},
-		{ 9, 11140,},
-		{ 10, 18249, },
-		{ 11, 13704, },
-		{ 12, 11197, },
-		{ 13, 18266, },
-		{ 14, 18268, },
-		{ 15, 13873, },
-		{ 16, "INV_Box_01", nil, AL["Misc"], nil },
-		{ 17, 19931 },
-		{ 18, 18250 },
-		{ 19, 9240 },
-		{ 20, 17333 },
-		{ 21, 22754 },
-		{ 22, 13523 },
-		{ 23, 18746 },
-		{ 24, 18663 },
-		{ 25, 19974 },
-		{ 26, 7733 },
-		{ 27, 10818 },
-		{ 29, 22057 },
-		{ 30, 21986 },
-	},
-}
-
 local DM_BOOKS = { -- DMBooks
 	name = AL["Books"],
 	ExtraList = true,
@@ -162,6 +124,7 @@ local DM_BOOKS = { -- DMBooks
 }
 
 data["RagefireForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 2437,
 	InstanceID = 389,
 	AtlasModule = ATLAS_MODULE_NAME,
@@ -234,6 +197,7 @@ data["RagefireForever"] = {
 }
 
 data["TheHallOfThanes"] = {
+	NewPage = "2026-12-02",
 	name = AL["The Hall of Thanes"],
 	-- TODO: MapID, InstanceID, AtlasMapID/AtlasMapFile once known
 	ContentType = DUNGEON_CONTENT,
@@ -288,6 +252,7 @@ data["TheHallOfThanes"] = {
 }
 
 data["RuinsOfLordaeron"] = {
+	NewPage = "2026-12-02",
 	name = AL["Ruins of Lordaeron"],
 	-- TODO: MapID, InstanceID, AtlasMapID/AtlasMapFile once known
 	ContentType = DUNGEON_CONTENT,
@@ -390,6 +355,7 @@ data["RuinsOfLordaeron"] = {
 }
 
 data["WailingCavernsForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 718,
 	InstanceID = 43,
 	SubAreaIDs = { 15285, 15301, 15294, 15300, 15292, 17731 },
@@ -512,7 +478,7 @@ data["WailingCavernsForever"] = {
 		{ -- WCDeviateFaerieDragon
 			name = AL["Deviate Faerie Dragon"],
 			npcID = 5912,
-			Level = GetForVersion(19, 20),
+			Level = GetForVersion(20, 20),
 			DisplayIDs = {{1267}},
 			AtlasMapBossID = 10,
 			specialType = "rare",
@@ -533,6 +499,7 @@ data["WailingCavernsForever"] = {
 }
 
 data["TheDeadminesForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 1581,
 	InstanceID = 36,
 	SubAreaIDs = { 19444, 19529, 19502, 26104 },
@@ -693,14 +660,6 @@ data["TheDeadminesForever"] = {
 				{ 22, 273102 },	-- Blueprint: Cookie's Feast
 			},
 		},
-		{	--DMDefiasGunpowder
-			name = AL["Defias Gunpowder"],
-			ExtraList = true,
-			AtlasMapBossID = 5,
-			[NORMAL_DIFF] = {
-				{ 1, 5397 },	-- Defias Gunpowder
-			},
-		},
 		{	--DMTrash
 			name = AL["Trash Mobs"],
 			ExtraList = true,
@@ -716,11 +675,19 @@ data["TheDeadminesForever"] = {
 				{ 17, 1943 }, -- Goblin Mail Leggings
 			},
 		},
-		KEYS,
+		{ -- Misc
+			name = AL["Misc"],
+			ExtraList = true,
+			[NORMAL_DIFF] = {
+				{ 1, "INV_Box_01", nil, AL["Defias Gunpowder"], nil },
+				{ 2, 5397 },	-- Defias Gunpowder
+			},
+		},
 	}
 }
 
 data["ShadowfangKeepForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 209,
 	InstanceID = 33,
 	AtlasModule = ATLAS_MODULE_NAME,
@@ -746,7 +713,7 @@ data["ShadowfangKeepForever"] = {
 		{ -- SFKFelSteed
 			name = AL["Fel Steed / Shadow Charger"],
 			npcID = {3865, 3864},
-			Level = GetForVersion({19, 20}, {18,19}),
+			Level = GetForVersion({19, 21}, {18,19}),
 			DisplayIDs = {{1952},{1951}},
 			AtlasMapBossID = 3,
 			[NORMAL_DIFF] = {
@@ -875,7 +842,7 @@ data["ShadowfangKeepForever"] = {
 		{ -- SFKArchmageArugal
 			name = AL["Archmage Arugal"],
 			npcID = 4275,
-			Level = GetForVersion(25,21),
+			Level = GetForVersion(26,21),
 			DisplayIDs = {{2353}},
 			AtlasMapBossID = 12,
 			[NORMAL_DIFF] = {
@@ -902,46 +869,23 @@ data["ShadowfangKeepForever"] = {
 				{ 11, 1484 }, -- Witching Stave
 			},
 		},
-		{ -- SFKSever
-			name = AL["Sever"],
-			npcID = 14682,
-			DisplayIDs = {{1061}},
-			AtlasMapBossID = 7,
-			ContentPhase = 6,
-			specialType = "scourgeInvasion",
+		{ -- Misc
+			name = AL["Misc"],
 			ExtraList = true,
 			[NORMAL_DIFF] = {
-				{ 1,  23173 }, -- Abomination Skin Leggings
-			},
-		},
-		{ -- SFKJordansHammer
-			name = AL["Jordan's Smithing Hammer"],
-			ExtraList = true,
-			AtlasMapBossID = 3,
-			[NORMAL_DIFF] = {
-				{ 1,  6895 }, -- Jordan's Smithing Hammer
-			},
-		},
-		{ -- SFKBookofUr
-			name = AL["The Book of Ur"],
-			ExtraList = true,
-			AtlasMapBossID = 10,
-			[NORMAL_DIFF] = {
-				{ 1,  6283 }, -- The Book of Ur
-			},
-		},
-		{ -- SFKBlackTome
-			name = AL["Black Tome"],
-			ExtraList = true,
-			AtlasMapBossID = 12,
-			[NORMAL_DIFF] = {
-				{ 1,  276561 }, -- Black Tome
+				{ 1, "INV_Box_01", nil, AL["Jordan's Smithing Hammer"], nil },
+				{ 2, 6895 }, -- Jordan's Smithing Hammer
+				{ 4, "INV_Box_01", nil, AL["The Book of Ur"], nil },
+				{ 5, 6283 }, -- The Book of Ur
+				{ 7, "INV_Box_01", nil, AL["Black Tome"], nil },
+				{ 8, 276561 }, -- Black Tome
 			},
 		},
 	},
 }
 
 data["ExcavationSiteWetlands"] = {
+	NewPage = "2026-12-02",
 	name = AL["Excavation Site: Wetlands"],
 	-- TODO: MapID, InstanceID, AtlasMapID/AtlasMapFile once known
 	ContentType = DUNGEON_CONTENT,
@@ -1003,6 +947,7 @@ data["ExcavationSiteWetlands"] = {
 }
 
 data["BlackfathomDeepsForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 719,
 	InstanceID = 48,
 	AtlasModule = ATLAS_MODULE_NAME,
@@ -1086,6 +1031,18 @@ data["BlackfathomDeepsForever"] = {
 				{ 16, 253978 }, -- Pattern: Filigreed Silky Circlet
 				{ 17, 253982 }, -- Pattern: Filigreed Shadow Circlet
 				{ 18, 251377 }, -- Plans: Protector's Silvered Chain Leggings
+			},
+		},
+		{ -- BFDBaronAquanis
+			name = AL["Baron Aquanis"],
+			npcID = 12876,
+			Level = 28,
+			DisplayIDs = {{110}},
+			AtlasMapFile = {"CL_BlackfathomDeepsB", "CL_BlackfathomDeepsEnt"},
+			AtlasMapBossID = 7,
+			[NORMAL_DIFF] = {
+				{ 1,  16782 }, -- Strange Water Globe
+				{ 16, 253980 }, -- Pattern: Filigreed Flame Circlet
 			},
 		},
 		{ -- BFDTwilightLordKelris
@@ -1178,6 +1135,7 @@ data["BlackfathomDeepsForever"] = {
 }
 
 data["TheStockadeForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 717,
 	InstanceID = 34,
 	AtlasModule = ATLAS_MODULE_NAME,
@@ -1300,6 +1258,7 @@ data["TheStockadeForever"] = {
 }
 
 data["ScarletMonasteryGraveyardForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 796,
 	InstanceID = 189,
 	SubAreaIDs = { 21379, 24000, 23805 },
@@ -1375,7 +1334,7 @@ data["ScarletMonasteryGraveyardForever"] = {
 		{ -- SMBloodmageThalnos
 			name = AL["Bloodmage Thalnos"],
 			npcID = 4543,
-			Level = GetForVersion(33,32),
+			Level = GetForVersion(34,32),
 			SubAreaID = 23805,
 			DisplayIDs = {{11396}},
 			AtlasMapBossID = 3,
@@ -1414,23 +1373,21 @@ data["ScarletMonasteryGraveyardForever"] = {
 				{ 22, 5756 }, -- Sliverblade
 			},
 		},
-		{ -- SMScorn
-			name = AL["Scorn"],
-			npcID = 14693,
-			DisplayIDs = {{16197}},
-			AtlasMapBossID = 1,
-			ContentPhase = 6,
-			specialType = "scourgeInvasion",
+		{ -- Misc
+			name = AL["Misc"],
 			ExtraList = true,
 			[NORMAL_DIFF] = {
-				{ 1, 23169 }, -- Scorn's Icy Choker
+				{ 1, "INV_Box_01", nil, "|T133446:0|t "..AL["Scorn"], nil },
+				{ 2, 23169 }, -- Scorn's Icy Choker
+				{ 4, "INV_Box_01", nil, AL["Key"], nil },
+				{ 5, 7146 }, -- The Scarlet Key
 			},
 		},
-		KEYS,
 	},
 }
 
 data["CityOfDalaran"] = {
+	NewPage = "2026-12-02",
 	name = AL["City of Dalaran"],
 	-- TODO: MapID, InstanceID, AtlasMapID/AtlasMapFile once known
 	ContentType = DUNGEON_CONTENT,
@@ -1548,6 +1505,7 @@ data["CityOfDalaran"] = {
 }
 
 data["RazorfenKraulForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 491,
 	InstanceID = 47,
 	AtlasModule = ATLAS_MODULE_NAME,
@@ -1710,6 +1668,7 @@ data["RazorfenKraulForever"] = {
 }
 
 data["GnomereganForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 721,
 	InstanceID = 90,
 	AtlasModule = ATLAS_MODULE_NAME,
@@ -1837,10 +1796,19 @@ data["GnomereganForever"] = {
 			},
 		},
 
+		{ -- Misc
+			name = AL["Misc"],
+			ExtraList = true,
+			[NORMAL_DIFF] = {
+				{ 1, "INV_Box_01", nil, AL["Key"], nil },
+				{ 2, 6893 }, -- Workshop Key
+			},
+		},
 	},
 }
 
 data["ScarletMonasteryLibraryForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 796,
 	InstanceID = 189,
 	SubAreaIDs = { 21426, 21444, 21420 },
@@ -1913,19 +1881,19 @@ data["ScarletMonasteryLibraryForever"] = {
 				{ 23, 7757 }, -- Windweaver Staff
 			},
 		},
-		{
-			name = AL["Doan's Strongbox"],
+		{ -- Misc
+			name = AL["Misc"],
 			ExtraList = true,
-			AtlasMapBossID = "1'",
 			[NORMAL_DIFF] = {
-				{ 1,  7146 }, -- The Scarlet Key
+				{ 1, "INV_Box_01", nil, AL["Key"].." - "..AL["Doan's Strongbox"], nil },
+				{ 2, 7146 }, -- The Scarlet Key
 			},
 		},
-		KEYS,
 	},
 }
 
 data["ScarletMonasteryArmoryForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 796,
 	InstanceID = 189,
 	SubAreaIDs = { 21460, 21455, 21448, 21457 },
@@ -1986,11 +1954,19 @@ data["ScarletMonasteryArmoryForever"] = {
 				{ 28, 7760 }, -- Warchief Kilt
 			},
 		},
-		KEYS,
+		{ -- Misc
+			name = AL["Misc"],
+			ExtraList = true,
+			[NORMAL_DIFF] = {
+				{ 1, "INV_Box_01", nil, AL["Key"], nil },
+				{ 2, 7146 }, -- The Scarlet Key
+			},
+		},
 	},
 }
 
 data["TheDrownedCity"] = {
+	NewPage = "2026-12-02",
 	name = AL["The Drowned City"],
 	-- TODO: MapID, InstanceID, AtlasMapID/AtlasMapFile once known
 	ContentType = DUNGEON_CONTENT,
@@ -2106,6 +2082,7 @@ data["TheDrownedCity"] = {
 }
 
 data["ScarletMonasteryCathedralForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 796,
 	InstanceID = 189,
 	SubAreaIDs = { 21401, 21410 },
@@ -2188,11 +2165,19 @@ data["ScarletMonasteryCathedralForever"] = {
 				{ 28, 7758 }, -- Ruthless Shiv
 			},
 		},
-		KEYS,
+		{ -- Misc
+			name = AL["Misc"],
+			ExtraList = true,
+			[NORMAL_DIFF] = {
+				{ 1, "INV_Box_01", nil, AL["Key"], nil },
+				{ 2, 7146 }, -- The Scarlet Key
+			},
+		},
 	},
 }
 
 data["RazorfenDownsForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 722,
 	InstanceID = 129,
 	AtlasModule = ATLAS_MODULE_NAME,
@@ -2299,21 +2284,20 @@ data["RazorfenDownsForever"] = {
 				{ 11, 10573 }, -- Boneslasher
 			},
 		},
-		{ -- RFDHenryStern
-			name = AL["Henry Stern"],
-			npcID = 8696,
-			DisplayIDs = {{8029}},
-			AtlasMapBossID = 2,
+		{ -- Misc
+			name = AL["Misc"],
 			ExtraList = true,
 			[NORMAL_DIFF] = {
-				{ 1,  3826 }, -- Mighty Troll's Blood Potion
-				{ 2,  10841 }, -- Goldthorn Tea
+				{ 1, "INV_Box_01", nil, AL["Henry Stern"], nil },
+				{ 2, 3826 }, -- Mighty Troll's Blood Potion
+				{ 3, 10841 }, -- Goldthorn Tea
 			},
 		},
 	},
 }
 
 data["KroldokStronghold"] = {
+	NewPage = "2026-12-02",
 	name = AL["Krol'dok Stronghold"],
 	-- TODO: MapID, InstanceID, AtlasMapID/AtlasMapFile once known
 	ContentType = DUNGEON_CONTENT,
@@ -2345,6 +2329,7 @@ data["KroldokStronghold"] = {
 		{ -- KSAshka
 			name = AL["War Handler Ashka"],
 			npcID = 259281,
+			Level = 43,
 			[NORMAL_DIFF] = {
 				{ 1,  275001 }, -- Bloodied Gutslicer
 				{ 2,  275002 }, -- War Handler's Gaze
@@ -2417,6 +2402,7 @@ data["KroldokStronghold"] = {
 }
 
 data["UldamanForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 1337, -- just no...
 	InstanceID = 70,
 	AtlasModule = ATLAS_MODULE_NAME,
@@ -2586,44 +2572,28 @@ data["UldamanForever"] = {
 				{ 26, 9425 }, -- Pendulum of Doom
 				{ 27, 9423 }, -- The Jackhammer
 				{ 28, 9391 }, -- The Shoveler
+				{ 13, 264213 }, -- Schematic: EZ-Thro Grenade
 			},
 		},
-		{ -- UldBaelogsChest
-			name = AL["Baelog's Chest"],
+		{ -- Misc
+			name = AL["Misc"],
 			ExtraList = true,
-			AtlasMapBossID = 1,
 			[NORMAL_DIFF] = {
-				{ 1,  7740 }, -- Gni'kiv Medallion
-			},
-		},
-		{ -- UldConspicuousUrn
-			name = AL["Conspicuous Urn"],
-			ExtraList = true,
-			AtlasMapBossID = 1,
-			[NORMAL_DIFF] = {
-				{ 1,  7671 }, -- Shattered Necklace Topaz
-			},
-		},
-		{ -- UldShadowforgeCache
-			name = AL["Shadowforge Cache"],
-			ExtraList = true,
-			AtlasMapBossID = 8,
-			[NORMAL_DIFF] = {
-				{ 1,  7669 }, -- Shattered Necklace Ruby
-			},
-		},
-		{ -- UldTabletofWill
-			name = AL["Tablet of Will"],
-			ExtraList = true,
-			AtlasMapBossID = 8,
-			[NORMAL_DIFF] = {
-				{ 1,  5824 }, -- Tablet of Will
+				{ 1, "INV_Box_01", nil, AL["Baelog's Chest"], nil },
+				{ 2, 7740 }, -- Gni'kiv Medallion
+				{ 4, "INV_Box_01", nil, AL["Conspicuous Urn"], nil },
+				{ 5, 7671 }, -- Shattered Necklace Topaz
+				{ 7, "INV_Box_01", nil, AL["Shadowforge Cache"], nil },
+				{ 8, 7669 }, -- Shattered Necklace Ruby
+				{ 10, "INV_Box_01", nil, AL["Tablet of Will"], nil },
+				{ 11, 5824 }, -- Tablet of Will
 			},
 		},
 	},
 }
 
 data["Zul'FarrakForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 1176,
 	InstanceID = 209,
 	AtlasModule = ATLAS_MODULE_NAME,
@@ -2717,7 +2687,7 @@ data["Zul'FarrakForever"] = {
 		{ -- ZFDustwraith
 			name = AL["Dustwraith"],
 			npcID = 10081,
-			Level = GetForVersion(47,46),
+			Level = GetForVersion(45,46),
 			DisplayIDs = {{9292}},
 			AtlasMapBossID = 4,
 			specialType = "rare",
@@ -2836,6 +2806,7 @@ data["Zul'FarrakForever"] = {
 }
 
 data["MaraudonForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 2100,
 	InstanceID = 349,
 	AtlasModule = ATLAS_MODULE_NAME,
@@ -2846,16 +2817,6 @@ data["MaraudonForever"] = {
 	LoadDifficulty = NORMAL_DIFF,
 	LevelRange = GetForVersion({25, 46, 55},{30, 43, 48}),
 	items = {
-		{ -- MaraKhanVeng
-			name = AL["Veng"],
-			npcID = 13738,
-			DisplayIDs = {{9418}},
-			AtlasMapBossID = 1,
-			specialType = "quest",
-			[NORMAL_DIFF] = {
-				{ 1,  17765 }, -- Gem of the Fifth Khan
-			},
-		},
 		{ -- MaraNoxxion
 			name = AL["Noxxion"],
 			npcID = 13282,
@@ -2880,16 +2841,6 @@ data["MaraudonForever"] = {
 				{ 2,  17748 }, -- Vinerot Sandals
 				{ 4,  17750 }, -- Chloromesh Girdle
 				{ 5,  17751 }, -- Brusslehide Leggings
-			},
-		},
-		{ -- MaraKhanMaraudos
-			name = AL["Maraudos"],
-			npcID = 13739,
-			DisplayIDs = {{9441}},
-			AtlasMapBossID = 4,
-			specialType = "quest",
-			[NORMAL_DIFF] = {
-				{ 1,  17764 }, -- Gem of the Fourth Khan
 			},
 		},
 		{ -- MaraLordVyletongue
@@ -2985,62 +2936,29 @@ data["MaraudonForever"] = {
 				{ 9,  17766 }, -- Princess Theradras' Scepter
 			},
 		},
-		{ -- MaraNamelesProphet
-			name = AL["The Nameless Prophet"],
-			npcID = 13718,
-			DisplayIDs = {{9426}},
-			AtlasMapFile = "CL_MaraudonEnt",
-			AtlasMapFile_AL = "MaraudonEnt",
-			AtlasMapBossID = "*A",
+		{ -- Misc
+			name = AL["Misc"],
 			ExtraList = true,
-			specialType = "quest",
 			[NORMAL_DIFF] = {
-				{ 1,  17757 }, -- Amulet of Spirits
-			},
-		},
-		{ -- MaraKhanKolk
-			name = AL["Kolk"],
-			npcID = 13742,
-			DisplayIDs = {{4860}},
-			AtlasMapFile = "CL_MaraudonEnt",
-			AtlasMapFile_AL = "MaraudonEnt",
-			AtlasMapBossID = "*1",
-			ExtraList = true,
-			specialType = "quest",
-			[NORMAL_DIFF] = {
-				{ 1,  17761 }, -- Gem of the First Khan
-			},
-		},
-		{ -- MaraKhanGelk
-			name = AL["Gelk"],
-			npcID = 13741,
-			DisplayIDs = {{9427}},
-			AtlasMapFile = "CL_MaraudonEnt",
-			AtlasMapFile_AL = "MaraudonEnt",
-			AtlasMapBossID = "*2",
-			ExtraList = true,
-			specialType = "quest",
-			[NORMAL_DIFF] = {
-				{ 1,  17762 }, -- Gem of the Second Khan
-			},
-		},
-		{ -- MaraKhanMagra
-			name = AL["Magra"],
-			npcID = 13740,
-			DisplayIDs = {{9433}},
-			AtlasMapFile = "CL_MaraudonEnt",
-			AtlasMapFile_AL = "MaraudonEnt",
-			AtlasMapBossID = "*3",
-			ExtraList = true,
-			specialType = "quest",
-			[NORMAL_DIFF] = {
-				{ 1,  17763 }, -- Gem of the Third Khan
+				{ 1, "INV_Box_01", nil, "|A:QuestNormal:0:0|a "..AL["The Nameless Prophet"], nil },
+				{ 2, 17757 }, -- Amulet of Spirits
+				{ 4, "INV_Box_01", nil, "|A:QuestNormal:0:0|a "..AL["Kolk"], nil },
+				{ 5, 17761 }, -- Gem of the First Khan
+				{ 7, "INV_Box_01", nil, "|A:QuestNormal:0:0|a "..AL["Gelk"], nil },
+				{ 8, 17762 }, -- Gem of the Second Khan
+				{ 10, "INV_Box_01", nil, "|A:QuestNormal:0:0|a "..AL["Magra"], nil },
+				{ 11, 17763 }, -- Gem of the Third Khan
+				{ 13, "INV_Box_01", nil, "|A:QuestNormal:0:0|a "..AL["Maraudos"], nil },
+				{ 14, 17764 }, -- Gem of the Fourth Khan
+				{ 16, "INV_Box_01", nil, "|A:QuestNormal:0:0|a "..AL["Veng"], nil },
+				{ 17, 17765 }, -- Gem of the Fifth Khan
 			},
 		},
 	},
 }
 
 data["AlcazPrison"] = {
+	NewPage = "2026-12-02",
 	name = AL["Alcaz Prison"],
 	-- TODO: MapID, InstanceID, AtlasMapID/AtlasMapFile once known
 	ContentType = DUNGEON_CONTENT,
@@ -3095,10 +3013,9 @@ data["AlcazPrison"] = {
 			npcID = 255702,
 			Level = 53,
 			[NORMAL_DIFF] = {
-				{ 1, "INV_Box_01", nil, AL["Loot data not yet available"] },
-				{ 2, 276744 }, -- Zarla's Snack Pouch
-				{ 3, 276745 }, -- Beastbond Robe
-				{ 4, 276890 }, -- Zarla's Journal
+				{ 1, 276744 }, -- Zarla's Snack Pouch
+				{ 2, 276745 }, -- Beastbond Robe
+				{ 3, 276890 }, -- Zarla's Journal
 			},
 		},
 		{ -- APTrash
@@ -3115,12 +3032,14 @@ data["AlcazPrison"] = {
 				{ 8, 287023 }, -- Iron-Wrought Cuffs
 				{ 9, 287024 }, -- Mark of Captivity
 				{ 10, 287025 }, -- Enchantresses' Spire
+				{ 11, 287026 }, -- Escape Plan
 			},
 		},
 	}
 }
 
 data["TheTempleOfAtal'HakkarForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 1477,
 	InstanceID = 109,
 	AtlasModule = ATLAS_MODULE_NAME,
@@ -3178,7 +3097,7 @@ data["TheTempleOfAtal'HakkarForever"] = {
 			npcID = {8443, 8440},
 			DisplayIDs = {{8053}},
 			AtlasMapBossID = 3,
-			Level = 48,
+			Level = 55,
 			[NORMAL_DIFF] = {
 				{ 1,  12462 }, -- Embrace of the Wind Serpent
 				{ 3,  10843 }, -- Featherskin Cape
@@ -3337,6 +3256,7 @@ data["TheTempleOfAtal'HakkarForever"] = {
 }
 
 data["BlackrockDepthsForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 1584,
 	InstanceID = 230,
 	SubAreaIDs = { 26758, 26761, 26747, 26733, 26755, 26740, 26751, 26759, 26735, 26769, 26768, 26766, 26781, 26765, 26764, 26742, 26750, 26745, 26784, 26749 },
@@ -3445,7 +3365,7 @@ data["BlackrockDepthsForever"] = {
 			name = AL["Ok'thor the Breaker"],
 			nameFormat = NAME_BRD_RING_OF_LAW,
 			npcID = 9030,
-			Level = GetForVersion(54,53),
+			Level = GetForVersion(53,53),
 			DisplayIDs = {{11538}},
 			AtlasMapBossID = 6,
 			[NORMAL_DIFF] = {
@@ -3548,6 +3468,7 @@ data["BlackrockDepthsForever"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  11755 }, -- Verek's Collar
 				{ 2,  22242 }, -- Verek's Leash
+				{ 3, 276884 }, -- Verek's Loyal Wraps
 			},
 		},
 		{ -- BRDWatchmanDoomgrip
@@ -3685,9 +3606,8 @@ data["BlackrockDepthsForever"] = {
 				{ 1,  22212 }, -- Golem Fitted Pauldrons
 				{ 2,  11745 }, -- Fists of Phalanx
 				{ 3, 11744 }, -- Bloodfist
-				{ 4, 11743 }, -- Rockfist
-				{ 5, 11746 }, -- Golem Skull Helm
-				{ 6, 276879 }, -- Backroom Bulwark
+				{ 4, 11746 }, -- Golem Skull Helm
+				{ 5, 276879 }, -- Backroom Bulwark
 			},
 		},
 		{ -- BRDFlamelash
@@ -3821,6 +3741,7 @@ data["BlackrockDepthsForever"] = {
 				{ 25, 16049 }, -- Schematic: Dark Iron Bomb
 				{ 26, 18654 }, -- Schematic: Gnomish Alarm-O-Bot
 				{ 27, 18661 }, -- Schematic: World Enlarger
+				{ 14, 251467 }, -- Plans: Thorium Poleaxe
 			},
 		},
 		{ -- BRDBSPlans
@@ -3847,10 +3768,19 @@ data["BlackrockDepthsForever"] = {
 				{ 16, 22047 }, -- Top Piece of Lord Valthalak's Amulet
 			},
 		},
+		{ -- Misc
+			name = AL["Misc"],
+			ExtraList = true,
+			[NORMAL_DIFF] = {
+				{ 1, "INV_Box_01", nil, AL["Key"], nil },
+				{ 2, 11000 }, -- Shadowforge Key
+			},
+		},
 	},
 }
 
 data["LowerBlackrockSpireForever"] = {
+	NewPage = "2026-12-02",
 	name = AL["Lower Blackrock Spire"],
 	MapID = 1583,
 	InstanceID = 229,
@@ -3921,7 +3851,7 @@ data["LowerBlackrockSpireForever"] = {
 		{ -- LBRSSpirestoneLordMagus
 			name = AL["Spirestone Lord Magus"],
 			npcID = 9217,
-			Level = {57, 58},
+			Level = 58,
 			DisplayIDs = {{11578}},
 			AtlasMapBossID = 6,
 			specialType = "rare",
@@ -3995,6 +3925,7 @@ data["LowerBlackrockSpireForever"] = {
 				{ 4,  13213 }, -- Smolderweb's Eye
 				{ 5,  13183 }, -- Venomspitter
 				{ 16, 226404 }, -- Tarnished Undermine Real
+				{ 6, 249521 }, -- Formula: Dormant Heart of the Mountain
 			},
 		},
 		{ -- LBRSCrystalFang
@@ -4100,8 +4031,7 @@ data["LowerBlackrockSpireForever"] = {
 				{ 6,  13164 }, -- Heart of the Scale
 				{ 7,  22321 }, -- Heart of Wyrmthalak
 				{ 8,  13163 }, -- Relentless Scythe
-				{ 9,  13148 }, -- Chillpike
-				{ 10, 13161 }, -- Trindlehaven Staff
+				{ 9, 13161 }, -- Trindlehaven Staff
 				{ 12, 12337 }, -- Gemstone of Bloodaxe
 				{ 16, 12780 }, -- General Drakkisath's Command
 				{ 18, 226404 }, -- Tarnished Undermine Real
@@ -4137,6 +4067,7 @@ data["LowerBlackrockSpireForever"] = {
 		{ -- LBRSGrayhoof
 			name = AL["Mor Grayhoof"].." - "..format(AL["Tier %s Sets"], "0.5"),
 			npcID = 16080,
+			Level = 60,
 			DisplayIDs = {{15997}},
 			ExtraList = true,
 			ContentPhase = 5,
@@ -4153,6 +4084,7 @@ data["LowerBlackrockSpireForever"] = {
 }
 
 data["BlackmawHold"] = {
+	NewPage = "2026-12-02",
 	name = AL["Blackmaw Hold"],
 	-- TODO: MapID, InstanceID, AtlasMapID/AtlasMapFile once known
 	ContentType = DUNGEON_CONTENT,
@@ -4272,12 +4204,19 @@ data["BlackmawHold"] = {
 				{ 6, 287030 }, -- Blackmaw Bindings
 				{ 7, 287033 }, -- Furbolg Berserker's Boots
 				{ 8, 287036 }, -- Satyr's Touch
+				{ 9, 287031 }, -- Spearfisher's Waders
+				{ 10, 287035 }, -- Demon Worshipper's Necklace
+				{ 11, 280081 }, -- Sad-Sack Sandals (Mopes)
+				{ 12, 280082 }, -- Staff of Sorrow (Mopes)
+				{ 13, 252893 }, -- Pattern: Timbermaw Tunic
+				{ 14, 264231 }, -- Schematic: EZ and SAF Field Transporter: Mt. Hyjal
 			},
 		},
 	}
 }
 
 data["DireMaulEastForever"] = {
+	NewPage = "2026-12-02",
 	name = AL["Dire Maul East"],
 	MapID = 2557,
 	--InstanceID = 429,
@@ -4300,6 +4239,7 @@ data["DireMaulEastForever"] = {
 				{ 3,  18249 }, -- Crescent Key
 				{ 5,  18316 }, -- Obsidian Bauble
 				{ 16, 18261 }, -- Book of Incantations
+				{ 7, 18320 }, -- Demondash Spaulders
 			},
 		},
 		{ -- DMEZevrimThornhoof
@@ -4344,6 +4284,7 @@ data["DireMaulEastForever"] = {
 				{ 4,  18301 }, -- Lethtendris's Wand
 				{ 5,  18302 }, -- Band of Vigor
 				{ 16, 18426 }, -- Lethtendris's Web
+				{ 6, 18354 }, -- Pimgib's Collar (dropped by Pimgib, Lethtendris's imp)
 			},
 		},
 		{ -- DMEAlzzin
@@ -4398,11 +4339,11 @@ data["DireMaulEastForever"] = {
 			},
 		},
 		DM_BOOKS,
-		KEYS,
 	},
 }
 
 data["UpperBlackrockSpireForever"] = {
+	NewPage = "2026-12-02",
 	name = AL["Upper Blackrock Spire"],
 	MapID = 1583,
 	InstanceID = 229,
@@ -4431,6 +4372,7 @@ data["UpperBlackrockSpireForever"] = {
 				{ 8,  23320 }, -- Tablet of Flame Shock VI
 				{ 16, 17322 }, -- Eye of the Emberseer
 				{ 18, 226404 }, -- Tarnished Undermine Real
+				{ 9, 249520 }, -- Formula: Molten Heart of the Mountain
 			},
 		},
 		{ -- UBRSSolakar
@@ -4531,7 +4473,6 @@ data["UpperBlackrockSpireForever"] = {
 			DisplayIDs = {{10193}},
 			AtlasMapBossID = 8,
 			[NORMAL_DIFF] = {
-				{ 1,  12731 }, -- Pristine Hide of the Beast
 				{ 3,  16729 }, -- Lightforge Spaulders
 				{ 5,  12967 }, -- Bloodmoon Cloak
 				{ 6,  12968 }, -- Frostweaver Cape
@@ -4598,20 +4539,14 @@ data["UpperBlackrockSpireForever"] = {
 				{ 18, 16716 }, -- Wildheart Belt
 				{ 19, 16717 }, -- Wildheart Gloves
 				{ 20, 16736 }, -- Belt of Valor
-			},
-		},
-		{
-			name = AL["Darkstone Tablet"],
-			ExtraList = true,
-			AtlasMapBossID = 3,
-			specialType = "quest",
-			[NORMAL_DIFF] = {
-				{ 1,  12358 }, -- Darkstone Tablet
+				{ 21, 252939 }, -- Pattern: Black Dragonscale Helm (Blackhand Assassin)
+				{ 12, 284587 }, -- Ankle Slicers (Blackhand trash, also Stratholme)
 			},
 		},
 		{ -- UBRSValthalak
 			name = AL["Lord Valthalak"].." - "..format(AL["Tier %s Sets"], "0.5"),
 			npcID = 16042,
+			Level = 62,
 			DisplayIDs = {{14308}},
 			ExtraList = true,
 			ContentPhase = 5,
@@ -4627,6 +4562,14 @@ data["UpperBlackrockSpireForever"] = {
 				{ 8,  22335 }, -- Lord Valthalak's Staff of Command
 			},
 		},
+		{ -- Misc
+			name = AL["Misc"],
+			ExtraList = true,
+			[NORMAL_DIFF] = {
+				{ 1, "INV_Box_01", nil, "|A:QuestNormal:0:0|a "..AL["Darkstone Tablet"], nil },
+				{ 2, 12358 }, -- Darkstone Tablet
+			},
+		},
 	},
 }
 
@@ -4636,6 +4579,7 @@ data["ShapersTerrace"] = {
 	ContentType = DUNGEON_CONTENT,
 	LoadDifficulty = NORMAL_DIFF,
 	LevelRange = {58, 58, 60},
+	NewPage = "2026-12-02",
 	items = {
 		{ -- STTitanosaur
 			name = AL["Titanosaur"],
@@ -4743,6 +4687,12 @@ data["ShapersTerrace"] = {
 				{ 1,  287037 }, -- Shaper's Robe
 				{ 2, 287044 }, -- Predator's Shroud
 				{ 3, 287045 }, -- Ancient Mattock
+				{ 4, 287038 }, -- Naturopathy Footpads
+				{ 5, 287039 }, -- Tattered Explorer's Cuffs
+				{ 6, 287040 }, -- Dinosaur Hide Belt
+				{ 7, 287041 }, -- Time-Forgotten Bindings
+				{ 8, 287043 }, -- Predaceous Band
+				{ 9, 287046 }, -- Pylon Poker
 			},
 		},
 	}
@@ -4809,7 +4759,7 @@ data["DireMaulWestForever"] = {
 		{ -- DMWTsuzee
 			name = AL["Tsu'zee"],
 			npcID = 11467,
-			Level = 60,
+			Level = 59,
 			DisplayIDs = {{11250}},
 			specialType = "rare",
 			AtlasMapBossID = 5,
@@ -4871,51 +4821,27 @@ data["DireMaulWestForever"] = {
 				{ 7,  18332 }, -- Libram of Rapidity
 			},
 		},
-		{ -- DMWRevanchion
-			name = AL["Revanchion"],
-			npcID = 14690,
-			DisplayIDs = {{14695}},
-			AtlasMapBossID = 2,
-			ContentPhase = 6,
-			specialType = "scourgeInvasion",
-			ExtraList = true,
-			[NORMAL_DIFF] = {
-				{ 1, 23127 }, -- Cloak of Revanchion
-				{ 2, 23129 }, -- Bracers of Mending
-				{ 3, 23128 }, -- The Shadow's Grasp
-			},
-		},
-		{ -- DMWShendralarProvisioner
-			name = AL["Shen'dralar Provisioner"],
-			npcID = 14371,
-			DisplayIDs = {{14412}},
-			ExtraList = true,
-			AtlasMapBossID = "1'",
-			IgnoreAsSource = true,
-			[NORMAL_DIFF] = {
-				{ 1,  18487, [PRICE_EXTRA_ITTYPE] = "money:40000" }, -- Pattern: Mooncloth Robe
-				--{ 2,  18486 }, -- Mooncloth Robe
-			},
-		},
-		{ -- DMWHelnurath
-			name = AL["Lord Hel'nurath"],
-			npcID = 14506,
-			DisplayIDs = {{14556}},
-			ExtraList = true,
-			AtlasMapBossID = 6,
-			[NORMAL_DIFF] = {
-				{ 1,  18757 }, -- Diabolic Mantle
-				{ 2,  18754 }, -- Fel Hardened Bracers
-				{ 3,  18755 }, -- Xorothian Firestick
-				{ 4,  18756 }, -- Dreadguard's Protector
-			},
-		},
 		DM_BOOKS,
-		KEYS,
+		{ -- Misc
+			name = AL["Misc"],
+			ExtraList = true,
+			[NORMAL_DIFF] = {
+				{ 1, "INV_Box_01", nil, AL["Shen'dralar Provisioner"], nil },
+				{ 2, 18487, [PRICE_EXTRA_ITTYPE] = "money:40000" }, -- Pattern: Mooncloth Robe
+				{ 4, "INV_Box_01", nil, AL["Lord Hel'nurath"], nil },
+				{ 5, 18757 }, -- Diabolic Mantle
+				{ 6, 18754 }, -- Fel Hardened Bracers
+				{ 7, 18755 }, -- Xorothian Firestick
+				{ 8, 18756 }, -- Dreadguard's Protector
+				{ 10, "INV_Box_01", nil, AL["Key"], nil },
+				{ 11, 18249 }, -- Crescent Key
+			},
+		},
 	},
 }
 
 data["DireMaulNorthForever"] = {
+	NewPage = "2026-12-02",
 	name = AL["Dire Maul North"],
 	MapID = 2557,
 	--InstanceID = 429,
@@ -5121,11 +5047,19 @@ data["DireMaulNorthForever"] = {
 			},
 		},
 		DM_BOOKS,
-		KEYS,
+		{ -- Misc
+			name = AL["Misc"],
+			ExtraList = true,
+			[NORMAL_DIFF] = {
+				{ 1, "INV_Box_01", nil, AL["Key"], nil },
+				{ 2, 18266 }, -- Gordok Courtyard Key
+			},
+		},
 	},
 }
 
 data["ScholomanceForever"] = {
+	NewPage = "2026-12-02",
 	MapID = 2057,
 	InstanceID = 289,
 	SubAreaIDs = { 32549, 32574, 32567, 32577, 32566, 32565, 32581, 32579, 32573, 32568, 32576, 32569 },
@@ -5178,11 +5112,10 @@ data["ScholomanceForever"] = {
 				{ 1,  16701 }, -- Dreadmist Mantle
 				{ 3,  14548 }, -- Royal Cap Spaulders
 				{ 4,  18689 }, -- Phantasmal Cloak
-				{ 5,  14543 }, -- Darkshade Gloves
-				{ 6,  14545 }, -- Ghostloom Leggings
-				{ 7,  18690 }, -- Wraithplate Leggings
-				{ 8,  14541 }, -- Barovian Family Sword
-				{ 9,  22394 }, -- Staff of Metanoia
+				{ 5,  14545 }, -- Ghostloom Leggings
+				{ 6,  18690 }, -- Wraithplate Leggings
+				{ 7,  14541 }, -- Barovian Family Sword
+				{ 8,  22394 }, -- Staff of Metanoia
 				{ 12, 13523 }, -- Blood of Innocents
 				{ 16, 13725 }, -- Krastinov's Bag of Horrors
 				{ 18, 226404 }, -- Tarnished Undermine Real
@@ -5211,7 +5144,7 @@ data["ScholomanceForever"] = {
 		{ -- SCHOLODeathKnight
 			name = AL["Death Knight Darkreaver"],
 			npcID = 14516,
-			Level = 61,
+			Level = 62,
 			SubAreaID = 32577,
 			DisplayIDs = {{14591}},
 			AtlasMapBossID = 5,
@@ -5234,6 +5167,8 @@ data["ScholomanceForever"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  18692 }, -- Death Knight Sabatons
 				{ 2,  14576 }, -- Ebon Hilt of Marduk
+				{ 3, 276069 }, -- Gravetoll Gavel
+				{ 4, 276071 }, -- The Black Helm
 			},
 		},
 		{ -- SCHOLOVectus
@@ -5247,6 +5182,8 @@ data["ScholomanceForever"] = {
 				{ 1,  18691 }, -- Dark Advisor's Pendant
 				{ 2,  14577 }, -- Skullsmoke Pants
 				{ 16, 273121 }, -- Blueprint: Sewing Machine
+				{ 3, 276072 }, -- Soulwoven Drape
+				{ 4, 276073 }, -- Band of the Damned
 			},
 		},
 		{ -- SCHOLORasFrostwhisper
@@ -5532,12 +5469,11 @@ data["ScholomanceForever"] = {
 				{ 12, 16731 }, -- Helm of Valor
 				{ 16, 13944 }, -- Tombstone Breastplate
 				{ 17, 13951 }, -- Vigorsteel Vambraces
-				{ 18, 13950 }, -- Detention Strap
-				{ 19, 13398 }, -- Boots of the Shrieker
-				{ 20, 22433 }, -- Don Mauricio's Band of Domination
-				{ 21, 13938 }, -- Bonecreeper Stylus
-				{ 22, 13953 }, -- Silent Fang
-				{ 23, 13964 }, -- Witchblade
+				{ 18, 13398 }, -- Boots of the Shrieker
+				{ 19, 22433 }, -- Don Mauricio's Band of Domination
+				{ 20, 13938 }, -- Bonecreeper Stylus
+				{ 21, 13953 }, -- Silent Fang
+				{ 22, 13964 }, -- Witchblade
 				{ 25, 19276 }, -- Ace of Portals
 				{ 27, 13501 }, -- Recipe: Major Mana Potion
 				{ 29, 226404 }, -- Tarnished Undermine Real
@@ -5571,25 +5507,15 @@ data["ScholomanceForever"] = {
 				{ 26, 15773 }, -- Pattern: Wicked Leather Armor
 				{ 27, 15776 }, -- Pattern: Runic Leather Armor
 				{ 29, 13920 }, -- Healthy Dragon Scale
-			},
-		},
-		{ -- SCHOLOLordB
-			name = AL["Lord Blackwood"],
-			npcID = 14695,
-			DisplayIDs = {{14699}},
-			AtlasMapBossID = 2,
-			ContentPhase = 6,
-			specialType = "scourgeInvasion",
-			ExtraList = true,
-			[NORMAL_DIFF] = {
-				{ 1,  23132 }, -- Lord Blackwood's Blade
-				{ 2,  23156 }, -- Blackwood's Thigh
-				{ 3,  23139 }, -- Lord Blackwood's Buckler
+				{ 15, 252940 }, -- Pattern: Pristine Scorpid Leggings
+				{ 30, 249523 }, -- Formula: Enchant 2H Weapon - Strength
+				{ 101, 264229 }, -- Schematic: EZ-Thro Field Transporter: Gadgetzan
 			},
 		},
 		{ -- SCHOLOKormok
 			name = AL["Kormok"].." - "..format(AL["Tier %s Sets"], "0.5"),
 			npcID = 16118,
+			Level = 60,
 			DisplayIDs = {{16020}},
 			ExtraList = true,
 			ContentPhase = 5,
@@ -5604,20 +5530,24 @@ data["ScholomanceForever"] = {
 				{ 7, 22046 }, -- Right Piece of Lord Valthalak's Amulet
 			},
 		},
-		KEYS,
+		{ -- Misc
+			name = AL["Misc"],
+			ExtraList = true,
+			[NORMAL_DIFF] = {
+				{ 1, "INV_Box_01", nil, AL["Key"], nil },
+				{ 2, 13704 }, -- Skeleton Key
+			},
+		},
 	},
 }
 
-data["StratholmeForever"] = {
+data["StratholmeLivingForever"] = {
 	MapID = 2017,
 	InstanceID = 329,
+	NewPage = "2026-12-02",
+	name = C_Map_GetAreaInfo(2017) .." - ".. AL["Living"],
 	SubAreaIDs = {
-		-- Living
 		32319, 32320, 32367, 32331, 32357, 32281, 32285, 32277,
-		-- Undead
-		32342, 32322, 32303, 32301, 32352,
-		-- Ziggurats
-		32344, 32345, 32349,
 	},
 	AtlasModule = ATLAS_MODULE_NAME,
 	AtlasMapID = "Stratholme",
@@ -5629,7 +5559,6 @@ data["StratholmeForever"] = {
 	items = {
 		{ -- STRATSkull
 			name = AL["Skul"],
-			NameColor = GREEN,
 			npcID = 10393,
 			Level = 58,
 			DisplayIDs = {{2606}},
@@ -5643,7 +5572,6 @@ data["StratholmeForever"] = {
 		},
 		{ -- STRATStratholmeCourier
 			name = AL["Stratholme Courier"],
-			NameColor = GREEN,
 			npcID = 11082,
 			Level = 57,
 			DisplayIDs = {{10547}},
@@ -5659,7 +5587,6 @@ data["StratholmeForever"] = {
 		},
 		{ -- STRATHearthsingerForresten
 			name = AL["Hearthsinger Forresten"],
-			NameColor = GREEN,
 			npcID = 10558,
 			Level = 57,
 			SubAreaID = 32277,
@@ -5676,7 +5603,6 @@ data["StratholmeForever"] = {
 		},
 		{ -- STRATTheUnforgiven
 			name = AL["The Unforgiven"],
-			NameColor = GREEN,
 			npcID = 10516,
 			Level = 57,
 			SubAreaID = 32281,
@@ -5693,7 +5619,6 @@ data["StratholmeForever"] = {
 		},
 		{ -- STRATPostmaster
 			name = AL["Postmaster Malown"],
-			NameColor = GREEN,
 			npcID = 11143,
 			Level = 60,
 			DisplayIDs = {{10669}},
@@ -5709,7 +5634,6 @@ data["StratholmeForever"] = {
 		},
 		{ -- STRATTimmytheCruel
 			name = AL["Timmy the Cruel"],
-			NameColor = GREEN,
 			npcID = 10808,
 			Level = 58,
 			SubAreaID = 32319,
@@ -5726,7 +5650,6 @@ data["StratholmeForever"] = {
 		},
 		{ -- STRATMalorsStrongbox
 			name = AL["Malor the Zealous"],
-			NameColor = GREEN,
 			npcID = 11032,
 			ObjectID = 176112,
 			Level = 60,
@@ -5743,7 +5666,6 @@ data["StratholmeForever"] = {
 		},
 		{ -- STRATCrimsonHammersmith
 			name = AL["Crimson Hammersmith"],
-			NameColor = GREEN,
 			npcID = 11120,
 			Level = 60,
 			SubAreaID = 32357,
@@ -5752,11 +5674,13 @@ data["StratholmeForever"] = {
 			[NORMAL_DIFF] = {
 				{ 1,  18781 }, -- Bottom Half of Advanced Armorsmithing: Volume II
 				--{ 3,  12824 }, -- Plans: Enchanted Battlehammer
+				{ 2, 276403 }, -- Scarlet Bonebreaker
+				{ 4, 276404 }, -- Masterwork Crimson Hammer
+				{ 5, 276419 }, -- Lightcrest Hammer
 			},
 		},
 		{ -- STRATCannonMasterWilley
 			name = AL["Cannon Master Willey"],
-			NameColor = GREEN,
 			npcID = 10997,
 			Level = 60,
 			SubAreaID = 32357,
@@ -5779,7 +5703,6 @@ data["StratholmeForever"] = {
 		},
 		{ -- STRATArchivistGalford
 			name = AL["Archivist Galford"],
-			NameColor = GREEN,
 			npcID = 10811,
 			Level = 60,
 			SubAreaID = 32331,
@@ -5798,9 +5721,8 @@ data["StratholmeForever"] = {
 		},
 		{ -- STRATBalnazzar
 			name = AL["Balnazzar"],
-			NameColor = GREEN,
 			npcID = {10812, 10813},
-			Level = 999,
+			Level = 62,
 			SubAreaID = 32367,
 			DisplayIDs = {{10545}, {10691}},
 			AtlasMapBossID = 11,
@@ -5823,9 +5745,106 @@ data["StratholmeForever"] = {
 				{ 20, 226404 }, -- Tarnished Undermine Real
 			},
 		},
+		{ -- STEzraGrimm
+			name = AL["Ezra Grimm"],
+			npcID = 11058,
+			Level = 61,
+			DisplayIDs = {{10475}},
+			[NORMAL_DIFF] = {
+				{ 1, 13172 }, -- Grimm's Premium Tobacco
+				{ 2, 273129 }, -- Essence of Anarchy
+				{ 3, 276394 }, -- Luxurious Smoking Jacket
+				{ 4, 276395 }, -- Grimm's Packing Gloves
+				{ 5, 276396 }, -- Ezra's Seal of Authenticity
+				{ 16, 273117 }, -- Blueprint: Anarchist's Workbench
+			},
+		},
+		{ -- STRATTrash
+			name = AL["Trash"],
+			ExtraList = true,
+			[NORMAL_DIFF] = {
+				{ 1, 16697 }, -- Devout Bracers
+				{ 2, 16685 }, -- Magister's Belt
+				{ 3, 16702 }, -- Dreadmist Belt
+				{ 4, 16714 }, -- Wildheart Bracers
+				{ 5, 16681 }, -- Beaststalker's Bindings
+				{ 6, 16671 }, -- Bindings of Elements
+				{ 7, 16723 }, -- Lightforge Belt
+				{ 9, 12811 }, -- Righteous Orb
+				{ 11, 12843 }, -- Corruptor's Scourgestone
+				{ 12, 12841 }, -- Invader's Scourgestone
+				{ 13, 12840 }, -- Minion's Scourgestone
+				{ 16, 18742 }, -- Stratholme Militia Shoulderguard
+				{ 17, 18743 }, -- Gracious Cape
+				{ 18, 17061 }, -- Juno's Shadow
+				{ 19, 18741 }, -- Morlune's Bracer
+				{ 20, 18744 }, -- Plaguebat Fur Gloves
+				{ 21, 18745 }, -- Sacred Cloth Leggings
+				{ 22, 18736 }, -- Plaguehound Leggings
+				{ 24, 16249 }, -- Formula: Enchant 2H Weapon - Major Intellect
+				{ 25, 14495 }, -- Pattern: Ghostweave Pants
+				{ 26, 15777 }, -- Pattern: Runic Leather Shoulders
+				{ 27, 18658 }, -- Schematic: Ultra-Flash Shadow Reflector
+				{ 28, 16052 }, -- Schematic: Voice Amplification Modulator
+				{ 101, 252937 }, -- Pattern: Red Dragonscale Leggings
+				{ 102, 264230 }, -- Schematic: SAF-T Emergency Ripper: Everlook
+			},
+		},
+		{ -- STRATBSPlansSerenity / STRATBSPlansCorruption
+			name = AL["Plans"],
+			ExtraList = true,
+			IgnoreAsSource = true,
+			[NORMAL_DIFF] = {
+				{ 1,  12827 }, -- Plans: Serenity
+				{ 16,  12830 }, -- Plans: Corruption
+			},
+		},
+		{ -- STRATSothosJarien
+			name = AL["Sothos and Jarien's Heirlooms"].." - "..format(AL["Tier %s Sets"], "0.5"),
+			ExtraList = true,
+			ContentPhase = 5,
+			AtlasMapBossID = 11,
+			[NORMAL_DIFF] = {
+				{ 1,  22327 }, -- Amulet of the Redeemed
+				{ 2,  22301 }, -- Ironweave Robe
+				{ 3,  22328 }, -- Legplates of Vigilance
+				{ 4,  22334 }, -- Band of Mending
+				{ 5,  22329 }, -- Scepter of Interminable Focus
+			},
+		},
+		{ -- Misc
+			name = AL["Misc"],
+			ExtraList = true,
+			[NORMAL_DIFF] = {
+				{ 1, "INV_Box_01", nil, "|T133446:0|t "..AL["Balzaphon"], nil },
+				{ 2, 23125 }, -- Chains of the Lich
+				{ 4, "INV_Box_01", nil, AL["Key"], nil },
+				{ 5, 12382 }, -- Key to the City
+			},
+		},
+	},
+}
+
+data["StratholmeUndeadForever"] = {
+	MapID = 2017,
+	InstanceID = 329,
+	NewPage = "2026-12-02",
+	name = C_Map_GetAreaInfo(2017) .." - ".. AL["Undead"],
+	SubAreaIDs = {
+		32342, 32322, 32303, 32301, 32352,
+		-- Ziggurats
+		32344, 32345, 32349,
+	},
+	AtlasModule = ATLAS_MODULE_NAME,
+	AtlasMapID = "Stratholme",
+	AtlasMapFile = "CL_Stratholme",
+	AtlasMapFile_AL = "Stratholme",
+	ContentType = DUNGEON_CONTENT,
+	LoadDifficulty = NORMAL_DIFF,
+	LevelRange = GetForVersion({37, 58, 60}, {45, 58, 60}),
+	items = {
 		{ -- STRATMagistrateBarthilas
 			name = AL["Magistrate Barthilas"],
-			NameColor = PURP,
 			npcID = 10435,
 			Level = 58,
 			SubAreaID = 32342,
@@ -5844,7 +5863,6 @@ data["StratholmeForever"] = {
 		},
 		{ -- STRATStonespine
 			name = AL["Stonespine"],
-			NameColor = PURP,
 			npcID = 10809,
 			Level = 60,
 			SubAreaID = 32303,
@@ -5859,7 +5877,6 @@ data["StratholmeForever"] = {
 		},
 		{ -- STRATBaronessAnastari
 			name = AL["Baroness Anastari"],
-			NameColor = PURP,
 			npcID = 10436,
 			Level = 59,
 			SubAreaID = 32344,
@@ -5882,7 +5899,6 @@ data["StratholmeForever"] = {
 		},
 		{ -- STRATBlackGuardSwordsmith
 			name = AL["Black Guard Swordsmith"],
-			NameColor = PURP,
 			npcID = 11121,
 			Level = {61, 62},
 			SubAreaID = 32345,
@@ -5894,11 +5910,13 @@ data["StratholmeForever"] = {
 				--{ 3,  12620 }, -- Enchanted Thorium Helm
 				--{ 3,  12825 }, -- Plans: Blazing Rapier
 				--{ 6,  12777 }, -- Blazing Rapier
+				{ 8, 276434 }, -- Black Guard Skullcap
+				{ 9, 276455 }, -- Swordsmith Mitts
+				{ 10, 276456 }, -- Plague Defiled Buckler
 			},
 		},
 		{ -- STRATNerubenkan
 			name = AL["Nerub'enkan"],
-			NameColor = PURP,
 			npcID = 10437,
 			Level = 60,
 			SubAreaID = 32345,
@@ -5919,7 +5937,6 @@ data["StratholmeForever"] = {
 		},
 		{ -- STRATMalekithePallid
 			name = AL["Maleki the Pallid"],
-			NameColor = PURP,
 			npcID = 10438,
 			Level = 61,
 			SubAreaID = 32349,
@@ -5942,7 +5959,6 @@ data["StratholmeForever"] = {
 		},
 		{ -- STRATRamsteintheGorger
 			name = AL["Ramstein the Gorger"],
-			NameColor = PURP,
 			npcID = 10439,
 			Level = 61,
 			SubAreaID = 32301,
@@ -5961,7 +5977,6 @@ data["StratholmeForever"] = {
 		},
 		{ -- STRATBaronRivendare
 			name = AL["Baron Rivendare"],
-			NameColor = PURP,
 			npcID = 10440,
 			Level = 62,
 			SubAreaID = 32352,
@@ -5995,38 +6010,23 @@ data["StratholmeForever"] = {
 				{ 27, 226404 }, -- Tarnished Undermine Real
 			},
 		},
-		{ -- STEzraGrimm
-			name = AL["Ezra Grimm"],
-			npcID = 11058,
-			Level = 61,
-			DisplayIDs = {{10475}},
-			[NORMAL_DIFF] = {
-				{ 1, 13172 }, -- Grimm's Premium Tobacco
-				{ 2, 273129 }, -- Essence of Anarchy
-				{ 3, 276394 }, -- Luxurious Smoking Jacket
-				{ 4, 276395 }, -- Grimm's Packing Gloves
-				{ 5, 276396 }, -- Ezra's Seal of Authenticity
-				{ 16, 273117 }, -- Blueprint: Anarchist's Workbench
-			},
-		},
 		{ -- STRATTrash
 			name = AL["Trash"],
 			ExtraList = true,
 			[NORMAL_DIFF] = {
-				{ 1,  16697 }, -- Devout Bracers
-				{ 2,  16685 }, -- Magister's Belt
-				{ 3,  16702 }, -- Dreadmist Belt
-				{ 4,  16710 }, -- Shadowcraft Bracers
-				{ 5,  16714 }, -- Wildheart Bracers
-				{ 6,  16681 }, -- Beaststalker's Bindings
-				{ 7,  16671 }, -- Bindings of Elements
-				{ 8,  16723 }, -- Lightforge Belt
-				{ 9,  16736 }, -- Belt of Valor
-				{ 11, 12811 }, -- Righteous Orb
-				{ 12, 12735 }, -- Frayed Abomination Stitching
-				{ 13, 12843 }, -- Corruptor's Scourgestone
-				{ 14, 12841 }, -- Invader's Scourgestone
-				{ 15, 12840 }, -- Minion's Scourgestone
+				{ 1, 16697 }, -- Devout Bracers
+				{ 2, 16685 }, -- Magister's Belt
+				{ 3, 16702 }, -- Dreadmist Belt
+				{ 4, 16710 }, -- Shadowcraft Bracers
+				{ 5, 16714 }, -- Wildheart Bracers
+				{ 6, 16681 }, -- Beaststalker's Bindings
+				{ 7, 16671 }, -- Bindings of Elements
+				{ 8, 16723 }, -- Lightforge Belt
+				{ 9, 16736 }, -- Belt of Valor
+				{ 11, 12735 }, -- Frayed Abomination Stitching
+				{ 12, 12843 }, -- Corruptor's Scourgestone
+				{ 13, 12841 }, -- Invader's Scourgestone
+				{ 14, 12840 }, -- Minion's Scourgestone
 				{ 16, 18742 }, -- Stratholme Militia Shoulderguard
 				{ 17, 18743 }, -- Gracious Cape
 				{ 18, 17061 }, -- Juno's Shadow
@@ -6034,13 +6034,10 @@ data["StratholmeForever"] = {
 				{ 20, 18744 }, -- Plaguebat Fur Gloves
 				{ 21, 18745 }, -- Sacred Cloth Leggings
 				{ 22, 18736 }, -- Plaguehound Leggings
-				{ 24, 16249 }, -- Formula: Enchant 2H Weapon - Major Intellect
-				{ 25, 16248 }, -- Formula: Enchant Weapon - Unholy
-				{ 26, 14495 }, -- Pattern: Ghostweave Pants
-				{ 27, 15777 }, -- Pattern: Runic Leather Shoulders
-				{ 28, 15768 }, -- Pattern: Wicked Leather Belt
-				{ 29, 18658 }, -- Schematic: Ultra-Flash Shadow Reflector
-				{ 30, 16052 }, -- Schematic: Voice Amplification Modulator
+				{ 24, 16248 }, -- Formula: Enchant Weapon - Unholy
+				{ 25, 15768 }, -- Pattern: Wicked Leather Belt
+				{ 101, 249524 }, -- Formula: Enchant Bracer - Superior Agility
+				{ 102, 254140 }, -- Pattern: Bottomless Reagent Bag
 			},
 		},
 		{ -- STRATBSPlansSerenity / STRATBSPlansCorruption
@@ -6052,45 +6049,13 @@ data["StratholmeForever"] = {
 				{ 16,  12830 }, -- Plans: Corruption
 			},
 		},
-		{ -- STRATAtiesh
-			name = AL["Atiesh"],
-			NameColor = GREEN,
+		{ -- Misc
+			name = AL["Misc"],
 			ExtraList = true,
-			AtlasMapBossID = 2,
-			ContentPhase = 6,
 			[NORMAL_DIFF] = {
-				{ 1,  22736 }, -- Andonisus, Reaper of Souls
+				{ 1, "INV_Box_01", nil, AL["Key"], nil },
+				{ 2, 12382 }, -- Key to the City
 			},
 		},
-		{ -- STRATBalzaphon
-			name = AL["Balzaphon"],
-			NameColor = GREEN,
-			ExtraList = true,
-			specialType = "scourgeInvasion",
-			npcID = 14684,
-			DisplayIDs = {{7919}},
-			AtlasMapBossID = 2,
-			ContentPhase = 6,
-			[NORMAL_DIFF] = {
-				{ 1,  23126 }, -- Waistband of Balzaphon
-				{ 2,  23125 }, -- Chains of the Lich
-				{ 3,  23124 }, -- Staff of Balzaphon
-			},
-		},
-		{ -- STRATSothosJarien
-			name = AL["Sothos and Jarien's Heirlooms"].." - "..format(AL["Tier %s Sets"], "0.5"),
-			NameColor = GREEN,
-			ExtraList = true,
-			ContentPhase = 5,
-			AtlasMapBossID = 11,
-			[NORMAL_DIFF] = {
-				{ 1,  22327 }, -- Amulet of the Redeemed
-				{ 2,  22301 }, -- Ironweave Robe
-				{ 3,  22328 }, -- Legplates of Vigilance
-				{ 4,  22334 }, -- Band of Mending
-				{ 5,  22329 }, -- Scepter of Interminable Focus
-			},
-		},
-		KEYS,
 	},
 }

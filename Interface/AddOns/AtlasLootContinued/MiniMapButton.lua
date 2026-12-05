@@ -58,20 +58,20 @@ function MiniMapButton.Init()
 	SlashCommands:Add("mmb", MiniMapButton.Toggle, AL["/al mmb - Toggle MiniMapButton"])
 	SlashCommands:AddResetFunction(MiniMapButton.ResetFrames, "frames", "mmb")
 
-	ALButton:Register("AtlasLoot", MiniMapLDB, AtlasLoot.db.minimap);
+	ALButton:Register("AtlasLoot", MiniMapLDB, AtlasLoot:GetMinimapDB());
 end
 
 AtlasLoot:AddInitFunc(MiniMapButton.Init)
 
 function MiniMapButton.ResetFrames()
-	AtlasLoot.db.minimap.minimapPos = 218;
-	ALButton:Refresh("AtlasLoot", AtlasLoot.db.minimap);
+	AtlasLoot:GetMinimapDB().minimapPos = 218;
+	ALButton:Refresh("AtlasLoot", AtlasLoot:GetMinimapDB());
 end
 
 function MiniMapButton.Toggle()
-	AtlasLoot.db.minimap.shown = not AtlasLoot.db.minimap.shown
-	AtlasLoot.db.minimap.hide = not AtlasLoot.db.minimap.hide
-	if not AtlasLoot.db.minimap.hide then
+	AtlasLoot:GetMinimapDB().shown = not AtlasLoot:GetMinimapDB().shown
+	AtlasLoot:GetMinimapDB().hide = not AtlasLoot:GetMinimapDB().hide
+	if not AtlasLoot:GetMinimapDB().hide then
 		ALButton:Show("AtlasLoot")
 	else
 		ALButton:Hide("AtlasLoot")
@@ -79,17 +79,17 @@ function MiniMapButton.Toggle()
 end
 
 function MiniMapButton.Options_Toggle()
-	if AtlasLoot.db.minimap.shown then
+	if AtlasLoot:GetMinimapDB().shown then
 		ALButton:Show("AtlasLoot")
-		AtlasLoot.db.minimap.hide = nil
+		AtlasLoot:GetMinimapDB().hide = nil
 	else
 		ALButton:Hide("AtlasLoot")
-		AtlasLoot.db.minimap.hide = true
+		AtlasLoot:GetMinimapDB().hide = true
 	end
 end
 
 function MiniMapButton.Lock_Toggle()
-	if AtlasLoot.db.minimap.locked then
+	if AtlasLoot:GetMinimapDB().locked then
 		ALButton:Lock("AtlasLoot");
 	else
 		ALButton:Unlock("AtlasLoot");

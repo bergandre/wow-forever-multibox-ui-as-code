@@ -1,10 +1,14 @@
-lightweight tag 88015b2722895e032440d2541b87dcd020cc2dd2 4.1.4
+lightweight tag 641a2132bef60474739c086c301f3ce1b2365a89 4.3.0
 Author:	Finlay McKinnon <finlay.mckinnon@protonmail.com>
-Date:	Thu Nov 19 10:49:06 2026 +0000
+Date:	Tue Dec 1 20:25:39 2026 +0000
 
-commit 88015b2722895e032440d2541b87dcd020cc2dd2
+commit 641a2132bef60474739c086c301f3ce1b2365a89
 Author: Finlay McKinnon <finlay.mckinnon@protonmail.com>
-Date:   Thu Nov 19 10:49:06 2026 +0000
+Date:   Tue Dec 1 20:25:39 2026 +0000
 
-    Bugfix for instance
+    4.3.0: pause and resume the session
+    
+    A pause button in the session window's title bar stops loot and money
+    being recorded until it's pressed again. The total shows (paused), and
+    starting a new session records again.
 

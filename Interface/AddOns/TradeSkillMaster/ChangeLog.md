@@ -1,11 +1,8 @@
-## v4.15.11 Changes
+## v4.15.12 Changes
 
-* [Retail] Updated for 12.1.7
-* [Retail] Fixed error after logging in on 12.1.7
-* [Retail] Named the TSM tabs on the default vendor and profession windows so other addons can anchor to them
-* [Retail/Classic/Forever] Fixed the time left shown for auctions in the AH
-* [Classic] Fixed the Craft button not enabling after moving near an anvil or other required tool
-* [Classic/Forever] Fixed auctions posted for 2, 8 or 24 hours being tracked as expiring after 12, 24 or 48 hours
-* [Forever] Fixed auction durations showing as 12, 24 and 48 hours instead of 2, 8 and 24 hours
+* [Retail/Forever] Fixed error when changing the price of a commodity post of more than 40 stacks in an Auctioning Post scan
+* [Forever] Fixed selecting Herbalism, Fishing or Skinning in the Crafting UI or Task List not opening its crafting window
+* [Forever] Fixed the Gamepad UI no longer responding after opening a mail and closing the mailbox
+* [All] Fixed error when an item's name changes
 
 [Known Issues](https://support.tradeskillmaster.com/en_US/known_issues)

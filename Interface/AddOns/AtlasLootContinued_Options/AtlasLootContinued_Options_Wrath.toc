@@ -1,6 +1,6 @@
 ﻿## Interface: 30404
 ## Author: Okrah, Lag
-## Version: 12987
+## Version: 13046
 ## Dependencies: AtlasLootContinued
 ## LoadOnDemand: 1
 
@@ -35,3 +35,4 @@ Main.lua
 Windows.lua
 MiniMapButton.lua
 Addons.lua
+Upgrades.lua

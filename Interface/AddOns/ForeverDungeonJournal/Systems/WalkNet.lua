@@ -1,31 +1,31 @@
--- walknet (2.0.9, M 16 Nov 2026, in Westfall's Dust Plains with the arrow to
--- The Fourth Troll Legend in Stranglethorn, 369 yards away through the
--- mountains: "it's not understanding mountains, it wants me to go through
--- the mountain"). A walk to a place in another zone was a straight line;
--- zone borders are mostly mountains, with few ways through. The arrow now
--- follows the continent's walking net (Data/WalkNet.lua: the walked ways
--- between its towns, passes, bridges and roads) from one zone to the next:
--- it joins the net at the stretch nearest the player, leads from corner to
--- corner along the cheapest way (roads before steep ground and water; a
--- drop or a waterfall only the way it can be walked; the other faction's
--- towns kept clear of) and leaves it at the stretch nearest the place. The
--- yards are the whole way. Inside one zone the straight line stays the way
--- unless the net's way is much longer (a ridge between), and a way begun on
--- the net is followed to its last corner (zone borders do not run along the
--- ridges).
--- Systems/MapMarkers.lua asks FDJ.WalkNetAim where it asks for a city's roads.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 local FDJ = _G.ForeverDungeonJournal_NS
 if not FDJ then return end
 
 do
-    local OFF = 1.5     -- a yard off the net costs this many on it (the straight line there is not known to be clear)
-    local NEAR = 300    -- yards: the net is looked for this near first,
-    local FAR = 900     -- then this far
-    local BUCKET = 250  -- yards: the squares the stretches are sorted into
-    local PASSED = 12   -- yards: a corner this near is behind
-    local BESIDE = 35   -- yards: this near the stretch after a corner is on it (the corner is behind)
-    local ONROAD = 12   -- yards: this near a road's line is on the road
-    local LONGER = 1.35 -- inside one zone: the net only when its way is this many times the straight line (and 60 yards) longer
+    local OFF = 1.5
+    local NEAR = 300
+    local FAR = 900
+    local BUCKET = 250
+    local PASSED = 12
+    local BESIDE = 35
+    local ONROAD = 12
+    local LONGER = 1.35
     local CONTINENT_MAP = { [0] = 1415, [1] = 1414 }
 
     local function Number(v)
@@ -38,12 +38,38 @@ do
         return math.sqrt(dx * dx + dy * dy)
     end
 
-    -- The zone (its map) at a world position, as the game's continent map tells it.
+
     local zoneCache, zoneCount = {}, 0
+
+
+
+
+
+
+
+
+
+
+    local placeZones, placeCount = {}, 0
+    local function CellKey(c, x, y)
+        return c * 100000000 + (math.floor(x / 12) + 3000) * 10000 + math.floor(y / 12) + 3000
+    end
+    function FDJ.WalkNetPlaceZone(c, x, y, mapID)
+        local continentMap = CONTINENT_MAP[c]
+        if not (continentMap and Number(x) and Number(y) and Number(mapID)) then return end
+        if not (C_Map and type(C_Map.GetMapInfo) == "function") then return end
+        local ok, info = pcall(C_Map.GetMapInfo, mapID)
+
+        if not (ok and type(info) == "table" and Number(info.mapType) == 3 and Number(info.parentMapID) == continentMap) then return end
+        if placeCount > 2000 then placeZones, placeCount = {}, 0 end
+        local key = CellKey(c, x, y)
+        if placeZones[key] == nil then placeCount = placeCount + 1 end
+        placeZones[key] = mapID
+    end
     local function ZoneAt(c, x, y)
         local continentMap = CONTINENT_MAP[c]
         if not continentMap or not (C_Map and type(C_Map.GetMapInfoAtPosition) == "function" and type(C_Map.GetMapPosFromWorldPos) == "function") then return nil end
-        local key = c * 100000000 + (math.floor(x / 12) + 3000) * 10000 + math.floor(y / 12) + 3000
+        local key = CellKey(c, x, y)
         local hit = zoneCache[key]
         if hit ~= nil then return hit or nil end
         local vector = (type(CreateVector2D) == "function" and CreateVector2D(x, y)) or { x = x, y = y }
@@ -58,13 +84,13 @@ do
             local okInfo, info = pcall(C_Map.GetMapInfoAtPosition, continentMap, mx, my)
             id = okInfo and type(info) == "table" and Number(info.mapID) or nil
         end
-        if not id then return nil end -- (not kept: the game may tell next time)
+        if not id then return nil end
         if zoneCount > 4000 then zoneCache, zoneCount = {}, 0 end
         zoneCache[key], zoneCount = id, zoneCount + 1
         return id
     end
 
-    -- The continent's net, read from its strings on first use.
+
     local nets = {}
     local function Net(c)
         local net = nets[c]
@@ -79,8 +105,8 @@ do
             end
         end
         local A, B, L, C, F, m = {}, {}, {}, {}, {}, 0
-        local at = {}      -- [node] = { edge, edge, ... }
-        local buckets = {} -- [square] = { edge, ... }
+        local at = {}
+        local buckets = {}
         for _, chunk in ipairs(data.edges) do
             for a, b, l, cost, f in string.gmatch(chunk, "(%d+) (%d+) (%d+) (%d+) (%d+) ") do
                 a, b = tonumber(a), tonumber(b)
@@ -106,11 +132,11 @@ do
         end
         net = { X = X, Y = Y, A = A, B = B, L = L, C = C, F = F, at = at, buckets = buckets, n = n, m = m, mesh = tonumber(data.mesh) }
         nets[c] = net
-        FDJ.WALKNET[c] = { nodes = {}, edges = {} } -- the strings are not needed again
+        FDJ.WALKNET[c] = { nodes = {}, edges = {} }
         return net
     end
 
-    -- Who walks: 1 Alliance, 2 Horde (3: either's ways, no faction yet).
+
     local function Side()
         if type(UnitFactionGroup) ~= "function" then return 3 end
         local ok, faction = pcall(UnitFactionGroup, "player")
@@ -118,19 +144,81 @@ do
         if ok and faction == "Horde" then return 2 end
         return 3
     end
-    local function Bit(flags, bit) -- bit: 1, 2, 4 or 8
+    local function Bit(flags, bit)
         return math.floor(flags / bit) % 2 == 1
     end
 
-    -- The stretches a place (x, y) can join the net at: those nearest it in
-    -- its own zone (the nearest, and the ones not much further).
-    -- -> { { d = yards to the stretch, e = edge, t = how far along it (0 at a, 1 at b), x, y = the point on it }, ... }
+
+
+
+    local avoid = {}
+    local function Crosses(c, side, px, py, tx, ty)
+        if side ~= 1 and side ~= 2 then return false end
+        local camps = avoid[c]
+        if camps == nil then
+            camps = {}
+            for _, a in ipairs(FDJ.WALKNET_AVOID and FDJ.WALKNET_AVOID[c] or {}) do
+                local list = {}
+                for x, y in string.gmatch(a.points or "", "(-?%d+) (-?%d+) ") do list[#list + 1] = { tonumber(x), tonumber(y) } end
+                camps[#camps + 1] = { side = a.side, r = tonumber(a.r) or 90, list = list }
+            end
+            avoid[c] = camps
+        end
+        local dx, dy = tx - px, ty - py
+        local len2 = dx * dx + dy * dy
+        for i = 1, #camps do
+            local camp = camps[i]
+            if camp.side == side or camp.side == 3 then
+                for j = 1, #camp.list do
+                    local q = camp.list[j]
+                    local t = 0
+                    if len2 > 0 then t = math.max(0, math.min(1, ((q[1] - px) * dx + (q[2] - py) * dy) / len2)) end
+                    if Yards(q[1], q[2], px + t * dx, py + t * dy) <= camp.r then return true end
+                end
+            end
+        end
+        return false
+    end
+
+
+
+
+    local CORRIDOR = 30
+    local function InCorridor(net, side, x, y)
+        local X, Y, A, B, F = net.X, net.Y, net.A, net.B, net.F
+        local bx0, bx1 = math.floor((x - CORRIDOR) / BUCKET), math.floor((x + CORRIDOR) / BUCKET)
+        local by0, by1 = math.floor((y - CORRIDOR) / BUCKET), math.floor((y + CORRIDOR) / BUCKET)
+        for bx = bx0, bx1 do
+            for by = by0, by1 do
+                local list = net.buckets[bx * 4096 + by]
+                for i = 1, list and #list or 0 do
+                    local e = list[i]
+                    local f = F[e]
+                    if Bit(f, 16) and (side == 3 or Bit(f, side)) then
+                        local ax, ay = X[A[e]], Y[A[e]]
+                        local dx, dy = X[B[e]] - ax, Y[B[e]] - ay
+                        local len2 = dx * dx + dy * dy
+                        local t = 0
+                        if len2 > 0 then t = math.max(0, math.min(1, ((x - ax) * dx + (y - ay) * dy) / len2)) end
+                        if Yards(x, y, ax + t * dx, ay + t * dy) <= CORRIDOR then return true end
+                    end
+                end
+            end
+        end
+        return false
+    end
+
+
+
+
     local function Joins(net, c, side, x, y, reach)
         local zone = ZoneAt(c, x, y)
-        -- nozone (2.0.13, M 18 Nov 2026 on Theramore's pier, the arrow
-        -- pointing straight over the water at the Barrens: "it's not
-        -- recognizing the dock"): out on a pier the game may name no zone
-        -- for the place: the nearest stretches then, whatever their zone
+        local also = placeZones[CellKey(c, x, y)]
+        if also == zone then also = nil end
+
+
+
+
         local X, Y, A, B, F = net.X, net.Y, net.A, net.B, net.F
         local found, seen = {}, {}
         local bx0, bx1 = math.floor((x - reach) / BUCKET), math.floor((x + reach) / BUCKET)
@@ -164,20 +252,30 @@ do
         for i = 1, #found do
             local j = found[i]
             if limit and j.d > limit then break end
-            if not zone or ZoneAt(c, j.x, j.y) == zone then
+            local z = zone and ZoneAt(c, j.x, j.y)
+            if not zone or z == zone or (also and z == also) then
                 if not limit then limit = j.d * 1.3 + 40 end
                 out[#out + 1] = j
                 if #out >= 12 then break end
             end
         end
+
+
+        if #out == 0 and #found > 0 and also then
+            limit = found[1].d * 1.3 + 40
+            for i = 1, math.min(#found, 12) do
+                if found[i].d > limit then break end
+                out[#out + 1] = found[i]
+            end
+        end
         return out
     end
 
-    -- From every corner of the net: what the cheapest way to the place
-    -- costs (dist), how many yards it is (walk) and its next corner (next;
-    -- none: straight to the place from there).
+
+
+
     local fields = {}
-    local function Field(net, c, side, tx, ty, plain) -- (openahead: plain = by the yards alone, roads no cheaper)
+    local function Field(net, c, side, tx, ty, plain)
         for i = 1, #fields do
             local f = fields[i]
             if f.c == c and f.side == side and f.plain == plain and Yards(f.tx, f.ty, tx, ty) < 2 then return f end
@@ -192,7 +290,7 @@ do
         local OFF = OFF
         if plain then C, OFF = L, 1 end
         local dist, walk, nextOf = field.dist, field.walk, field.next
-        -- a binary heap of { cost, node }
+
         local heapCost, heapNode, size = {}, {}, 0
         local function Push(cost, node)
             size = size + 1
@@ -228,7 +326,7 @@ do
             local j = joins[i]
             local e = j.e
             local f = F[e]
-            -- from a along the stretch to the point (a -> b walked), from b (b -> a walked)
+
             if Bit(f, 4) then
                 local cost = OFF * j.d + j.t * C[e]
                 if not dist[A[e]] or cost < dist[A[e]] then
@@ -268,15 +366,15 @@ do
         return field
     end
 
-    -- pullahead (2.1.1, M 20 Nov 2026 on the road through Riverglades'
-    -- Bristle Hills, the arrow to Farholde Keep pointing off to the left:
-    -- "it wants to find the anchor point ... make it cleaner"): the net's
-    -- stretch there runs 20 yards beside the road, so the next corner was
-    -- always off to the side. The arrow now looks ahead along the way and
-    -- aims at the furthest corner (up to PULL yards walked) whose way there
-    -- stays within LANE yards of the straight line to it: on a straight
-    -- way it points down the way, at a bend it still turns at the bend.
-    -- Not past a stretch that is steep or water (it is walked as it is).
+
+
+
+
+
+
+
+
+
     local PULL, LANE = 160, 18
     local function PullAhead(net, field, node, px, py)
         local X, Y, A, B, L, C, at = net.X, net.Y, net.A, net.B, net.L, net.C, net.at
@@ -311,11 +409,23 @@ do
         return best
     end
 
-    -- Where the arrow aims on the way from (px, py) to (tx, ty) on continent
-    -- c: the next corner of the net and the yards from it to the place; nil
-    -- when the straight line is the way (the same zone, no net near, the
-    -- last corner passed). memo: a table of the caller's (the arrow's entry)
-    -- that keeps the answer while the player has not moved.
+
+
+
+
+
+
+
+
+
+
+
+    local function RidgeBlock(c, px, py, tx, ty)
+        if not (FDJ.WalkNetRidge and FDJ.WalkNetClear) then return false end
+        if FDJ.WalkNetClear(c, px, py, tx, ty) then return false end
+        return FDJ.WalkNetRidge(c, px, py, tx, ty) >= 100 or FDJ.WalkNetRidge(c, px, py, tx, ty, true) >= 150
+    end
+
     local function Aim(memo, tx, ty, px, py, c)
         if not (Number(tx) and Number(ty) and Number(px) and Number(py)) or not CONTINENT_MAP[c] then return nil end
         local state = memo.walknet
@@ -327,15 +437,16 @@ do
         end
         state.px, state.py, state.aim, state.rest = px, py, nil, nil
         local straight = Yards(px, py, tx, ty)
-        local function Off(done) -- straight to the place from here on
+        local function Off(done)
             state.on, state.node, state.field = nil, nil, nil
             state.done = done and straight or nil
             return nil
         end
         if straight < 40 then return Off(true) end
-        -- the last corner is behind: the straight line, unless the player walks well away again
+
+
         if state.done then
-            if straight < state.done + 150 then return nil end
+            if straight < state.done + 150 and not RidgeBlock(c, px, py, tx, ty) then return nil end
             state.done = nil
         end
         local net = Net(c)
@@ -343,15 +454,18 @@ do
         local X, Y = net.X, net.Y
         local here, there = ZoneAt(c, px, py), ZoneAt(c, tx, ty)
         local node, field = state.node, state.field
-        -- openahead (2.0.13, M 18 Nov 2026 in Hillsbrad Fields on the way to
-        -- Southshore's gryphon, the arrow leading back to a corner of the
-        -- way it had begun at Dalaran: "it's telling me to go back when
-        -- there's so much space in front of me ... a bit too strict on your
-        -- anchor points"): in the place's own zone, when the shortest walk
-        -- along the net (by the yards alone, roads no cheaper) is hardly
-        -- longer than the straight line, nothing stands between: the
-        -- straight line, also off a way already begun.
-        if here and here == there then
+
+
+
+
+
+
+
+
+
+
+        local crossing = Crosses(c, Side(), px, py, tx, ty) or InCorridor(net, Side(), px, py)
+        if here and here == there and not crossing then
             local side = Side()
             local plain = Field(net, c, side, tx, ty, true)
             local joins = not plain.none and Joins(net, c, side, px, py, NEAR) or nil
@@ -370,24 +484,26 @@ do
                     if not short or w < short then short = w end
                 end
             end
-            if short and short < straight * 1.2 + 60 then return Off(true) end
+
+
+            if short and short < straight * 1.2 + 60 and not RidgeBlock(c, px, py, tx, ty) then return Off(true) end
         end
         if node then
-            -- A way once begun is kept, corner by corner: the same corner
-            -- until it is reached, then the next. Only a player who walks
-            -- well away from it is led anew.
+
+
+
             local d = Yards(px, py, X[node], Y[node])
             if d > state.closest + 30 then
                 node = nil
             else
                 if d < state.closest then state.closest = d end
-                -- betterway (2.0.13, M 18 Nov 2026 on the road south of
-                -- Nijel's Point, walking on south past the corner the arrow
-                -- had begun with: "even after I get out of the road, it's
-                -- still sending me back when I'm literally supposed to go
-                -- straight forward"): every 15 yards walked, the way from
-                -- where the player stands now: when it is shorter than going
-                -- on to the kept corner, the arrow takes it.
+
+
+
+
+
+
+
                 if not state.lookX or Yards(px, py, state.lookX, state.lookY) >= 15 then
                     state.lookX, state.lookY = px, py
                     local side = Side()
@@ -415,7 +531,7 @@ do
             end
         end
         if not node then
-            if not there then return Off() end -- (nozone: the player's own zone not named: led by the net all the same)
+            if not there then return Off() end
             local sameZone = here ~= nil and here == there and not state.on
             local side = Side()
             field = Field(net, c, side, tx, ty)
@@ -431,7 +547,7 @@ do
                 local j = joins[i]
                 local e = j.e
                 local f = F[e]
-                -- towards a (b -> a walked), towards b (a -> b walked)
+
                 if Bit(f, 8) and dist[A[e]] then
                     local cost = OFF * j.d + j.t * C[e] + dist[A[e]]
                     if not best or cost < best then best, node, way, pick = cost, A[e], j.d + j.t * L[e] + field.walk[A[e]], j end
@@ -442,42 +558,76 @@ do
                 end
             end
             if not node then return Off() end
-            -- samezone (M 16 Nov 2026, in Stranglethorn with the tablet 425
-            -- yards off behind a ridge): inside one zone the straight line
-            -- stays the way unless the net's way is much longer, which says
-            -- something stands between.
-            -- roadnet (M 16 Nov 2026, on Stranglethorn's road: "if I'm on
-            -- the road, it obviously should let me follow the road"): not
-            -- for a player standing on a road (a stretch the walking maps
-            -- price as one): the road is followed.
+
+
+
+
+
+
+
+
             local onRoad = pick and pick.d <= ONROAD and L[pick.e] > 0 and C[pick.e] / L[pick.e] <= 0.9
-            -- netsane (2.0.13, M 18 Nov 2026, off his hearthstone in
-            -- Stormwind's Trade District with the arrow to Archbishop
-            -- Benedictus in the Cathedral, 390 yards off: "it keeps telling
-            -- me that this npc is 20k yards away and pointing me to the
-            -- wrong direction"): the net's nearest stretch to a place can be
-            -- one it only reaches the long way round the continent (inside
-            -- a building, on another level). A way many times the straight
-            -- line is no way round a ridge: the straight line it is.
-            if way > straight * 6 + 600 then
+
+
+
+
+
+
+
+
+
+
+
+
+
+            if way > straight * 6 + 600 and not memo.netTrust then
                 state.node, state.field = nil, nil
                 return nil
             end
-            if sameZone and not onRoad and way < straight * LONGER + 60 then
+
+
+
+
+
+
+
+
+            if sameZone and not onRoad and not crossing and FDJ.WalkNetClear and FDJ.WalkNetClear(c, px, py, tx, ty)
+                and not (FDJ.WalkNetHostile and FDJ.WalkNetHostile(c, Side(), px, py, tx, ty)) then
+                state.node, state.field = nil, nil
+                return nil
+            end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            if sameZone and not onRoad and not crossing and way < straight * LONGER + 60
+                and not (FDJ.WalkNetRidge and FDJ.WalkNetRidge(c, px, py, tx, ty) >= 200)
+                and not RidgeBlock(c, px, py, tx, ty) then
                 state.node, state.field = nil, nil
                 return nil
             end
             state.closest = Yards(px, py, X[node], Y[node])
         end
-        -- In the place's own zone: to the way's last corner (zone borders do
-        -- not run along the ridges), unless the place is right there.
+
+
         if here and here == there and straight < 80 then return Off(true) end
-        -- The corners already reached are behind: one the player stands at,
-        -- and one the player has gone by (cornerpast, M 16 Nov 2026, riding
-        -- down the river into Stranglethorn: "the arrow is basically sending
-        -- me back to Westfall" - a corner missed by more than a few yards
-        -- stayed the aim): the player is on the stretch after it, nearer its
-        -- far end than the corner is.
+
+
+
+
+
+
         local guard = 0
         while guard < 50 do
             local following = field.next[node]
@@ -493,14 +643,14 @@ do
                 past = t > 0 and Yards(px, py, nx + t * dx, ny + t * dy) <= BESIDE
             end
             if not past then break end
-            if not following then return Off(true) end -- the last corner: straight to the place
+            if not following then return Off(true) end
             node, guard = following, guard + 1
             state.closest = Yards(px, py, X[node], Y[node])
         end
         state.on, state.node, state.field = true, node, field
-        -- openmesh (2.0.13): across open ground (its points, net.mesh on)
-        -- the arrow looks up to three points ahead, so it points along
-        -- the walk and not at each point in turn.
+
+
+
         local far = node
         if net.mesh then
             for _ = 1, 3 do
@@ -509,7 +659,7 @@ do
                 far = following
             end
         end
-        local okPull, pulled = pcall(PullAhead, net, field, far, px, py) -- pullahead (2.1.1)
+        local okPull, pulled = pcall(PullAhead, net, field, far, px, py)
         if okPull and pulled and field.walk[pulled] then far = pulled end
         if far ~= node then
             state.aim, state.rest = { X[far], Y[far] }, field.walk[far]
@@ -519,36 +669,73 @@ do
         return state.aim, state.rest
     end
 
-    -- walkgrid (2.0.9, M 16 Nov 2026 in the Ruins of Zul'Kunda, the arrow to
-    -- The Third Troll Legend 54 yards off behind a wall: "It's just sending
-    -- me through walls"). Where a place's ground is known cell by cell
-    -- (FDJ.WALKGRIDS in Data/WalkNet.lua: walls, ledges, water) and both the
-    -- player and the place are on it, the arrow walks the cells: the
-    -- cheapest way from the place to every cell is worked out once, and
-    -- the arrow aims at the furthest cell of the player's way that can be
-    -- walked to in a straight line (no wall or ledge between), so it leads
-    -- round the walls and through the gaps. The place itself in a straight
-    -- line: the arrow points at it as always.
+
+
+
+
+
+
+
+
+
+
     local DIRS = { { 1, 1, 0 }, { 2, -1, 0 }, { 4, 0, 1 }, { 8, 0, -1 }, { 16, 1, 1 }, { 32, 1, -1 }, { 64, -1, 1 }, { 128, -1, -1 } }
     local KIND_COST = { [1] = 1.0, [2] = 0.8, [3] = 1.3, [4] = 2.5, [5] = 1.0, [6] = 3.0 }
-    local function HasBit(mask, bit) return math.floor(mask / bit) % 2 == 1 end
+
+    local BITT = {}
+    for k = 0, 7 do
+        local bit, t = 2 ^ k, {}
+        for m = 0, 255 do t[m] = math.floor(m / bit) % 2 == 1 end
+        BITT[bit] = t
+    end
+    local function HasBit(mask, bit)
+        local t = BITT[bit]
+        local v = t and t[mask]
+        if v ~= nil then return v end
+        return math.floor(mask / bit) % 2 == 1
+    end
     local grids
+
+
     local function Grids()
         if grids then return grids end
         grids = {}
         for _, data in ipairs(FDJ.WALKGRIDS or {}) do
+            grids[#grids + 1] = { c = data.continent, x0 = data.x0, y0 = data.y0, cell = data.cell, nx = data.nx, ny = data.ny, data = data, fields = {},
+                leave = data.leave == true, exits = type(data.exits) == "table" and data.exits or nil }
+        end
+        FDJ.WALKGRIDS = nil
+        return grids
+    end
+    local function Ready(g)
+        local data = g.data
+        if not data then return g end
+        g.data = nil
+        do
             local nx, ny = data.nx, data.ny
             local open, cost = {}, {}
+
+            local HEX = {}
+            for k = 0, 9 do HEX[48 + k] = k end
+            for k = 0, 5 do HEX[65 + k], HEX[97 + k] = 10 + k, 10 + k end
+            local byte = string.byte
             for i = 1, nx do
                 local row, kinds = data.open[i] or "", data.kind[i] or ""
+                local ob = { byte(row, 1, 2 * ny) }
+                local kb = { byte(kinds, 1, ny) }
+                local base = (i - 1) * ny
                 for j = 1, ny do
-                    local idx = (i - 1) * ny + j
-                    open[idx] = tonumber(string.sub(row, 2 * j - 1, 2 * j), 16) or 0
-                    cost[idx] = KIND_COST[tonumber(string.sub(kinds, j, j)) or 0]
-                    if not cost[idx] then open[idx] = 0 end
+                    local idx = base + j
+                    local hi, lo = HEX[ob[2 * j - 1] or 48], HEX[ob[2 * j] or 48]
+                    local c = KIND_COST[(kb[j] or 48) - 48]
+                    if c and hi and lo then
+                        open[idx], cost[idx] = hi * 16 + lo, c
+                    else
+                        open[idx] = 0
+                    end
                 end
             end
-            -- no step leads off the grid, or onto a cell that cannot be stood on
+
             for i = 1, nx do
                 for j = 1, ny do
                     local idx = (i - 1) * ny + j
@@ -556,13 +743,13 @@ do
                     if mask ~= 0 then
                         for d = 1, 8 do
                             local dir = DIRS[d]
-                            if math.floor(mask / dir[1]) % 2 == 1 then
+                            if BITT[dir[1]][mask] then
                                 local a, b = i + dir[2], j + dir[3]
                                 if a < 1 or b < 1 or a > nx or b > ny or open[(a - 1) * ny + b] == 0 then
                                     mask = mask - dir[1]
                                 elseif d > 4 then
-                                    -- a slanting step past a wall's end (one of the two
-                                    -- square ways round closed): walked square instead
+
+
                                     local viaX = HasBit(open[idx], dir[2] > 0 and 1 or 2) and HasBit(open[(a - 1) * ny + j] or 0, dir[3] > 0 and 4 or 8)
                                     local viaY = HasBit(open[idx], dir[3] > 0 and 4 or 8) and HasBit(open[(i - 1) * ny + b] or 0, dir[2] > 0 and 1 or 2)
                                     if viaX ~= viaY then mask = mask - dir[1] end
@@ -573,18 +760,17 @@ do
                     end
                 end
             end
-            grids[#grids + 1] = { c = data.continent, x0 = data.x0, y0 = data.y0, cell = data.cell, nx = nx, ny = ny, open = open, cost = cost, fields = {} }
+            g.open, g.cost = open, cost
         end
-        FDJ.WALKGRIDS = nil -- the strings are not needed again
-        return grids
+        return g
     end
-    -- The cell under (x, y): its row, column (from 0); nil off the grid.
+
     local function CellAt(g, x, y)
         local i, j = math.floor((x - g.x0) / g.cell), math.floor((y - g.y0) / g.cell)
         if i < 0 or j < 0 or i >= g.nx or j >= g.ny then return nil end
         return i, j
     end
-    -- A cell that can be stood on at (x, y): its own, else the nearest within three cells.
+
     local function Stand(g, x, y)
         local i, j = CellAt(g, x, y)
         if not i then return nil end
@@ -606,14 +792,58 @@ do
         local j = idx - 1 - i * g.ny
         return g.x0 + (i + 0.5) * g.cell, g.y0 + (j + 0.5) * g.cell
     end
-    -- From the place's cell: the cost and the yards of the cheapest way to every cell that reaches it.
-    local function GridField(g, goal)
+
+
+
+
+
+
+
+
+
+
+    local function GridField(g, goal, tx, ty, from)
         for i = 1, #g.fields do
-            if g.fields[i].goal == goal then return g.fields[i] end
+            local f = g.fields[i]
+            if f.goal == goal then
+                if not f.limit or not from or (f.dist[from] and f.dist[from] <= f.limit) then return f end
+                table.remove(g.fields, i)
+                break
+            end
         end
+        local limit
         local ny, open, cost, cell = g.ny, g.open, g.cost, g.cell
-        local dist, walk = { [goal] = 0 }, { [goal] = 0 }
-        local heapCost, heapNode, size = { 0 }, { goal }, 1
+        local dist, walk, heapCost, heapNode, size
+        if type(goal) == "number" then
+            dist, walk = { [goal] = 0 }, { [goal] = 0 }
+            heapCost, heapNode, size = { 0 }, { goal }, 1
+        else
+            dist, walk, heapCost, heapNode, size = {}, {}, {}, {}, 0
+            local edge = {}
+
+
+            local north, south = tx >= g.x0 + g.nx * cell, tx < g.x0
+            local west, east = ty >= g.y0 + ny * cell, ty < g.y0
+            local ex = g.exits or {}
+            local function Mark(s, k) return type(s) ~= "string" or string.sub(s, k, k) == "1" end
+            local function Add(i, j)
+                local idx = i * ny + j + 1
+                local out = (i == 0 and south and Mark(ex.south, j + 1)) or (i == g.nx - 1 and north and Mark(ex.north, j + 1))
+                    or (j == 0 and east and Mark(ex.east, i + 1)) or (j == ny - 1 and west and Mark(ex.west, i + 1))
+                if out and open[idx] ~= 0 and not dist[idx] then
+                    local x, y = Centre(g, idx)
+                    local d = Yards(x, y, tx, ty)
+                    dist[idx], walk[idx] = d, d
+                    edge[#edge + 1] = idx
+                end
+            end
+            for i = 0, g.nx - 1 do Add(i, 0) Add(i, ny - 1) end
+            for j = 1, ny - 2 do Add(0, j) Add(g.nx - 1, j) end
+
+            table.sort(edge, function(a, b) return dist[a] < dist[b] end)
+            for k = 1, #edge do heapCost[k], heapNode[k] = dist[edge[k]], edge[k] end
+            size = #edge
+        end
         while size > 0 do
             local c, u = heapCost[1], heapNode[1]
             local lastCost, lastNode = heapCost[size], heapNode[size]
@@ -631,11 +861,13 @@ do
                 end
                 heapCost[i], heapNode[i] = lastCost, lastNode
             end
+            if limit and c > limit then break end
+            if u == from then limit = c * 1.3 + 150 end
             if c <= dist[u] then
                 for d = 1, 8 do
                     local dir = DIRS[d]
-                    -- the step is walked towards the place: from v onto u (a hop
-                    -- down a ledge goes one way only)
+
+
                     local v = u - dir[2] * ny - dir[3]
                     if HasBit(open[v] or 0, dir[1]) then
                         local len = (d > 4 and 1.41421356 or 1) * cell
@@ -656,20 +888,20 @@ do
                 end
             end
         end
-        local field = { goal = goal, dist = dist, walk = walk }
+        local field = { goal = goal, dist = dist, walk = walk, limit = (size > 0) and limit or nil }
         if #g.fields >= 4 then table.remove(g.fields, 1) end
         g.fields[#g.fields + 1] = field
         return field
     end
-    -- Can the straight line from (ax, ay) to (bx, by) be walked: every
-    -- step from cell to cell along it open (a wall's end is not cut).
+
+
     local function Clear(g, ax, ay, bx, by)
         local i, j = CellAt(g, ax, ay)
         local ei, ej = CellAt(g, bx, by)
         if not i or not ei then return false end
         local ny, open, cell = g.ny, g.open, g.cell
         if open[i * ny + j + 1] == 0 then return false end
-        -- cell by cell along the line (each crossing of a cell's edge is one step north, south, west or east)
+
         local dx, dy = bx - ax, by - ay
         local si, sj = dx > 0 and 1 or -1, dy > 0 and 1 or -1
         local huge = math.huge
@@ -692,28 +924,51 @@ do
         end
         return i == ei and j == ej
     end
-    -- -> handled (the player and the place are on one grid and a way is
-    -- known), then the aim { x, y } and the yards from it on; no aim: the
-    -- place itself is in a straight line.
+
+
+    local function Edge(g, ax, ay, bx, by)
+        local dx, dy = bx - ax, by - ay
+        local len = math.sqrt(dx * dx + dy * dy)
+        if len < 0.001 then return nil end
+        local x1, y1 = g.x0 + g.nx * g.cell, g.y0 + g.ny * g.cell
+        local t = 1
+        if dx > 0 and bx >= x1 then t = math.min(t, (x1 - ax) / dx) elseif dx < 0 and bx < g.x0 then t = math.min(t, (g.x0 - ax) / dx) end
+        if dy > 0 and by >= y1 then t = math.min(t, (y1 - ay) / dy) elseif dy < 0 and by < g.y0 then t = math.min(t, (g.y0 - ay) / dy) end
+        t = t - g.cell * 0.25 / len
+        if t <= 0 then return nil end
+        local ex, ey = ax + dx * t, ay + dy * t
+        if not CellAt(g, ex, ey) then return nil end
+        return ex, ey
+    end
+
+
+
     local function GridAim(memo, tx, ty, px, py, c)
         if not (Number(tx) and Number(ty) and Number(px) and Number(py)) then return false end
-        local g
+        local g, off
         for _, grid in ipairs(Grids()) do
-            if grid.c == c and CellAt(grid, px, py) and CellAt(grid, tx, ty) then g = grid break end
+            if grid.c == c and CellAt(grid, px, py) then
+                if CellAt(grid, tx, ty) then g = grid break end
+                if grid.leave and not off then off = grid end
+            end
         end
+        g = g or off
         if not g then memo.walkgrid = nil return false end
+        Ready(g)
         local state = memo.walkgrid
         if state and state.g == g and Yards(state.tx, state.ty, tx, ty) < 1 and Yards(state.px, state.py, px, py) < 2 then
             return true, state.aim, state.rest
         end
-        local goal, from = Stand(g, tx, ty), Stand(g, px, py)
+        local away = CellAt(g, tx, ty) == nil
+        local goal = away and string.format("off:%.0f:%.0f", tx, ty) or Stand(g, tx, ty)
+        local from = Stand(g, px, py)
         if not goal or not from then memo.walkgrid = nil return false end
-        local field = GridField(g, goal)
+        local field = GridField(g, goal, tx, ty, from)
         local dist = field.dist
-        if not dist[from] then memo.walkgrid = nil return false end -- no way known from here
+        if not dist[from] then memo.walkgrid = nil return false end
         state = { g = g, tx = tx, ty = ty, px = px, py = py }
         memo.walkgrid = state
-        -- the player's way, cell by cell (downhill in cost), as far as 80 cells
+
         local ny, open = g.ny, g.open
         local way, at = {}, from
         for n = 1, 80 do
@@ -731,14 +986,20 @@ do
             at = best
             way[n] = at
         end
-        -- from where the player stands (the cell's middle when standing off the ground known)
+
         local sx, sy = px, py
         local si, sj = CellAt(g, px, py)
         if not si or si * ny + sj + 1 ~= from then sx, sy = Centre(g, from) end
-        if at == goal and Clear(g, sx, sy, tx, ty) then return true, nil, nil end
-        if at == goal then
-            local gx, gy = Centre(g, goal)
-            if Clear(g, sx, sy, gx, gy) then return true, nil, nil end
+        if away then
+
+            local ex, ey = Edge(g, sx, sy, tx, ty)
+            if ex and Clear(g, sx, sy, ex, ey) then return true, nil, nil end
+        else
+            if at == goal and Clear(g, sx, sy, tx, ty) then return true, nil, nil end
+            if at == goal then
+                local gx, gy = Centre(g, goal)
+                if Clear(g, sx, sy, gx, gy) then return true, nil, nil end
+            end
         end
         local aimCell
         for n = #way, 1, -1 do
@@ -752,9 +1013,9 @@ do
         return true, state.aim, state.rest
     end
 
-    -- netwalk (2.1.1): the yards of the net's way from (px, py) to (tx, ty)
-    -- on continent c, for weighing a flight against it (Systems/MapMarkers.lua,
-    -- Plan); nil when the net does not know a way.
+
+
+
     function FDJ.WalkNetYards(px, py, tx, ty, c)
         if not (Number(tx) and Number(ty) and Number(px) and Number(py)) or not CONTINENT_MAP[c] then return nil end
         local ok, yards = pcall(function()
@@ -784,14 +1045,148 @@ do
         return ok and yards or nil
     end
 
-    -- -> { x, y } (world yards) and the yards from there on, or nil.
-    -- gridOnly: a hand-made way's corner is the aim and it is near: only a
-    -- place's cells may lead to it (round a wall), not the net.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    local function Barred(c, side, ax, ay, bx, by)
+        if Crosses(c, side, ax, ay, bx, by) then return true end
+        return (FDJ.WalkNetHostile and FDJ.WalkNetHostile(c, side, ax, ay, bx, by)) and true or false
+    end
+    local function CoarseAim(memo, tx, ty, px, py, c)
+        if not (FDJ.WalkNetPath and FDJ.WalkNetClear and CONTINENT_MAP[c]) then return false end
+        if not (Number(tx) and Number(ty) and Number(px) and Number(py)) then return false end
+        local straight = Yards(px, py, tx, ty)
+        if straight < 60 or straight > 1500 then memo.coarse = nil return false end
+
+
+
+        if not (FDJ.WalkNetSolid and FDJ.WalkNetSolid(c, px, py) and FDJ.WalkNetSolid(c, tx, ty)) then return false end
+
+
+
+
+
+
+
+
+
+        local side = Side()
+        do
+            local okNet, net = pcall(Net, c)
+            if okNet and net and InCorridor(net, side, px, py) then return false end
+        end
+        local st = memo.coarse
+        if not (st and st.tx == tx and st.ty == ty and st.c == c) then
+            st = { tx = tx, ty = ty, c = c }
+            memo.coarse = st
+        end
+        if not st.x or Yards(px, py, st.x, st.y) >= 20 then
+            st.x, st.y, st.ax = px, py, nil
+            st.path = nil
+            st.clear = (FDJ.WalkNetClear(c, px, py, tx, ty) and not Barred(c, side, px, py, tx, ty)) and true or false
+            if not st.clear then
+                local corners, yards = FDJ.WalkNetPath(c, px, py, tx, ty,
+                    function(x, y) return Barred(c, side, x, y, x, y) end,
+                    function(ax, ay, bx, by) return Barred(c, side, ax, ay, bx, by) end)
+                if corners then
+                    local way = FDJ.WalkNetYards(px, py, tx, ty, c)
+
+                    if not way or yards <= way * (st.on and 1.15 or 1) then st.path = corners end
+                end
+            end
+            st.on = st.path ~= nil
+        end
+        if st.clear then return true, nil, nil end
+        local path = st.path
+        if not path then return false end
+        if not st.ax or Yards(px, py, st.ax, st.ay) >= 5 then
+            st.ax, st.ay = px, py
+            local k = 1
+            for i = #path, 1, -1 do
+                if FDJ.WalkNetClear(c, px, py, path[i][1], path[i][2]) and not Barred(c, side, px, py, path[i][1], path[i][2]) then k = i break end
+            end
+            if k == #path then
+                st.aim, st.rest = nil, nil
+            else
+                local rest = 0
+                for i = k, #path - 1 do rest = rest + Yards(path[i][1], path[i][2], path[i + 1][1], path[i + 1][2]) end
+                st.aim, st.rest = { path[k][1], path[k][2] }, rest
+            end
+        end
+        return true, st.aim, st.rest
+    end
+
+
+
+
+
+
+
+
+
+
+
+
+
+    local function SwimLine(memo, tx, ty, px, py, c)
+        if not (FDJ.WalkNetWater and CONTINENT_MAP[c]) then return false end
+        if not (Number(tx) and Number(ty) and Number(px) and Number(py)) then return false end
+        local straight = Yards(px, py, tx, ty)
+        if straight < 60 or straight > 1000 then memo.swim = nil return false end
+        local st = memo.swim
+        if not (st and st.tx == tx and st.ty == ty and st.c == c) then
+            st = { tx = tx, ty = ty, c = c }
+            memo.swim = st
+        end
+        if not st.x or Yards(px, py, st.x, st.y) >= 20 then
+            st.x, st.y, st.go = px, py, false
+            local wet = FDJ.WalkNetWater(c, px, py, tx, ty)
+            local side = Side()
+            local okNet, net = pcall(Net, c)
+
+            if wet >= 30 and not (FDJ.WalkNetRidge and FDJ.WalkNetRidge(c, px, py, tx, ty) >= 100)
+                and not Barred(c, side, px, py, tx, ty) and not (okNet and net and InCorridor(net, side, px, py)) then
+                local dry = FDJ.WalkNetYards(px, py, tx, ty, c)
+                if FDJ.WalkNetPath and FDJ.WalkNetSolid and FDJ.WalkNetSolid(c, px, py) and FDJ.WalkNetSolid(c, tx, ty) then
+                    local _, yards = FDJ.WalkNetPath(c, px, py, tx, ty,
+                        function(x, y) return Barred(c, side, x, y, x, y) end,
+                        function(ax, ay, bx, by) return Barred(c, side, ax, ay, bx, by) end)
+                    if yards and (not dry or yards < dry) then dry = yards end
+                end
+
+                if dry and (straight - wet) / 7 + wet / 4.67 < dry / 11.2 * (st.on and 1.25 or 1) then st.go = true end
+            end
+            st.on = st.go
+        end
+        return st.go == true
+    end
+
     function FDJ.WalkNetAim(memo, tx, ty, px, py, continent, gridOnly)
         if type(memo) ~= "table" then return nil end
         local okGrid, handled, aim, rest = pcall(GridAim, memo, tx, ty, px, py, continent)
         if okGrid and handled then return aim, rest end
         if gridOnly then return nil end
+        local okSwim, swim = pcall(SwimLine, memo, tx, ty, px, py, continent)
+        if okSwim and swim then return nil end
+        local okCoarse, used, coarseAim, coarseRest = pcall(CoarseAim, memo, tx, ty, px, py, continent)
+        if okCoarse and used then return coarseAim, coarseRest end
         local ok, netAim, netRest = pcall(Aim, memo, tx, ty, px, py, continent)
         if ok and netAim then return netAim, netRest end
         return nil

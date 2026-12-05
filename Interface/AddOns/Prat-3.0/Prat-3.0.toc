@@ -33,7 +33,7 @@
 ## AddonCompartmentFunc: Prat_ToggleOptionsWindow
 
 ## Author: QartemisT, formerly Sylvanaar
-## Version: 3.9.117
+## Version: 3.9.119
 ## X-Curse-Project-ID: 7473
 ## X-WoWI-ID: 10783
 ## X-Wago-ID: RNL9ae6o

@@ -88,14 +88,39 @@ function Addons:OnProfileChanged()
     end
 end
 
+-- An addon module (Favourites) that is loaded after the core has opened the database registers its defaults too late for
+-- AceDB, which copies the defaults into a section once, when it is first used. Fills in what is missing, the way AceDB's
+-- copyDefaults does: only keys the saved data does not have, in place (what the player has saved, like the favourites
+-- lists, is never touched, and the tables the rest of the addon holds stay the same tables).
+local function FillDefaults(dest, src)
+    for k, v in pairs(src) do
+        if k ~= "*" and k ~= "**" then
+            if type(v) == "table" then
+                if rawget(dest, k) == nil then rawset(dest, k, {}) end
+                if type(dest[k]) == "table" then FillDefaults(dest[k], v) end
+            elseif rawget(dest, k) == nil then
+                rawset(dest, k, v)
+            end
+        end
+    end
+end
+
+local function FillLiveDefaults(addons, addonName, dbDefaults)
+    if type(addons) ~= "table" then return end
+    if rawget(addons, addonName) == nil then rawset(addons, addonName, {}) end
+    if type(addons[addonName]) == "table" then FillDefaults(addons[addonName], dbDefaults) end
+end
+
 function Addons:SetDbDefaults(addonName, dbDefaults)
     assert(addonName and dbDefaults and type(dbDefaults) == "table", "Invalid args.")
     AtlasLoot.AtlasLootDBDefaults.profile.Addons[addonName] = dbDefaults
+    if AtlasLoot.dbRaw then FillLiveDefaults(AtlasLoot.db and AtlasLoot.db.Addons, addonName, dbDefaults) end
 end
 
 function Addons:SetGlobalDbDefaults(addonName, dbDefaults)
     assert(addonName and dbDefaults and type(dbDefaults) == "table", "Invalid args.")
     AtlasLoot.AtlasLootDBDefaults.global.Addons[addonName] = dbDefaults
+    if AtlasLoot.dbRaw then FillLiveDefaults(AtlasLoot.dbGlobal and AtlasLoot.dbGlobal.Addons, addonName, dbDefaults) end
 end
 
 function Addons:UpdateStatus(addonName)

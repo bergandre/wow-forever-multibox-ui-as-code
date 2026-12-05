@@ -2346,7 +2346,7 @@ function addon.ui.v2:RegisterRXPV2GuideWindow()
             this.closebutton:SetShown(theme.version ~= 1)
             this.classIcon:SetTexture(addon.GetV1Texture(addon.player.class))
 
-            this.iconLogo:SetTexture(theme.guideWindow.logo, nil, nil, "TRILINEAR")
+            this.iconLogo:SetTexture(theme.guideWindow.logo, nil, nil, theme.version == 2 and "TRILINEAR" or nil)
             this.settingsButton:SetNormalTexture(theme.guideWindow.settingsIcon)
             this.settingsButton:SetPushedTexture(theme.guideWindow.settingsIcon)
             this.settingsButton:SetHighlightTexture(theme.guideWindow.settingsIcon, "ADD")
@@ -2425,7 +2425,7 @@ function addon.ui.v2:RegisterRXPV2GuideWindow()
         settingsButton:SetPoint("RIGHT", guideNameFrame, "RIGHT", -16, 0)
         settingsButton:SetSize(21, 21)
 
-        iconLogo:SetTexture(theme.guideWindow.logo, nil, nil, "TRILINEAR")
+        iconLogo:SetTexture(theme.guideWindow.logo, nil, nil, theme.version == 2 and "TRILINEAR" or nil)
         settingsButton:SetNormalTexture(theme.guideWindow.settingsIcon)
         settingsButton:SetPushedTexture(theme.guideWindow.settingsIcon)
         settingsButton:SetHighlightTexture(theme.guideWindow.settingsIcon, "ADD")
@@ -3596,6 +3596,13 @@ function addon.ui.v2:RegisterRXPV2ActiveStepItem()
     local function updateElementRowText(row, element, resetPending)
         row.rxpQuestLink = nil
 
+        local icon = ""
+        if element.tag and (element.text or element.rawtext or element.tooltipText) then
+            icon = element.icon or addon.icons[element.tag] or ""
+        end
+        row.icon:SetText(icon)
+        row.icon:SetShown(icon ~= "")
+
         if element.text and element.text ~= " " then
             local questAction
 
@@ -3614,9 +3621,8 @@ function addon.ui.v2:RegisterRXPV2ActiveStepItem()
             end
         elseif element.tooltipText and element.tooltipText ~= "" then
             local text = element.tooltipText
-            local icon = element.icon or addon.icons[element.tag]
 
-            if icon and text:sub(1, #icon) == icon then text = text:sub(#icon + 1) end
+            if icon ~= "" and text:sub(1, #icon) == icon then text = text:sub(#icon + 1) end
 
             row.text:SetText(addon.ReplaceNpcIds(L(text)))
         elseif element.rawtext and element.rawtext ~= "" then
@@ -3795,15 +3801,12 @@ function addon.ui.v2:RegisterRXPV2ActiveStepItem()
         end,
 
         ["SetTitle"] = function(this, title)
-            if title == "" then
-                this.titletext:SetText("")
-                this.titletext:SetAlpha(0)
-                this.title:SetSize(10, 16)
-            else
-                this.titletext:SetAlpha(1)
-                this.title:SetAlpha(1)
-                this.titletext:SetText(title)
+            this.titletext:SetText(title)
+            if title and title ~= "" then
                 this.title:SetSize(this.titletext:GetStringWidth() + 10, 16)
+                this.title:Show()
+            else
+                this.title:Hide()
             end
         end,
 
@@ -3827,7 +3830,7 @@ function addon.ui.v2:RegisterRXPV2ActiveStepItem()
             for elementIndex = 1, #elements do
                 element = elements[elementIndex]
 
-                if watchOnly or element.text or element.rawtext or element.tooltipText then
+                if element and (watchOnly or element.text or element.rawtext or element.tooltipText) then
                     visibleCount = visibleCount + 1
                     row = rows[visibleCount]
 
@@ -3853,13 +3856,6 @@ function addon.ui.v2:RegisterRXPV2ActiveStepItem()
 
                         row.text:SetTextColor(unpack(textColor))
                         row.text:SetFont(theme.font, addon.v2:GetGuideFontSize(), "")
-
-                        if element.tag and (element.text or element.rawtext or element.tooltipText) then
-                            row.icon:SetText(element.icon or addon.icons[element.tag] or "")
-                            row.icon:Show()
-                        else
-                            row.icon:Hide()
-                        end
 
                         row.button:SetShown(not element.textOnly)
                         row:Show()

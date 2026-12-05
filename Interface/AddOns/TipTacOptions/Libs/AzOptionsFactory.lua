@@ -74,12 +74,12 @@
 if (not _G["TipTacOptionsFontSmall"]) then
 	local fontSmall = CreateFont("TipTacOptionsFontSmall");
 	fontSmall:SetFontObject(GameFontNormalSmall);
-	do local path, size = GameFontNormalSmall:GetFont(); fontSmall:SetFont(path, size, "OUTLINE"); end -- outline makes the text look a bit bolder
+	do local path, size = GameFontNormalSmall:GetFont(); fontSmall:SetFont(path, size + 1.5, "OUTLINE"); end -- outline makes the text look a bit bolder
 	fontSmall:SetTextColor(0.659, 0.643, 0.478);
 	
 	local fontNormal = CreateFont("TipTacOptionsFontNormal");
 	fontNormal:SetFontObject(GameFontNormal);
-	do local path, size = GameFontNormal:GetFont(); fontNormal:SetFont(path, size, "OUTLINE"); end
+	do local path, size = GameFontNormal:GetFont(); fontNormal:SetFont(path, size + 1.5, "OUTLINE"); end
 	fontNormal:SetTextColor(0.659, 0.643, 0.478);
 end
 

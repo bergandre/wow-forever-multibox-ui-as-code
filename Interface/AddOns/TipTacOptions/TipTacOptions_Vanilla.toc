@@ -1,5 +1,5 @@
 ## Interface: 11509
-## Version: 11.14.26
+## Version: 11.29.26
 ## IconTexture: Interface\AddOns\TipTacOptions\media\tiptac_logo
 ## Title: TipTacOptions
 ## Author: Frozn45, Aezay (Earthen Ring EU)

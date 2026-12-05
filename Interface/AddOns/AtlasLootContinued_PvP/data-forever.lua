@@ -83,46 +83,6 @@ local KEYS = {	-- Keys
 	},
 }
 
-local HORDE, ALLIANCE, RANK_FORMAT = "Horde", "Alliance", AL["|cff33ff99Rank:|r %s"]
-local GetRankName, GetRankIcon = AtlasLoot.Data.Requirements.GetPvPRankName, AtlasLoot.Data.Requirements.GetPvPRankIcon
-local PVP_RANKS = {	-- Keys
-	name = AL["PvP Ranks"],
-	TableType = ICON_ITTYPE,
-	ExtraList = true,
-	[NORMAL_DIFF] = {
-		{ 1, 136782, FACTION_HORDE },
-		{ 2, GetRankIcon(1), GetRankName(1, HORDE), format(RANK_FORMAT, 1) },
-		{ 3, GetRankIcon(2), GetRankName(2, HORDE), format(RANK_FORMAT, 2) },
-		{ 4, GetRankIcon(3), GetRankName(3, HORDE), format(RANK_FORMAT, 3) },
-		{ 5, GetRankIcon(4), GetRankName(4, HORDE), format(RANK_FORMAT, 4) },
-		{ 6, GetRankIcon(5), GetRankName(5, HORDE), format(RANK_FORMAT, 5) },
-		{ 7, GetRankIcon(6), GetRankName(6, HORDE), format(RANK_FORMAT, 6) },
-		{ 8, GetRankIcon(7), GetRankName(7, HORDE), format(RANK_FORMAT, 7) },
-		{ 9, GetRankIcon(8), GetRankName(8, HORDE), format(RANK_FORMAT, 8) },
-		{ 10, GetRankIcon(9), GetRankName(9, HORDE), format(RANK_FORMAT, 9) },
-		{ 11, GetRankIcon(10), GetRankName(10, HORDE), format(RANK_FORMAT, 10) },
-		{ 12, GetRankIcon(11), GetRankName(11, HORDE), format(RANK_FORMAT, 11) },
-		{ 13, GetRankIcon(12), GetRankName(12, HORDE), format(RANK_FORMAT, 12) },
-		{ 14, GetRankIcon(13), GetRankName(13, HORDE), format(RANK_FORMAT, 13) },
-		{ 15, GetRankIcon(14), GetRankName(14, HORDE), format(RANK_FORMAT, 14) },
-		{ 16, 136781, FACTION_ALLIANCE },
-		{ 17, GetRankIcon(1), GetRankName(1, ALLIANCE), format(RANK_FORMAT, 1) },
-		{ 18, GetRankIcon(2), GetRankName(2, ALLIANCE), format(RANK_FORMAT, 2) },
-		{ 19, GetRankIcon(3), GetRankName(3, ALLIANCE), format(RANK_FORMAT, 3) },
-		{ 20, GetRankIcon(4), GetRankName(4, ALLIANCE), format(RANK_FORMAT, 4) },
-		{ 21, GetRankIcon(5), GetRankName(5, ALLIANCE), format(RANK_FORMAT, 5) },
-		{ 22, GetRankIcon(6), GetRankName(6, ALLIANCE), format(RANK_FORMAT, 6) },
-		{ 23, GetRankIcon(7), GetRankName(7, ALLIANCE), format(RANK_FORMAT, 7) },
-		{ 24, GetRankIcon(8), GetRankName(8, ALLIANCE), format(RANK_FORMAT, 8) },
-		{ 25, GetRankIcon(9), GetRankName(9, ALLIANCE), format(RANK_FORMAT, 9) },
-		{ 26, GetRankIcon(10), GetRankName(10, ALLIANCE), format(RANK_FORMAT, 10) },
-		{ 27, GetRankIcon(11), GetRankName(11, ALLIANCE), format(RANK_FORMAT, 11) },
-		{ 28, GetRankIcon(12), GetRankName(12, ALLIANCE), format(RANK_FORMAT, 12) },
-		{ 29, GetRankIcon(13), GetRankName(13, ALLIANCE), format(RANK_FORMAT, 13) },
-		{ 30, GetRankIcon(14), GetRankName(14, ALLIANCE), format(RANK_FORMAT, 14) },
-	},
-}
-
 --[[
 0 - Unknown
 1 - Hated
@@ -254,7 +214,6 @@ data["AlteracValleyForever"] = {
 				{ 17, 19031 }, -- Frostwolf Battle Tabard
 			},
 		},
-		PVP_RANKS,
 	},
 }
 
@@ -483,7 +442,6 @@ data["WarsongGulchForever"] = {
 				{ 21, 19066 }, -- Warsong Gulch Runecloth Bandage
 			},
 		},
-		PVP_RANKS,
 	},
 }
 
@@ -698,7 +656,160 @@ data["ArathiBasinForever"] = {
 				{ 23, 20072 }, -- Defiler's Talisman
 			},
 		},
-		PVP_RANKS,
+	},
+}
+
+data["DarkspearIslandsForever"] = {
+	name = AL["Darkspear Islands"],
+	ContentType = PVP_CONTENT,
+	LoadDifficulty = LOAD_DIFF,
+	ContentPhase = 1,
+	items = {
+		{ -- DarkspearRepExalted
+			name = _G["FACTION_STANDING_LABEL8"],
+			[ALLIANCE_DIFF] = {
+				{ 1, "f2799rep8" },
+				{ 2, 271956 }, -- Theramore Epaulets (item level 65)
+				{ 3, 271957 }, -- Theramore Mantle (item level 65)
+				{ 4, 271955 }, -- Theramore Pauldrons (item level 65)
+				{ 5, 272957 }, -- Theramore Shoulderguards (item level 65)
+				{ 6, 271953 }, -- Theramore Shoulderpads (item level 65)
+				{ 7, 271954 }, -- Theramore Shoulders (item level 65)
+				{ 8, 271959 }, -- Theramore Spaulders (item level 65)
+				{ 16, 271940 }, -- Theramore Gauntlets (item level 65)
+				{ 17, 271941 }, -- Theramore Gauntlets (item level 55)
+				{ 18, 271948 }, -- Theramore Gloves (item level 65)
+				{ 19, 271949 }, -- Theramore Gloves (item level 55)
+				{ 20, 271950 }, -- Theramore Handguards (item level 65)
+				{ 21, 271951 }, -- Theramore Handguards (item level 55)
+				{ 22, 271945 }, -- Theramore Handwraps (item level 65)
+				{ 23, 271946 }, -- Theramore Handwraps (item level 55)
+			},
+			[HORDE_DIFF] = {
+				{ 1, "f2798rep8" },
+				{ 2, 272106 }, -- Darkspear Epaulets (item level 65)
+				{ 3, 272107 }, -- Darkspear Mantle (item level 65)
+				{ 4, 272105 }, -- Darkspear Pauldrons (item level 65)
+				{ 5, 272958 }, -- Darkspear Shoulderguards (item level 65)
+				{ 6, 272103 }, -- Darkspear Shoulderpads (item level 65)
+				{ 7, 272104 }, -- Darkspear Shoulders (item level 65)
+				{ 8, 272108 }, -- Darkspear Spaulders (item level 65)
+				{ 16, 272095 }, -- Raider Gauntlets (item level 65)
+				{ 17, 272096 }, -- Raider Gauntlets (item level 55)
+				{ 18, 272099 }, -- Raider Gloves (item level 65)
+				{ 19, 272100 }, -- Raider Gloves (item level 55)
+				{ 20, 272101 }, -- Raider Handguards (item level 65)
+				{ 21, 272102 }, -- Raider Handguards (item level 55)
+				{ 22, 272097 }, -- Raider Handwraps (item level 65)
+				{ 23, 272098 }, -- Raider Handwraps (item level 55)
+			},
+		},
+		{ -- DarkspearRepRevered
+			name = _G["FACTION_STANDING_LABEL7"],
+			[ALLIANCE_DIFF] = {
+				{ 1, "f2799rep7" },
+				{ 2, 271924 }, -- Rebels' Rugged Reaper (item level 63)
+				{ 3, 271925 }, -- Rebels' Rugged Reaper (item level 53)
+				{ 4, 271926 }, -- Rebels' Rugged Reaper (item level 43)
+				{ 6, 271928 }, -- Clever Expeditionary's Spellblade (item level 63)
+				{ 7, 271929 }, -- Clever Expeditionary's Spellblade (item level 53)
+				{ 8, 271930 }, -- Clever Expeditionary's Spellblade (item level 43)
+				{ 10, 271936 }, -- Guerrilla's Jagged Mace (item level 63)
+				{ 11, 271937 }, -- Guerrilla's Jagged Mace (item level 53)
+				{ 12, 271938 }, -- Guerrilla's Jagged Mace (item level 43)
+				{ 16, 271932 }, -- Insurgent's Manifesto (item level 63)
+				{ 17, 271933 }, -- Insurgent's Manifesto (item level 53)
+				{ 18, 271934 }, -- Insurgent's Manifesto (item level 43)
+			},
+			[HORDE_DIFF] = {
+				{ 1, "f2798rep7" },
+				{ 2, 272079 }, -- Darkspear Raider's Reaper (item level 63)
+				{ 3, 272080 }, -- Darkspear Raider's Reaper (item level 53)
+				{ 4, 272081 }, -- Darkspear Raider's Reaper (item level 43)
+				{ 5, 272082 }, -- Darkspear Raider's Reaper (item level 33)
+				{ 7, 272083 }, -- Darkspear Insurgent's Spellblade (item level 63)
+				{ 8, 272084 }, -- Darkspear Insurgent's Spellblade (item level 53)
+				{ 9, 272085 }, -- Darkspear Insurgent's Spellblade (item level 43)
+				{ 10, 272086 }, -- Darkspear Insurgent's Spellblade (item level 33)
+				{ 12, 272091 }, -- Darkspear Skirmisher's Bludgeon (item level 63)
+				{ 13, 272092 }, -- Darkspear Skirmisher's Bludgeon (item level 53)
+				{ 14, 272093 }, -- Darkspear Skirmisher's Bludgeon (item level 43)
+				{ 15, 272094 }, -- Darkspear Skirmisher's Bludgeon (item level 33)
+				{ 17, 272087 }, -- Tome of the Darkspear Prophecy (item level 63)
+				{ 18, 272088 }, -- Tome of the Darkspear Prophecy (item level 53)
+				{ 19, 272089 }, -- Tome of the Darkspear Prophecy (item level 43)
+				{ 20, 272090 }, -- Tome of the Darkspear Prophecy (item level 33)
+			},
+		},
+		{ -- DarkspearRepHonored
+			name = _G["FACTION_STANDING_LABEL6"],
+			[ALLIANCE_DIFF] = {
+				{ 1, "f2799rep6" },
+				{ 2, 271917 }, -- Seal of the Expedition (item level 63)
+				{ 3, 271918 }, -- Seal of the Expedition (item level 53)
+				{ 4, 271919 }, -- Seal of the Expedition (item level 43)
+				{ 6, 271913 }, -- Militant's Band (item level 63)
+				{ 7, 271914 }, -- Militant's Band (item level 53)
+				{ 8, 271915 }, -- Militant's Band (item level 43)
+				{ 10, 271908 }, -- Theramore Signet (item level 63)
+				{ 11, 271909 }, -- Theramore Signet (item level 53)
+				{ 12, 271910 }, -- Theramore Signet (item level 43)
+				{ 16, 271907 }, -- Expeditionary's Cape (item level 63)
+				{ 17, 271921 }, -- Expeditionary's Cape (item level 53)
+				{ 18, 271922 }, -- Expeditionary's Cape (item level 43)
+			},
+			[HORDE_DIFF] = {
+				{ 1, "f2798rep6" },
+				{ 2, 272072 }, -- Darkspear Warding Pendant (item level 63)
+				{ 3, 272073 }, -- Darkspear Warding Pendant (item level 53)
+				{ 4, 272074 }, -- Darkspear Warding Pendant (item level 43)
+				{ 5, 272075 }, -- Darkspear Warding Pendant (item level 33)
+				{ 7, 272068 }, -- Darkspear Signet (item level 63)
+				{ 8, 272069 }, -- Darkspear Signet (item level 53)
+				{ 9, 272070 }, -- Darkspear Signet (item level 43)
+				{ 10, 272071 }, -- Darkspear Signet (item level 33)
+				{ 12, 272064 }, -- Insurgent's Band (item level 63)
+				{ 13, 272065 }, -- Insurgent's Band (item level 53)
+				{ 14, 272066 }, -- Insurgent's Band (item level 43)
+				{ 15, 272067 }, -- Insurgent's Band (item level 33)
+				{ 17, 272063 }, -- Darkspear Raider's Cloak (item level 63)
+				{ 18, 272076 }, -- Darkspear Raider's Cloak (item level 53)
+				{ 19, 272077 }, -- Darkspear Raider's Cloak (item level 43)
+				{ 20, 272078 }, -- Darkspear Raider's Cloak (item level 33)
+			},
+		},
+		{ -- DarkspearRepFriendly
+			name = _G["FACTION_STANDING_LABEL5"],
+			[ALLIANCE_DIFF] = {
+				{ 1, "f2799rep5" },
+				{ 2, 271903 }, -- Enriched Seal (item level 53)
+				{ 3, 271905 }, -- Enriched Seal (item level 38)
+				{ 5, 271906 }, -- Volunteer's Lucky Seal (item level 53)
+				{ 6, 271904 }, -- Volunteer's Lucky Seal (item level 38)
+			},
+			[HORDE_DIFF] = {
+				{ 1, "f2798rep5" },
+				{ 2, 272061 }, -- Darkspear Voodoo Seal (item level 53)
+				{ 3, 272059 }, -- Darkspear Voodoo Seal (item level 38)
+				{ 5, 272060 }, -- Relentless Raider's Seal (item level 53)
+				{ 6, 272062 }, -- Relentless Raider's Seal (item level 38)
+			},
+		},
+		{ -- DarkspearQuests
+			name = AL["Quest Rewards"],
+			[ALLIANCE_DIFF] = {
+				{ 1, 274895 }, -- Darkspear Islands Mark of Honor
+				{ 2, 285168 }, -- Theramore Basic Care Package
+				{ 3, 285169 }, -- Theramore Standard Care Package
+				{ 4, 285170 }, -- Theramore Advanced Care Package
+			},
+			[HORDE_DIFF] = {
+				{ 1, 274895 }, -- Darkspear Islands Mark of Honor
+				{ 2, 285171 }, -- Darkspear Basic Care Package
+				{ 3, 285172 }, -- Darkspear Standard Care Package
+				{ 4, 285173 }, -- Darkspear Advanced Care Package
+			},
+		},
 	},
 }
 
@@ -753,52 +864,40 @@ data["ClassSetsForever"] = {
 			ContentPhase = 2,
 			[ALLIANCE_DIFF] = {
 				{ 1, 346 }, -- Warlock (Threads)
-				{ 2, 547 }, -- Warlock (Dreadgear)
-				{ 3, 344 }, -- Priest (Raiment)
-				{ 4, 2075 }, -- Priest (Investiture)
-				{ 5, 343 }, -- Mage (Regalia)
-				{ 6, 348 }, -- Rogue (Vestments)
-				{ 7, 548 }, -- Rogue (Guard)
-				{ 8, 381 }, -- Druid (Sanctuary)
-				{ 9, 551 }, -- Druid (Refuge)
-				{ 10, 2081 }, -- Druid (Wildhide)
-				{ 11, 362 }, -- Hunter (Pursuit)
-				{ 12, 550 }, -- Hunter (Pursuance)
-				{ 13, 282 }, -- Warrior (Battlegear)
-				{ 14, 545 }, -- Warrior (Battlearmor)
-				{ 15, 401 }, -- Paladin (Aegis)
-				{ 16, 544 }, -- Paladin (Redoubt)
-				{ 17, 2086 }, -- Paladin (Vindication)
-				{ 18, 2088 }, -- Shaman (Earthshaker)
-				{ 19, 2092 }, -- Shaman (Wartide)
-				{ 20, 2096 }, -- Shaman (Thunderfist)
+				{ 2, 344 }, -- Priest (Raiment)
+				{ 3, 2075 }, -- Priest (Investiture)
+				{ 4, 343 }, -- Mage (Regalia)
+				{ 5, 348 }, -- Rogue (Vestments)
+				{ 6, 381 }, -- Druid (Sanctuary)
+				{ 7, 551 }, -- Druid (Refuge)
+				{ 8, 2081 }, -- Druid (Wildhide)
+				{ 9, 362 }, -- Hunter (Pursuit)
+				{ 10, 282 }, -- Warrior (Battlegear)
+				{ 11, 401 }, -- Paladin (Aegis)
+				{ 12, 2086 }, -- Paladin (Vindication)
+				{ 13, 2088 }, -- Shaman (Earthshaker)
+				{ 14, 2092 }, -- Shaman (Wartide)
+				{ 15, 2096 }, -- Shaman (Thunderfist)
 			},
 
 			[HORDE_DIFF] = {
 				{ 1, 345 }, -- Warlock (Threads)
-				{ 2, 541 }, -- Warlock (Dreadgear)
-				{ 3, 540 }, -- Priest (Investiture)
-				{ 4, 549 }, -- Priest (Raiment)
-				{ 5, 2072 }, -- Priest (Investiture)
-				{ 6, 542 }, -- Mage (Arcanum)
-				{ 7, 546 }, -- Mage (Regalia)
-				{ 8, 522 }, -- Rogue (Vestments)
-				{ 9, 382 }, -- Druid (Sanctuary)
-				{ 10, 539 }, -- Druid (Refuge)
-				{ 11, 2080 }, -- Druid (Wildhide)
-				{ 12, 361 }, -- Hunter (Pursuit)
-				{ 13, 543 }, -- Hunter (Pursuance)
-				{ 14, 281 }, -- Warrior (Battlegear)
-				{ 15, 537 }, -- Warrior (Battlearmor)
-				{ 16, 2082 }, -- Paladin (Aegis)
-				{ 17, 2084 }, -- Paladin (Vindication)
-				{ 18, 301 }, -- Shaman (Earthshaker)
-				{ 19, 538 }, -- Shaman (Stormcaller)
-				{ 20, 2090 }, -- Shaman (Wartide)
-				{ 21, 2094 }, -- Shaman (Thunderfist)
+				{ 2, 549 }, -- Priest (Raiment)
+				{ 3, 2072 }, -- Priest (Investiture)
+				{ 4, 546 }, -- Mage (Regalia)
+				{ 5, 522 }, -- Rogue (Vestments)
+				{ 6, 382 }, -- Druid (Sanctuary)
+				{ 7, 539 }, -- Druid (Refuge)
+				{ 8, 2080 }, -- Druid (Wildhide)
+				{ 9, 361 }, -- Hunter (Pursuit)
+				{ 10, 281 }, -- Warrior (Battlegear)
+				{ 11, 2082 }, -- Paladin (Aegis)
+				{ 12, 2084 }, -- Paladin (Vindication)
+				{ 13, 301 }, -- Shaman (Earthshaker)
+				{ 14, 2090 }, -- Shaman (Wartide)
+				{ 15, 2094 }, -- Shaman (Thunderfist)
 			},
 		},
-		PVP_RANKS,
 	},
 }
 
@@ -807,51 +906,114 @@ data["ArmorForever"] = {
 	ContentType = GENERAL_CONTENT,
 	LoadDifficulty = LOAD_DIFF,
 	ContentPhase = 2,
+	NewPage = "2026-12-02", -- NEW in the page list until opened
 	items = {
-		{ -- PVPWeapons
-			name = AL["Armor"],
+		{ -- PremierArmorWristWaist
+			name = AL["Premier Wrists and Belts"],
 			[ALLIANCE_DIFF] = {
-				{ 1, 18456 }, -- Sergeant Major's Silk Cuffs
-				{ 2, 18457 }, -- Sergeant Major's Silk Cuffs
-				{ 4, 18452 }, -- Sergeant Major's Leather Armsplints
-				{ 5, 18453 }, -- Sergeant Major's Leather Armsplints
-				{ 7, 18448 }, -- Sergeant Major's Chain Armguards
-				{ 8, 18449 }, -- Sergeant Major's Chain Armguards
-				{ 10, 18445 }, -- Sergeant Major's Plate Wristguards
-				{ 11, 18447 }, -- Sergeant Major's Plate Wristguards
-				{ 13, 18454 }, -- Sergeant Major's Dragonhide Armsplints
-				{ 14, 18455 }, -- Sergeant Major's Dragonhide Armsplints
-				{ 16,  18664 }, -- A Treatise on Military Ranks
-				{ 18, 18443 }, -- Master Sergeant's Insignia (58)
-				{ 19, 18444 }, -- Master Sergeant's Insignia (45)
-				{ 20, 18442 }, -- Master Sergeant's Insignia (30)
-				{ 22,  15196 }, -- Private's Tabard
-				{ 24, 16342 }, -- Sergeant's Cape (58)
-				{ 25, 18441 }, -- Sergeant's Cape (45)
-				{ 26, 18440 }, -- Sergeant's Cape (3)
+				{ 1, 272795 }, -- Premier Dreadweave Bracers
+				{ 2, 273444 }, -- Premier Mooncloth Cuffs
+				{ 3, 272702 }, -- Premier Silk Cuffs
+				{ 4, 272811 }, -- Premier Voidcloth Cuffs
+				{ 5, 272707 }, -- Premier Beasthide Armsplints
+				{ 6, 272834 }, -- Premier Dreamhide Armsplints
+				{ 7, 272706 }, -- Premier Leather Bracers
+				{ 8, 272835 }, -- Premier Lunarhide Armsplints
+				{ 9, 272830 }, -- Premier Chainmail Armguards
+				{ 10, 274182 }, -- Premier Flatmail Wristguards
+				{ 11, 274223 }, -- Premier Linkmail Wristguards
+				{ 12, 274215 }, -- Premier Scalemail Wristguards
+				{ 13, 272721 }, -- Premier Chevalier Armsplints
+				{ 14, 273364 }, -- Premier Luminous Armsplints
+				{ 15, 272828 }, -- Premier Plate Wristguards
+				{ 16, 272797 }, -- Premier Dreadweave Belt
+				{ 17, 273449 }, -- Premier Mooncloth Cord
+				{ 18, 272700 }, -- Premier Silk Sash
+				{ 19, 272813 }, -- Premier Voidcloth Cord
+				{ 20, 272711 }, -- Premier Beasthide Girdle
+				{ 21, 273378 }, -- Premier Dreamhide Girdle
+				{ 22, 272710 }, -- Premier Leather Belt
+				{ 23, 273369 }, -- Premier Lunarhide Girdle
+				{ 24, 272712 }, -- Premier Chainmail Girdle
+				{ 25, 274214 }, -- Premier Flatmail Girdle
+				{ 26, 274224 }, -- Premier Linkmail Girdle
+				{ 27, 274225 }, -- Premier Scalemail Girdle
+				{ 28, 272720 }, -- Premier Chevalier Cinch
+				{ 29, 273366 }, -- Premier Luminous Cinch
+				{ 30, 273325 }, -- Premier Plate Girdle
 			},
 			[HORDE_DIFF] = {
-				{ 1, 16486 }, -- First Sergeant's Silk Cuffs
-				{ 2, 18437 }, -- First Sergeant's Silk Cuffs
-				{ 4, 16497 }, -- First Sergeant's Leather Armguards
-				{ 5, 18435 }, -- First Sergeant's Leather Armguards
-				{ 7, 18429 }, -- First Sergeant's Plate Bracers
-				{ 8, 18430 }, -- First Sergeant's Plate Bracers
-				{ 10, 16532 }, -- First Sergeant's Mail Wristguards
-				{ 11, 18432 }, -- First Sergeant's Mail Wristguards
-				{ 13, 18434 }, -- First Sergeant's Dragonhide Armguards
-				{ 14, 18436 }, -- First Sergeant's Dragonhide Armguards
-				{ 16, 18675 }, -- Military Ranks of the Horde & Alliance
-				{ 18, 16335 }, -- Senior Sergeant's Insignia (58)
-				{ 19, 18428 }, -- Senior Sergeant's Insignia (45)
-				{ 20, 15200 }, -- Senior Sergeant's Insignia (30)
-				{ 22, 15197 }, -- Scout's Tabard
-				{ 24, 18461 }, -- Sergeant's Cloak (58)
-				{ 25, 16341 }, -- Sergeant's Cloak (45)
-				{ 26, 18427 }, -- Sergeant's Cloak (30)
+				{ 1, 272551 }, -- Premier Felweave Bracers
+				{ 2, 272454 }, -- Premier Magus Cuffs
+				{ 3, 272567 }, -- Premier Satin Cuffs
+				{ 4, 273450 }, -- Premier Silken Cuffs
+				{ 5, 272582 }, -- Premier Dragonhide Armguards
+				{ 6, 272461 }, -- Premier Kodohide Armguards
+				{ 7, 272465 }, -- Premier Shadowhide Armguards
+				{ 8, 273381 }, -- Premier Wyrmhide Armguards
+				{ 9, 272483 }, -- Premier Chain Bracers
+				{ 10, 272497 }, -- Premier Linked Wristguards
+				{ 11, 273353 }, -- Premier Mail Wristguards
+				{ 12, 273361 }, -- Premier Ringmail Wristguards
+				{ 13, 274257 }, -- Premier Lamellar Armsplints
+				{ 14, 272579 }, -- Premier Mortarplate Bracers
+				{ 15, 274229 }, -- Premier Scaled Armsplints
+				{ 16, 272550 }, -- Premier Felweave Belt
+				{ 17, 272456 }, -- Premier Magus Belt
+				{ 18, 272566 }, -- Premier Satin Sash
+				{ 19, 275437 }, -- Premier Silken Sash
+				{ 20, 272463 }, -- Premier Dragonhide Waistband
+				{ 21, 273367 }, -- Premier Kodohide Waistband
+				{ 22, 272468 }, -- Premier Shadowhide Girdle
+				{ 23, 273388 }, -- Premier Wyrmhide Waistband
+				{ 24, 272494 }, -- Premier Chain Girdle
+				{ 25, 273352 }, -- Premier Linked Girdle
+				{ 26, 273372 }, -- Premier Mail Girdle
+				{ 27, 273362 }, -- Premier Ringmail Girdle
+				{ 28, 274259 }, -- Premier Lamellar Cinch
+				{ 29, 273324 }, -- Premier Mortarplate Girdle
+				{ 30, 274228 }, -- Premier Scaled Cinch
 			},
 		},
-		PVP_RANKS,
+		{ -- PremierArmorOther
+			name = AL["Premier Armor, Cloaks and Seals"],
+			[ALLIANCE_DIFF] = {
+				{ 1, 272727 }, -- Premier Leather Veil
+				{ 2, 272729 }, -- Premier Leather Spaulders
+				{ 4, 272699 }, -- Premier Sergeant's Cape
+				{ 5, 272698 }, -- Premier Sergeant's Cloak
+				{ 7, 272694 }, -- Private's Tabard
+				{ 8, 272695 }, -- Knight's Colors
+				{ 16, 275229 }, -- Premier Emboldened Shoulder Seal
+				{ 17, 275238 }, -- Premier Emboldened Chest Seal
+				{ 18, 275239 }, -- Premier Emboldened Hands Seal
+				{ 19, 275240 }, -- Premier Emboldened Wrist Seal
+				{ 20, 275241 }, -- Premier Emboldened Head Seal
+				{ 21, 275242 }, -- Premier Emboldened Legs Seal
+				{ 22, 275243 }, -- Premier Emboldened Feet Seal
+				{ 23, 275244 }, -- Premier Emboldened Belt Seal
+			},
+			[HORDE_DIFF] = {
+				{ 1, 272491 }, -- Premier Chain Headguard
+				{ 2, 272480 }, -- Premier Mortarplate Headguard
+				{ 3, 272640 }, -- Premier Chain Shoulders
+				{ 4, 272637 }, -- Premier Mortarplate Shoulders
+				{ 5, 272548 }, -- Premier Felweave Robe
+				{ 6, 272553 }, -- Premier Felweave Gloves
+				{ 8, 272589 }, -- Premier Sergeant's Cape
+				{ 9, 272578 }, -- Premier Sergeant's Cloak
+				{ 11, 272449 }, -- Scout's Tabard
+				{ 12, 272450 }, -- Stone Guard's Herald
+				{ 16, 275229 }, -- Premier Emboldened Shoulder Seal
+				{ 17, 275238 }, -- Premier Emboldened Chest Seal
+				{ 18, 275239 }, -- Premier Emboldened Hands Seal
+				{ 19, 275240 }, -- Premier Emboldened Wrist Seal
+				{ 20, 275241 }, -- Premier Emboldened Head Seal
+				{ 21, 275242 }, -- Premier Emboldened Legs Seal
+				{ 22, 275243 }, -- Premier Emboldened Feet Seal
+				{ 23, 275244 }, -- Premier Emboldened Belt Seal
+			},
+		},
 	},
 }
 
@@ -860,57 +1022,59 @@ data["WeaponsForever"] = {
 	ContentType = GENERAL_CONTENT,
 	LoadDifficulty = LOAD_DIFF,
 	ContentPhase = 2,
+	NewPage = "2026-12-02", -- NEW in the page list until opened
 	items = {
-		{ -- PVPWeapons
-			name = AL["Weapons"],
+		{ -- PremierWeapons
+			name = AL["Premier Weapons"],
 			[ALLIANCE_DIFF] = {
-				{ 1,  18827 }, -- Grand Marshal's Handaxe
-				{ 2,  18830 }, -- Grand Marshal's Sunderer
-				{ 3,  18838 }, -- Grand Marshal's Dirk
-				{ 4,  23451 }, -- Grand Marshal's Mageblade
-				{ 5,  18843 }, -- Grand Marshal's Right Hand Blade
-				{ 6,  18847 }, -- Grand Marshal's Left Hand Blade
-				{ 7,  18865 }, -- Grand Marshal's Punisher
-				{ 8, 23454 }, -- Grand Marshal's Warhammer
-				{ 9, 23455 }, -- Grand Marshal's Demolisher
-				{ 10, 18867 }, -- Grand Marshal's Battle Hammer
-				{ 11, 12584 }, -- Grand Marshal's Longsword
-				{ 12, 23456 }, -- Grand Marshal's Swiftblade
-				{ 13, 18876 }, -- Grand Marshal's Claymore
-				{ 16,  18869 }, -- Grand Marshal's Glaive
-				{ 17,  18873 }, -- Grand Marshal's Stave
-				{ 18,  18833 }, -- Grand Marshal's Bullseye
-				{ 19,  18836 }, -- Grand Marshal's Repeater
-				{ 20,  18855 }, -- Grand Marshal's Hand Cannon
-				{ 21,  18825 }, -- Grand Marshal's Aegis
-				{ 22,  23452 }, -- Grand Marshal's Tome of Power
-				{ 23, 23453 }, -- Grand Marshal's Tome of Restoration
+				{ 1, 272843 }, -- Premier Grand Marshal's Dirk
+				{ 2, 272839 }, -- Premier Grand Marshal's Handaxe
+				{ 3, 272845 }, -- Premier Grand Marshal's Left Hand Blade
+				{ 4, 272693 }, -- Premier Grand Marshal's Longsword
+				{ 5, 272856 }, -- Premier Grand Marshal's Mageblade
+				{ 6, 272847 }, -- Premier Grand Marshal's Punisher
+				{ 7, 272844 }, -- Premier Grand Marshal's Right Hand Blade
+				{ 8, 272859 }, -- Premier Grand Marshal's Swiftblade
+				{ 9, 272857 }, -- Premier Grand Marshal's Warhammer
+				{ 11, 272841 }, -- Premier Grand Marshal's Bullseye
+				{ 12, 272846 }, -- Premier Grand Marshal's Hand Cannon
+				{ 13, 272842 }, -- Premier Grand Marshal's Repeater
+				{ 16, 272848 }, -- Premier Grand Marshal's Battle Hammer
+				{ 17, 272851 }, -- Premier Grand Marshal's Claymore
+				{ 18, 272858 }, -- Premier Grand Marshal's Demolisher
+				{ 19, 272849 }, -- Premier Grand Marshal's Glaive
+				{ 20, 272850 }, -- Premier Grand Marshal's Stave
+				{ 21, 272840 }, -- Premier Grand Marshal's Sunderer
+				{ 23, 272838 }, -- Premier Grand Marshal's Aegis
+				{ 24, 278468 }, -- Premier Grand Marshal's Barricade
+				{ 26, 278158 }, -- Premier Grand Marshal's Tome of Power
+				{ 27, 278157 }, -- Premier Grand Marshal's Tome of Restoration
 			},
 			[HORDE_DIFF] = {
-				{ 1, 18828 }, -- High Warlord's Cleaver
-				{ 2, 18831 }, -- High Warlord's Battle Axe
-				{ 3, 18840 }, -- High Warlord's Razor
-				{ 4, 23466 }, -- High Warlord's Spellblade
-				{ 5, 18844 }, -- High Warlord's Right Claw
-				{ 6, 18848 }, -- High Warlord's Left Claw
-				{ 7, 18866 }, -- High Warlord's Bludgeon
-				{ 8, 23464 }, -- High Warlord's Battle Mace
-				{ 9, 23465 }, -- High Warlord's Destroyer
-				{ 10, 18868 }, -- High Warlord's Pulverizer
-				{ 11, 16345 }, -- High Warlord's Blade
-				{ 12, 23467 }, -- High Warlord's Quickblade
-				{ 13, 18877 }, -- High Warlord's Greatsword
-				{ 16, 18871 }, -- High Warlord's Pig Sticker
-				{ 17, 18874 }, -- High Warlord's War Staff
-				{ 18, 18835 }, -- High Warlord's Recurve
-				{ 19, 18837 }, -- High Warlord's Crossbow
-				{ 20, 18860 }, -- High Warlord's Street Sweeper
-				{ 21, 18826 }, -- High Warlord's Shield Wall
-				{ 22, 23468 }, -- High Warlord's Tome of Destruction
-				{ 23, 23469 }, -- High Warlord's Tome of Mending
+				{ 1, 272681 }, -- Premier High Warlord's Battle Mace
+				{ 2, 272452 }, -- Premier High Warlord's Blade
+				{ 3, 272600 }, -- Premier High Warlord's Bludgeon
+				{ 4, 272592 }, -- Premier High Warlord's Cleaver
+				{ 5, 272598 }, -- Premier High Warlord's Left Claw
+				{ 6, 272684 }, -- Premier High Warlord's Quickblade
+				{ 7, 272596 }, -- Premier High Warlord's Razor
+				{ 8, 272597 }, -- Premier High Warlord's Right Claw
+				{ 9, 272683 }, -- Premier High Warlord's Spellblade
+				{ 11, 272595 }, -- Premier High Warlord's Crossbow
+				{ 12, 272594 }, -- Premier High Warlord's Recurve
+				{ 13, 272599 }, -- Premier High Warlord's Street Sweeper
+				{ 16, 272593 }, -- Premier High Warlord's Battle Axe
+				{ 17, 272682 }, -- Premier High Warlord's Destroyer
+				{ 18, 272604 }, -- Premier High Warlord's Greatsword
+				{ 19, 272602 }, -- Premier High Warlord's Pig Sticker
+				{ 20, 272601 }, -- Premier High Warlord's Pulverizer
+				{ 21, 272603 }, -- Premier High Warlord's War Staff
+				{ 23, 278469 }, -- Premier High Warlord's Barricade
+				{ 24, 272591 }, -- Premier High Warlord's Shield Wall
+				{ 26, 272685 }, -- Premier High Warlord's Tome of Destruction
+				{ 27, 272686 }, -- Premier High Warlord's Tome of Mending
 			},
 		},
-		PVP_RANKS,
 	},
 }
 
@@ -938,7 +1102,6 @@ data["PvPMountsForever"] = {
 				{ 6, 18248 }, -- Red Skeletal Warhorse
 			},
 		},
-		PVP_RANKS,
 	},
 }
 
@@ -947,32 +1110,19 @@ data["InsigniaForever"] = {
 	ContentType = GENERAL_CONTENT,
 	LoadDifficulty = LOAD_DIFF,
 	ContentPhase = 2,
+	NewPage = "2026-12-02", -- NEW in the page list until opened
 	items = {
-		{
-			name = AL["Insignia"],
+		{ -- PremierInsignia
+			name = AL["Premier Insignia"],
 			[ALLIANCE_DIFF] = {
-				{ 3,  18854 }, -- Warrior
-				{ 4,  18856 }, -- Hunter
-				{ 5,  18857 }, -- Rogue
-				{ 6,  18858 }, -- Warlock
-				{ 7,  18862 }, -- Priest
-				{ 8,  18863 }, -- Druid
-				{ 9,  18864 }, -- Paladin
-				{ 10,  18859 }, -- Mage
-
+				{ 1, 274445 }, -- Greater Insignia of the Alliance
+				{ 2, 274969 }, -- Premier Master Sergeant's Insignia
 			},
 			[HORDE_DIFF] = {
-				{ 3,  18834 }, -- Warrior
-				{ 4,  18846 }, -- Hunter
-				{ 5,  18849 }, -- Rogue
-				{ 6,  18852 }, -- Warlock
-				{ 7,  18851 }, -- Priest
-				{ 8,  18853 }, -- Druid
-				{ 9,  18845 }, -- Shaman
-				{ 10,  18850 }, -- Mage
+				{ 1, 274444 }, -- Greater Insignia of the Horde
+				{ 2, 274968 }, -- Premier Senior Sergeant's Insignia
 			},
 		},
-		PVP_RANKS,
 	},
 }
 

@@ -20,7 +20,7 @@ local BUTTON_COUNT = 0
 ModelFrame.SelectedCreature = nil
 local Creatures = {}
 
-local cache = {}
+local cache = {} -- cache: not registered (a pool of free buttons that are reused, not data: frames cannot be destroyed, so emptying it would lose them)
 local buttons = {}
 
 local function GetButtonFromCache()

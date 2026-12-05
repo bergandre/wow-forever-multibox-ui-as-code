@@ -40,6 +40,7 @@ local RIGHT_SELECTION_ENTRYS = {
 
 local db
 local LoadAtlasLootModule
+local NEW_TAG_COLOR = "ff4dd1ff" -- the cyan blue of C.newTag in Nav.lua: the "NEW" word of the classic window
 
 local function OnFavouritesAddonLoad(addon, enabled)
 	Favourites = enabled and addon or nil
@@ -362,6 +363,31 @@ local function ClassFilterSpecButton_OnClick(self)
 	self.obj:Hide()
 	self.obj.obj.selectedClassName = self.className
 	ClassFilterButton_Refresh(self.obj.obj)
+end
+
+-- The class the filter dims loot for: the one picked in the classic button's right-click list, else the player's own.
+-- Atlas Nav never shows that button (its OnShow, which fills in the class, never runs), so the fallback is the normal case.
+function GUI.GetFilterClass()
+	local contentFrame = GUI.frame and GUI.frame.contentFrame
+	local button = contentFrame and contentFrame.clasFilterButton
+	if button and button.selectedClassName then return button.selectedClassName end
+	-- PLAYER_CLASS_FN is only set after GUI:Create() has returned, and Atlas Nav is applied inside it
+	return PLAYER_CLASS_FN or select(2, UnitClass("player"))
+end
+
+-- Switches the filter on or off from the options (Atlas Nav has no button for it) and updates what is shown.
+function GUI.SetClassFilter(on)
+	AtlasLoot.db.GUI.classFilter = on and true or false
+	local contentFrame = GUI.frame and GUI.frame.contentFrame
+	local button = contentFrame and contentFrame.clasFilterButton
+	-- the class icon in the header of Atlas Nav shows the state too
+	if GUI.Nav and GUI.Nav.RefreshClassFilter then GUI.Nav:RefreshClassFilter() end
+	-- the classic button shows the state and refreshes the loot list; without it the list is refreshed directly
+	if button and button.texture then
+		ClassFilterButton_Refresh(button)
+	elseif GUI.ItemFrame and GUI.ItemFrame.UpdateFilter and GUI.ItemFrame.frame then
+		GUI.ItemFrame.UpdateFilter()
+	end
 end
 
 local function ClassFilterButton_OnClick(self, mouseButton)
@@ -780,9 +806,14 @@ LoadAtlasLootModule = function(abc)
 				end
 			end
 			-- add ini
+			local newKey = AtlasLoot.NewMarkers:PageKey(db.selected[1], content)
+			if newKey and not AtlasLoot.NewMarkers:IsNew(newKey) then newKey = nil end
 			loadedContent[contentIndex][#loadedContent[contentIndex] + 1] = {
 				id       = content,
-				name     = name,
+				-- a new page has a `newKey`: the classic window shows a coloured NEW in front of the name, Atlas Nav draws its own
+				name     = (newKey and not (GUI.Nav and GUI.Nav.active)) and ("|c"..NEW_TAG_COLOR..AL["NEW"].."|r "..name) or name,
+				name_org = name,
+				newKey   = newKey,
 				tt_title = tt_title,
 				tt_text  = tt_text,
 			}
@@ -812,6 +843,91 @@ LoadAtlasLootModule = function(abc)
 	if not GUI.frame.contentFrame.itemsButton:IsShown() then
 		GUI.frame.contentFrame.itemsButton:Show()
 	end
+end
+
+-- is there an entry with this id in a selection widget? (the module and instance widgets hold lists of categories of
+-- entries, the boss, extra and difficulty widgets a flat list)
+local function WidgetHasEntry(widget, id)
+	local list = widget and widget.data
+	if not list or id == nil then return false end
+	for i = 1, #list do
+		if list[i].id == id then return true end
+		for j = 1, #list[i] do
+			if list[i][j].id == id then return true end
+		end
+	end
+	return false
+end
+
+local function WidgetSelectedId(widget)
+	local selected = widget and (widget.selectedId or widget.selected)
+	if type(selected) == "table" then return selected[2] end
+	return selected
+end
+
+--- Can the window show this place? A page of another game version than the one the window shows can be reached by
+--- switching the version, except on a client that has a single one: on Forever the pages of Classic that the module
+--- loads besides its own (other ids, e.g. "Deadmines" next to "TheDeadminesForever") are not in the window at all.
+--- hit = { module, content }
+function GUI:CanShowLocation(hit)
+	if type(hit) ~= "table" then return false end
+	local moduleData = AtlasLoot.ItemDB:Get(hit.module)
+	local content = moduleData and moduleData[hit.content]
+	if not content then return false end
+	local version = content.gameVersion
+	if not version or version == 0 then return true end
+	if version == moduleData:GetAviableGameVersion(db.selectedGameVersion) then return true end
+	return not AtlasLoot:GameVersion_EQ(AtlasLoot.FOREVER_VERSION_NUM)
+end
+
+--- Opens a place of a loot module: its page, and its boss (or extra list entry) on it, in the difficulty the loot is in.
+--- hit = { module, content, boss, extra, diffs }; the Upgrades tab uses it to show where an item comes from.
+--- The window of Atlas Nav has its own way to get there (it waits for a module that is not loaded yet), the classic window
+--- selects in its widgets one after the other: the modules that are asked for here are loaded, their widgets are set at once.
+function GUI:GoToLocation(hit)
+	local frame = GUI.frame
+	if not frame or type(hit) ~= "table" or not hit.module or not hit.content then return end
+	local moduleData = AtlasLoot.ItemDB:Get(hit.module)
+	local content = moduleData and moduleData[hit.content]
+	if not content or not GUI:CanShowLocation(hit) then return end
+	-- a page of another game version than the window shows: the window shows that version
+	local version = content.gameVersion
+	if version and version ~= 0 and GAME_VERSION_TEXTURES[version] and version ~= moduleData:GetAviableGameVersion(db.selectedGameVersion) then
+		db.selectedGameVersion = version
+		GameVersionSelect_UpdateVersionTexture()
+		if frame.moduleSelect.selectedId == hit.module then LoadAtlasLootModule() end
+	end
+	local nav = GUI.Nav
+	if nav and nav.active and nav.GoTo then
+		nav:GoTo(hit)
+		return
+	end
+	if frame.moduleSelect.selectedId ~= hit.module then
+		frame.moduleSelect:SetSelected(hit.module, true)
+		if frame.moduleSelect.selectedId ~= hit.module then return end
+	end
+	if frame.subCatSelect.selectedId ~= hit.content then
+		if not WidgetHasEntry(frame.subCatSelect, hit.content) then return end
+		frame.subCatSelect:SetSelected(hit.content, true)
+	end
+	if hit.boss then
+		local widget = hit.extra and frame.extra or frame.boss
+		if WidgetSelectedId(widget) ~= hit.boss and WidgetHasEntry(widget, hit.boss) then
+			widget:SetSelected(hit.boss)
+		end
+	end
+	-- the difficulty, unless the open one has the loot too
+	local diffs = hit.diffs
+	if diffs and #diffs > 0 then
+		local current = WidgetSelectedId(frame.difficulty)
+		local has = false
+		for i = 1, #diffs do
+			if diffs[i] == current then has = true end
+		end
+		if not has and WidgetHasEntry(frame.difficulty, diffs[1]) then frame.difficulty:SetSelected(diffs[1]) end
+	end
+	-- the loot page ignores a refresh that comes right after another one, and this was a chain of them
+	if GUI.ItemFrame and GUI.ItemFrame.Refresh then GUI.ItemFrame:Refresh(true) end
 end
 
 function GUI:ShowLoadingInfo(addonName, noWipe, displayType)
@@ -868,8 +984,24 @@ local function ModuleSelectFunction(self, id, arg)
 	end
 end
 
+-- The "NEW" markers are decided in Core/NewMarkers.lua (NewMarkers:IsNew / :Mark); the windows only draw them. The "Upgrades for
+-- you" entry of every dungeon page is "upgradesEntry" there (Forever only; the entry itself is made by
+-- AtlasLootContinued_DungeonsAndRaids/InstanceUpgrades.lua) and a page a release added or edited has a `newKey` in the list of
+-- pages. Atlas Nav draws the marker itself (Nav.lua, colour C.newTag); the classic window gets it as a coloured word in front of
+-- the name (NEW_TAG_COLOR, the same cyan blue, declared at the top of the file).
+
 local SubCatSelectFunction_FirstCall = true
 local function SubCatSelectFunction(self, id, arg)
+	local newKey = AtlasLoot.NewMarkers:PageKey(db.selected[1], id)
+	if newKey then AtlasLoot.NewMarkers:Mark(newKey) end -- opened: the NEW of this page (and only this one) is done
+	-- the classic window's list keeps the entry it was given: take the NEW word out of the name of the opened page now
+	local pages = GUI.frame and GUI.frame.subCatSelect and GUI.frame.subCatSelect.data
+	for c = 1, pages and #pages or 0 do
+		for i = 1, #pages[c] do
+			local entry = pages[c][i]
+			if entry.id == id and entry.newKey then entry.newKey, entry.name = nil, entry.name_org or entry.name end
+		end
+	end
 	db.selected[2] = id
 	db.selected[3] = 0
 	local moduleData = AtlasLoot.ItemDB:Get(db.selected[1])
@@ -914,10 +1046,17 @@ local function SubCatSelectFunction(self, id, arg)
 						name = name..Favourites:GetFavouriteCountText(favouriteOverall)
 					end
 				end
+				local upgradesEntry = tabVal.UpgradesEntry and true or nil
+				local shownName = name
+				if upgradesEntry and AtlasLoot.NewMarkers:IsNew("upgradesEntry") and not (GUI.Nav and GUI.Nav.active) then
+					-- the classic window: Atlas Nav draws its own marker from `upgradesEntry`
+					shownName = "|c"..NEW_TAG_COLOR..AL["NEW"].."|r "..name
+				end
 				dataExtra[#dataExtra + 1] = {
 					id = i,
-					name = name,
+					name = shownName,
 					name_org = name,
+					upgradesEntry = upgradesEntry,
 					coinTexture = tabVal.CoinTexture,
 					tt_title = tt_title,
 					tt_text = tt_text, -- or AtlasLoot.EncounterJournal:GetBossInfo(tabVal.EncounterJournalID)
@@ -1004,6 +1143,8 @@ local function ExtraSelectFunction(self, id, arg)
 	db.selected[5] = 0
 	local moduleData = AtlasLoot.ItemDB:Get(db.selected[1])
 	moduleData:CheckForLink(db.selected[2], id, true)
+	local entry = moduleData[db.selected[2]].items[id]
+	if entry and entry.UpgradesEntry then AtlasLoot.NewMarkers:Mark("upgradesEntry") end -- the player opened it: the NEW marker is done
 	local difficultys = moduleData:GetDifficultys()
 	local data = {}
 	local diffCount = 0

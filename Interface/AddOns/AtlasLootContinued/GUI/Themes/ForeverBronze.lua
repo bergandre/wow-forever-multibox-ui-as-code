@@ -22,6 +22,9 @@ Theme.Register("foreverbronze", {
 	description = AL["A bronze frame, brown panels and gold titles, like the game's own panels. Uses the game's font and icons."],
 
 	layout = "foreverbronze",
+	-- the window frame, the two panels, the title bar with its portrait, the close button and the tabs are the game's own
+	-- (GUI\NavChrome.lua); the frame rings and the colours below are for the parts drawn by Nav.lua when that is not possible
+	chrome = "blizzard",
 	font = "game",
 	accentLocked = true,
 	accent = { r = 0.94, g = 0.765, b = 0.235 },

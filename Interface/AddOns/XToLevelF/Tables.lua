@@ -74,30 +74,6 @@ XToLevelF.UNIT_CLASSIFICATIONS = {
     [7] = "trivial"
 }
 
-XToLevelF.REP_VALUES =
-{
-	["Hated"] = 		{-42000, -6000},
-	["Hostile"] = 	 {-5999, -3000},
-	["Unfriendly"] =   {-2999, 0},
-	["Neutral"] = 	     {0, 2999},
-	["Friendly"] = 	  {3000, 5999},
-	["Honored"] = 	  9000,
-	["Revered"] = 	 21000,
-	["Exalted"] = 	 42000,
-}
-
-XToLevelF.REP_LEVELS =
-{
-	{ "Hated", 		-42000, 36000 },
-	{ "Hostile", 	 -6000,  3000 },
-	{ "Unfriendly",  -3000,  3000 },
-	{ "Neutral", 	     0,  3000 },
-	{ "Friendly", 	  3000,  6000 },
-	{ "Honored", 	  9000, 12000 },
-	{ "Revered", 	 21000, 21000 },
-	{ "Exalted", 	 42000,  1000 },
-}
-
 XToLevelF.XP_TABLE = 
 {
 	[1] = 400,

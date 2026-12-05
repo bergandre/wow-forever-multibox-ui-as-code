@@ -48,7 +48,9 @@ local TTT_DefaultConfig = {
 	t_showGearScore = false,              -- show GearScore
 	t_gearScoreAlgorithm =                -- GearScore algorithm
 		LibFroznFunctions.hasWoWFlavor.defaultGearScoreAlgorithm,
-	t_colorAILAndGSTextByQuality = true   -- color average item level and GearScore text by average quality
+	t_colorAILAndGSTextByQuality = true,  -- color average item level and GearScore text by average quality
+	t_hideOtherItemLevelLines = false,    -- hide "Item Level" lines added by other addons or the game
+	t_hideOtherGearScoreLines = false     -- hide "Gear score" lines added by other addons or the game (e.g. when they flicker)
 };
 
 ----------------------------------------------------------------------------------------------------
@@ -128,10 +130,19 @@ end
 -- hides "Item Level" lines in the unit tip (also lines added by other addons) if the option "Show Average Item Level (AIL)" is off.
 local tttHideItemLevelActive = false; -- true while a unit tip is shown and the option is off. reset by OnTooltipCleared.
 
+local tttTipLineIndexAILAndGS, tttAddingOwnLine; -- tttAddingOwnLine: true while TipTac adds its own item level line, so it isn't hidden again
+
 local function TTT_HideItemLevelLine(tip, i)
 	local prefix = TTT_TEXT.ailAndGSPrefix;
+	local hideItemLevel = ((not cfg.t_showAverageItemLevel) or (cfg.t_hideOtherItemLevelLines)) and (type(prefix) == "string") and (prefix ~= "");
 	
-	if (type(prefix) ~= "string") or (prefix == "") then
+	-- never hide TipTac's own item level line
+	if (tttAddingOwnLine) or ((tip == GameTooltip) and (i == tttTipLineIndexAILAndGS)) then
+		return false;
+	end
+	local hideGearScore = cfg.t_hideOtherGearScoreLines;
+	
+	if (not hideItemLevel) and (not hideGearScore) then
 		return false;
 	end
 	
@@ -144,7 +155,10 @@ local function TTT_HideItemLevelLine(tip, i)
 	
 	text = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("^%s+", "");
 	
-	if (text:sub(1, #prefix) == prefix) and ((#text == #prefix) or (text:sub(#prefix + 1):match("^[%s:]"))) then
+	local isItemLevelLine = hideItemLevel and (text:sub(1, #prefix) == prefix) and ((#text == #prefix) or (text:sub(#prefix + 1):match("^[%s:]")));
+	local isGearScoreLine = hideGearScore and (text:lower():sub(1, 10) == "gear score"); -- "Gear score" with a space. TipTac's own "GearScore" is written as one word.
+	
+	if (isItemLevelLine) or (isGearScoreLine) then
 		left:SetText(nil);
 		
 		local right = _G[tip:GetName() .. "TextRight" .. i];
@@ -160,7 +174,7 @@ local function TTT_HideItemLevelLine(tip, i)
 end
 
 local function TTT_HideItemLevelLines(tip)
-	if (cfg.t_showAverageItemLevel) then
+	if (cfg.t_showAverageItemLevel) and (not cfg.t_hideOtherGearScoreLines) and (not cfg.t_hideOtherItemLevelLines) then
 		return false;
 	end
 	
@@ -177,13 +191,13 @@ end
 
 -- HOOK: GameTooltip:AddLine + GameTooltip:AddDoubleLine -- hide an item level line right when another addon adds it (same frame, so no flicker)
 local function GTT_AddLine_Hook(self)
-	if (tttHideItemLevelActive) and (not cfg.t_showAverageItemLevel) then
+	if (tttHideItemLevelActive) then
 		TTT_HideItemLevelLine(self, self:NumLines());
 	end
 end
 
 -- HOOK: GameTooltip's OnTooltipSetUnit -- will schedule a delayed inspect request
-local tttTipLineIndexTalents, tttTipLineIndexAILAndGS;
+local tttTipLineIndexTalents;
 
 local function GTT_OnTooltipSetUnit(self, ...)
 	-- exit if "main switch" isn't enabled
@@ -215,7 +229,7 @@ local function GTT_OnTooltipSetUnit(self, ...)
 	tttTipLineIndexAILAndGS = nil;
 	
 	-- hide item level lines if option is off. lines added later by other addons are hidden by GTT_AddLine_Hook().
-	tttHideItemLevelActive = (not cfg.t_showAverageItemLevel);
+	tttHideItemLevelActive = (not cfg.t_showAverageItemLevel) or (cfg.t_hideOtherItemLevelLines) or (cfg.t_hideOtherGearScoreLines);
 	
 	if (tttHideItemLevelActive) and (TTT_HideItemLevelLines(self)) then
 		LibFroznFunctions:RecalculateSizeOfGameTooltip(self);
@@ -428,7 +442,9 @@ function TTT_UpdateTooltip(unitCacheRecord)
 			if (tttTipLineIndexAILAndGS) then
 				_G["GameTooltipTextLeft" .. tttTipLineIndexAILAndGS]:SetText(tipLineTextAverageItemLevel);
 			else
+				tttAddingOwnLine = true;
 				GameTooltip:AddLine(tipLineTextAverageItemLevel);
+				tttAddingOwnLine = false;
 				tttTipLineIndexAILAndGS = GameTooltip:NumLines();
 			end
 		end

@@ -18,6 +18,10 @@
 -- Fields
 --   name, description   shown in the settings
 --   layout              "nav" (the default) or "foreverbronze": where the parts of the main window are
+--   chrome              "custom" (the default: the window frame, panels and tabs are drawn by Nav.lua) or "blizzard" (the game's
+--                       own frame templates, GUI\NavChrome.lua). Only the layout "foreverbronze" has it, and a theme that asks for
+--                       it gets it on Forever (the player can choose either with /al chrome); a client without the
+--                       templates draws the parts itself
 --   font                "inter" (the Inter files shipped in Fonts\) or "game" (the client's own font)
 --   accent, accentLocked   a theme can set its own accent colour; the one the player chose is then not used
 --   maxRadius           no corner is rounder than this many pixels (a rounded box has radius 6 to 13 otherwise)
@@ -50,6 +54,7 @@ GUI.NavTheme = Theme
 
 local BASE = {
 	layout = "nav",
+	chrome = "custom",
 	font = "inter",
 	accentLocked = false,
 	maxRadius = nil,

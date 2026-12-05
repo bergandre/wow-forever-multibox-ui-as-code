@@ -2,7 +2,7 @@
 ## Title: DungeonJournal
 ## Notes: Boss, loot and quest journal for WoW Classic dungeons.
 ## Author: Exehn
-## Version: 2.1.3
+## Version: 3.0.1
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
 ## AddonCompartmentFunc: ForeverDungeonJournal_OnAddonCompartmentClick
 ## AddonCompartmentFuncOnEnter: ForeverDungeonJournal_OnAddonCompartmentEnter
@@ -43,6 +43,7 @@ Data\QuestChains.lua
 Data\QuestRewards.lua
 Data\QuestShareability.lua
 Data\QuestUpdates.lua
+Data\Breadcrumbs.lua
 Data\WalkNet.lua
 Localization\Content_Verified.lua
 UI\ThemeData.lua
@@ -67,6 +68,7 @@ Systems\ItemSource.lua
 Systems\SettingsPanel.lua
 Systems\RPGMode.lua
 Systems\ForeverFilter.lua
+Systems\DarkMode.lua
 Systems\BossFactionTag.lua
 Systems\MapArtFinder.lua
 Systems\WingFromText.lua
@@ -79,13 +81,21 @@ Systems\DoneTickTooltip.lua
 Systems\HomeBottomBand.lua
 Systems\LFGButton.lua
 Systems\QuestText.lua
+Systems\DungeonPosition.lua
 Systems\SpotLearn.lua
 Systems\OnyxiaAttunement.lua
 Systems\TierSets.lua
+Systems\UndermineReals.lua
+Systems\PvP.lua
+Data\PvPRewards.lua
+Systems\PvPRewards.lua
+Systems\PvPQuests.lua
+Systems\Tier05Chain.lua
 Systems\MapBossSize.lua
 Systems\WorldMapOverlay.lua
 Systems\Resize.lua
 Systems\GamePad.lua
+Systems\HomeEdit.lua
 Systems\OptionsPanel.lua
 Libs\LibDeflate\LibDeflate.lua
 Systems\CharacterSnapshot.lua

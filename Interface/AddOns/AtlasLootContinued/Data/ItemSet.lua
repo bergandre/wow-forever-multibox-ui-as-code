@@ -30,7 +30,7 @@ local SPECIAL_ICONS = {
 	[65]  = GetItemIcon(13183), -- Spider's Kiss
 }
 local COLOR_STRINGS = {}
-local ContentPhaseCache = {}
+local ContentPhaseCache = AtlasLoot.Caches:New("ItemSet.contentPhase")
 local CLASS_NAMES_WITH_COLORS = {}
 local ContentPhase
 
@@ -6337,6 +6337,11 @@ end
 
 function ItemSet.GetSetIDforItemID(itemID)
 	return ITEM_TO_SET[itemID]
+end
+
+-- the classes a set is for, as class bits (0 or nil: not for particular classes)
+function ItemSet.GetSetClassBits(setID)
+	return ITEM_SET_DATA[setID] and ITEM_SET_DATA[setID][5] or nil
 end
 
 function ItemSet.GetSetItems(setID)

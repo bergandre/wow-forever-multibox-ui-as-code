@@ -1,7 +1,7 @@
 # /dump select(4, GetBuildInfo());
 ## Interface: 20506
 ## Author: Okrah, Lag
-## Version: 12987
+## Version: 13046
 
 ## Title: AtlasLoot Continued |cFF22B14C[Core]|r
 ## Title-deDE: AtlasLoot Continued |cFF22B14C[Kern]|r
@@ -64,6 +64,8 @@ Loader.lua
 
 Core\SlashCommands.lua
 Core\Changelog.lua
+Core\NewMarkers.lua
+Core\Caches.lua
 Core\ClickHandler.lua
 Core\Tooltip.lua
 Core\ItemInfo.lua
@@ -113,8 +115,10 @@ GUI\ItemFrame.lua
 GUI\ModelFrame.lua
 GUI\SoundFrame.lua
 GUI\NavTheme.lua
+GUI\NavChrome.lua
 GUI\Themes\AtlasNav.lua
 GUI\Themes\ForeverBronze.lua
+GUI\NavKit.lua
 GUI\NavSearch.lua
 GUI\Nav.lua
 GUI\NavChangelog.lua

@@ -1,11 +1,11 @@
 local _, FDJ = ...
 FDJ = FDJ or _G.ForeverDungeonJournal_NS
 
--- Boss names and quest titles/objectives audited 2026-11-11.
--- Current localized Wowhead Forever strings take precedence over older reference
--- packs. English-only/missing web entries retain the available localized reference.
--- Encounter labels use client DungeonEncounter names. Italian is untouched.
--- See LOCALIZATION-AUDIT.md for coverage, source hierarchy and limitations.
+
+
+
+
+
 FDJ.ContentLocales = FDJ.ContentLocales or {}
 
 do
@@ -185,7 +185,7 @@ do
         ["Timmy the Cruel"] = "Timmy der Grausame",
         ["Tinkerer Gizlock"] = "Tüftler Gizlock",
         ["Tunnelweb Matriarch"] = "Tunnelnetzmatriarchin",
-        ["Sabella No-Eyes"] = "Sabella Ohne-Augen", -- sabella (2.1.2): Wowhead Forever
+        ["Sabella No-Eyes"] = "Sabella Ohne-Augen",
         ["Twilight Commander Zarmok"] = "Twilight-Kommandant Zarmok",
         ["Twilight Lord Kelris"] = "Twilight-Lord Kelris",
         ["Unstable Sentinel"] = "Instabile Schildwache",
@@ -639,7 +639,9 @@ do
         [7647] = { name = "Gerechtigkeit und Erlösung", objective = "Benutzt das Orakel der Anrufung im Herzen des Kellergewölbes des großen Ossuariums, in Scholomance. Damit ruft Ihr die verfluchten Geister, über deren Schicksal Ihr richten müsst. Durch das besiegen der Geister wird der Todesritter Schattensichel beschworen. Besiegt ihn und holt Euch die verlorene Seele des gefallenen Streitrosses.\n\nGebt die Seele des gefallenen Streitrosses und das gesegnete und verzauberte Pferdegeschirr Schattensichels gefallenem Streitross zurück." },
         [7648] = { name = "Grimands feinste Arbeit", objective = "Bringt das Arkanitpferdegeschirr zur Begutachtung zu Lord Grayson Shadowbreaker im Kathedralenviertel von Stormwind." },
         [7667] = { name = "Materielle Unterstützung", objective = "Wenn Ihr Sagorne Crestrider im Tal der Weisheit von Orgrimmar helfen wollt, so bringt ihm einen azerothianischen und einen makellosen schwarzen Diamanten." },
-        [7668] = { name = "Die Bedrohung durch Schattensichel", objective = "Wendet das Orakel der Anrufung inmitten des Kellergewölbes des großen Ossuariums in Scholomance an. Ihr werdet damit Geister herbeirufen, die es zu bekämpfen gilt. Nach Vernichtung dieser Geister wird der Todesritter Schattensichel auftauchen; besiegt ihn.\n\nBringt Schattensichels Kopf zu Sagorne Creststrider im Tal der Weisheit in Orgrimmar." },
+        [97168] = { name = "Materielle Unterstützung", objective = "Wenn Ihr Eldrun Stormbreaker in Eisenschmiede helfen wollt, so bringt ihm einen azerothianischen und einen makellosen schwarzen Diamanten." },
+        [8258] = { name = "Die Bedrohung durch Schattensichel", objective = "Wendet das Orakel der Anrufung inmitten des Kellergewölbes des großen Ossuariums in Scholomance an. Ihr werdet damit Geister herbeirufen, die es zu bekämpfen gilt. Nach Vernichtung dieser Geister wird der Todesritter Schattensichel auftauchen; besiegt ihn.\n\nBringt Schattensichels Kopf zu Sagorne Creststrider im Tal der Weisheit in Orgrimmar." },
+        [97169] = { name = "Die Bedrohung durch Schattensichel", objective = "Wendet das Orakel der Anrufung inmitten des Kellergewölbes des großen Ossuariums in Scholomance an. Ihr werdet damit Geister herbeirufen, die es zu bekämpfen gilt. Nach Vernichtung dieser Geister wird der Todesritter Schattensichel auftauchen; besiegt ihn.\n\nBringt Schattensichels Kopf zu Eldrun Stormbreaker in der Verlassenen Höhle in Eisenschmiede." },
         [7703] = { name = "Die offene Rechnung der Gordok", objective = "Findet die Stulpen der Gordokmacht und bringt sie zu Captain Kromcrush in Düsterbruch.\n\nKromcrush zufolge sagen die \"Alte Zeit Geschichten\", dass Tortheldrin - ein \"gruseliger\" Elf, der sich selbst als Prinz bezeichnet- sie einem der Gordokkönige gestohlen hat." },
         [7761] = { name = "Blackhands Befehl", objective = "Das war ja vielleicht mal ein dummer Orc. Es sieht so aus, als müsstet Ihr dieses Brandzeichen finden, um an das Mal von Drakkisath zu gelangen. Damit sollte sich die Befehlskugel aktivieren lassen.\n\nDem Brief zufolge, wird das Brandzeichen von General Drakkisath bewacht. Vielleicht solltet Ihr diesem Hinweis nachgehen." },
         [7848] = { name = "Abstimmung mit dem Kern", objective = "Begebt Euch zum Portal in den Blackrocktiefen, das in den geschmolzenen Kern führt, und findet ein Kernfragment. Kehrt mit dem Fragment zu Lothos Riftwaker am Blackrock zurück." },
@@ -982,7 +984,7 @@ do
         ["Timmy the Cruel"] = "Timmy el Cruel",
         ["Tinkerer Gizlock"] = "Manitas Gizlock",
         ["Tunnelweb Matriarch"] = "Matriarca cavatelas",
-        ["Sabella No-Eyes"] = "Sabella Sin Ojos", -- sabella (2.1.2): Wowhead Forever
+        ["Sabella No-Eyes"] = "Sabella Sin Ojos",
         ["Twilight Commander Zarmok"] = "Comandante Crepuscular Zarmok",
         ["Twilight Lord Kelris"] = "Señor Crepuscular Kelris",
         ["Unstable Sentinel"] = "Centinela inestable",
@@ -1436,7 +1438,9 @@ do
         [7647] = { name = "Juzgar y redimir", objective = "Utiliza el augurador en el centro del sótano de El Gran Osario en Scholomance. Al hacerlo, aparecerán los espíritus que tienes que juzgar. Si derrotas a esos espíritus, aparecerá el Caballero de la Muerte Atracoscuro. Acaba con él y reclama el alma perdida del cargo caído.\n\nEntrega el alma redimida del cargo y la gualdrapa encantada bendecida al cargo caído de Atracoscuro." },
         [7648] = { name = "Un trabajo bien hecho", objective = "Lleva la gualdrapa de arcanita a Lord Grisillo Quiebrasombras en el Distrito de la Catedral de Ventormenta para que la inspeccione." },
         [7667] = { name = "Asistencia material", objective = "Si te interesa ayudar a Sagorne Montacresta, llévale 1 diamante de Azeroth y 1 diamante negro prístino al Valle de la Sabiduría, en Orgrimmar." },
-        [7668] = { name = "La amenaza de Atracoscuro", objective = "Usa el augurador que se encuentra en el corazón del sótano de El Gran Osario en Scholomance. Al hacerlo se presentarán los espíritus a los que tienes que enfrentarte. La derrota de estos espíritus invoca al Caballero de la Muerte Atracoscuro, derrótalo.\n\nLlévale la cabeza de Atracoscuro a Sagorne Montacresta en el Valle de la Sabiduría, en Orgrimmar." },
+        [97168] = { name = "Asistencia material", objective = "Si te interesa ayudar a Eldrun Stormbreaker, llévale 1 diamante de Azeroth y 1 diamante negro prístino a Forjaz." },
+        [8258] = { name = "La amenaza de Atracoscuro", objective = "Usa el augurador que se encuentra en el corazón del sótano de El Gran Osario en Scholomance. Al hacerlo se presentarán los espíritus a los que tienes que enfrentarte. La derrota de estos espíritus invoca al Caballero de la Muerte Atracoscuro, derrótalo.\n\nLlévale la cabeza de Atracoscuro a Sagorne Montacresta en el Valle de la Sabiduría, en Orgrimmar." },
+        [97169] = { name = "La amenaza de Atracoscuro", objective = "Usa el augurador que se encuentra en el corazón del sótano de El Gran Osario en Scholomance. Al hacerlo se presentarán los espíritus a los que tienes que enfrentarte. La derrota de estos espíritus invoca al Caballero de la Muerte Atracoscuro, derrótalo.\n\nLlévale la cabeza de Atracoscuro a Eldrun Stormbreaker en la Caverna Abandonada, en Forjaz." },
         [7703] = { name = "El aunto inacabado de Gordok", objective = "Encuentra el Guante del Poder de Gordok y llévaselo al capitán Kromcrush a La Masacre. \n\nSegún Kromcrush, una \"historia muy, muy vieja\" dice que Tortheldrin, un elfo \"asqueroso\" que se llamaba a sí mismo príncipe, robó el guantelete a uno de los reyes de Gordok." },
         [7761] = { name = "La orden de Puño Negro", objective = "¡Será estúpido ese orco! Al parecer, tienes que encontrar esta señal y ganar la marca de Drakkisath para poder acceder al orbe de orden.\n\nSegún la carta, el general Drakkisath guarda la señal. Quizás deberías investigarlo." },
         [7848] = { name = "Armonización con el Núcleo", objective = "Entra en el Núcleo de Magma de las Profundidades de Roca Negra y recoge un fragmento de núcleo. LLévaselo a Lothos Levantagrietas a la Montaña Roca Negra." },
@@ -1775,7 +1779,7 @@ do
         ["Timmy the Cruel"] = "Timmy le Cruel",
         ["Tinkerer Gizlock"] = "Artisan Gizlock",
         ["Tunnelweb Matriarch"] = "Matriarche tissetunnel",
-        ["Sabella No-Eyes"] = "Sabella Sans-Regard", -- sabella (2.1.2): Wowhead Forever
+        ["Sabella No-Eyes"] = "Sabella Sans-Regard",
         ["Tuten'kash"] = "Tuten’kash",
         ["Twilight Commander Zarmok"] = "Commandant du Crépuscule Zarmok",
         ["Twilight Lord Kelris"] = "Seigneur du crépuscule Kelris",
@@ -2230,7 +2234,9 @@ do
         [7647] = { name = "Jugement et rédemption", objective = "Utilisez le Clairvoyant au coeur du sous-sol du Grand ossuaire, dans la Scholomance. Cela attirera des esprits que vous devrez juger. Lorsqu’ils seront vaincus, le Chevalier de la mort Ravassombre apparaîtra. Vainquez-le et purifiez l’âme du destrier déchu.\n\nEnsuite, donnez l’Ame rachetée du destrier et le Caparaçon enchanté et béni au Destrier déchu de Ravassombre." },
         [7648] = { name = "Le chef d'œuvre de Grimand", objective = "Présentez le Caparaçon d’arcanite au seigneur Grayson Shadowbreaker dans le Quartier de la cathédrale de Stormwind, pour inspection." },
         [7667] = { name = "Assistance matérielle", objective = "Si vous voulez aider Sagorne Crestrider de la vallée de la Sagesse d'Orgrimmar, apportez-lui un Diamant d’Azeroth et un Diamant noir en parfait état." },
-        [7668] = { name = "La menace de Ravassombre", objective = "Servez-vous du Clairvoyant au centre du sous-sol du Grand ossuaire de la Scholomance. Cela attirera des esprits que vous devrez combattre. Les vaincre fera apparaître le Chevalier de la mort Ravassombre. Tuez-le.\n\nRamenez la Tête de Ravassombre à Sagorne Crestrider de la vallée de la Sagesse, à Orgrimmar." },
+        [97168] = { name = "Assistance matérielle", objective = "Si vous voulez aider Eldrun Stormbreaker à Forgefer, apportez-lui un Diamant d’Azeroth et un Diamant noir en parfait état." },
+        [8258] = { name = "La menace de Ravassombre", objective = "Servez-vous du Clairvoyant au centre du sous-sol du Grand ossuaire de la Scholomance. Cela attirera des esprits que vous devrez combattre. Les vaincre fera apparaître le Chevalier de la mort Ravassombre. Tuez-le.\n\nRamenez la Tête de Ravassombre à Sagorne Crestrider de la vallée de la Sagesse, à Orgrimmar." },
+        [97169] = { name = "La menace de Ravassombre", objective = "Servez-vous du Clairvoyant au centre du sous-sol du Grand ossuaire de la Scholomance. Cela attirera des esprits que vous devrez combattre. Les vaincre fera apparaître le Chevalier de la mort Ravassombre. Tuez-le.\n\nRamenez la Tête de Ravassombre à Eldrun Stormbreaker de la Caverne lugubre, à Forgefer." },
         [7703] = { name = "Affaires inachevées chez les Gordok", objective = "Trouvez le Gantelet de Puissance Gordok et rendez-le au capitaine Kromcrush à Hache-tripes.\n\nSelon Kromcrush, les histoires des « vieux » racontent que Tortheldrin – un « vilain » elfe qui se fait appeler prince – l’a volé à l’un des rois gordok." },
         [7761] = { name = "Les ordres de Blackhand", objective = "Cet orc est stupide. Il semble que vous deviez trouver un moyen d’obtenir la Marque de Drakkisath pour accéder à l’Orbe de commandement.\n\nD’après la lettre, la Marque est gardée par le général Drakkisath. Vous devriez peut-être enquêter." },
         [7848] = { name = "Harmonisation avec le Cœur du Magma", objective = "Aventurez-vous jusqu'au portail d'entrée du Cœur du Magma dans les profondeurs de Blackrock et récupérez un Fragment du Magma. Lorsque ce sera fait, retournez voir Lothos Riftwalker au mont Blackrock." },
@@ -2398,7 +2404,7 @@ do
         ["Aggem Thorncurse"] = "저주의가시 아겜",
         ["Aku'mai"] = "아쿠마이",
         ["Alzzin the Wildshaper"] = "칼날바람 알진",
-        ["Isalien"] = "이살리엔", -- isalien (2.1.1): Wowhead Forever ko
+        ["Isalien"] = "이살리엔",
         ["Ambassador Flamelash"] = "사자 화염채찍",
         ["Amnennar the Coldbringer"] = "혹한의 암네나르",
         ["Ancient Stone Keeper"] = "고대 바위 문지기",
@@ -2626,7 +2632,7 @@ do
         ["Tinkerer Gizlock"] = "땜장이 기즐록",
         ["Tsu'zee"] = "츄지",
         ["Tunnelweb Matriarch"] = "땅굴그물 어미",
-        ["Sabella No-Eyes"] = "눈 없는 사벨라", -- sabella (2.1.2): Wowhead Forever
+        ["Sabella No-Eyes"] = "눈 없는 사벨라",
         ["Tuten'kash"] = "투텐카쉬",
         ["Twilight Commander Zarmok"] = "황혼의 사령관 자르모크",
         ["Twilight Lord Kelris"] = "황혼의 군주 켈리스",
@@ -3086,7 +3092,9 @@ do
         [7647] = { name = "심판과 구원의 손길", objective = "스칼로맨스에 있는 대형 납골당 지하의 중심부로 가서 예언의 탐지기를 사용해야 합니다. 그러면 영혼들이 나타날 것이니 그들을 해치우십시오. 그들을 해치우면 죽음의 기사 다크리버가 나타날 것이니 그를 물리친 다음 군마의 영혼의 잃어버린 영혼을 되찾아야 합니다.\n\n구원된 군마의 영혼과 축복받은 아케이나이트 마갑을 다크리버 군마의 영혼에게 돌려줘야 합니다." },
         [7648] = { name = "그리만트의 걸작품", objective = "스톰윈드 빛의 대성당에 있는 그레이슨 섀도브레이커 경에게 아케이나이트 마갑을 가져가야 합니다." },
         [7667] = { name = "물질적인 부탁", objective = "오그리마, 지혜의 골짜기에 있는 사고른 크레스트스트라이더의 일을 도우려면 그에게 아제로스 다이아몬드와 온전한 검은 다이아몬드를 가져가야 합니다." },
-        [7668] = { name = "다크리버의 위협", objective = "스칼로맨스에 있는 대형 납골당 지하의 중앙으로 가서 예언의 탐지기를 사용하십시오. 그러면 유령들이 나타날 것입니다. 그들을 해치우십시오. 그리고 곧이어 나타날 죽음의 기사 다크리버를 해치워야 합니다.\n\n그런 다음 그 증거로 오그리마, 지혜의 골짜기에 있는 사고른 크레스트스트라이더에게 다크리버의 머리카락을 가져가야 합니다." },
+        [97168] = { name = "물질적인 부탁", objective = "아이언포지에 있는 Eldrun Stormbreaker의 일을 도우려면 그에게 아제로스 다이아몬드와 온전한 검은 다이아몬드를 가져가야 합니다." },
+        [8258] = { name = "다크리버의 위협", objective = "스칼로맨스에 있는 대형 납골당 지하의 중앙으로 가서 예언의 탐지기를 사용하십시오. 그러면 유령들이 나타날 것입니다. 그들을 해치우십시오. 그리고 곧이어 나타날 죽음의 기사 다크리버를 해치워야 합니다.\n\n그런 다음 그 증거로 오그리마, 지혜의 골짜기에 있는 사고른 크레스트스트라이더에게 다크리버의 머리카락을 가져가야 합니다." },
+        [97169] = { name = "다크리버의 위협", objective = "스칼로맨스에 있는 대형 납골당 지하의 중앙으로 가서 예언의 탐지기를 사용하십시오. 그러면 유령들이 나타날 것입니다. 그들을 해치우십시오. 그리고 곧이어 나타날 죽음의 기사 다크리버를 해치워야 합니다.\n\n그런 다음 그 증거로 아이언포지에 있는 Eldrun Stormbreaker에게 다크리버의 머리카락을 가져가야 합니다." },
         [7703] = { name = "고르독 일 마무리", objective = "권력의 고르독 건틀릿을 찾아 혈투의 전장에 있는 대장 크롬크러쉬에게 가져가야 합니다.\n\n크롬크러쉬의 \"옛날 얘기\"에 따르면 자칭 왕자라는 토르텔드린이라는 이름의 \"기분 나쁜\" 엘프가 고르독 왕에게서 빼앗아갔다고 합니다." },
         [7761] = { name = "블랙핸드의 명령서", objective = "아주 멍청한 오크로군요. 지배의 보주를 사용하려면 드라키사스의 낙인을 찾아 드라키사스의 징표를 받아야 할 거 같습니다.\n\n이 편지에 따르면 드라키사스 사령관이 낙인을 지키고 있다고 하니 조사해 보는 것이 좋겠습니다." },
         [7848] = { name = "심장부와의 조화", objective = "검은바위 나락의 화산 심장부 입구에 있는 차원의 문으로 가서 핵 조각을 하나 찾아야 합니다. 핵 조각을 가지고 검은바위 산에 있는 로소스 리프트웨이커에게로 돌아가십시오." },
@@ -3414,7 +3422,7 @@ do
         ["Timmy the Cruel"] = "Tico, o Cruel",
         ["Tinkerer Gizlock"] = "Engenhoqueiro Bugitranca",
         ["Tunnelweb Matriarch"] = "Matriarca Teiatúnel",
-        ["Sabella No-Eyes"] = "Sabella Sem-olho", -- sabella (2.1.2): Wowhead Forever
+        ["Sabella No-Eyes"] = "Sabella Sem-olho",
         ["Tuten'kash"] = "Tutan'kash",
         ["Twilight Commander Zarmok"] = "Comandante do Crepúsculo Zarmok",
         ["Twilight Lord Kelris"] = "Senhor do Crepúsculo Kelris",
@@ -3869,7 +3877,9 @@ do
         [7647] = { name = "Julgamento e redenção", objective = "Use o Cristal Divinatório no coração do porão do Grande Ossário, em Scolomântia. Isso invocará espíritos que você precisará julgar. A derrota dos espíritos evocará o Cavaleiro da Morte Noctilatrus. Derrote-o e reclame a alma perdida do corcel caído.\n\nEntregue a Alma Redimida do Corcel e a Barda Encantada Abençoada ao Corcel Caído de Noctilatrus." },
         [7648] = { name = "O melhor trabalho de Grimand", objective = "Leve a Barda de Arcanita para Lorde Grayson Quebrassombra no Distrito da Catedral de Ventobravo para que ele a inspecione." },
         [7667] = { name = "Ajuda material", objective = "Se você tiver interesse em ajudar Sagorne Monta Crista, no Vale da Sabedoria de Orgrimmar, leve para ele um Diamante Azerotiano e um Diamante Preto Límpido." },
-        [7668] = { name = "A ameaça de Noctilatrus", objective = "Use o Cristal Divinatório no coração do porão do Grande Ossário, em Scolomântia. Isso invocará espíritos que você precisará enfrentar. A derrota dos espíritos evocará o Cavaleiro da Morte Noctilatrus. Derrote-o.\n\nLeve a Cabeça de Noctilatrus para Sagorne Monta Crista, no Vale da Sabedoria, em Orgrimmar." },
+        [97168] = { name = "Ajuda material", objective = "Se você tiver interesse em ajudar Eldrun Stormbreaker, em Altaforja, leve para ele um Diamante Azerotiano e um Diamante Preto Límpido." },
+        [8258] = { name = "A ameaça de Noctilatrus", objective = "Use o Cristal Divinatório no coração do porão do Grande Ossário, em Scolomântia. Isso invocará espíritos que você precisará enfrentar. A derrota dos espíritos evocará o Cavaleiro da Morte Noctilatrus. Derrote-o.\n\nLeve a Cabeça de Noctilatrus para Sagorne Monta Crista, no Vale da Sabedoria, em Orgrimmar." },
+        [97169] = { name = "A ameaça de Noctilatrus", objective = "Use o Cristal Divinatório no coração do porão do Grande Ossário, em Scolomântia. Isso invocará espíritos que você precisará enfrentar. A derrota dos espíritos evocará o Cavaleiro da Morte Noctilatrus. Derrote-o.\n\nLeve a Cabeça de Noctilatrus para Eldrun Stormbreaker, na Caverna Abandonada, em Altaforja." },
         [7703] = { name = "Negócios pendentes", objective = "Encontre as Manoplas do Poder de Gordok e devolva-as para o Capitão Kebrapaw no Gládio Cruel.\n\nDe acordo com Kebrapaw, a \"história de ancião\" diz que Tortheldrin — um elfo \"medonho\" que se diz príncipe — roubou as manoplas de um dos reis Gordok." },
         [7761] = { name = "Comando do Mão Negra", objective = "Sem dúvida, um orc excepcionalmente burro. Parece que para acessar o Orbe de Comando é necessário ter a Marca de Drakkisath.\n\nA carta indica que o próprio General Drakkisath a guarda. Talvez você devesse investigar." },
         [7848] = { name = "Harmonização com o Núcleo", objective = "Vá ao portal da entrada do Núcleo Derretido no Abismo Rocha Negra e recupere um Fragmento de Núcleo. Fale novamente com Lothos Fendespéril na Montanha Rocha Negra após recuperar o Fragmento de Núcleo." },
@@ -4009,7 +4019,7 @@ do
         ["Aggem Thorncurse"] = "Аггем Терновое Проклятие",
         ["Aku'mai"] = "Аку'май",
         ["Alzzin the Wildshaper"] = "Алззин Перевертень",
-        ["Isalien"] = "Изалиен", -- isalien (2.1.1): Wowhead Forever ru
+        ["Isalien"] = "Изалиен",
         ["Ambassador Flamelash"] = "Посол Огнехлыст",
         ["Amnennar the Coldbringer"] = "Амненнар Хладовей",
         ["Ancient Stone Keeper"] = "Древний Хранитель Камня",
@@ -4239,7 +4249,7 @@ do
         ["Tinkerer Gizlock"] = "Ремонтник Гизлок",
         ["Tsu'zee"] = "Цу'зи",
         ["Tunnelweb Matriarch"] = "Паутинный матриарх",
-        ["Sabella No-Eyes"] = "Сабелла Безглазая", -- sabella (2.1.2): Wowhead Forever
+        ["Sabella No-Eyes"] = "Сабелла Безглазая",
         ["Tuten'kash"] = "Тутен'каш",
         ["Twilight Commander Zarmok"] = "Сумеречный командир Зармок",
         ["Twilight Lord Kelris"] = "Повелитель сумрака Келрис",
@@ -4700,7 +4710,9 @@ do
         [7647] = { name = "Суд и расплата", objective = "Используйте магический кристалл в центре подвала Главного склепа в Некроситете. Победите вызванных духов, а затем – рыцаря смерти Темного Терзателя, который появится после поражения духов.\n\nВерните падшему скакуну Темного Терзателя его спасенную душу и покройте его благословенным зачарованным чепраком." },
         [7648] = { name = "Шедевр Гриманда", objective = "Покажите арканитовый чепрак лорду Грейсону Тенелому в Храмовом квартале Штормграда." },
         [7667] = { name = "Существенная помощь", objective = "Принесите Сагорну Гребнестраннику в Аллею Мудрости в Оргриммаре азеротский алмаз и безупречный черный алмаз." },
-        [7668] = { name = "Угроза Темного Губителя", objective = "Используйте кристальный предсказатель в Главном склепе в Некроситете. Сразитесь с духами. Когда появится Темный Терзатель, убейте его.\n\nПринесите голову Темного Терзателя Сагорну Гривастому Страннику в Аллею Мудрости Оргриммара." },
+        [97168] = { name = "Существенная помощь", objective = "Принесите Eldrun Stormbreaker в Стальгорн азеротский алмаз и безупречный черный алмаз." },
+        [8258] = { name = "Угроза Темного Губителя", objective = "Используйте кристальный предсказатель в Главном склепе в Некроситете. Сразитесь с духами. Когда появится Темный Терзатель, убейте его.\n\nПринесите голову Темного Терзателя Сагорну Гривастому Страннику в Аллею Мудрости Оргриммара." },
+        [97169] = { name = "Угроза Темного Губителя", objective = "Используйте кристальный предсказатель в Главном склепе в Некроситете. Сразитесь с духами. Когда появится Темный Терзатель, убейте его.\n\nПринесите голову Темного Терзателя Eldrun Stormbreaker в Заброшенный грот Стальгорна." },
         [7703] = { name = "Неоконченное дело Гордоков", objective = "Добудьте латную рукавицу Мощи Гордока и вернитесь с ней к капитану Давигрому в Забытом Городе.\n\nПо словам Давигрома, в \"старых байках\" говорится, что Тортелдрин – \"страшный эльф\", называющий себя принцем, – похитил эту рукавицу у одного из королей Гордоков." },
         [7761] = { name = "Приказ Чернорука", objective = "Вот уж действительно идиот... Похоже, вам нужно найти это клеймо и выжечь на руке метку Драккисата, чтобы получить доступ к сфере Приказа.\n\nВ письме ясно сказано, что генерал Драккисат охраняет клеймо. Наверное, стоит проверить." },
         [7848] = { name = "Сродство с недрами", objective = "Отправляйтесь через портал, ведущий к Огненным Недрам в Глубинах Черной горы и добудьте фрагмент ядра. Принесите его Лотосу Хранителю Портала к Черной горе." },
@@ -4863,7 +4875,7 @@ do
         ["Aggem Thorncurse"] = "阿格姆",
         ["Aku'mai"] = "阿库麦尔",
         ["Alzzin the Wildshaper"] = "奥兹恩",
-        ["Isalien"] = "伊萨利恩", -- isalien (2.1.1): cn.classic.wowhead.com npc=16097
+        ["Isalien"] = "伊萨利恩",
         ["Ambassador Flamelash"] = "弗莱拉斯大使",
         ["Amnennar the Coldbringer"] = "寒冰之王亚门纳尔",
         ["Ancient Stone Keeper"] = "古代的石头看守者",
@@ -5083,7 +5095,7 @@ do
         ["Tinkerer Gizlock"] = "工匠吉兹洛克",
         ["Tsu'zee"] = "苏斯",
         ["Tunnelweb Matriarch"] = "洞网蛛母",
-        ["Sabella No-Eyes"] = "无眼莎贝拉", -- sabella (2.1.2): Wowhead Forever (zhCN written from zhTW)
+        ["Sabella No-Eyes"] = "无眼莎贝拉",
         ["Tuten'kash"] = "图特卡什",
         ["Twilight Lord Kelris"] = "暮光领主克尔里斯",
         ["Umbra"] = "乌姆布拉",
@@ -5539,7 +5551,9 @@ do
         [7647] = { name = "审判和救赎", objective = "在通灵学院尸骨储藏所地下室的中心使用预言水晶球。将你要审判的灵魂引领出来。将这些灵魂击败然后死亡骑士达克雷尔就将被召唤出来。将其击败然后获得堕落战马的灵魂。\n\n把赎罪的战马之魂和被祝福的奥金马铠一起附在达克雷尔的堕落战马身上。" },
         [7648] = { name = "艾尔默的手艺", objective = "把奥金马铠交给暴风城教堂区的格雷森·沙东布瑞克公爵。" },
         [7667] = { name = "收集材料", objective = "如果你愿意帮助奥格瑞玛智慧谷的萨格尼，就将一块艾泽拉斯钻石和一块原始黑钻石交给他。" },
-        [7668] = { name = "达克雷尔的威胁", objective = "在通灵学院的尸骨储藏所地下室中心使用预言水晶球，这样将会召来一些灵魂，你必须与它们交战。将这些灵魂击败，死亡骑士达克雷尔就会出现。\n\n击败达克雷尔，将他的头颅交给奥格瑞玛智慧谷的萨格尼。" },
+        [97168] = { name = "收集材料", objective = "如果你愿意帮助铁炉堡的Eldrun Stormbreaker，就将一块艾泽拉斯钻石和一块原始黑钻石交给他。" },
+        [8258] = { name = "达克雷尔的威胁", objective = "在通灵学院的尸骨储藏所地下室中心使用预言水晶球，这样将会召来一些灵魂，你必须与它们交战。将这些灵魂击败，死亡骑士达克雷尔就会出现。\n\n击败达克雷尔，将他的头颅交给奥格瑞玛智慧谷的萨格尼。" },
+        [97169] = { name = "达克雷尔的威胁", objective = "在通灵学院的尸骨储藏所地下室中心使用预言水晶球，这样将会召来一些灵魂，你必须与它们交战。将这些灵魂击败，死亡骑士达克雷尔就会出现。\n\n击败达克雷尔，将他的头颅交给铁炉堡的Eldrun Stormbreaker。" },
         [7703] = { name = "戈多克食人魔的事务", objective = "找到戈多克力量护手，并将它交给厄运之槌的克罗卡斯。\n\n根据克罗卡斯所说的，“传说”自称是王子的精灵托塞德林从一名戈多克食人魔手中偷走了那件神器。" },
         [7761] = { name = "黑手的命令", objective = "真是个愚蠢的兽人。看来你需要找到那枚烙印并获得达基萨斯徽记才可以使用命令宝珠。\n\n你从信中获知，达基萨斯将军守卫着烙印。也许你应该就此进行更深入的调查。" },
         [7848] = { name = "熔火之心的传送门", objective = "进入黑石深渊，在通往熔火之心的传送门附近找到一块熔火碎片，然后回到黑石山脉的洛索斯·天痕那里。" },
@@ -5662,8 +5676,8 @@ do
         ["Aggem Thorncurse"] = "阿格姆",
         ["Aku'mai"] = "阿庫麥爾",
         ["Alzzin the Wildshaper"] = "奧茲恩",
-        ["Sabella No-Eyes"] = "無眼莎貝拉", -- sabella (2.1.2): Wowhead Forever tw
-        ["Isalien"] = "伊薩利恩", -- isalien (2.1.1): written from zhCN
+        ["Sabella No-Eyes"] = "無眼莎貝拉",
+        ["Isalien"] = "伊薩利恩",
         ["Ambassador Flamelash"] = "弗萊拉斯大使",
         ["Amnennar the Coldbringer"] = "寒冰之王亞門納爾",
         ["Ancient Stone Keeper"] = "古代的石頭看守者",
@@ -6330,7 +6344,9 @@ do
         [7647] = { name = "審判和救贖" },
         [7648] = { name = "艾爾默的手藝" },
         [7667] = { name = "收集材料" },
-        [7668] = { name = "達克雷爾的威脅" },
+        [97168] = { name = "收集材料" },
+        [8258] = { name = "達克雷爾的威脅" },
+        [97169] = { name = "達克雷爾的威脅" },
         [7703] = { name = "戈多克巨魔的事務" },
         [7761] = { name = "黑手的命令" },
         [7848] = { name = "熔火之心的傳送門" },

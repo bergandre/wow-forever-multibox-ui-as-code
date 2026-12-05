@@ -34,8 +34,7 @@ local PRICE_INFO = AtlasLoot.Data.VendorPrice.GetPriceInfoList()
 
 local ICON_REPLACE = ALPrivate.PRICE_ICON_REPLACE
 
-local Cache = {}
-setmetatable(Cache, {__mode = "kv"})
+local Cache = AtlasLoot.Caches:New("Extra_Price.info", { weak = true })
 
 local function SetContentInfo(frame, typ, value, delimiter)
 	value = value or 0

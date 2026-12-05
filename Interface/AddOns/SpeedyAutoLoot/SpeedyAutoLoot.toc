@@ -1,8 +1,8 @@
-## Interface: 11509, 16001, 20506, 50504, 38002, 120105
+## Interface: 11509, 16001, 20506, 50504, 38002, 120105, 120107
 ## Title: |cffEEE4AESpeedy AutoLoot|r
 ## Notes: |cff58C6FALoot at ludicrous speed!|r|n|n|cffFFC700Slash command: /sal, /speedyautoloot|r
 ## Author: Yuyuli
-## Version: 126
+## Version: 127
 ## LoadSavedVariablesFirst: 1
 ## SavedVariables: SpeedyAutoLootDB
 ## IconTexture: Interface\AddOns\SpeedyAutoloot\Art\looticon.blp

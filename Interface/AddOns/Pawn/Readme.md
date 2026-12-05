@@ -58,7 +58,7 @@ Pawn has other options for players who want more math in their Warcraft: check o
 If something doesn't seem to be working right, please send me a description of the problem, in addition to:
 
 1. The language that you play WoW in
-2. Which version of WoW it is (Midnight, Forever, Mists of Pandaria Classic, Classic Era, etc.)
+2. Which version of WoW it is (Midnight, Forever, Mists of Pandaria Classic, Burning Crusade Classic, Classic Era, etc.)
 3. The specific items that don't work as expected
 4. Your class and spec if you're using the built-in (not custom) stat weights
 
@@ -71,6 +71,27 @@ If you Alt+LeftClick on an item popup (whisper the item to yourself), you'll get
 If you copy and paste that for me, I can see the same item on my computer, and that's the most helpful thing you can do to help me track down the problem you're seeing. Screenshots are always great too!
 
 ## Updates
+
+### Version 2.14.11
+
+* Removed the compatibility warning about DaylightUI Tooltips by Daylight. The two addons can now coexist without changing any options as of Pawn 2.14.11 and DaylightUI 2.5.4. (Thanks DaylightUI devs! DaylightUI is super cool; go check it out.)
+* When you have an item equipped that has a value of 0 for a visible scale, Pawn will no longer show every other item that can fit in that slot as an upgrade.
+	* The most common reason this might happen is the special "Rogue: Off Hand" scale that is visible by default for rogues in Classic and Forever: it's only intended to be used when evaluating off-hand weapons, so weapons that can only be held in the main hand have a value of 0 for that scale. Then, a worthless weapon like Skinning Knife appears as an upgrade because while it sucks, it's still an infinitely better off-hand weapon than a weapon that can't even be held in the off hand. So starting in this version, Pawn will instead skip over the main slot and only items that are better than your current off-hand item will appear as upgrades.
+
+### Version 2.14.10
+
+* Classic Era and Forever: Fixed a problem with the default stat weights for expertise ("Reduces chance to be dodged or parried") for all classes and specs that was causing expertise to be undervalued.
+	* Pawn's default stat weights for 1% of expertise were meant for 1 *point* of expertise, but 1% of expertise is actually 4 points, so the weights were ¼ of what they were intended to be.
+	* Custom stat weights that you typed or imported from a simulator were not affected.
+	* Versions of the game that use expertise *rating* (Burning Crusade Classic, Mists of Pandaria Classic, etc.) were not affected.
+	* Thanks RasmusKD!
+* Added some details to better explain what why an addon compatibility warning is appearing.
+
+### Version 2.14.9
+
+* Added a compatibility warning for DaylightUI Tooltips by Daylight, with instructions on which settings need to be changed to make it compatible with Pawn.
+* Pawn is now compatible with SpellPowerCoefficients without additional changes.
+* Added a note to the Compare tab to mention that you can also bind keys.
 
 ### Version 2.14.8
 

@@ -426,20 +426,6 @@ function Inbox.GetMailFrame()
 	return MailFrame
 end
 
----Shows the mail frame.
-function Inbox.ShowMailFrame()
-	if LibTSMWoW.IsRetail() or LibTSMWoW.IsForever() then
-		ShowUIPanel(MailFrame)
-	else
-		MailFrame_Show()
-	end
-end
-
----Hides the mail frame.
-function Inbox.HideMailFrame()
-	HideUIPanel(MailFrame)
-end
-
 ---Hides the open mail frame.
 function Inbox.HideOpenMailFrame()
 	OpenMailFrame:Hide()
@@ -447,6 +433,5 @@ end
 
 ---Closes the mail.
 function Inbox.CloseMail()
-	CloseAllBags()
 	CloseMail()
 end

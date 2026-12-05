@@ -1,4 +1,14 @@
 local _, addonTable = ...
+local ns = addonTable or (XToLevel and XToLevel._ns) or {}
+
+local L = setmetatable({}, {
+    __index = function(_, k)
+        if ns and ns.L and ns.L[k] ~= nil then return ns.L[k] end
+        if XToLevel and XToLevel.L and XToLevel.L[k] ~= nil then return XToLevel.L[k] end
+        if _G and _G.L and _G.L[k] ~= nil then return _G.L[k] end
+        return k
+    end
+})
 
 XToLevel.LDB = 
 {
@@ -40,6 +50,9 @@ XToLevel.LDB =
     
     
     Initialize = function(self)
+        if XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.ldb and XToLevel.db.profile.ldb.enabled == false then
+            return
+        end
         
         local iconName = (UnitFactionGroup("player") == "Alliance") and "INV_Jewelry_TrinketPVP_01" or "INV_Jewelry_TrinketPVP_02"
         local ldb = LibStub:GetLibrary("LibDataBroker-1.1")
@@ -310,7 +323,7 @@ XToLevel.LDB =
             return newText
         else
             
-            if XToLevel.db.profile.ldb.customColors then
+            if XToLevel.db.profile.ldb.allowTextColor then
                 return "|cFFaaaaaaInactive|r"
             else
                 return "Inactive"
@@ -327,7 +340,8 @@ XToLevel.LDB =
 
         local tokens, pos = {}, 1
         while true do
-            local s, e, tag = string.find(pattern, "%%%%([%a_]+)%%%%", pos)
+            local s, e, tag = string.find(pattern, "%$%$([%a_]+)%$%$", pos)
+            if not s then s, e, tag = string.find(pattern, "%%%%([%a_]+)%%%%", pos) end
             if not s then break end
             if s > pos then
                 tokens[#tokens + 1] = { literal = string.sub(pattern, pos, s - 1) }
@@ -441,7 +455,7 @@ XToLevel.LDB =
                         if XToLevel.db.profile.ldb.text.xpCountdown then
                             progressDisplay = 100 - progressDisplay
                         end
-                        values.xp = progressDisplay .. "%%"
+                        values.xp = progressDisplay .. "%"
                     end
                 end
 
@@ -469,7 +483,8 @@ XToLevel.LDB =
                         local restedbars = XToLevel.Lib:round(XToLevel.Lib:round(XToLevel.Player:GetRestedPercentage()) / 5, 0, false)
                         values.restedp = restedbars .. " " .. L['Bars']
                     else
-                        values.restedp = (XToLevel.Lib:round(XToLevel.Player:GetRestedPercentage(1)) .. "%%" or "~")
+                        local rp = XToLevel.Lib:round(XToLevel.Player:GetRestedPercentage(1))
+                        values.restedp = (rp ~= nil) and (rp .. "%") or "~"
                     end
                 end
 
@@ -518,7 +533,7 @@ XToLevel.LDB =
                         if XToLevel.db.profile.ldb.text.xpCountdown then
                             progressDisplay = 100 - progressDisplay
                         end
-                        values.petxp = progressDisplay .. "%%"
+                        values.petxp = progressDisplay .. "%"
                     end
                 end
 
@@ -546,7 +561,7 @@ XToLevel.LDB =
 	UpdateTimer = function(self, precomputedTimeToLevel, hasPrecomputed)
         if not self.timerObject then return end 
 		if XToLevel.db.profile.ldb.showLabel ~= self.timerLabelShown then
-			self.timerObject.label = XToLevel.db.profile.ldb.showLabel and L["XToLevel"] or nil
+			self.timerObject.label = XToLevel.db.profile.ldb.showLabel and L["TimeToLevel"] or nil
 			self.timerLabelShown = XToLevel.db.profile.ldb.showLabel
 		end
 		if XToLevel.db.profile.timer.enabled then

@@ -22,8 +22,9 @@ local wipe = wipe or table.wipe or function(t) for k in pairs(t) do t[k] = nil e
 local activeCurvesScratch = {}
 local L = setmetatable({}, {
     __index = function(t, k)
-        if _G.L and _G.L[k] then return _G.L[k] end
-        if XToLevel and XToLevel.L and XToLevel.L[k] then return XToLevel.L[k] end
+        if ns and ns.L and ns.L[k] ~= nil then return ns.L[k] end
+        if XToLevel and XToLevel.L and XToLevel.L[k] ~= nil then return XToLevel.L[k] end
+        if _G and _G.L and _G.L[k] ~= nil then return _G.L[k] end
         return k
     end,
 })
@@ -34,6 +35,138 @@ local function GetConfig()
         return db.profile.ghostRace
     end
     return nil
+end
+
+local function SortEventsByT(a, b)
+    return a.t < b.t
+end
+
+local function FormatTime(t)
+    if XToLevel.Lib and XToLevel.Lib.TimeFormat then
+        return XToLevel.Lib:TimeFormat(t)
+    end
+    return string.format("%ds", t or 0)
+end
+
+local function Bar_OnDragStart(btnSelf)
+    if InCombatLockdown and InCombatLockdown() then return end
+    local cfg = GetConfig()
+    local isShift = IsShiftKeyDown and IsShiftKeyDown()
+    if isShift or (cfg and cfg.dockMode == "detached") then
+        if cfg and cfg.dockMode ~= "detached" then
+            GR:DetachFromDock()
+        end
+        GR:StartDetachedDrag()
+    elseif XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.averageDisplay then
+        local mode = XToLevel.db.profile.averageDisplay.mode
+        if mode == 1 and XToLevel.AverageFrameAPI and XToLevel.AverageFrameAPI["Blocky"] and XToLevel.AverageFrameAPI["Blocky"].StartDrag then
+            XToLevel.AverageFrameAPI["Blocky"]:StartDrag()
+        elseif mode == 2 and XToLevel.AverageFrameAPI and XToLevel.AverageFrameAPI["Classic"] and XToLevel.AverageFrameAPI["Classic"].StartDrag then
+            XToLevel.AverageFrameAPI["Classic"]:StartDrag()
+        end
+    end
+end
+
+local function Bar_OnDragStop(btnSelf)
+    if GR.isMoving then
+        GR:StopDetachedDrag()
+    elseif XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.averageDisplay then
+        local mode = XToLevel.db.profile.averageDisplay.mode
+        if mode == 1 and XToLevel.AverageFrameAPI and XToLevel.AverageFrameAPI["Blocky"] and XToLevel.AverageFrameAPI["Blocky"].StopDrag then
+            XToLevel.AverageFrameAPI["Blocky"]:StopDrag()
+        elseif mode == 2 and XToLevel.AverageFrameAPI and XToLevel.AverageFrameAPI["Classic"] and XToLevel.AverageFrameAPI["Classic"].StopDrag then
+            XToLevel.AverageFrameAPI["Classic"]:StopDrag()
+        end
+    end
+end
+
+local function Bar_OnMouseUp(btnSelf, button)
+    local b = button or arg1
+    local isShift = IsShiftKeyDown and IsShiftKeyDown()
+    local cfg = GetConfig()
+    if b == "RightButton" and isShift and cfg and cfg.dockMode == "detached" then
+        GR:DockToWindow()
+    elseif IsControlKeyDown and IsControlKeyDown() and b == "LeftButton" then
+        if XToLevel.Visualizer and XToLevel.Visualizer.Toggle then
+            XToLevel.Visualizer:Toggle()
+        end
+    elseif b == "RightButton" then
+        if not XToLevel.db or not XToLevel.db.profile or not XToLevel.db.profile.general or XToLevel.db.profile.general.allowSettingsClick ~= false then
+            if XToLevel.Config and XToLevel.Config.Open then
+                XToLevel.Config:Open("GhostRace")
+            end
+        end
+    end
+end
+
+local function Bar_OnUpdate(bSelf)
+    local curM = bSelf.hoveredMarker or (GR.GetMarkerAtCursor and GR:GetMarkerAtCursor(bSelf))
+    if curM ~= bSelf._activeMarkerInTooltip then
+        bSelf._activeMarkerInTooltip = curM
+        GR:ShowBarTooltip(bSelf, curM)
+    end
+end
+
+local function Bar_OnEnter(btnSelf)
+    local hovered = btnSelf.hoveredMarker or (GR.GetMarkerAtCursor and GR:GetMarkerAtCursor(btnSelf))
+    GR:ShowBarTooltip(btnSelf, hovered)
+    if btnSelf.SetScript then
+        btnSelf:SetScript("OnUpdate", Bar_OnUpdate)
+    end
+end
+
+local function Bar_OnLeave(btnSelf)
+    if btnSelf.SetScript then
+        btnSelf:SetScript("OnUpdate", nil)
+    end
+    btnSelf._activeMarkerInTooltip = nil
+    if btnSelf.markerButtons then
+        for _, mb in ipairs(btnSelf.markerButtons) do
+            if mb:IsShown() and MouseIsOver and MouseIsOver(mb) then
+                return
+            end
+        end
+    end
+    btnSelf.hoveredMarker = nil
+    if GameTooltip and GameTooltip.GetOwner and GameTooltip:GetOwner() == btnSelf then
+        GameTooltip:Hide()
+    end
+end
+
+local function MarkerButton_OnEnter(btnSelf)
+    local pBar = btnSelf.parentBar
+    if not pBar then return end
+    pBar.hoveredMarker = btnSelf.markerData
+    GR:ShowBarTooltip(pBar, btnSelf.markerData)
+end
+
+local function MarkerButton_OnLeave(btnSelf)
+    local pBar = btnSelf.parentBar
+    if not pBar then return end
+    pBar.hoveredMarker = nil
+    if not MouseIsOver or MouseIsOver(pBar) then
+        GR:ShowBarTooltip(pBar)
+    elseif GameTooltip and GameTooltip.GetOwner and GameTooltip:GetOwner() == pBar then
+        GameTooltip:Hide()
+    end
+end
+
+local function MarkerButton_OnDragStart(btnSelf)
+    local pBar = btnSelf.parentBar
+    local fn = pBar and pBar:GetScript("OnDragStart")
+    if fn then fn(pBar) end
+end
+
+local function MarkerButton_OnDragStop(btnSelf)
+    local pBar = btnSelf.parentBar
+    local fn = pBar and pBar:GetScript("OnDragStop")
+    if fn then fn(pBar) end
+end
+
+local function MarkerButton_OnMouseUp(btnSelf, button)
+    local pBar = btnSelf.parentBar
+    local fn = pBar and pBar:GetScript("OnMouseUp")
+    if fn then fn(pBar, button) end
 end
 
 local function GetPlayerCurrentLevel()
@@ -128,15 +261,32 @@ function GR:GetPlayerLevelElapsed()
     return 0
 end
 
-function GR:GetPlayerCumulativeElapsed()
+function GR:GetPlayerCumulativeElapsed(fromLevel)
+    fromLevel = tonumber(fromLevel) or 1
+    local curLvl = GetPlayerCurrentLevel()
+    if fromLevel > 1 and curLvl < fromLevel then
+        return 0
+    end
     local data = XToLevel.db and XToLevel.db.char and XToLevel.db.char.data
     local levelElapsed = self:GetPlayerLevelElapsed()
     if not data or type(data.levelHistory) ~= "table" then
         return levelElapsed
     end
 
-    local curLvl = GetPlayerCurrentLevel()
     local priorSum = 0
+    if fromLevel > 1 then
+        for lvl, rec in pairs(data.levelHistory) do
+            local nLvl = tonumber(lvl)
+            if nLvl and nLvl >= fromLevel and nLvl < curLvl and type(rec) == "table" then
+                local dur = self:ExtractLevelDuration(rec)
+                if dur and dur > 0 then
+                    priorSum = priorSum + dur
+                end
+            end
+        end
+        return priorSum + levelElapsed
+    end
+
     local highestCum = 0
     local highestCumLvl = 0
 
@@ -318,7 +468,7 @@ function GR:CompileLevelCurve(rec, fallbackMaxXP)
                 sorted[#sorted + 1] = ev
             end
         end
-        table.sort(sorted, function(a, b) return a.t < b.t end)
+        table.sort(sorted, SortEventsByT)
 
         if #sorted > 0 then
             isInterpolated = false
@@ -392,7 +542,7 @@ function GR:CompileLevelCurve(rec, fallbackMaxXP)
         isInterpolated = isInterpolated,
         soloTime = tonumber(rec.soloTime) or 0,
         partyTime = tonumber(rec.partyTime) or 0,
-        deaths = tonumber(rec.deaths) or 0,
+        deaths = (type(rec.deaths) == "table" and #rec.deaths) or tonumber(rec.deaths) or 0,
     }
 end
 
@@ -438,6 +588,9 @@ function GR:CompileCumulativeCurve(levelHistory, fallbackMaxXP)
         markers = {},
         totalDuration = cumT,
         isInterpolated = isInterpolated,
+        startLevel = levels[1],
+        minLevel = levels[1],
+        maxLevel = levels[#levels],
     }
 end
 
@@ -700,6 +853,151 @@ function GR:GetAvailableGhostsList()
     return list
 end
 
+function GR:GetPlayerClassToken()
+    if UnitClass then
+        local _, token = UnitClass("player")
+        if token and token ~= "" then
+            return token:upper()
+        end
+    end
+    local charKey = XToLevel.db and XToLevel.db.keys and XToLevel.db.keys.char
+    local svChar = (_G["XToLevelFDB"] and _G["XToLevelFDB"].char)
+        or (XToLevel.db and XToLevel.db.sv and XToLevel.db.sv.char)
+    if svChar and charKey and svChar[charKey] and svChar[charKey].info and svChar[charKey].info.class then
+        return tostring(svChar[charKey].info.class):upper()
+    end
+    return "WARRIOR"
+end
+
+function GR:GetBestClassGhostId(targetClass)
+    if not targetClass or targetClass == "" then
+        targetClass = self:GetPlayerClassToken()
+    end
+    targetClass = targetClass:upper()
+
+    local activeCharKey = (XToLevel.db and XToLevel.db.keys and XToLevel.db.keys.char)
+        or (XToLevel.Visualizer and XToLevel.Visualizer.GetCurrentCharacterKey and XToLevel.Visualizer:GetCurrentCharacterKey())
+
+    local bestGhostId = nil
+    local bestMaxLevel = 0
+    local bestDuration = 999999999
+
+    
+    local svChar = (_G["XToLevelFDB"] and _G["XToLevelFDB"].char)
+        or (XToLevel.db and XToLevel.db.sv and XToLevel.db.sv.char)
+        or {}
+
+    for cKey, entry in pairs(svChar) do
+        if cKey ~= activeCharKey and type(entry) == "table" and type(entry.data) == "table" then
+            local info = entry.info or {}
+            local cClass = (type(info.class) == "string" and info.class ~= "") and info.class:upper() or "WARRIOR"
+            if cClass == targetClass then
+                local lh = entry.data.levelHistory
+                if type(lh) == "table" and next(lh) ~= nil then
+                    local maxL = 0
+                    local totalDur = 0
+                    for lvl, rec in pairs(lh) do
+                        local n = tonumber(lvl)
+                        if n and type(rec) == "table" then
+                            if n > maxL then maxL = n end
+                            local dur = self:ExtractLevelDuration(rec)
+                            if dur and dur > 0 then
+                                totalDur = totalDur + dur
+                            end
+                        end
+                    end
+                    if maxL > 0 then
+                        if maxL > bestMaxLevel or (maxL == bestMaxLevel and totalDur < bestDuration) then
+                            bestMaxLevel = maxL
+                            bestDuration = totalDur
+                            bestGhostId = "char:" .. cKey
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    
+    local runs = XToLevel.db and XToLevel.db.global and XToLevel.db.global.ghostRuns
+    if type(runs) == "table" then
+        for rId, run in pairs(runs) do
+            if type(run) == "table" then
+                local rClass = (type(run.class) == "string" and run.class ~= "") and run.class:upper() or "WARRIOR"
+                if rClass == targetClass then
+                    local lh = run.levelHistory or {}
+                    local maxL = tonumber(run.maxLevel) or 0
+                    local totalDur = tonumber(run.totalDuration) or 0
+                    if maxL <= 0 or totalDur <= 0 then
+                        for lvl, rec in pairs(lh) do
+                            local n = tonumber(lvl)
+                            if n and type(rec) == "table" then
+                                if n > maxL then maxL = n end
+                                local dur = self:ExtractLevelDuration(rec)
+                                if dur and dur > 0 then
+                                    totalDur = totalDur + dur
+                                end
+                            end
+                        end
+                    end
+                    if maxL > 0 then
+                        if maxL > bestMaxLevel or (maxL == bestMaxLevel and totalDur < bestDuration) then
+                            bestMaxLevel = maxL
+                            bestDuration = totalDur
+                            bestGhostId = "import:" .. rId
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    return bestGhostId
+end
+
+function GR:RaceClassPb(targetClass)
+    if not targetClass or targetClass == "" then
+        targetClass = self:GetPlayerClassToken()
+    end
+    targetClass = targetClass:upper()
+
+    local ghostId = self:GetBestClassGhostId(targetClass)
+    if not ghostId then
+        local clsName = (LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE[targetClass]) or targetClass
+        local msg = string.format(L["No personal best or alt found for class %s."] or "No personal best or alt found for class %s.", clsName)
+        if DEFAULT_CHAT_FRAME then
+            DEFAULT_CHAT_FRAME:AddMessage("|cFFFF3333[XToLevelF]|r " .. msg)
+        end
+        return false, msg
+    end
+
+    self:ClearActiveGhosts()
+    local ok, err = self:AddActiveGhost(ghostId)
+    if not ok then
+        return false, err
+    end
+
+    if XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.ghostRace then
+        XToLevel.db.profile.ghostRace.enabled = true
+    end
+
+    if self.RebuildActiveCurves then
+        self:RebuildActiveCurves(true)
+    end
+    if XToLevel.Average and XToLevel.Average.Update then
+        XToLevel.Average:Update()
+    end
+
+    local desc = self:ResolveGhostDescriptor(ghostId)
+    local gName = (desc and desc.name) or ghostId
+    local msg = string.format(L["Now racing: %s"] or "Now racing: %s", gName)
+    if DEFAULT_CHAT_FRAME then
+        DEFAULT_CHAT_FRAME:AddMessage("|cFF00FF00[XToLevelF]|r " .. msg)
+    end
+
+    return true, ghostId
+end
+
 function GR:ExportGhostString(charKey, levelSpec)
     if not charKey or type(charKey) ~= "string" then
         charKey = (XToLevel.db and XToLevel.db.keys and XToLevel.db.keys.char)
@@ -838,10 +1136,10 @@ function GR:ExportGhostString(charKey, levelSpec)
 
                 cleanHistory[n] = {
                     duration = dur,
-                    maxXP = tonumber(rec.maxXP) or tonumber(rec.xpTotal) or 1,
+                    maxXP = tonumber(rec.maxXP) or tonumber(rec.xpTotal) or tonumber(rec.totalXP) or 1,
                     soloTime = tonumber(rec.soloTime) or 0,
                     partyTime = tonumber(rec.partyTime) or 0,
-                    deaths = tonumber(rec.deaths) or 0,
+                    deaths = (type(rec.deaths) == "table" and #rec.deaths) or tonumber(rec.deaths) or 0,
                     cumulativeTime = tonumber(rec.cumulativeTime) or tonumber(rec.cumulativeRuntime) or tonumber(rec.timePlayed) or 0,
                     events = cleanEvents,
                 }
@@ -1006,6 +1304,7 @@ function GR:ImportGhostString(rawStr, customAlias)
         importedAt = time and time() or 0,
         minLevel = minL,
         maxLevel = maxL,
+        levelRange = (minL == maxL) and tostring(minL) or (minL .. "-" .. maxL),
         levelHistory = validLevels,
     }
     runs[runId] = ghostRun
@@ -1234,88 +1533,11 @@ function GR:AcquireBar(index)
         bar:RegisterForDrag("LeftButton")
     end
 
-    bar:SetScript("OnDragStart", function(btnSelf)
-        if InCombatLockdown and InCombatLockdown() then return end
-        local cfg = GetConfig()
-        local isShift = IsShiftKeyDown and IsShiftKeyDown()
-        if isShift or (cfg and cfg.dockMode == "detached") then
-            if cfg and cfg.dockMode ~= "detached" then
-                self:DetachFromDock()
-            end
-            self:StartDetachedDrag()
-        elseif XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.averageDisplay then
-            local mode = XToLevel.db.profile.averageDisplay.mode
-            if mode == 1 and XToLevel.AverageFrameAPI and XToLevel.AverageFrameAPI["Blocky"] and XToLevel.AverageFrameAPI["Blocky"].StartDrag then
-                XToLevel.AverageFrameAPI["Blocky"]:StartDrag()
-            elseif mode == 2 and XToLevel.AverageFrameAPI and XToLevel.AverageFrameAPI["Classic"] and XToLevel.AverageFrameAPI["Classic"].StartDrag then
-                XToLevel.AverageFrameAPI["Classic"]:StartDrag()
-            end
-        end
-    end)
-
-    bar:SetScript("OnDragStop", function(btnSelf)
-        if self.isMoving then
-            self:StopDetachedDrag()
-        elseif XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.averageDisplay then
-            local mode = XToLevel.db.profile.averageDisplay.mode
-            if mode == 1 and XToLevel.AverageFrameAPI and XToLevel.AverageFrameAPI["Blocky"] and XToLevel.AverageFrameAPI["Blocky"].StopDrag then
-                XToLevel.AverageFrameAPI["Blocky"]:StopDrag()
-            elseif mode == 2 and XToLevel.AverageFrameAPI and XToLevel.AverageFrameAPI["Classic"] and XToLevel.AverageFrameAPI["Classic"].StopDrag then
-                XToLevel.AverageFrameAPI["Classic"]:StopDrag()
-            end
-        end
-    end)
-
-    bar:SetScript("OnMouseUp", function(btnSelf, button)
-        local b = button or arg1
-        local isShift = IsShiftKeyDown and IsShiftKeyDown()
-        local cfg = GetConfig()
-        if b == "RightButton" and isShift and cfg and cfg.dockMode == "detached" then
-            self:DockToWindow()
-        elseif IsControlKeyDown and IsControlKeyDown() and b == "LeftButton" then
-            if XToLevel.Visualizer and XToLevel.Visualizer.Toggle then
-                XToLevel.Visualizer:Toggle()
-            end
-        elseif b == "RightButton" then
-            if not XToLevel.db or not XToLevel.db.profile or not XToLevel.db.profile.general or XToLevel.db.profile.general.allowSettingsClick ~= false then
-                if XToLevel.Config and XToLevel.Config.Open then
-                    XToLevel.Config:Open("GhostRace")
-                end
-            end
-        end
-    end)
-
-    bar:SetScript("OnEnter", function(btnSelf)
-        local hovered = btnSelf.hoveredMarker or (self.GetMarkerAtCursor and self:GetMarkerAtCursor(btnSelf))
-        self:ShowBarTooltip(btnSelf, hovered)
-        if btnSelf.SetScript then
-            btnSelf:SetScript("OnUpdate", function(bSelf)
-                local curM = bSelf.hoveredMarker or (self.GetMarkerAtCursor and self:GetMarkerAtCursor(bSelf))
-                if curM ~= bSelf._activeMarkerInTooltip then
-                    bSelf._activeMarkerInTooltip = curM
-                    self:ShowBarTooltip(bSelf, curM)
-                end
-            end)
-        end
-    end)
-
-    bar:SetScript("OnLeave", function(btnSelf)
-        if btnSelf.SetScript then
-            btnSelf:SetScript("OnUpdate", nil)
-        end
-        btnSelf._activeMarkerInTooltip = nil
-        if btnSelf.markerButtons then
-            for _, mb in ipairs(btnSelf.markerButtons) do
-                if mb:IsShown() and MouseIsOver and MouseIsOver(mb) then
-                    return
-                end
-            end
-        end
-        btnSelf.hoveredMarker = nil
-        if GameTooltip and GameTooltip.GetOwner and GameTooltip:GetOwner() == btnSelf then
-            GameTooltip:Hide()
-        end
-    end)
+    bar:SetScript("OnDragStart", Bar_OnDragStart)
+    bar:SetScript("OnDragStop", Bar_OnDragStop)
+    bar:SetScript("OnMouseUp", Bar_OnMouseUp)
+    bar:SetScript("OnEnter", Bar_OnEnter)
+    bar:SetScript("OnLeave", Bar_OnLeave)
 
     local function makeTex(layer, subLevel, r, g, b, a)
         local t = bar:CreateTexture(nil, layer, nil, subLevel or 0)
@@ -1439,7 +1661,7 @@ function GR:Update(dockAnchor, dockMetrics)
     if dockMetrics then
         self.lastDockAnchor = dockAnchor
         self.lastDockMetrics = dockMetrics
-    elseif cfg.dockMode == "docked" and dispMode == 1 and self.lastDockMetrics then
+    elseif cfg.dockMode == "docked" and (dispMode == 1 or dispMode == 2) and self.lastDockMetrics then
         dockMetrics = self.lastDockMetrics
         dockAnchor = dockAnchor or self.lastDockAnchor
     end
@@ -1514,8 +1736,9 @@ function GR:Update(dockAnchor, dockMetrics)
         self.container:SetScale(1.0)
         orientation = dockMetrics.orientation or "h"
         barLength = dockMetrics.length or 100
+        local relPoint = dockMetrics.relPoint or "TOPLEFT"
         self.container:ClearAllPoints()
-        self.container:SetPoint("TOPLEFT", dockAnchor, "TOPLEFT", dockMetrics.offsetX or 0, dockMetrics.offsetY or 0)
+        self.container:SetPoint("TOPLEFT", dockAnchor, relPoint, dockMetrics.offsetX or 0, dockMetrics.offsetY or 0)
         if orientation == "h" then
             self.container:SetWidth(barLength)
             self.container:SetHeight(self:GetTotalSpan())
@@ -1540,7 +1763,7 @@ function GR:Update(dockAnchor, dockMetrics)
         self.container:SetHeight(self:GetTotalSpan())
     else
         
-        if XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.averageDisplay and XToLevel.db.profile.averageDisplay.mode == 1 and not dockMetrics then
+        if XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.averageDisplay and (XToLevel.db.profile.averageDisplay.mode == 1 or XToLevel.db.profile.averageDisplay.mode == 2) and not dockMetrics then
             return
         end
     end
@@ -1574,11 +1797,26 @@ function GR:Update(dockAnchor, dockMetrics)
         
         local ghostPct, ghostFinished, ghostLvl = 0, false, curLvl
         local timeDelta, xpDelta = 0, 0
+        local isWaitingForLevel = false
+        local startLevel = (mode == "cumulative" and curve.startLevel) or 1
+        local barElapsed = elapsed
         if mode == "cumulative" then
-            ghostLvl, ghostPct, ghostFinished = self:EvalCumulativeAtTime(curve, elapsed)
-            local playerScore = curLvl + playerPct
-            local ghostScore = ghostLvl + ghostPct
-            xpDelta = math.floor(((playerScore - ghostScore) * maxXP) + 0.5)
+            if startLevel > 1 then
+                barElapsed = self:GetPlayerCumulativeElapsed(startLevel)
+            end
+            if curLvl < startLevel then
+                isWaitingForLevel = true
+                ghostLvl = startLevel
+                ghostPct = 0
+                ghostFinished = false
+                timeDelta = 0
+                xpDelta = 0
+            else
+                ghostLvl, ghostPct, ghostFinished = self:EvalCumulativeAtTime(curve, barElapsed)
+                local playerScore = curLvl + playerPct
+                local ghostScore = ghostLvl + ghostPct
+                xpDelta = math.floor(((playerScore - ghostScore) * maxXP) + 0.5)
+            end
         else
             ghostPct, ghostFinished = self:EvalCurveAtTime(curve, elapsed)
             local ghostTimeAtPlayerPct = self:EvalTimeAtPct(curve, playerPct)
@@ -1591,7 +1829,9 @@ function GR:Update(dockAnchor, dockMetrics)
             st = {}
             bar.evalState = st
         end
-        st.elapsed = elapsed
+        st.elapsed = barElapsed
+        st.isWaitingForLevel = isWaitingForLevel
+        st.startLevel = startLevel
         st.playerPct = playerPct
         st.ghostPct = ghostPct
         st.ghostLvl = ghostLvl
@@ -1615,9 +1855,13 @@ function GR:Update(dockAnchor, dockMetrics)
         
         local isPlayerLeading
         if mode == "cumulative" then
-            local playerScore = curLvl + playerPct
-            local ghostScore = ghostLvl + ghostPct
-            isPlayerLeading = (playerScore >= ghostScore)
+            if isWaitingForLevel then
+                isPlayerLeading = true
+            else
+                local playerScore = curLvl + playerPct
+                local ghostScore = ghostLvl + ghostPct
+                isPlayerLeading = (playerScore >= ghostScore)
+            end
         else
             isPlayerLeading = (playerPct >= ghostPct)
         end
@@ -1709,6 +1953,11 @@ function GR:Update(dockAnchor, dockMetrics)
                         mb:EnableMouse(true)
                         if mb.RegisterForClicks then mb:RegisterForClicks("RightButtonUp", "LeftButtonUp") end
                         if mb.RegisterForDrag then mb:RegisterForDrag("LeftButton") end
+                        mb:SetScript("OnEnter", MarkerButton_OnEnter)
+                        mb:SetScript("OnLeave", MarkerButton_OnLeave)
+                        mb:SetScript("OnDragStart", MarkerButton_OnDragStart)
+                        mb:SetScript("OnDragStop", MarkerButton_OnDragStop)
+                        mb:SetScript("OnMouseUp", MarkerButton_OnMouseUp)
                         bar.markerButtons[mIdx] = mb
                     end
                     if mb.SetFrameLevel and bar.GetFrameLevel then
@@ -1716,31 +1965,6 @@ function GR:Update(dockAnchor, dockMetrics)
                     end
                     mb.markerData = mk
                     mb.parentBar = bar
-
-                    mb:SetScript("OnEnter", function(btnSelf)
-                        bar.hoveredMarker = btnSelf.markerData
-                        self:ShowBarTooltip(bar, btnSelf.markerData)
-                    end)
-                    mb:SetScript("OnLeave", function(btnSelf)
-                        bar.hoveredMarker = nil
-                        if not MouseIsOver or MouseIsOver(bar) then
-                            self:ShowBarTooltip(bar)
-                        elseif GameTooltip and GameTooltip.GetOwner and GameTooltip:GetOwner() == bar then
-                            GameTooltip:Hide()
-                        end
-                    end)
-                    mb:SetScript("OnDragStart", function(btnSelf)
-                        local fn = bar:GetScript("OnDragStart")
-                        if fn then fn(bar) end
-                    end)
-                    mb:SetScript("OnDragStop", function(btnSelf)
-                        local fn = bar:GetScript("OnDragStop")
-                        if fn then fn(bar) end
-                    end)
-                    mb:SetScript("OnMouseUp", function(btnSelf, button)
-                        local fn = bar:GetScript("OnMouseUp")
-                        if fn then fn(bar, button) end
-                    end)
 
                     mb:ClearAllPoints()
 
@@ -1778,35 +2002,39 @@ function GR:Update(dockAnchor, dockMetrics)
                 or curve.desc.name
             bar.nameText:SetText(labelPrefix)
 
-            local dFmt = cfg.deltaFormat or "both"
-            local dStr = ""
-            local timeStr = ""
-            if mode == "level" and (dFmt == "time" or dFmt == "both") then
-                if XToLevel.Lib and XToLevel.Lib.FormatDeltaTime then
-                    timeStr = XToLevel.Lib:FormatDeltaTime(timeDelta)
-                end
-            end
-            local xpStr = ""
-            if dFmt == "xp" or dFmt == "both" or mode == "cumulative" then
-                local sign = (xpDelta >= 0) and "+" or "-"
-                local col = (xpDelta >= 0) and "|cFF00FF00" or "|cFFFF3333"
-                local formattedXP = (XToLevel.Lib and XToLevel.Lib.ShrinkNumber and XToLevel.Lib:ShrinkNumber(math.abs(xpDelta))) or tostring(math.abs(xpDelta))
-                xpStr = string.format("%s%s%s|r", col, sign, formattedXP)
-            end
-
-            if dFmt == "both" and mode == "level" then
-                if xpStr ~= "" and timeStr ~= "" then
-                    dStr = xpStr .. " " .. timeStr
-                else
-                    dStr = xpStr .. timeStr
-                end
-            elseif dFmt == "time" and mode == "level" then
-                dStr = timeStr
+            if isWaitingForLevel then
+                bar.deltaText:SetText(string.format("|cFF888888" .. (L["Starts Lv %d"] or "Starts Lv %d") .. "|r", startLevel))
             else
-                dStr = xpStr
-            end
+                local dFmt = cfg.deltaFormat or "both"
+                local dStr = ""
+                local timeStr = ""
+                if mode == "level" and (dFmt == "time" or dFmt == "both") then
+                    if XToLevel.Lib and XToLevel.Lib.FormatDeltaTime then
+                        timeStr = XToLevel.Lib:FormatDeltaTime(timeDelta)
+                    end
+                end
+                local xpStr = ""
+                if dFmt == "xp" or dFmt == "both" or mode == "cumulative" then
+                    local sign = (xpDelta >= 0) and "+" or "-"
+                    local col = (xpDelta >= 0) and "|cFF00FF00" or "|cFFFF3333"
+                    local formattedXP = (XToLevel.Lib and XToLevel.Lib.ShrinkNumber and XToLevel.Lib:ShrinkNumber(math.abs(xpDelta))) or tostring(math.abs(xpDelta))
+                    xpStr = string.format("%s%s%s|r", col, sign, formattedXP)
+                end
 
-            bar.deltaText:SetText(dStr)
+                if dFmt == "both" and mode == "level" then
+                    if xpStr ~= "" and timeStr ~= "" then
+                        dStr = xpStr .. " " .. timeStr
+                    else
+                        dStr = xpStr .. timeStr
+                    end
+                elseif dFmt == "time" and mode == "level" then
+                    dStr = timeStr
+                else
+                    dStr = xpStr
+                end
+
+                bar.deltaText:SetText(dStr)
+            end
         else
             bar.nameText:Hide()
             bar.deltaText:Hide()
@@ -1916,24 +2144,21 @@ function GR:ShowBarTooltip(barFrame, markerData)
         r, g, b
     )
 
-    local timeFormat = function(t)
-        if XToLevel.Lib and XToLevel.Lib.TimeFormat then
-            return XToLevel.Lib:TimeFormat(t)
-        end
-        return string.format("%ds", t or 0)
-    end
-
     if mode == "cumulative" then
-        GameTooltip:AddDoubleLine(L["Total Played"] or "Total Run Elapsed:", timeFormat(st.elapsed), 1, 1, 1, 0.85, 0.85, 0.85)
-        GameTooltip:AddDoubleLine(
-            L["Ghost Position:"],
-            string.format("Level %d (%.1f%%)", st.ghostLvl or 1, (st.ghostPct or 0) * 100),
-            1, 1, 1, r, g, b
-        )
+        if st.isWaitingForLevel then
+            GameTooltip:AddLine(string.format("|cFFFF9900" .. (L["Ghost starts at Level %d"] or "Ghost starts at Level %d") .. "|r", st.startLevel or 1))
+        else
+            GameTooltip:AddDoubleLine(L["Total Played"] or "Total Run Elapsed:", FormatTime(st.elapsed), 1, 1, 1, 0.85, 0.85, 0.85)
+            GameTooltip:AddDoubleLine(
+                L["Ghost Position:"],
+                string.format("Level %d (%.1f%%)", st.ghostLvl or 1, (st.ghostPct or 0) * 100),
+                1, 1, 1, r, g, b
+            )
+        end
     else
-        GameTooltip:AddDoubleLine(L["Level Played"] or "Level Elapsed:", timeFormat(st.elapsed), 1, 1, 1, 0.85, 0.85, 0.85)
-        GameTooltip:AddDoubleLine(L["Ghost Split Time:"], timeFormat(curve.totalDuration), 1, 1, 1, 0.85, 0.85, 0.85)
-        local progressLabel = string.format(L["Ghost Progress (%s):"], timeFormat(st.elapsed))
+        GameTooltip:AddDoubleLine(L["Level Played"] or "Level Elapsed:", FormatTime(st.elapsed), 1, 1, 1, 0.85, 0.85, 0.85)
+        GameTooltip:AddDoubleLine(L["Ghost Split Time:"], FormatTime(curve.totalDuration), 1, 1, 1, 0.85, 0.85, 0.85)
+        local progressLabel = string.format(L["Ghost Progress (%s):"], FormatTime(st.elapsed))
         local finishedStr = st.ghostFinished and (" " .. L["(Finished)"]) or ""
         GameTooltip:AddDoubleLine(
             progressLabel,

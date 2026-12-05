@@ -672,8 +672,9 @@ local function OnTrainer()
     for spellName, spellRank in pairs(addon.skillList) do
         for id, name in pairs(names) do
             --Handles a specific corner case with professions where the text shown is not equal to the spell name
-            local category = _G.GetTrainerServiceSkillLine(id)
-            if name == spellName or spellName == category then
+            --local category = _G.GetTrainerServiceSkillLine(id)
+            --if name == spellName or spellName == category then
+            if name == spellName then
                 local r = rank[id]
                 r = r and tonumber(r:match("(%d+)")) or 0
                 if (r <= spellRank or spellRank == 0) then
@@ -1590,6 +1591,7 @@ function addon:OnInitialize()
     addon:UpdateTheme()
     addon.SetupArrow()
     addon.SetupWorldMap()
+    self:SetupFlightHooks()
     addon:CreateActiveItemFrame()
     addon.comms:Setup()
     addon.targeting:Setup()
@@ -1829,8 +1831,6 @@ function addon:PLAYER_ENTERING_WORLD(_, isInitialLogin)
     end
 
     addon.ui.v2.configurator:Open(true)
-
-    addon.targeting:Setup()
 end
 --addon:LoadGuideTable(addon.defaultGroupHC, addon.defaultGuideHC)
 function addon:PLAYER_LEAVING_WORLD() addon.isHidden = true end

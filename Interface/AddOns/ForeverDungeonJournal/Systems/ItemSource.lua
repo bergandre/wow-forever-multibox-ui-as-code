@@ -1,11 +1,11 @@
--- Item source line.
--- When an item tooltip is shown (hovering gear while inspecting, bags, loot
--- rolls, or the window that opens when an item link in chat is clicked) and
--- the item is in the journal, one line is added at the bottom of the tooltip:
---   [journal icon] Boss name - Dungeon      (or  ! Quest name - Dungeon)
--- On the chat-link window that line can be clicked to open the journal there.
--- Hover tooltips vanish when the mouse leaves the item, so those are opened
--- with the "Open hovered item in Dungeon Journal" key binding instead.
+
+
+
+
+
+
+
+
 local FDJ = _G.ForeverDungeonJournal_NS
 if not FDJ then return end
 
@@ -25,10 +25,17 @@ local function Plain(v)
     return v
 end
 
--- ---------------------------------------------------------------------------
--- Index: item ID -> where the journal lists it
--- ---------------------------------------------------------------------------
+
+
+
 local index
+
+
+
+
+
+
+local places
 
 local function PlayerFaction()
     if type(UnitFactionGroup) ~= "function" then return nil end
@@ -38,10 +45,11 @@ end
 
 local function BuildIndex()
     index = {}
+    places = {}
     local DB = FDJ.DB or {}
     local faction = PlayerFaction()
 
-    -- rank: lower wins when an item is listed in several places
+
     local function offer(itemID, source, rank)
         itemID = tonumber(itemID)
         if not itemID or itemID <= 0 then return end
@@ -58,9 +66,9 @@ local function BuildIndex()
         local dungeon = DB[dungeonName]
         if dungeon then
             for bossIndex, boss in ipairs(dungeon.bosses or {}) do
-                -- The "Recipes & Patterns" row only repeats items that are
-                -- already listed under the boss or trash that drops them.
-                -- altarbosses (2.0.24): children's loot is told under their group.
+
+
+
                 if type(boss) == "table" and not boss.recipeTab and not boss.childOf then
                     local items = {}
                     for _, item in ipairs(boss.loot or {}) do items[#items + 1] = item end
@@ -74,6 +82,18 @@ local function BuildIndex()
                             bossName = boss.name,
                             trash = boss.trash and true or nil,
                         }, boss.trash and 2 or 1)
+                        local itemID = tonumber(item[1])
+                        if itemID and itemID > 0 then
+                            places[itemID] = places[itemID] or {}
+                            table.insert(places[itemID], {
+                                mode = "bosses", kind = "item", itemID = itemID,
+                                dungeonName = dungeonName,
+                                bossIndex = bossIndex,
+                                bossName = boss.name,
+                                trash = boss.trash and true or nil,
+                                rank = boss.trash and 2 or 1,
+                            })
+                        end
                     end
                 end
             end
@@ -88,7 +108,7 @@ local function BuildIndex()
                 for _, item in ipairs(quest.noteRewardItems or {}) do add(item) end
                 add(quest.requiredItem) add(quest.startItem) add(quest.noteItem)
 
-                -- Prefer the player's own faction when both sides have the quest.
+
                 local rank = 4
                 if quest.faction and faction and quest.faction == faction then rank = 3 end
                 if not quest.faction or quest.faction == "Both" or quest.faction == "Neutral" then rank = 3 end
@@ -107,7 +127,7 @@ local function BuildIndex()
     end
 end
 
-function FDJ.ResetItemSourceIndex() index = nil end
+function FDJ.ResetItemSourceIndex() index = nil places = nil end
 
 function FDJ.GetItemSource(itemID)
     itemID = tonumber(itemID)
@@ -119,7 +139,21 @@ function FDJ.GetItemSource(itemID)
     return index[itemID]
 end
 
--- Titles for a source: line 1 (boss or quest), line 2 (dungeon).
+
+
+local function SourceHere(itemID)
+    local source = FDJ.GetItemSource(itemID)
+    if not (source and source.mode == "bosses" and places and FDJ.CurrentDungeon) then return source end
+    local ok, here = pcall(FDJ.CurrentDungeon)
+    if not ok or type(here) ~= "string" or here == source.dungeonName then return source end
+    local best
+    for _, place in ipairs(places[tonumber(itemID)] or {}) do
+        if place.dungeonName == here and (not best or place.rank < best.rank) then best = place end
+    end
+    return best or source
+end
+
+
 local function SourceText(source)
     local dungeon = source.dungeonName
     if FDJ.LocalizeDungeonName then
@@ -133,11 +167,11 @@ local function SourceText(source)
             local ok, localized = pcall(FDJ.LocalizeQuestField, source.questID, "name", name)
             if ok and type(localized) == "string" and localized ~= "" then name = localized end
         end
-        -- repeaticon (2.0.44): the blue ? for a repeatable quest
+
         return ((FDJ.QuestIconMarkup and source.questID) and FDJ.QuestIconMarkup(source.questID, 14) or QUEST_ICON) .. name, dungeon
     end
 
-    -- Shared boss loot drops from many bosses; naming one would mislead.
+
     if FDJ.SHARED_LOOT_IDS and FDJ.SHARED_LOOT_IDS[source.itemID] then
         local L = FDJ.L or function(key) return key end
         return L("SHARED_LOOT"), L("SEVERAL_DUNGEONS")
@@ -151,22 +185,22 @@ local function SourceText(source)
     return boss, dungeon
 end
 
--- Quest items a boss drops (An Unsent Letter from Edwin VanCleef): the quest
--- page's item says "Looted from <boss>, <dungeon>", and clicking it opens
--- that boss's loot with the item glowing (3 seconds, or until hovered).
+
+
+
 do
     local strings = {
-        enUS = { LOOTED_FROM = "Looted from %s, %s", ITEM_CLICK_BOSS = "Click to show" },
-        deDE = { LOOTED_FROM = "Erbeutet von %s, %s", ITEM_CLICK_BOSS = "Klicken zum Anzeigen" },
-        frFR = { LOOTED_FROM = "Butin de %s, %s", ITEM_CLICK_BOSS = "Cliquer pour afficher" },
-        esES = { LOOTED_FROM = "Botín de %s, %s", ITEM_CLICK_BOSS = "Clic para mostrar" },
-        esMX = { LOOTED_FROM = "Botín de %s, %s", ITEM_CLICK_BOSS = "Clic para mostrar" },
-        itIT = { LOOTED_FROM = "Bottino di %s, %s", ITEM_CLICK_BOSS = "Clicca per mostrare" },
-        ptBR = { LOOTED_FROM = "Saque de %s, %s", ITEM_CLICK_BOSS = "Clique para mostrar" },
-        ruRU = { LOOTED_FROM = "Добыча: %s, %s", ITEM_CLICK_BOSS = "Нажмите, чтобы показать" },
-        koKR = { LOOTED_FROM = "획득처: %s, %s", ITEM_CLICK_BOSS = "클릭하여 보기" },
-        zhCN = { LOOTED_FROM = "拾取自%s，%s", ITEM_CLICK_BOSS = "点击显示" },
-        zhTW = { LOOTED_FROM = "拾取自%s，%s", ITEM_CLICK_BOSS = "點擊顯示" },
+        enUS = { ITEM_OPENS = "<Right Click to Open>", LOOTED_FROM = "Looted from %s, %s", ITEM_CLICK_BOSS = "Click to show" },
+        deDE = { ITEM_OPENS = "<Rechtsklick zum Öffnen>", LOOTED_FROM = "Erbeutet von %s, %s", ITEM_CLICK_BOSS = "Klicken zum Anzeigen" },
+        frFR = { ITEM_OPENS = "<Clic droit pour ouvrir>", LOOTED_FROM = "Butin de %s, %s", ITEM_CLICK_BOSS = "Cliquer pour afficher" },
+        esES = { ITEM_OPENS = "<Clic derecho para abrir>", LOOTED_FROM = "Botín de %s, %s", ITEM_CLICK_BOSS = "Clic para mostrar" },
+        esMX = { ITEM_OPENS = "<Clic derecho para abrir>", LOOTED_FROM = "Botín de %s, %s", ITEM_CLICK_BOSS = "Clic para mostrar" },
+        itIT = { ITEM_OPENS = "<Clic destro per aprire>", LOOTED_FROM = "Bottino di %s, %s", ITEM_CLICK_BOSS = "Clicca per mostrare" },
+        ptBR = { ITEM_OPENS = "<Clique com o botão direito para abrir>", LOOTED_FROM = "Saque de %s, %s", ITEM_CLICK_BOSS = "Clique para mostrar" },
+        ruRU = { ITEM_OPENS = "<Щелкните правой кнопкой мыши, чтобы открыть>", LOOTED_FROM = "Добыча: %s, %s", ITEM_CLICK_BOSS = "Нажмите, чтобы показать" },
+        koKR = { ITEM_OPENS = "<우클릭으로 열기>", LOOTED_FROM = "획득처: %s, %s", ITEM_CLICK_BOSS = "클릭하여 보기" },
+        zhCN = { ITEM_OPENS = "<右键点击打开>", LOOTED_FROM = "拾取自%s，%s", ITEM_CLICK_BOSS = "点击显示" },
+        zhTW = { ITEM_OPENS = "<右鍵點擊開啟>", LOOTED_FROM = "拾取自%s，%s", ITEM_CLICK_BOSS = "點擊顯示" },
     }
     for locale, entries in pairs(strings) do
         local t = FDJ.Locales and FDJ.Locales[locale]
@@ -205,7 +239,7 @@ function FDJ.JumpToBossDrop(itemID)
 end
 
 function FDJ.OpenItemSource(itemID)
-    local source = FDJ.GetItemSource(itemID)
+    local source = SourceHere(itemID)
     if not source or not FDJ.OpenSearchResult then return false end
     local journal = _G.ForeverDungeonJournalFrame
     if not journal then return false end
@@ -216,9 +250,9 @@ function FDJ.OpenItemSource(itemID)
     return ok
 end
 
--- ---------------------------------------------------------------------------
--- Reading the item out of a tooltip
--- ---------------------------------------------------------------------------
+
+
+
 local function TooltipItemID(tooltip, data)
     if type(data) == "table" then
         local id = Plain(data.id)
@@ -235,7 +269,7 @@ local function TooltipItemID(tooltip, data)
     return nil
 end
 
--- Tooltips raised by the journal's own windows already show the source.
+
 local function OwnedByJournal(tooltip)
     if not tooltip or not tooltip.GetOwner then return false end
     local ok, owner = pcall(tooltip.GetOwner, tooltip)
@@ -249,11 +283,11 @@ local function OwnedByJournal(tooltip)
     return false
 end
 
--- ---------------------------------------------------------------------------
--- The line
--- ---------------------------------------------------------------------------
-local shownItem = {}   -- tooltip -> item ID whose source line is on it
-local clickers = {}    -- tooltip -> invisible button over that line
+
+
+
+local shownItem = {}
+local clickers = {}
 
 local function ClearTooltip(tooltip)
     shownItem[tooltip] = nil
@@ -261,7 +295,7 @@ local function ClearTooltip(tooltip)
     if clicker then clicker:Hide() end
 end
 
--- Chat-link window only: make the added line clickable.
+
 local function PlaceClicker(tooltip, itemID)
     if tooltip ~= ItemRefTooltip then return end
     local name = tooltip.GetName and tooltip:GetName()
@@ -293,9 +327,9 @@ local function UpdateTooltip(tooltip, data)
     if not Enabled() or OwnedByJournal(tooltip) then return end
 
     local itemID = TooltipItemID(tooltip, data)
-    local source = itemID and FDJ.GetItemSource(itemID)
+    local source = itemID and SourceHere(itemID)
     if not source then return end
-    -- The client can announce the same item twice for one tooltip.
+
     if shownItem[tooltip] == itemID then return end
     shownItem[tooltip] = itemID
 
@@ -313,8 +347,8 @@ local function InstallHooks()
     if hooked then return end
     hooked = true
 
-    -- Newer clients announce tooltip items through TooltipDataProcessor;
-    -- classic-style clients fire OnTooltipSetItem. Use whichever exists.
+
+
     local viaProcessor = false
     if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall
         and Enum and Enum.TooltipDataType and Enum.TooltipDataType.Item then
@@ -332,7 +366,7 @@ local function InstallHooks()
     end
 end
 
--- Key binding: open the journal for the item under the mouse.
+
 function ForeverDungeonJournal_OpenHoveredItem()
     local itemID
     if GameTooltip and GameTooltip:IsShown() then
@@ -344,7 +378,7 @@ function ForeverDungeonJournal_OpenHoveredItem()
     if itemID then FDJ.OpenItemSource(itemID) end
 end
 
--- /dj itemtip turns the line on or off.
+
 function FDJ.ToggleItemSourceStrip()
     ForeverDungeonJournalDB = ForeverDungeonJournalDB or {}
     ForeverDungeonJournalDB.itemSourceStrip = not Enabled()

@@ -699,4 +699,10 @@ local function OnInit()
 	EventFrame_OnEvent()
 end
 
+-- what the game says is collected: cleared by scanning it again
+AtlasLoot.Caches:Register("Companion.collected", function()
+	wipe(COLLECTED_COMPANIONS)
+	EventFrame_OnEvent()
+end)
+
 AtlasLoot:AddInitFunc(OnInit)

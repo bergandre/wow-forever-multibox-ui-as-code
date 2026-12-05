@@ -26,7 +26,11 @@ EventFrame:RegisterEvent("ADDON_LOADED")
 
 local function EventFrame_OnEvent(frame, event, arg1, ...)
 	if event == "ADDON_LOADED" and arg1 and AtlasLoot.Init[arg1] then
-		AtlasLoot:OnInitialize()
+		-- the database is opened once, for the core addon; a module that registered init functions under its own name
+		-- (Favourites) only runs those, a second AtlasLoot:OnInitialize() made a second database object
+		if not AtlasLoot.dbRaw then
+			AtlasLoot:OnInitialize()
+		end
 		-- init all other things
 		if AtlasLoot.Init then
 			for i = 1, #AtlasLoot.Init[arg1] do
@@ -54,8 +58,40 @@ function AtlasLoot:DevPrint(msg)
 	end
 end
 
+-- AceDB keeps the profile a character uses under the key "name - realm", worked out once when the library is loaded. On
+-- some clients (Forever) the realm name is not known yet at that moment on a cold login and is after a /reload, so the key
+-- differs between sessions and the character falls back to a profile of its own: the profile chosen in the options was
+-- "forgotten" at the next reload. The choice is therefore also kept per character name (global.profileChoice), which does
+-- not depend on the realm, and put back when the database is opened.
+local function CharacterName()
+	local name = UnitName("player")
+	if name and name ~= "" and name ~= _G.UNKNOWNOBJECT and name ~= _G.UNKNOWN then return name end
+end
+
+function AtlasLoot:RememberProfile()
+	local name = CharacterName()
+	if not name then return end
+	local global = self.dbGlobal
+	global.profileChoice = global.profileChoice or {}
+	global.profileChoice[name] = self.dbRaw:GetCurrentProfile()
+end
+
+-- Before the callbacks are registered: nothing has been set up for a profile yet, so there is nothing to refresh.
+function AtlasLoot:RestoreProfile()
+	local name = CharacterName()
+	if not name then return end
+	local choice = self.dbGlobal.profileChoice
+	local wanted = choice and choice[name]
+	local profiles = self.dbRaw.sv.profiles
+	if wanted and wanted ~= self.dbRaw:GetCurrentProfile() and profiles and profiles[wanted] then
+		self.dbRaw:SetProfile(wanted)
+	end
+	self:RememberProfile()
+end
+
 function AtlasLoot:OnProfileChanged()
 	AtlasLoot.db = AtlasLoot.dbRaw.profile
+	AtlasLoot:RememberProfile()
 
 	AtlasLoot.ClickHandler:OnProfileChanged()
 	AtlasLoot.Addons:OnProfileChanged()
@@ -64,10 +100,28 @@ function AtlasLoot:OnProfileChanged()
 	AtlasLoot.Data.AutoSelect:RefreshOptions()
 end
 
+-- The minimap button settings are account wide (AtlasLootDB global), so the button sits in the same place on every character.
+-- Older versions kept them in the profile, which is per character: the first character that logs in after the update
+-- hands its values over once; the profile copy is left alone so an older version still finds it.
+function AtlasLoot:GetMinimapDB()
+	local global = self.dbGlobal
+	if not global.minimapMigrated then
+		global.minimapMigrated = true
+		local old = self.db and self.db.minimap
+		if old then
+			for k, v in pairs(old) do
+				global.minimap[k] = v
+			end
+		end
+	end
+	return global.minimap
+end
+
 function AtlasLoot:OnInitialize()
 	self.dbRaw = LibStub("AceDB-3.0"):New("AtlasLootDB", AtlasLoot.AtlasLootDBDefaults)
-	self.db = self.dbRaw.profile
 	self.dbGlobal = self.dbRaw.global
+	self:RestoreProfile()
+	self.db = self.dbRaw.profile
 
 	self.dbRaw.RegisterCallback(self, "OnProfileChanged", "OnProfileChanged")
 	self.dbRaw.RegisterCallback(self, "OnProfileCopied", "OnProfileChanged")
@@ -76,6 +130,7 @@ function AtlasLoot:OnInitialize()
 	-- The revision of the last session, before it is overwritten: Core\Changelog.lua tells an update from a first install by it.
 	self.previousAddonRevision = self.dbGlobal.__addonrevision
 	self.dbGlobal.__addonrevision = self.IsDevVersion and 0 or self.__addonrevision
+	self.NewMarkers:Init() -- needs previousAddonRevision: a first install is not shown the NEW of what is already there
 
 	C_ChatInfo.RegisterAddonMessagePrefix(ALPrivate.ADDON_MSG_PREFIX)
 

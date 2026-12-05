@@ -70,7 +70,7 @@ function RXPFrame:UpdateSubTheme()
     Footer.bg:SetTexture(addon.GetV1Texture("rxp-banner"))
 
     GuideName.bg:SetTexture(addon.GetV1Texture("rxp-banner"))
-    GuideName.icon:SetTexture(addon.GetV1Texture("rxp_logo-64"), nil, nil, "TRILINEAR")
+    GuideName.icon:SetTexture(addon.GetV1Texture("rxp_logo-64"))
     GuideName.classIcon:SetTexture(addon.GetV1Texture(class))
     Footer.cog:SetNormalTexture(addon.GetV1Texture("rxp_cog-32"))
     RXPFrame.UpdateScrollBar()
@@ -170,7 +170,7 @@ function addon.SetupGuideWindow()
     Footer:SetBackdropColor(unpack(addon.colors.background))
     Footer.bg:SetTexture(addon.GetV1Texture("rxp-banner"))
 
-    GuideName.icon:SetTexture(addon.GetV1Texture("rxp_logo-64"), nil, nil, "TRILINEAR")
+    GuideName.icon:SetTexture(addon.GetV1Texture("rxp_logo-64"))
 
     GuideName.classIcon:SetTexture(addon.GetV1Texture(class))
     Footer.cog:SetNormalTexture(addon.GetV1Texture("rxp_cog-32"))
@@ -3332,7 +3332,7 @@ function addon.v2:PlayerActiveStepItemNeedsUpdate(stepItem, step, questId)
 end
 
 function addon.v2:UpdatePlayerActiveStepItem(stepItem, step)
-    stepItem:SetTitle(step.title or fmt(L("Step %d"), step.index))
+    stepItem:SetTitle(step.title or (step.sticky and "" or fmt(L("Step %d"), step.index)))
 
     local elementCount = stepItem:SetElements(step)
 

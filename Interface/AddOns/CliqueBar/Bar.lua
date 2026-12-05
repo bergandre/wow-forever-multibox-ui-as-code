@@ -366,6 +366,33 @@ function CliqueBar:AcquireButton(index)
 	return btn
 end
 
+-- Rank badge (bottom-left), built on first ranked entry so the option costs nothing off.
+local function UpdateRankBadge(btn, rank, font, fontSize)
+	local fs = btn.rankText
+	if not rank then
+		if fs and btn.rankValue then
+			fs:Hide()
+			btn.rankValue = nil
+		end
+		return
+	end
+	if not fs then
+		fs = btn.cdOverlay:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
+		fs:SetPoint("BOTTOMLEFT", 2, 1)
+		fs:SetJustifyH("LEFT")
+		btn.rankText = fs
+	end
+	if btn.rankFontSize ~= fontSize then
+		fs:SetFont(font, fontSize, "OUTLINE")
+		btn.rankFontSize = fontSize
+	end
+	if btn.rankValue ~= rank then
+		fs:SetFormattedText(L["R%d"], rank)
+		fs:Show()
+		btn.rankValue = rank
+	end
+end
+
 function CliqueBar:ManualDragEnabled()
 	return self.db.profile.sort == "manual" and not self.db.profile.locked
 end
@@ -508,6 +535,7 @@ function CliqueBar:LayoutBar()
 	local cdFont = NumberFontNormal:GetFont()
 	local cdFontSize = math.max(10, size * 0.45)
 	local chargeFontSize = math.max(9, size * 0.35)
+	local rankFontSize = math.max(8, math.floor(size * 0.3 + 0.5))
 	local manualDrag = self:ManualDragEnabled()
 
 	local maxSlot = -1
@@ -530,9 +558,11 @@ function CliqueBar:LayoutBar()
 		self:UpdateButtonBorder(btn)
 		btn.icon:SetTexture(e.texture or QUESTION_MARK)
 		btn.spellID = e.spellID
+		btn.reagent = e.reagent
 		btn.spellName = e.name
 		btn.keyLabel = e.label
 		btn.key:SetText(p.showKeys and e.label or "")
+		UpdateRankBadge(btn, e.rank, cdFont, rankFontSize)
 		btn.cooldown:SetShown(p.showCooldown and e.spellID ~= nil)
 		if btn.glow then
 			local glowSize = size * GLOW_SCALE
@@ -551,9 +581,11 @@ function CliqueBar:LayoutBar()
 	for i = n + 1, #self.buttons do
 		local btn = self.buttons[i]
 		btn:Hide()
+		btn.reagent = nil
 		ClearCooldown(btn.cooldown)
 		self:StopCooldownText(btn)
 		StopGlow(btn)
+		UpdateRankBadge(btn, nil)
 	end
 
 	local totalCells = math.max(maxSlot + 1, 1)
@@ -634,25 +666,51 @@ function CliqueBar:UpdateCooldowns()
 	end
 end
 
+-- Bottom-right number: charges when the spell has more than one, otherwise the
+-- reagent count. Either may be secret in combat: SetText is AllowedWhenTainted and
+-- renders it, but a secret can't be compared, so it always sets and drops the cache.
+local function SetCountText(btn, value)
+	local fs = btn.chargeText
+	if value == nil then
+		if fs:IsShown() then fs:Hide() end
+		return
+	end
+	if issecretvalue and issecretvalue(value) then
+		fs:SetText(value)
+		btn.countValue = nil
+	elseif btn.countValue ~= value then
+		fs:SetText(value)
+		btn.countValue = value
+	end
+	if not fs:IsShown() then fs:Show() end
+end
+
+local function UpdateButtonCount(btn, showReagents)
+	if not btn.chargeText then return end
+	local value
+	if btn:IsShown() and btn.spellID then
+		local current, max = util.GetSpellChargesByID(btn.spellID)
+		if max and max > 1 then
+			value = current -- maxCharges is never secret
+		elseif showReagents and btn.reagent then
+			value = util.GetSpellReagentCountByID(btn.spellID)
+		end
+	end
+	SetCountText(btn, value)
+end
+
 function CliqueBar:UpdateCharges()
 	if not self.buttons then return end
+	local showReagents = self.db.profile.showReagentCount
 	for _, btn in ipairs(self.buttons) do
-		local fs = btn.chargeText
-		if fs then
-			if btn:IsShown() and btn.spellID then
-				local current, max = util.GetSpellChargesByID(btn.spellID)
-				if max and max > 1 then
-					-- currentCharges may be secret under restrictions; SetText is
-					-- AllowedWhenTainted and still renders it (maxCharges never secrets).
-					fs:SetText(current)
-					fs:Show()
-				else
-					fs:Hide()
-				end
-			else
-				fs:Hide()
-			end
-		end
+		UpdateButtonCount(btn, showReagents)
+	end
+end
+
+function CliqueBar:UpdateReagentCounts()
+	if not self.buttons then return end
+	for _, btn in ipairs(self.buttons) do
+		if btn.reagent then UpdateButtonCount(btn, true) end
 	end
 end
 

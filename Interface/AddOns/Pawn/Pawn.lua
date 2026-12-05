@@ -7,7 +7,7 @@
 -- Main non-UI code
 ------------------------------------------------------------
 
-PawnVersion = 2.1408
+PawnVersion = 2.1411
 
 -- Remove the two hyphens from the next line to re-enable upgrade information and Pawn scores on world quest rewards. (You'll have to /reload after you save the file.)
 -- local ShowWorldQuestUpgrades = true
@@ -36,6 +36,7 @@ local PawnIncompatibleAddons =
 	["ClassCodex"] = "Class Codex",
 	["CombatNumbersSeparator"] = "Combat Numbers Separator",
 	["FreeUI"] = "FreeUI",
+	["SpellPowerCoefficients"] = "SpellPowerCoefficients",
 }
 
 -- Name of our private tooltip defined in PawnUI.xml
@@ -3774,13 +3775,23 @@ function PawnIsItemAnUpgrade(Item, DoNotRescan)
 						elseif Value2 and not Value1 then
 							BestData = { Value2, ItemLink2, PawnGetMaxLevelItemIsUsefulHeirloom(Item2) }
 						end
-					end
+					end -- if upgrade tracking is disabled
+
 					if BestData then
-						local BestValue = BestData[4] or BestData[1]
-						local BestItem = BestData[5] or BestData[2]
-						-- local BestMaxHeirloomLevel = BestData[6] or BestData[3]
+						-- If there are two items to compare against, we actually want the second-best one, with one exception:
+						-- If the second-best item has a value of 0, we want to compare against the best.
+						-- This handles an edge case for the "Rogue: Off Hand" scale in Classic, for players with a MH weapon.
+						-- Without this special case, equipped MH weapons have a value of 0 so any 1H or OH weapon appears as an upgrade, because any item is better than one worth 0.
+						-- This doesn't affect things when upgrade tracking is on, because in that case items with value 0 don't get added to the best-items lists.
+						local BestValue, BestItem
+						if BestData[4] == nil or BestData[4] == 0 then
+							BestValue = BestData[1]
+							BestItem = BestData[2]
+						else
+							BestValue = BestData[4]
+							BestItem = BestData[5]
+						end
 						if BestValue then
-							-- Don't bother looking for this item's value if we don't have a best item for this slot.
 							if not ThisValue then
 								if CompareUsingItemLevelOnly then
 									ThisValue = Item.Level

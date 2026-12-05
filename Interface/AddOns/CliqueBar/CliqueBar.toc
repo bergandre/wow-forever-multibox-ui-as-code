@@ -4,7 +4,7 @@
 ## Notes: Shows your Clique click-cast bindings as an icon bar with keys and cooldowns.
 ## IconTexture: Interface\AddOns\CliqueBar\Media\Icon.tga
 ## Author: Sogu
-## Version: 0.4.0
+## Version: 0.6.1
 ## SavedVariables: CliqueBarDB
 ## OptionalDeps: Clique, Masque
 ## Category: Unit Frames

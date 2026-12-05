@@ -9,16 +9,16 @@ local function FreeText(text)
     return FDJ.LocalizeFreeText and FDJ.LocalizeFreeText(text) or text
 end
 
--- Forever currently exposes the map canvas, but its user-waypoint API is not
--- reliable. Use our own pins on the Blizzard map instead of C_Map.SetUserWaypoint.
--- Multiple pins are kept at once so players can mark several quest givers/starts
--- before planning a route through the zone.
+
+
+
+
 local mapTargets = {}
 local mapMarkers = {}
 local questStartMapTicker
 
--- Optional full-route overlay used by travel guides. The route is stored as a
--- series of zone-local points and translated to the requested continent map.
+
+
 local activeRouteMap
 local routeOverlayParent
 local routeOverlayCanvas
@@ -27,9 +27,9 @@ local routeOverlayLines = {}
 local routeOverlayShadows = {}
 local routeOverlayDots = {}
 
--- Quest-giver raid-target priority requested for navigation:
--- Blue Square, Diamond, Triangle, Circle, Skull, Moon, Star.
--- Red X is intentionally skipped.
+
+
+
 local QUEST_GIVER_MARK_PRIORITY = { 6, 3, 4, 2, 8, 5, 1 }
 local QUEST_GIVER_MARK_NAMES = {
     [1] = "Star",
@@ -69,19 +69,26 @@ local function IsTargetableNPCMarker(target)
     return target.markerType ~= "dungeon" and target.markerType ~= "location"
 end
 
-local function RemoveTarget(target)
+local function RemoveTarget(target, quiet)
     if not target then return end
     local key = target._fdjKey or TargetKey(target)
     if key then mapTargets[key] = nil end
-    if FDJ.ClearWaypointArrow then FDJ.ClearWaypointArrow(target) end -- arrow
+
+    local db = ForeverDungeonJournalDB
+    local allKeys = FDJ.MapMarkers and FDJ.MapMarkers.allPlaceKeys
+    if key and type(db) == "table" and db.allPlaces and allKeys and allKeys[key] then
+        db.allPlacesOff = type(db.allPlacesOff) == "table" and db.allPlacesOff or {}
+        db.allPlacesOff[key] = true
+    end
+    if FDJ.ClearWaypointArrow then FDJ.ClearWaypointArrow(target) end
     local marker = key and mapMarkers[key]
     if marker then
         marker:Hide()
         marker.target = nil
     end
     GameTooltip:Hide()
-    if DEFAULT_CHAT_FRAME then
-        DEFAULT_CHAT_FRAME:AddMessage("|cffffd36bDungeonJournal:|r " .. L("MAP_MARKER_REMOVED"))
+    if DEFAULT_CHAT_FRAME and not quiet then
+        FDJ.ChatLine("|cffffd36bDungeonJournal:|r " .. L("MAP_MARKER_REMOVED"))
     end
 end
 
@@ -89,8 +96,8 @@ local function QuestGiverName(target)
     if not IsTargetableNPCMarker(target) then return nil end
     local name = target.targetName or target.label
     if type(name) ~= "string" then return nil end
-    -- Labels may include a location after an em dash, e.g.
-    -- "Guard Berton — Lakeshire". Only the NPC name belongs in /targetexact.
+
+
     name = name:match("^%s*(.-)%s+—%s+.+$") or name
     name = name:gsub("[\r\n]", " "):gsub("^%s+", ""):gsub("%s+$", "")
     if name == "" then return nil end
@@ -101,7 +108,7 @@ local function RaidMarkIndexForTarget(target)
     local npcName = QuestGiverName(target)
     if not npcName then return nil end
 
-    -- Reuse the same icon when two active quest pins point at the same NPC.
+
     local used = {}
     for _, active in pairs(mapTargets) do
         if active and IsTargetableNPCMarker(active) then
@@ -144,9 +151,9 @@ local function PlayerIsNearRecordedLocation(target)
 
     local dx = px - (tonumber(target.x) or 0)
     local dy = py - (tonumber(target.y) or 0)
-    -- Keep automatic targeting deliberately short-range. The recorded map point
-    -- is for navigation; once the player is roughly within local targeting range
-    -- we enable /targetexact. Distant Show on Map clicks remain map-only.
+
+
+
     return (dx * dx + dy * dy) <= (0.04 * 0.04)
 end
 
@@ -156,18 +163,18 @@ local function BuildTargetAndMarkMacro(target)
     local markIndex = target.raidMarkIndex or RaidMarkIndexForTarget(target)
     if not markIndex then return nil, nil end
 
-    -- Keep targeting and raid marking inside the hardware-click macro. The '~'
-    -- form applies the icon only when the target does not already have one, so
-    -- repeated clicks never toggle an existing marker off. This also avoids
-    -- reading UnitName/GetRaidTargetIndex values that may be secret on Forever.
+
+
+
+
     local text = "/targetexact " .. npcName .. "\n/tm ~" .. tostring(markIndex)
     return text, markIndex
 end
 
 local function ApplyQuestGiverRaidMark(button, target)
-    -- Targeting and marking are handled by the secure click macro above. Do not
-    -- inspect UnitName/GetRaidTargetIndex here: those values can be secret on
-    -- tainted execution paths and comparing them raises a Lua error.
+
+
+
 end
 
 local function ConfigureTargetAndMarkAction(button, target, requireNearby)
@@ -207,21 +214,21 @@ local function ConfigureTargetAndMarkAction(button, target, requireNearby)
 end
 
 local function ConfigureMarkerTargetAction(marker, target)
-    -- Map pins should only try to target when the player is close to the recorded
-    -- quest giver. Distant pins remain navigation-only and produce no target error.
+
+
     ConfigureTargetAndMarkAction(marker, target, true)
 end
 
--- The dungeon entrance icon is drawn this much larger than the Blizzard
--- "Dungeon" atlas' native size (which is what the old marker showed).
+
+
 local DUNGEON_ENTRANCE_ICON_SCALE = 1.4
 local DUNGEON_ENTRANCE_ICON_FALLBACK = 24
 
--- Turn-in pins use the game's own quest button for a quest to hand in (as
--- on the world map and in the objective tracker): round dark button with a
--- gold ring and the yellow ?, lit up on mouse-over. A game without that art
--- gets the journal's own drawing of it (Media/TurnInMark.tga).
--- (One table, not separate locals: this file is at Lua's 200-local limit.)
+
+
+
+
+
 local TURN_IN = {
     size = 38,
     ring = "UI-QuestPoi-QuestNumber",
@@ -244,13 +251,75 @@ function TURN_IN.HasAtlas()
     return TURN_IN.hasAtlas
 end
 
+
+
+
+
+
+
+
+
+function FDJ.EntranceDungeonName(target)
+    local maps = FDJ.DUNGEON_MAPS
+    if type(target) ~= "table" or type(maps) ~= "table" then return nil end
+    local function Near(e)
+        return type(e) == "table" and e.mapID == target.mapID and tonumber(e.x) and tonumber(target.x)
+            and tonumber(e.y) and tonumber(target.y)
+            and math.abs(e.x - target.x) < 0.002 and math.abs(e.y - target.y) < 0.002
+    end
+    local exact, list, seen = nil, {}, {}
+    local function Add(name)
+        if maps[name] and not seen[name] then seen[name] = true list[#list + 1] = name end
+    end
+    for name, d in pairs(FDJ.DB or {}) do
+        local e = type(d) == "table" and d.entrance or nil
+        if Near(e) then
+            Add(name)
+            if e == target or (e.label == target.label and e.detail == target.detail) then exact = exact or name end
+        end
+    end
+    for name, sides in pairs(FDJ.ROUTE_ENTRANCES or {}) do
+        for _, own in pairs(type(sides) == "table" and sides or {}) do
+            if type(own) == "table" and Near(own.spot) then Add(name) exact = exact or name end
+        end
+    end
+    local name = type(target.dungeon) == "string" and maps[target.dungeon] and target.dungeon or nil
+    if not name and exact and maps[exact] then name = exact end
+    if not name and type(target.label) == "string" then
+        local base = target.label:gsub(" Entrance$", "")
+        if maps[base] then name = base elseif maps[base .. ": Graveyard"] then name = base .. ": Graveyard" end
+    end
+    name = name or list[1]
+    if name then Add(name) end
+    return name, list
+end
+do
+    local strings = {
+        enUS = "Left Click to open the dungeon map",
+        deDE = "Linksklick, um die Dungeonkarte zu öffnen",
+        frFR = "Clic gauche pour ouvrir la carte du donjon",
+        esES = "Clic izquierdo para abrir el mapa de la mazmorra",
+        itIT = "Clic sinistro per aprire la mappa della spedizione",
+        ptBR = "Clique esquerdo para abrir o mapa da masmorra",
+        ruRU = "ЛКМ — открыть карту подземелья",
+        koKR = "왼쪽 클릭: 던전 지도 열기",
+        zhCN = "左键：打开地下城地图",
+        zhTW = "左鍵：打開地城地圖",
+    }
+    strings.esMX = strings.esES
+    for locale, text in pairs(strings) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t and t.MAP_LEFT_DUNGEON_MAP == nil then t.MAP_LEFT_DUNGEON_MAP = text end
+    end
+end
+
 local function CreateMapMarker(key)
     local parent = GetWorldMapCanvasChild()
     if not parent then return nil end
 
-    -- Use the insecure action template when available so a real hardware click can
-    -- run /targetexact without turning the Blizzard world-map canvas into a
-    -- protected frame. It only performs the target action out of combat.
+
+
+
     local marker
     local ok, created = pcall(CreateFrame, "Button", nil, parent, "InsecureActionButtonTemplate")
     if ok and created then
@@ -265,22 +334,22 @@ local function CreateMapMarker(key)
     marker:EnableMouse(true)
     marker._fdjKey = key
 
-    -- Dark disc behind the X so it reads on pale parts of the map.
+
     marker.backing = marker:CreateTexture(nil, "BACKGROUND", nil, -2)
     marker.backing:SetTexture("Interface\\CHARACTERFRAME\\TempPortraitAlphaMask")
     marker.backing:SetVertexColor(0, 0, 0, 0.62)
     marker.backing:SetSize(32, 32)
     marker.backing:SetPoint("CENTER")
 
-    -- Soft ring that ripples outwards, so the pin catches the eye.
+
     marker.pulse = marker:CreateTexture(nil, "BACKGROUND", nil, -3)
     marker.pulse:SetTexture("Interface\\CHARACTERFRAME\\TempPortraitAlphaMask")
     marker.pulse:SetVertexColor(1.00, 0.30, 0.10, 0.55)
     marker.pulse:SetBlendMode("ADD")
     marker.pulse:SetSize(32, 32)
     marker.pulse:SetPoint("CENTER")
-    -- The ring rests invisible; each ripple fades in, expands and fades out,
-    -- then pauses. Nothing snaps back into view when the loop restarts.
+
+
     marker.pulse:SetAlpha(0)
     pcall(function()
         local group = marker.pulse:CreateAnimationGroup()
@@ -326,7 +395,7 @@ local function CreateMapMarker(key)
     marker.x:SetTextColor(1.00, 0.88, 0.10, 1)
     marker.x:SetScale(1.35)
 
-    -- Turn-in pin: the game's quest button instead of the X.
+
     do
         local button = CreateFrame("Frame", nil, marker)
         marker.turnInButton = button
@@ -363,8 +432,8 @@ local function CreateMapMarker(key)
     if marker.dungeonIcon.SetAtlas then
         atlasOK = pcall(marker.dungeonIcon.SetAtlas, marker.dungeonIcon, "Dungeon", true)
     end
-    -- SetAtlas(..., true) resizes the texture to the atlas' small native size,
-    -- which is why the entrance icon looked tiny. Force the size afterwards.
+
+
     local nativeSize = atlasOK and marker.dungeonIcon:GetWidth() or 0
     if not nativeSize or nativeSize < 8 then nativeSize = DUNGEON_ENTRANCE_ICON_FALLBACK / DUNGEON_ENTRANCE_ICON_SCALE end
     local iconSize = math.floor(nativeSize * DUNGEON_ENTRANCE_ICON_SCALE + 0.5)
@@ -394,31 +463,35 @@ local function CreateMapMarker(key)
     marker:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     if marker._fdjCanTarget then
         marker:SetAttribute("useOnKeyDown", false)
-        -- PostClick preserves the action template's own click handler. The previous
-        -- OnClick override was why left-click targeting never actually fired.
+
+
         marker:SetScript("PostClick", function(self, button)
             if button == "RightButton" then
                 RemoveTarget(self.target)
+            elseif button == "LeftButton" and self.target and self.target.markerType == "dungeon" and FDJ.PeekDungeonMap then
+                FDJ.PeekDungeonMap(FDJ.EntranceDungeonName(self.target))
             end
         end)
     else
         marker:SetScript("OnClick", function(self, button)
             if button == "RightButton" then
                 RemoveTarget(self.target)
+            elseif button == "LeftButton" and self.target and self.target.markerType == "dungeon" and FDJ.PeekDungeonMap then
+                FDJ.PeekDungeonMap(FDJ.EntranceDungeonName(self.target))
             end
         end)
     end
     marker:SetScript("OnEnter", function(self)
         local target = self.target
         if not target then return end
-        -- Refresh immediately before the hardware click. This also picks up a
-        -- newly assigned symbol after other quest pins have been added/removed.
+
+
         ConfigureMarkerTargetAction(self, target)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         local labelText = FreeText(target.label)
         local detailText = FreeText(target.detail)
-        -- Dungeon entrance markers: when the label has no translation of its own,
-        -- build it from the translated dungeon name.
+
+
         if target.markerType == "dungeon" and type(target.label) == "string" and labelText == target.label then
             local dungeonName = target.label:gsub(" Entrance$", "")
             if FDJ.DB and not FDJ.DB[dungeonName] and FDJ.DB[dungeonName .. ": Graveyard"] then
@@ -427,14 +500,14 @@ local function CreateMapMarker(key)
             local localName = FDJ.LocalizeDungeonName and FDJ.LocalizeDungeonName(dungeonName) or dungeonName
             if FDJ.DB and FDJ.DB[dungeonName] and localName and localName ~= dungeonName then
                 labelText = localName
-                if detailText == target.detail then
+                if detailText == target.detail and target.detail ~= "" then
                     local place = FDJ.LocalizeDungeonField and FDJ.LocalizeDungeonField(dungeonName, "location", nil)
                     detailText = L("DUNGEON_ENTRANCE")
                     if type(place) == "string" and place ~= "" then detailText = detailText .. ": " .. place end
                 end
             end
         end
-        -- Quest pins read "NPC — Quest title" instead of "NPC — place".
+
         if target.markerType ~= "dungeon" and type(target.questTitle) == "string" and target.questTitle ~= "" and type(labelText) == "string" then
             local dash = " \226\128\148 "
             local cut = labelText:find(dash, 1, true)
@@ -444,18 +517,21 @@ local function CreateMapMarker(key)
         GameTooltip:SetText(labelText or (target.markerType == "dungeon" and L("DUNGEON_ENTRANCE") or L("QUEST_GIVER")))
         local fallbackDetail = target.markerType == "dungeon" and L("DUNGEON_ENTRANCE") or L("QUEST_STARTS_HERE")
         if target.turnIn then detailText, fallbackDetail = nil, L("TURN_IN_HERE") end
-        GameTooltip:AddLine(detailText or fallbackDetail, 1, 0.82, 0.05)
+        if detailText ~= "" then GameTooltip:AddLine(detailText or fallbackDetail, 1, 0.82, 0.05) end
         if type(target.patrol) == "table" then
             GameTooltip:AddLine(L("MAP_PATROL"), 1.00, 0.86, 0.35, true)
         end
         if IsTargetableNPCMarker(target) and self._fdjCanTarget then
             GameTooltip:AddLine(L("MAP_LEFT_TARGET"), 0.35, 1.00, 0.35)
         end
+        if target.markerType == "dungeon" and FDJ.PeekDungeonMap and FDJ.EntranceDungeonName(target) then
+            GameTooltip:AddLine(L("MAP_LEFT_DUNGEON_MAP"), 0.35, 1.00, 0.35)
+        end
         GameTooltip:AddLine(L("MAP_RIGHT_REMOVE"), 1, 1, 1)
         GameTooltip:Show()
     end)
     marker:SetScript("OnLeave", function() GameTooltip:Hide() end)
-    -- The turn-in button lights up on mouse-over, like the game's.
+
     marker:HookScript("OnEnter", function(self)
         local lit = self.turnInButton and self.turnInButton.lit
         if lit and self.turnInButton:IsShown() then lit:Show() end
@@ -497,7 +573,7 @@ local function PositionMarker(marker, target, parent)
         ConfigureMarkerTargetAction(marker, target)
     end
 
-    -- patrolpath: the pin of an NPC that walks around walks its path.
+
     local px, py = target.x, target.y
     if type(target.patrol) == "table" and FDJ.MapPatrol and FDJ.MapPatrol.Position then
         local ok, ax, ay = pcall(FDJ.MapPatrol.Position, target, marker, parent)
@@ -535,13 +611,13 @@ local function PositionMarker(marker, target, parent)
     marker:Show()
 end
 
--- patrolpath: an NPC that walks around (target.patrol = points on the pin's
--- own map, x/y 0-1) gets its path drawn as a closed loop, in the travel
--- route's style (a line with a dark edge), and its pin walks along it so it
--- reads as a patrol. The pin stops while the mouse is on it, so it can be
--- clicked. target.patrolLoop = false: walked back and forth, not a loop.
--- (In a do-block, reached through FDJ.MapPatrol: this file is at Lua's
--- 200-locals limit.)
+
+
+
+
+
+
+
 do
 local Patrol = {
     lines = {}, shadowLines = {}, joints = {}, shadowJoints = {},
@@ -576,7 +652,7 @@ function Patrol.Line(index, shadow)
     return line
 end
 
--- Round joints, like the route's: no notches where the short pieces meet.
+
 function Patrol.Joint(index, shadow)
     local pool = shadow and Patrol.shadowJoints or Patrol.joints
     local dot = pool[index]
@@ -592,7 +668,7 @@ function Patrol.Joint(index, shadow)
     return dot
 end
 
--- Catmull-Rom through the points (pixels), closed for a loop.
+
 function Patrol.Curve(points, loop)
     local n = #points
     local function P(i)
@@ -619,8 +695,8 @@ function Patrol.Curve(points, loop)
     return out
 end
 
--- The path of a target on a canvas of this size, in canvas units, with the
--- distance along it at every point (cached on the target).
+
+
 function Patrol.Path(target, width, height)
     if type(target.patrol) ~= "table" or not width or not height or width <= 1 or height <= 1 then return nil end
     local key = math.floor(width + 0.5) .. "x" .. math.floor(height + 0.5)
@@ -645,7 +721,7 @@ function Patrol.Path(target, width, height)
     return cached
 end
 
--- Where the walking pin is now (x/y 0-1). One lap takes 6-16 seconds.
+
 function Patrol.Position(target, marker, parent)
     local width, height = parent:GetWidth(), parent:GetHeight()
     local path = Patrol.Path(target, width, height)
@@ -658,14 +734,14 @@ function Patrol.Position(target, marker, parent)
     end
     local dt = now - st.last
     st.last = now
-    if dt < 0 or dt > 0.5 then dt = 0 end -- the map was closed: carry on from there
+    if dt < 0 or dt > 0.5 then dt = 0 end
     local lap = math.max(6, math.min(16, path.total / 16))
     local span = path.loop and path.total or path.total * 2
     if not (marker and marker.IsMouseOver and marker:IsMouseOver()) then
         st.dist = (st.dist + dt * path.total / lap) % span
     end
     local d = st.dist
-    if not path.loop and d > path.total then d = span - d end -- on the way back
+    if not path.loop and d > path.total then d = span - d end
     local cum, curve = path.cum, path.curve
     local lo, hi = 1, #cum
     while hi - lo > 1 do
@@ -704,7 +780,7 @@ function Patrol.Update(parent, currentMapID)
     end
     frame:ClearAllPoints()
     frame:SetAllPoints(parent)
-    frame:SetFrameLevel(9990) -- under the pins (10000)
+    frame:SetFrameLevel(9990)
     frame:Show()
     if Patrol.key == key then return end
     Patrol.key = key
@@ -743,18 +819,18 @@ function Patrol.Update(parent, currentMapID)
 end
 end
 
--- The smoothed polyline only depends on the route, the open map and the canvas
--- size, so it is rebuilt only when one of those changes (the map ticker runs
--- every 50 ms).
+
+
+
 local routeGeometryCache = { key = nil, segments = nil }
 
--- Route colours and hover state (the line turns orange while hovered).
+
 local ROUTE_COLOR = { 0.95, 0.08, 0.05 }
 local ROUTE_HOVER_COLOR = { 1.00, 0.55, 0.15 }
-local ROUTE_HOVER_DISTANCE = 8 -- UI units from the line that count as "on it"
+local ROUTE_HOVER_DISTANCE = 8
 local routeHovered = false
 
-local HideRouteWaypointsHook -- set once the waypoint code below is defined
+local HideRouteWaypointsHook
 
 local function HideRouteOverlay()
     routeGeometryCache.key = nil
@@ -765,8 +841,8 @@ local function HideRouteOverlay()
     for _, dot in ipairs(routeOverlayDots) do dot:Hide() end
 end
 
--- Rectangle of `mapID` expressed in the coordinates of `onMapID`, cached.
--- Returns minX, maxX, minY, maxY or nil.
+
+
 local routeRectCache = {}
 local function MapRectOn(mapID, onMapID)
     if mapID == onMapID then return 0, 1, 0, 1 end
@@ -788,8 +864,8 @@ local function MapRectOn(mapID, onMapID)
     return result[1], result[2], result[3], result[4]
 end
 
--- World-position round trip, used when the client exposes no rectangle for a
--- map pair (some city maps). Results are cached per point and target map.
+
+
 local function WorldRoundTrip(pointMapID, x, y, targetMapID)
     if not (C_Map and type(C_Map.GetWorldPosFromMapPos) == "function"
         and type(C_Map.GetMapPosFromWorldPos) == "function") then
@@ -805,11 +881,11 @@ local function WorldRoundTrip(pointMapID, x, y, targetMapID)
     return mx, my
 end
 
--- Project one stored route point (native zone/city coordinates) onto the map
--- that is currently open. The route's continent is used as the common frame,
--- so points from neighbouring zones land in the right place when zoomed in.
--- True when `ancestorID` is the world map (or any map) that contains the
--- route continent, e.g. Azeroth (947) for Eastern Kingdoms (1415).
+
+
+
+
+
 local routeAncestorCache = {}
 local function MapIsAncestorOf(ancestorID, mapID)
     if not ancestorID or not mapID or ancestorID == mapID then return false end
@@ -836,9 +912,9 @@ local function ProjectRoutePoint(point, targetMapID, continentID)
     if not point.mapID or not px or not py then return nil end
     if point.mapID == targetMapID then return px, py end
 
-    -- World map (or anything above the continent): go point -> continent ->
-    -- the continent's rectangle on that map. No world-position fallback here,
-    -- because that is what used to drop the line into the sea.
+
+
+
     if MapIsAncestorOf(targetMapID, continentID) then
         local aMinX, aMaxX, aMinY, aMaxY = MapRectOn(point.mapID, continentID)
         local cMinX, cMaxX, cMinY, cMaxY = MapRectOn(continentID, targetMapID)
@@ -858,17 +934,17 @@ local function ProjectRoutePoint(point, targetMapID, continentID)
     return WorldRoundTrip(point.mapID, px, py, targetMapID)
 end
 
--- Kept for callers elsewhere in the file / addon.
+
 local function RoutePointOnMap(routeMapID, point)
     return ProjectRoutePoint(point, routeMapID, routeMapID)
 end
 
--- Draw the travel route on a dedicated high-level frame above the Blizzard
--- map canvas. Map-reveal addons commonly add their own full-zone textures on
--- top of the normal map artwork; drawing directly on the canvas can leave our
--- route hidden underneath those textures, which looks like broken/missing
--- line sections. Keeping a transparent overlay frame above the canvas makes
--- the route remain continuous with both explored and reveal-all map addons.
+
+
+
+
+
+
 local function GetRouteOverlayFrame(canvas)
     if not canvas then return nil end
 
@@ -883,8 +959,8 @@ local function GetRouteOverlayFrame(canvas)
     routeOverlayFrame:ClearAllPoints()
     routeOverlayFrame:SetAllPoints(canvas)
 
-    -- Keep this comfortably above map reveal / fog textures while remaining
-    -- confined to the map canvas itself.
+
+
     if type(routeOverlayFrame.SetFrameStrata) == "function" then
         routeOverlayFrame:SetFrameStrata("HIGH")
     end
@@ -927,9 +1003,9 @@ local function EnsureRouteLine(parent, index, shadow)
     return line
 end
 
--- Round joint caps. Short Line segments leave small notches where they meet
--- at an angle; a disc the width of the line at every vertex closes them so
--- the route reads as one continuous stroke.
+
+
+
 local function EnsureRouteDot(parent, index, shadow)
     local slot = index * 2 - (shadow and 1 or 0)
     local dot = routeOverlayDots[slot]
@@ -951,9 +1027,9 @@ local function EnsureRouteDot(parent, index, shadow)
     return dot
 end
 
--- Centripetal Catmull-Rom through the traced road points, split at points
--- flagged `corner` (junctions) so real turns stay sharp. Output is in pixels
--- and densified so each drawn segment is only a few pixels long.
+
+
+
 local function CatmullRomRun(run, out, stepPx)
     local n = #run
     if n == 1 then out[#out + 1] = run[1]; return end
@@ -1016,7 +1092,7 @@ local function SmoothRoutePixels(points, stepPx)
     return out
 end
 
--- Liang-Barsky clip of a segment to the canvas (pixels, y down as positive).
+
 local function ClipSegment(x1, y1, x2, y2, w, h)
     local dx, dy = x2 - x1, y2 - y1
     local t0, t1 = 0, 1
@@ -1050,7 +1126,7 @@ local function BuildRouteSegments(currentMapID, width, height)
     end
     if #projected < 2 then return {} end
 
-    -- Skip the route entirely on maps it never comes near.
+
     local near = false
     for _, p in ipairs(projected) do
         if p.x >= -width * 0.05 and p.x <= width * 1.05 and p.y >= -height * 0.05 and p.y <= height * 1.05 then
@@ -1060,7 +1136,7 @@ local function BuildRouteSegments(currentMapID, width, height)
     end
     if not near then return {} end
 
-    -- Keep the drawn pieces around 4 px long regardless of zoom level.
+
     local smooth = SmoothRoutePixels(projected, 4)
     local segments = {}
     for i = 1, #smooth - 1 do
@@ -1073,13 +1149,13 @@ local function BuildRouteSegments(currentMapID, width, height)
     return segments
 end
 
--- ---------------------------------------------------------------------------
--- Route waypoints (e.g. the Tarren Mill flight path) and hover-to-remove.
--- ---------------------------------------------------------------------------
+
+
+
 local routeWaypointFrames = {}
 local routeHoverButton
 local routeHoverDriver
-local ClearRouteOnMap -- forward declaration
+local ClearRouteOnMap
 
 local function SetRouteTint(color)
     for _, line in ipairs(routeOverlayLines) do
@@ -1135,8 +1211,8 @@ local function HideRouteWaypoints()
 end
 HideRouteWaypointsHook = HideRouteWaypoints
 
--- Runs every map tick: cheap (a handful of points) and needs to follow zoom,
--- because the icon is counter-scaled to keep a constant on-screen size.
+
+
 local function UpdateRouteWaypoints(parent, currentMapID, width, height)
     local waypoints = activeRouteMap and activeRouteMap.waypoints
     if not waypoints or #waypoints == 0 then HideRouteWaypoints(); return end
@@ -1183,7 +1259,7 @@ local function EnsureRouteHoverButton(parent)
         routeHoverButton = CreateFrame("Button", nil, parent)
         routeHoverButton:SetSize(24, 24)
         routeHoverButton:RegisterForClicks("RightButtonUp")
-        -- Let left clicks through to the map where the client supports it.
+
         if type(routeHoverButton.SetPassThroughButtons) == "function" then
             pcall(routeHoverButton.SetPassThroughButtons, routeHoverButton, "LeftButton", "MiddleButton")
         end
@@ -1205,7 +1281,7 @@ local function SetRouteHovered(hovered, parent)
         if GameTooltip and routeHoverButton then
             GameTooltip:SetOwner(routeHoverButton, "ANCHOR_NONE")
             GameTooltip:ClearAllPoints()
-            -- Sit to the right of the cursor so the tooltip never covers the line.
+
             GameTooltip:SetPoint("LEFT", routeHoverButton, "RIGHT", 10, 0)
             GameTooltip:SetText(L("ROUTE_REMOVE_HINT"), 1, 1, 1)
             GameTooltip:Show()
@@ -1226,7 +1302,7 @@ local function UpdateRouteHover()
         SetRouteHovered(false)
         return
     end
-    -- Ignore the cursor while it is over our own waypoint icons.
+
     for _, frame in ipairs(routeWaypointFrames) do
         if frame:IsShown() and frame:IsMouseOver() then SetRouteHovered(false); return end
     end
@@ -1280,8 +1356,8 @@ local function StartRouteHoverDriver()
     end)
 end
 
--- Draw on the route's continent, the maps inside it, and the world map above
--- it (handled by ProjectRoutePoint). Other continents never show the route.
+
+
 local routeMapInsideCache = {}
 local function MapIsInsideContinent(mapID, continentID)
     if mapID == continentID then return true end
@@ -1303,11 +1379,11 @@ local function MapIsInsideContinent(mapID, continentID)
     return inside
 end
 
--- When the player switches maps, the Blizzard canvas can report the new map ID
--- for a frame while its size/scale still belong to the previous map. Drawing
--- in that frame put the route in the wrong place for a split second. The map
--- state must therefore be seen unchanged on two consecutive checks before the
--- route is drawn.
+
+
+
+
+
 local routeStability = { key = nil, stable = false }
 local routeMapChangeHooked = false
 local function HookRouteMapChanges()
@@ -1345,15 +1421,15 @@ local function UpdateRouteOverlay()
     if routeOverlayParent ~= parent then routeGeometryCache.key = nil end
     ResetRouteOverlayForParent(parent)
 
-    -- Geometry is still measured from the actual map canvas. The dedicated
-    -- overlay is anchored 1:1 to it, so these coordinates remain identical.
+
+
     local width, height = canvas:GetWidth(), canvas:GetHeight()
     if not width or not height or width <= 1 or height <= 1 then return end
 
     local key = tostring(activeRouteMap) .. ":" .. currentMapID .. ":" .. math.floor(width + 0.5) .. "x" .. math.floor(height + 0.5)
 
     if routeStability.key ~= key then
-        -- Map (or canvas size) just changed: hide now, draw on the next check.
+
         routeStability.key = key
         routeStability.stable = false
         HideRouteOverlay()
@@ -1361,8 +1437,8 @@ local function UpdateRouteOverlay()
     end
     routeStability.stable = true
 
-    -- Some reveal-map addons rebuild/re-level their overlay frames when the
-    -- zone changes. Re-assert our route layer after the map has stabilised.
+
+
     if routeOverlayFrame then
         if type(routeOverlayFrame.SetFrameStrata) == "function" then
             routeOverlayFrame:SetFrameStrata("HIGH")
@@ -1445,7 +1521,7 @@ local function UpdateMapMarkers()
         end
     end
 
-    -- Hide any orphaned marker frames whose targets were removed.
+
     for key, marker in pairs(mapMarkers) do
         if not mapTargets[key] then marker:Hide() end
     end
@@ -1454,23 +1530,35 @@ local function UpdateMapMarkers()
     return true
 end
 
+
+
+
+
+
 local function StartQuestStartMapTicker()
-    if questStartMapTicker then return end
+    if questStartMapTicker then
+        questStartMapTicker:Show()
+        return
+    end
     questStartMapTicker = CreateFrame("Frame")
     questStartMapTicker.elapsed = 0
     questStartMapTicker:SetScript("OnUpdate", function(self, elapsed)
+        if not self.fdjMapHooked and WorldMapFrame and WorldMapFrame.HookScript then
+            self.fdjMapHooked = true
+            WorldMapFrame:HookScript("OnShow", function() self.elapsed = 0.05 self:Show() end)
+        end
         self.elapsed = self.elapsed + elapsed
         if self.elapsed < 0.05 then return end
         self.elapsed = 0
-        UpdateMapMarkers()
+        if UpdateMapMarkers() == false and self.fdjMapHooked then self:Hide() end
     end)
 end
 
 local function ForceWorldMapMapID(mapID)
     if not WorldMapFrame or not mapID then return false end
     if not WorldMapFrame:IsShown() then
-        -- In combat only the game itself opens the map (M key, or the secure
-        -- click Show on Map uses); trying from here would just be blocked.
+
+
         if InCombatLockdown and InCombatLockdown() then return false end
         local shown = false
         if type(ShowUIPanel) == "function" then shown = pcall(ShowUIPanel, WorldMapFrame) end
@@ -1491,14 +1579,14 @@ local function ShowRecordedLocationOnMap(loc, fallbackText)
     local target = {}
     for k, v in pairs(loc) do target[k] = v end
     target._fdjKey = key
-    -- The journal names the quest this pin was opened for; the tooltip shows it.
+
     target.questTitle = FDJ.pendingMarkerQuestTitle
     FDJ.pendingMarkerQuestTitle = nil
-    -- Opened from a Show Turn In button: the pin is where it is handed in.
+
     target.turnIn = FDJ.pendingMarkerTurnIn and true or nil
     FDJ.pendingMarkerTurnIn = nil
-    -- autoclear: the quest this pin is for; the pin goes away by itself
-    -- once that quest is picked up / handed in / its objective done.
+
+
     target.fdjAutoQuest = tonumber(FDJ.pendingMarkerQuestID)
     target.fdjAutoObjective = FDJ.pendingMarkerObjective and true or nil
     FDJ.pendingMarkerQuestID, FDJ.pendingMarkerObjective = nil, nil
@@ -1510,36 +1598,60 @@ local function ShowRecordedLocationOnMap(loc, fallbackText)
         target.raidMarkIndex = RaidMarkIndexForTarget(target)
     end
     mapTargets[key] = target
-    -- arrow: the waypoint arrow points here too (see the end of this file).
+
     if FDJ.SetWaypointArrow then FDJ.SetWaypointArrow(target) end
-    -- padmap (2.1.1, kaanu's controller report: Show on Map broke the game's
-    -- controller mode every time). With the game's controller mode on, the
-    -- game opens and closes its windows itself, with protected code; the
-    -- world map opened by an addon puts the addon's code in that path and
-    -- the game blocks the controller (as the Dungeon Tracker's Reset popup
-    -- did). So with a controller the map is not opened: the spot is marked
-    -- (its pin shows when the player opens the map) and the chat says so.
-    -- M 20 Nov 2026: no arrow here ("the arrow is our routing guide").
-    if FDJ.GamePadMode and FDJ.GamePadMode() then
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    local padUI = InputUtil and InputUtil.IsGamepadUIEnabled and InputUtil.IsGamepadUIEnabled()
+    if padUI and FDJ.GamePadMode and FDJ.GamePadMode() then
         StartQuestStartMapTicker()
         UpdateMapMarkers()
-        if DEFAULT_CHAT_FRAME then
-            local padText = FreeText(target.label or fallbackText or "recorded location")
-            padText = tostring(padText):gsub("%s*\226\128\148%s*", " - "):gsub("%s*\226\128\147%s*", " - ")
-            if not padText:find(" - ", 1, true) and target.mapID and C_Map and C_Map.GetMapInfo then
-                local ok, info = pcall(C_Map.GetMapInfo, target.mapID)
-                if ok and info and info.name and info.name ~= "" then padText = padText .. " - " .. info.name end
-            end
-            DEFAULT_CHAT_FRAME:AddMessage("|cffffd36bDungeonJournal:|r " .. L("MAP_PAD_MARKED", padText))
+        if not (InCombatLockdown and InCombatLockdown()) then FDJ.padMapWanted = true end
+        local padText = FreeText(target.label or fallbackText or "recorded location")
+        padText = tostring(padText):gsub("%s*\226\128\148%s*", " - "):gsub("%s*\226\128\147%s*", " - ")
+        if not padText:find(" - ", 1, true) and target.mapID and C_Map and C_Map.GetMapInfo then
+            local ok, info = pcall(C_Map.GetMapInfo, target.mapID)
+            if ok and info and info.name and info.name ~= "" then padText = padText .. " - " .. info.name end
         end
+
+        local function Say()
+            if not DEFAULT_CHAT_FRAME then return end
+            local key
+            if WorldMapFrame and WorldMapFrame:IsShown() then
+                key = (GetCurrentMapID() == target.mapID) and "MAP_MARKED" or "MAP_PAD_ELSEWHERE"
+            else
+                key = "MAP_PAD_MARKED"
+            end
+            FDJ.ChatLine("|cffffd36bDungeonJournal:|r " .. L(key, padText))
+        end
+        if C_Timer and C_Timer.After then C_Timer.After(0.2, Say) else Say() end
         return
     end
 
     local opened = false
     local inCombat = InCombatLockdown and InCombatLockdown()
     if inCombat then
-        -- The map is only open now if Show on Map's secure click opened it (or
-        -- the player did); otherwise jump to the spot when they open it.
+
+
         opened = ForceWorldMapMapID(target.mapID)
         if not opened and FDJ.RememberCombatMapSpot then FDJ.RememberCombatMapSpot(target.mapID) end
     else
@@ -1567,20 +1679,20 @@ local function ShowRecordedLocationOnMap(loc, fallbackText)
 
     if DEFAULT_CHAT_FRAME then
         local mapText = FreeText(target.label or fallbackText or "recorded location")
-        -- Short dash in chat ("Alba Fairmoon - Sentinel Hill inn"), like the game's own lines.
+
         mapText = tostring(mapText):gsub("%s*\226\128\148%s*", " - "):gsub("%s*\226\128\147%s*", " - ")
-        -- Labels without a place ("Thrall") get the zone name: "Thrall - Orgrimmar".
+
         if not mapText:find(" - ", 1, true) and target.mapID and C_Map and C_Map.GetMapInfo then
             local ok, info = pcall(C_Map.GetMapInfo, target.mapID)
             if ok and info and info.name and info.name ~= "" then mapText = mapText .. " - " .. info.name end
         end
         if opened then
-            DEFAULT_CHAT_FRAME:AddMessage("|cffffd36bDungeonJournal:|r " .. L("MAP_MARKED", mapText))
+            FDJ.ChatLine("|cffffd36bDungeonJournal:|r " .. L("MAP_MARKED", mapText))
         elseif inCombat then
             local key = GetBindingKey and GetBindingKey("TOGGLEWORLDMAP")
-            DEFAULT_CHAT_FRAME:AddMessage("|cffffd36bDungeonJournal:|r " .. L("MAP_COMBAT", key or "M"))
+            FDJ.ChatLine("|cffffd36bDungeonJournal:|r " .. L("MAP_COMBAT", key or "M"))
         else
-            DEFAULT_CHAT_FRAME:AddMessage("|cffffd36bDungeonJournal:|r " .. L("MAP_OPEN_FAILED"))
+            FDJ.ChatLine("|cffffd36bDungeonJournal:|r " .. L("MAP_OPEN_FAILED"))
         end
     end
 end
@@ -1618,7 +1730,7 @@ local function ShowRouteOnMap(routeMap)
     end
 end
 
--- Removes the travel-route overlay (right-click on the line or a route icon).
+
 ClearRouteOnMap = function()
     activeRouteMap = nil
     SetRouteHovered(false)
@@ -1636,6 +1748,63 @@ end
 
 FDJ.MapMarkers = FDJ.MapMarkers or {}
 FDJ.MapMarkers.ShowRecordedLocationOnMap = ShowRecordedLocationOnMap
+
+
+
+
+
+
+
+
+
+
+function FDJ.MapMarkers.EntrancePlaces()
+    local list, keys = {}, {}
+    for _, d in pairs(FDJ.DB or {}) do
+        local e = type(d) == "table" and d.entrance or nil
+        local key = type(e) == "table" and e.mapID and TargetKey(e) or nil
+        if key and not keys[key] then keys[key] = true list[#list + 1] = { key = key, place = e } end
+    end
+    FDJ.MapMarkers.allPlaceKeys = keys
+    return list
+end
+function FDJ.MapMarkers.AllPlacesOn()
+    return type(ForeverDungeonJournalDB) == "table" and ForeverDungeonJournalDB.allPlaces == true
+end
+function FDJ.MapMarkers.AddAllPlaces()
+    local db = ForeverDungeonJournalDB
+    local off = type(db) == "table" and type(db.allPlacesOff) == "table" and db.allPlacesOff or {}
+    for _, one in ipairs(FDJ.MapMarkers.EntrancePlaces()) do
+        if not off[one.key] and not mapTargets[one.key] then
+            local target = {}
+            for k, v in pairs(one.place) do target[k] = v end
+            target._fdjKey = one.key
+            mapTargets[one.key] = target
+        end
+    end
+    StartQuestStartMapTicker()
+    UpdateMapMarkers()
+end
+function FDJ.MapMarkers.SetAllPlaces(on)
+    ForeverDungeonJournalDB = type(ForeverDungeonJournalDB) == "table" and ForeverDungeonJournalDB or {}
+    local db = ForeverDungeonJournalDB
+    db.allPlaces, db.allPlacesOff = on and true or nil, nil
+    if on then
+        FDJ.MapMarkers.AddAllPlaces()
+    else
+        for _, one in ipairs(FDJ.MapMarkers.EntrancePlaces()) do
+            if mapTargets[one.key] then RemoveTarget(mapTargets[one.key], true) end
+        end
+        UpdateMapMarkers()
+    end
+end
+do
+    local login = CreateFrame("Frame")
+    login:RegisterEvent("PLAYER_LOGIN")
+    login:SetScript("OnEvent", function()
+        if FDJ.MapMarkers.AllPlacesOn() then pcall(FDJ.MapMarkers.AddAllPlaces) end
+    end)
+end
 FDJ.MapMarkers.ShowRouteOnMap = ShowRouteOnMap
 FDJ.MapMarkers.ClearRouteOnMap = ClearRouteOnMap
 FDJ.MapMarkers.ShowQuestStartOnMap = ShowQuestStartOnMap
@@ -1645,13 +1814,13 @@ FDJ.MapMarkers.ApplyQuestGiverRaidMark = ApplyQuestGiverRaidMark
 FDJ.MapMarkers.RaidMarkIndexForTarget = RaidMarkIndexForTarget
 FDJ.MapMarkers.QuestGiverName = QuestGiverName
 
--- BEGIN autoclear
--- A pin put on the map for a quest clears itself: a quest giver's once the
--- quest is picked up, a turn-in pin once it is handed in, an objective pin
--- (Sputtervalve) once the objective is done. Only a change after the pin was
--- placed counts (marking the giver of a quest already in the log leaves the
--- pin until that quest is handed in). Built inside a function: this file is
--- at Lua's 200-local limit.
+
+
+
+
+
+
+
 FDJ.MapMarkers.InitAutoClear = function()
     local justTurnedIn = {}
     local function State(id)
@@ -1689,12 +1858,12 @@ FDJ.MapMarkers.InitAutoClear = function()
     watch:RegisterEvent("QUEST_ACCEPTED")
     watch:RegisterEvent("QUEST_TURNED_IN")
     watch:RegisterEvent("QUEST_LOG_UPDATE")
-    -- turninclear (2.0.13, M 18 Nov 2026, Magus Wordeen Voidglare's ? for
-    -- Prison Break In still on the map after handing it in: "once we turn
-    -- in the quest, it should be gone instantly by itself ... for every
-    -- single kind of quest"): a "Turn in here" pin put on the map without
-    -- its quest's number (a click on the arrow) goes by the quest's name:
-    -- the game's name of the quest handed in, and the journal's.
+
+
+
+
+
+
     local function NamesOf(id)
         local names = {}
         if C_QuestLog and type(C_QuestLog.GetTitleForQuestID) == "function" then
@@ -1744,22 +1913,22 @@ FDJ.MapMarkers.InitAutoClear = function()
     end)
 end
 FDJ.MapMarkers.InitAutoClear()
--- END autoclear
+
 FDJ.MapMarkers.QUEST_GIVER_MARK_PRIORITY = QUEST_GIVER_MARK_PRIORITY
 FDJ.MapMarkers.QUEST_GIVER_MARK_NAMES = QUEST_GIVER_MARK_NAMES
 
--- BEGIN combatmap
--- ------------------------------------------------ Show on Map in combat
--- The game blocks addon code from opening the world map in combat, but a
--- secure click on its own map button (what the M key does) is allowed. A
--- protected button can't sit inside the journal (the journal would then be
--- stuck open or closed during combat), so when combat starts with a quest page
--- open, an invisible secure button is laid over Show on Map and Show Turn In
--- for the fight. It presses the game's map button, then the spot is marked as
--- usual. Secure buttons can't move during combat: if the journal closes,
--- scrolls or changes page in the fight, a plain frame covers the old spot so
--- no stray click toggles the map, and the real button falls back to "press M"
--- (the map then jumps to the spot when it opens). All of it ends with combat.
+
+
+
+
+
+
+
+
+
+
+
+
 local GAME_MAP_BUTTONS = { "WorldMapMicroButton", "MiniMapWorldMapButton" }
 local combatClicks = {}
 
@@ -1770,8 +1939,8 @@ local function GameMapButtonName()
     end
 end
 
--- Show on Map pressed in combat with the map closed: when the player opens
--- the map (within two minutes), show the zone of that spot.
+
+
 local pendingSpot
 local mapShowHooked = false
 function FDJ.RememberCombatMapSpot(mapID)
@@ -1795,7 +1964,7 @@ function FDJ.RememberCombatMapSpot(mapID)
     end)
 end
 
--- Screen rectangle of a journal button, in UIParent units.
+
 local function CoverRect(real)
     local l, b, w, h = real:GetLeft(), real:GetBottom(), real:GetWidth(), real:GetHeight()
     if not (l and b and w and h) then return nil end
@@ -1810,7 +1979,7 @@ local function MakeCombatClick(i)
     o:Hide()
     o:RegisterForClicks("LeftButtonUp")
     o:SetAttribute("useOnKeyDown", false)
-    -- Looks and tooltip of the journal button underneath.
+
     o:SetScript("OnEnter", function(self)
         local real = self.fdjReal
         if not (real and real:IsVisible()) then return end
@@ -1823,7 +1992,7 @@ local function MakeCombatClick(i)
         if real and real.UnlockHighlight then real:UnlockHighlight() end
         GameTooltip:Hide()
     end)
-    -- After the secure click has opened the map: mark the spot as usual.
+
     o:SetScript("PostClick", function(self)
         local real = self.fdjReal
         if not (real and real:IsVisible()) then return end
@@ -1837,7 +2006,7 @@ local function MakeCombatClick(i)
     return o
 end
 
--- While armed: cover a secure button whose journal button is gone or moved.
+
 local combatWatch = CreateFrame("Frame")
 combatWatch:Hide()
 combatWatch.t = 0
@@ -1859,8 +2028,8 @@ combatWatch:SetScript("OnUpdate", function(self, elapsed)
     end
 end)
 
--- PLAYER_REGEN_DISABLED comes just before the combat lock: last chance to
--- place secure buttons for this fight.
+
+
 local function ArmCombatClicks()
     if InCombatLockdown and InCombatLockdown() then return end
     local journal = _G.ForeverDungeonJournalFrame
@@ -1918,7 +2087,7 @@ combatEvents:SetScript("OnEvent", function(_, event)
         pcall(DisarmCombatClicks)
     elseif event == "PLAYER_LOGIN" then
         for i = 1, 2 do combatClicks[i] = combatClicks[i] or MakeCombatClick(i) end
-        -- Dev: /dj devmap says what the combat path found (off for release).
+
         local base = SlashCmdList and SlashCmdList.FOREVERDUNGEONJOURNAL
         if false and base then
             SlashCmdList.FOREVERDUNGEONJOURNAL = function(msg, ...)
@@ -1940,36 +2109,36 @@ combatEvents:SetScript("OnEvent", function(_, event)
         end
     end
 end)
--- END combatmap
 
--- BEGIN devmapdump
--- Test builds 1.6.9 and 1.6.10 saved every map floor for research. That is
--- done: drop the saved copy.
+
+
+
+
 local dumpCleanup = CreateFrame("Frame")
 dumpCleanup:RegisterEvent("PLAYER_LOGIN")
 dumpCleanup:SetScript("OnEvent", function(self)
     self:UnregisterAllEvents()
     if type(ForeverDungeonJournalDB) == "table" then ForeverDungeonJournalDB.devMapDump = nil end
 end)
--- END devmapdump
 
 
--- BEGIN mapquests
--- Quest spots on the dungeon maps (FDJ.MAP_QUEST_PINS, Data/QuestMaps.lua):
--- a yellow ! where a quest starts, a yellow ? where one is handed in or
--- done on the spot (an object to loot or use, a place to explore). Only
--- the quests the quest list shows (its faction, class quests as set, RPG
--- Mode's unlocked ones). Hover: what to do there; click: the quest's page.
--- pinlog: a spot with something to do for a quest in the player's log (hand
--- it in, loot, use, explore) shows ?, like the game's own NPCs, even when
--- another quest also starts there (Daewyn Songblade: Songblade Search is
--- handed in, Fallen in the Fen starts); a quest already taken or done does
--- not make a !. The pins follow the quest log while the map is open.
+
+
+
+
+
+
+
+
+
+
+
+
 do
     local pool = {}
 
-    -- A thin black edge around a ! / ? icon, so it stands out on the light
-    -- map parchment: eight black copies of the icon just behind it.
+
+
     local STROKE = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 }, { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } }
     function FDJ.StrokeIcon(owner, icon, size)
         if not owner or not icon then return end
@@ -2002,7 +2171,7 @@ do
         return v
     end
 
-    -- The quest's entry in the journal (a chain step: its chain's entry).
+
     local function Entry(q)
         local d = FDJ.DB and FDJ.DB[q.dungeon]
         local want = q.main or q.id
@@ -2021,8 +2190,11 @@ do
 
     local function ItemName(id, fallback)
         local name
-        if id and GetItemInfo then
-            local ok, n = pcall(GetItemInfo, id)
+
+
+        local get = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+        if id and type(get) == "function" then
+            local ok, n = pcall(get, id)
             if ok then name = Plain(n) end
         end
         if not name and id and C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, id) end
@@ -2038,7 +2210,7 @@ do
         return q.name or ""
     end
 
-    -- What to do there, one line per thing.
+
     local function Lines(q)
         if q.textKey then return { L(q.textKey) } end
         local out = {}
@@ -2059,6 +2231,15 @@ do
     end
 
     local function OnEnter(self)
+
+        local npc = self.fdjNpc
+        if type(npc) == "table" and type(npc.title) == "table" then
+            local lang = (FDJ.GetLanguage and FDJ.GetLanguage()) or "enUS"
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:SetText(npc.title[lang] or npc.title.enUS or "", 1, 1, 1)
+            GameTooltip:Show()
+            return
+        end
         local spots = self.fdjSpots
         if not spots then return end
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
@@ -2090,7 +2271,7 @@ do
         local main = q.main or q.id
         local step = q.main and q.id or nil
         GameTooltip:Hide()
-        -- On the world map (the dungeon map shown over M): the journal opens.
+
         if FDJ.IsWorldMapOverlayAttached and FDJ.IsWorldMapOverlayAttached() and FDJ.OpenQuestFromWorldMap then
             FDJ.OpenQuestFromWorldMap(q.dungeon, main, step)
             return
@@ -2102,27 +2283,31 @@ do
         end
     end
 
-    local last -- the last call's arguments, to redraw the pins alone
-    -- Called by the dungeon map (Core/Journal.lua) for the level it shows.
+    local last
+
     function FDJ.RenderMapQuestPins(dungeonName, floorIndex, holder, artW, artH, baseH, faction)
         last = { dungeonName, floorIndex, holder, artW, artH, baseH, faction }
         local list = (FDJ.MAP_QUEST_PINS and FDJ.MAP_QUEST_PINS[dungeonName]) or {}
-        -- The quest tracker's ? / ! for a quest already marks it here: no
-        -- second one for that quest.
+
+        local both = FDJ.dungeonMapBoth
+        if both and both.fdjName == dungeonName and FDJ.BothLevelsList then list = FDJ.BothLevelsList(both, list) else both = nil end
+
+
         local mapData = FDJ.DUNGEON_MAPS and FDJ.DUNGEON_MAPS[dungeonName]
         local tracked = mapData and FDJ.dungeonTurnIns and FDJ.dungeonTurnIns[mapData]
-        local skip = tracked and (tracked.floor or 1) == floorIndex and tracked.questID or nil
+        local skip = tracked and (both or (tracked.floor or 1) == floorIndex) and tracked.questID or nil
         local n = 0
         local inLog = FDJ.IsQuestInLog or function() return false end
         local turnedIn = FDJ.QuestTurnedIn or function() return false end
-        -- hidequests (2.0.15): Hide quests ticked: only the spot a quest's
-        -- Show on Map just opened the map on (its quest, else where it is).
+
+
         local hideAll = FDJ.MapQuestsHidden and FDJ.MapQuestsHidden(dungeonName)
         local focus = FDJ.dungeonMapFocus
         if focus and ((GetTime and GetTime()) or 0) > (focus.untilT or 0) then focus = nil end
         local function Wanted(pin)
             if not hideAll then return true end
             if not focus then return false end
+            pin = pin.fdjOrig or pin
             if focus.x and focus.y and (focus.floor or 1) == (pin.floor or 1)
                 and math.abs(focus.x - pin.x) < 0.015 and math.abs(focus.y - pin.y) < 0.015 then return true end
             for _, spot in ipairs(pin.spots or {}) do
@@ -2133,10 +2318,13 @@ do
             return false
         end
         for _, pin in ipairs(list) do
-            if (pin.floor or 1) == floorIndex and Wanted(pin) then
+
+
+            local npcPin = type(pin.npc) == "table"
+            if (pin.floor or 1) == floorIndex and (npcPin or Wanted(pin)) then
                 local spots, start, firstQuest = {}, false, nil
-                local logged, available, firstLogged = false, false, nil -- pinlog
-                local allRepeat = true -- repeaticon (2.0.44)
+                local logged, available, firstLogged = false, false, nil
+                local allRepeat = true
                 for _, spot in ipairs(pin.spots or {}) do
                     local shown = {}
                     for _, q in ipairs(spot.quests or {}) do
@@ -2158,13 +2346,13 @@ do
                     end
                     if #shown > 0 then spots[#spots + 1] = { name = spot.name, shown = shown } end
                 end
-                -- pinlog: ? for a quest in the log, else ! for one to take;
-                -- nothing to do there now (quests not taken yet, or taken or
-                -- done already): its usual icon, greyed.
+
+
+
                 local bang = (not logged) and (available or start)
-                local idle = not logged and not available
+                local idle = not logged and not available and not npcPin
                 firstQuest = firstLogged or firstQuest
-                if #spots > 0 then
+                if #spots > 0 or npcPin then
                     n = n + 1
                     local b = pool[n]
                     if not b then
@@ -2177,10 +2365,23 @@ do
                         pool[n] = b
                     end
                     if b:GetParent() ~= holder then b:SetParent(holder) end
-                    b.fdjSpots, b.fdjFirst, b.fdjStart = spots, firstQuest, bang
-                    b.fdjFloor, b.fdjX, b.fdjY = pin.floor or 1, pin.x, pin.y -- mapfocus
-                    -- repeaticon (2.0.44): only repeatable quests there: the blue ?
-                    if FDJ.SetQuestIconTexture then
+                    b.fdjSpots, b.fdjFirst, b.fdjStart = (not npcPin) and spots or nil, firstQuest, bang
+                    b.fdjNpc = npcPin and pin.npc or nil
+                    local own = pin.fdjOrig or pin
+                    b.fdjFloor, b.fdjX, b.fdjY = own.floor or 1, own.x, own.y
+
+                    if pin.itemIcon or npcPin then
+
+
+
+                        local file
+                        if pin.itemIcon and C_Item and type(C_Item.GetItemIconByID) == "function" then
+                            local okI, got = pcall(C_Item.GetItemIconByID, pin.itemIcon)
+                            if okI and got then file = got end
+                        end
+                        b.icon:SetTexture(file or pin.iconFile or "Interface\\Icons\\INV_Misc_QuestionMark")
+                        b.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+                    elseif FDJ.SetQuestIconTexture then
                         FDJ.SetQuestIconTexture(b.icon, allRepeat, bang and "Interface\\GossipFrame\\AvailableQuestIcon" or "Interface\\GossipFrame\\ActiveQuestIcon")
                     else
                         b.icon:SetTexture(bang and "Interface\\GossipFrame\\AvailableQuestIcon" or "Interface\\GossipFrame\\ActiveQuestIcon")
@@ -2188,14 +2389,15 @@ do
                     if b.icon.SetDesaturated then b.icon:SetDesaturated(idle) end
                     b.icon:SetAlpha(idle and 0.75 or 1)
                     local size = math.max(22, math.floor((baseH or 0) * 0.07))
+                    if pin.itemIcon or npcPin then size = math.max(16, math.floor(size * 0.72)) end
                     b:SetSize(size, size)
                     FDJ.StrokeIcon(b, b.icon, size)
                     b:SetFrameLevel(holder:GetFrameLevel() + 15)
                     b:ClearAllPoints()
-                    -- pinclear (2.1.3, M 21 Nov 2026 on Uldaman's map: "make sure
-                    -- they don't overlap too much, but it's in the same room"):
-                    -- a quest's spot beside a boss's pin in the same room, and
-                    -- at any zoom moved just clear of the boss's ring
+
+
+
+
                     local qx, qy = pin.x * artW, pin.y * artH
                     local journal = _G.ForeverDungeonJournalFrame
                     for _, m in ipairs((journal and journal.dungeonMapBossMarkers) or {}) do
@@ -2223,12 +2425,12 @@ do
         return n
     end
 
-    -- autohidequests (2.0.52, inside only 2.0.53): true when every quest
-    -- with a mark on this dungeon's map (the character's own: faction,
-    -- class, profession) is done as far as the inside goes: handed in, or
-    -- in the log with its objectives complete and no hand-in inside. A
-    -- quest still to start, do or hand in inside keeps the marks. False
-    -- when the map has no quest of the character's at all.
+
+
+
+
+
+
     function FDJ.MapQuestsAllDoneInside(dungeonName)
         local list = dungeonName and FDJ.MAP_QUEST_PINS and FDJ.MAP_QUEST_PINS[dungeonName]
         if type(list) ~= "table" then return false end
@@ -2253,9 +2455,9 @@ do
                     if q.id and Shown(q, faction) then
                         seen = seen + 1
                         if not turnedIn(q.id) then
-                            if not inLog(q.id) then return false end -- still to take (or to do)
+                            if not inLog(q.id) then return false end
                             for _, act in ipairs(q.acts or {}) do
-                                if act == "end" then return false end -- handed in inside
+                                if act == "end" then return false end
                             end
                             if not Complete(q.id) then return false end
                         end
@@ -2266,14 +2468,14 @@ do
         return seen > 0
     end
 
-    -- The quest tracker's ? taken off the map (right-click): its quest's
-    -- own spot comes back.
+
+
     function FDJ.RefreshMapQuestPins()
         if last then return FDJ.RenderMapQuestPins(unpack(last, 1, 7)) end
     end
 
-    -- pinlog: a quest taken, handed in or dropped while the map is open
-    -- turns its spot's ! into ? (and back) right away.
+
+
     local watcher = CreateFrame("Frame")
     for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_TURNED_IN", "QUEST_REMOVED" }) do
         pcall(watcher.RegisterEvent, watcher, event)
@@ -2289,11 +2491,11 @@ do
         if C_Timer and C_Timer.After then C_Timer.After(0.5, Redraw) else Redraw() end
     end)
 
-    -- The pins (shown ones first), for the tests.
+
     function FDJ.MapQuestPinButtons() return pool end
 
-    -- A quest item found on one of these spots (the BFD manuscript's chest):
-    -- the dungeon map and level where it is, for the item's click.
+
+
     function FDJ.MapQuestItemSpot(questID, itemID)
         if not questID or not itemID then return nil end
         for name, list in pairs(FDJ.MAP_QUEST_PINS or {}) do
@@ -2309,30 +2511,30 @@ do
         end
     end
 end
--- END mapquests
 
--- BEGIN arrow
--- The waypoint arrow. A spot shown with Show on Map, Show Turn In, a
--- dungeon's Show Location or a ! / ? in the quest tracker also gets an arrow
--- on the screen that points the way, with the distance, under the quest's
--- name. A tracked quest chain page (the Cozy Sleeping Bag) moves it on by
--- itself: to where the next step is picked up, then to where it is handed in.
--- On another continent it points to the boat or zeppelin that gets there
--- first ("Take the boat to Darkshore"), then on from where it lands. When a
--- flight point the character has found saves enough of the way, it points to
--- the flight master first ("Fly to The Sepulcher"), and in the air counts
--- down the flight (as long as it took last time; the first time, from the
--- length of the flight's path). Near an NPC who stands well
--- below or above the ground around (a crypt, a tower top), it says so ("Below
--- ground: find the way down") and does not take standing over them as there.
--- Close to a quest NPC, a click on it targets and marks the NPC; elsewhere a
--- click shows the spot on the map. Drag it (by the arrow itself) anywhere;
--- right-click hides it; it goes away on arrival (a chain's spot only
--- steps aside until the step moves on) and is not shown inside instances.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 do
     local ART = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\WaypointArrow"
-    local FALLBACK_ART = "Interface\\Minimap\\MinimapArrow" -- until the game has seen the new file
-    do -- upstairs (2.0.13)
+    local FALLBACK_ART = "Interface\\Minimap\\MinimapArrow"
+    do
         local strings = { enUS = "Go upstairs", deDE = "Geh nach oben", frFR = "Montez à l'étage", esES = "Sube al piso de arriba", itIT = "Sali al piano di sopra",
             ptBR = "Suba ao andar de cima", ruRU = "Поднимитесь наверх", koKR = "위층으로 올라가세요", zhCN = "上楼", zhTW = "上樓" }
         strings.esMX = strings.esES
@@ -2341,7 +2543,17 @@ do
             if t and t.ARROW_UPSTAIRS == nil then t.ARROW_UPSTAIRS = text end
         end
     end
-    do -- arrowkill (2.0.13)
+    do
+        local strings = { enUS = "Get the flight path at %s", deDE = "Hol dir den Flugpunkt %s", frFR = "Récupérez le point de vol : %s",
+            esES = "Consigue la ruta de vuelo de %s", itIT = "Prendi il punto di volo di %s", ptBR = "Pegue a rota de voo de %s",
+            ruRU = "Откройте точку полёта: %s", koKR = "%s 비행 경로를 얻으세요", zhCN = "获取%s的飞行点", zhTW = "取得%s的飛行點" }
+        strings.esMX = strings.esES
+        for locale, text in pairs(strings) do
+            local t = FDJ.Locales and FDJ.Locales[locale]
+            if t and t.ARROW_GET_FLIGHT_PATH == nil then t.ARROW_GET_FLIGHT_PATH = text end
+        end
+    end
+    do
         local strings = { enUS = "Kill %s", deDE = "Töte %s", frFR = "Tuez %s", esES = "Mata a %s", itIT = "Uccidi %s", ptBR = "Mate %s",
             ruRU = "Убейте: %s", koKR = "%s 처치", zhCN = "击杀%s", zhTW = "擊殺%s" }
         strings.esMX = strings.esES
@@ -2350,22 +2562,22 @@ do
             if t and t.ARROW_KILL == nil then t.ARROW_KILL = text end
         end
     end
-    local ARRIVED = 8      -- yards: there
-    local STEP = 0.05      -- seconds between redraws
-    local PLAN_EVERY = 0.5 -- seconds between working out the way again
-    local DOCK = 25        -- yards: at the boat's or zeppelin's dock
-    local OFF_DOCK = 1000  -- yards: that far from the dock again, not on the boat after all
-    local NEAR_NPC = 120   -- yards: a click targets and marks the NPC
-    local AT_MASTER = 12   -- yards: at the flight master
-    local FLY_SPEED = 2.5  -- a flight covers the ground this many times faster
-    local FLY_EXTRA = 100  -- yards' worth of time a flight costs on top (the flight master, landing)
-    local FLY_MIN = 500    -- yards: shorter ways are not worth a flight
-    local FLY_WORTH = 0.85 -- fly when that takes less than this share of the way there
-    local FLIGHT_SPEED = 30  -- yards a second along a flight's path (Classic gryphons and wind riders)
-    local FLIGHT_STOP = 2    -- seconds each hop costs on top (taking off, landing)
-    local FLIGHT_CURVE = 1.4 -- a path not known: this many times the straight line (known paths: half are under 1.38)
-    local FAR_ZONE = 500   -- yards: a flight point in another zone than where one stands (or is going) counts this much farther (zone borders are mostly mountains: Brackenwall is not 750 yards from the Field of Giants)
-    local FLOOR_NEAR = 100 -- yards: near enough for "below / above ground" to matter
+    local ARRIVED = 8
+    local STEP = 0.05
+    local PLAN_EVERY = 0.5
+    local DOCK = 25
+    local OFF_DOCK = 1000
+    local NEAR_NPC = 120
+    local AT_MASTER = 12
+    local FLY_SPEED = 2.5
+    local FLY_EXTRA = 100
+    local FLY_MIN = 500
+    local FLY_WORTH = 0.85
+    local FLIGHT_SPEED = 30
+    local FLIGHT_STOP = 2
+    local FLIGHT_CURVE = 1.4
+    local FAR_ZONE = 500
+    local FLOOR_NEAR = 100
 
     do
         local strings = {
@@ -2415,30 +2627,47 @@ do
         for locale, entries in pairs(more) do
             for key, value in pairs(entries) do strings[locale][key] = value end
         end
-        -- skipnow (2.0.13)
+
         local skipnow = {
-            enUS = { "Skip for now", "Leave this quest off the Route for now and go on to what's next. Tick it in the tracker to put it back." },
-            deDE = { "Vorerst überspringen", "Diese Quest vorerst aus der Route nehmen und mit dem Nächsten weitermachen. Hake sie im Tracker an, um sie zurückzuholen." },
-            frFR = { "Passer pour l'instant", "Retirer cette quête de l'itinéraire pour l'instant et passer à la suite. Cochez-la dans le suivi pour la remettre." },
-            esES = { "Saltar por ahora", "Quitar esta misión de la ruta por ahora y seguir con lo siguiente. Márcala en el seguimiento para volver a añadirla." },
-            itIT = { "Salta per ora", "Togli questa missione dal percorso per ora e passa alla successiva. Spuntala nel tracker per rimetterla." },
-            ptBR = { "Pular por enquanto", "Tirar esta missão da rota por enquanto e seguir para a próxima. Marque-a no rastreador para colocá-la de volta." },
-            ruRU = { "Пропустить пока", "Убрать это задание из маршрута на время и перейти к следующему. Отметьте его в списке, чтобы вернуть." },
-            koKR = { "일단 건너뛰기", "이 퀘스트를 일단 경로에서 빼고 다음으로 넘어갑니다. 추적기에서 체크하면 다시 넣을 수 있습니다." },
-            zhCN = { "暂时跳过", "暂时将此任务移出路线，继续下一步。在追踪器中勾选即可放回。" },
-            zhTW = { "暫時跳過", "暫時將此任務移出路線，繼續下一步。在追蹤器中勾選即可放回。" },
+            enUS = { "Skip for now", "Leave this quest off the Route for now and go on to what's next. Switching the Route on again puts it back." },
+            deDE = { "Vorerst überspringen", "Diese Quest vorerst aus der Route nehmen und mit dem Nächsten weitermachen. Schaltest du die Route wieder ein, ist sie wieder dabei." },
+            frFR = { "Passer pour l'instant", "Retirer cette quête de l'itinéraire pour l'instant et passer à la suite. Elle revient quand vous réactivez l'itinéraire." },
+            esES = { "Saltar por ahora", "Quitar esta misión de la ruta por ahora y seguir con lo siguiente. Vuelve cuando activas la ruta de nuevo." },
+            itIT = { "Salta per ora", "Togli questa missione dal percorso per ora e passa alla successiva. Torna quando riattivi il percorso." },
+            ptBR = { "Pular por enquanto", "Tirar esta missão da rota por enquanto e seguir para a próxima. Ela volta quando você ativa a rota de novo." },
+            ruRU = { "Пропустить пока", "Убрать это задание из маршрута на время и перейти к следующему. Оно вернётся, когда вы снова включите маршрут." },
+            koKR = { "일단 건너뛰기", "이 퀘스트를 일단 경로에서 빼고 다음으로 넘어갑니다. 경로를 다시 켜면 돌아옵니다." },
+            zhCN = { "暂时跳过", "暂时将此任务移出路线，继续下一步。重新开启路线即可放回。" },
+            zhTW = { "暫時跳過", "暫時將此任務移出路線，繼續下一步。重新開啟路線即可放回。" },
         }
         for locale, pair in pairs(skipnow) do
             if strings[locale] then strings[locale].ARROW_SKIP_NOW, strings[locale].ARROW_SKIP_NOW_TIP = pair[1], pair[2] end
         end
-        -- plankjump (2.0.13): Test of Faith's planks
+
+        local lowdrop = {
+            enUS = "Low drop chance, no follow-up. Skip if you want.",
+            deDE = "Niedrige Dropchance, keine Folgequest. Überspringt sie, wenn ihr wollt.",
+            frFR = "Faible chance de butin, pas de suite. Passez-la si vous voulez.",
+            esES = "Baja probabilidad de botín, sin continuación. Sáltala si quieres.",
+            itIT = "Bassa probabilità di drop, nessun seguito. Saltala se vuoi.",
+            ptBR = "Chance de drop baixa, sem continuação. Pule se quiser.",
+            ruRU = "Низкий шанс выпадения, продолжения нет. Можно пропустить.",
+            koKR = "드롭 확률이 낮고 후속 퀘스트가 없습니다. 원하면 건너뛰세요.",
+            zhCN = "掉落几率低，没有后续任务。想跳过就跳过。",
+            zhTW = "掉落機率低，沒有後續任務。想跳過就跳過。",
+        }
+        lowdrop.esMX = lowdrop.esES
+        for locale, text in pairs(lowdrop) do
+            if strings[locale] then strings[locale].ARROW_LOW_DROP = text end
+        end
+
         local jump = { enUS = "Jump off the planks", deDE = "Spring von den Planken", frFR = "Sautez des planches",
             esES = "Salta desde los tablones", itIT = "Salta giù dalle assi", ptBR = "Pule das tábuas",
             ruRU = "Прыгните с досок", koKR = "널빤지에서 뛰어내리세요", zhCN = "从木板上跳下去", zhTW = "從木板上跳下去" }
         for locale, text in pairs(jump) do
             if strings[locale] then strings[locale].ARROW_JUMP_PLANKS = text end
         end
-        -- patrolline (2.0.13): Rok'Alim the Pounder
+
         local patrol = { enUS = "Find Rok'Alim: he patrols the west side", deDE = "Finde Rok'Alim: Er patrouilliert auf der Westseite",
             frFR = "Trouvez Rok'Alim : il patrouille du côté ouest", esES = "Busca a Rok'Alim: patrulla por el lado oeste",
             itIT = "Trova Rok'Alim: pattuglia il lato ovest", ptBR = "Encontre Rok'Alim: ele patrulha o lado oeste",
@@ -2465,7 +2694,7 @@ do
         if type(ForeverDungeonJournalDB.arrow) ~= "table" then ForeverDungeonJournalDB.arrow = {} end
         return ForeverDungeonJournalDB.arrow
     end
-    -- The followed spots the character has reached or hidden, by source.
+
     local function Done()
         if type(ForeverDungeonJournalCharacterDB) ~= "table" then ForeverDungeonJournalCharacterDB = {} end
         local db = ForeverDungeonJournalCharacterDB
@@ -2477,7 +2706,7 @@ do
         return string.format("%s|%.4f|%.4f", tostring(spot.mapID), tonumber(spot.x) or 0, tonumber(spot.y) or 0)
     end
 
-    -- Map spot -> world position (yards) and continent.
+
     local function World(mapID, x, y)
         if not (C_Map and type(C_Map.GetWorldPosFromMapPos) == "function") then return nil end
         if type(x) ~= "number" or type(y) ~= "number" then return nil end
@@ -2496,17 +2725,19 @@ do
         local hit = worldCache[key]
         if hit == nil then
             local wx, wy, continent = World(spot.mapID, tonumber(spot.x) or 0, tonumber(spot.y) or 0)
-            -- spotlearn (2.0.8): where the NPC really stands, once talked to
+
             if wx and FDJ.SpotFix then
                 local ok, fx, fy = pcall(FDJ.SpotFix, spot, wx, wy, continent)
                 if ok and fx and fy then wx, wy = fx, fy end
             end
             hit = wx and { wx, wy, continent, map = tonumber(spot.mapID) } or false
             worldCache[key] = hit
+
+            if hit and FDJ.WalkNetPlaceZone then pcall(FDJ.WalkNetPlaceZone, continent, wx, wy, tonumber(spot.mapID)) end
         end
         return hit or nil
     end
-    FDJ.ResetSpotWorlds = function() for k in pairs(worldCache) do worldCache[k] = nil end end -- spotlearn
+    FDJ.ResetSpotWorlds = function() for k in pairs(worldCache) do worldCache[k] = nil end end
 
     local function PlayerWorld()
         if type(UnitPosition) == "function" then
@@ -2530,6 +2761,17 @@ do
             end
         end
         return nil
+    end
+
+
+
+    FDJ.SpotContinent = function(spot)
+        if spot then
+            local w = SpotWorld(spot)
+            return w and w[3] or nil
+        end
+        local _, _, continent = PlayerWorld()
+        return continent
     end
 
     local function InInstance()
@@ -2556,8 +2798,8 @@ do
         local dx, dy = ax - bx, ay - by
         return math.sqrt(dx * dx + dy * dy)
     end
-    -- killzone (2.0.8): yards from the player to a spot (nil: not known, or
-    -- another continent). An FDJ field: this scope has no locals to spare.
+
+
     FDJ.YardsToSpot = function(spot)
         if type(spot) ~= "table" or not spot.mapID then return nil end
         local at = SpotWorld(spot)
@@ -2573,36 +2815,48 @@ do
         return faction
     end
 
-    -- way (1.9.2): places the straight line cannot be walked out of. Each is
-    -- a region of its own, joined to the rest only by RIDES (portals, boats)
-    -- and flights: Darnassus and the top of Teldrassil (1001), and Rut'theran
-    -- Village at the foot of the tree (1002: the Teldrassil map south of
-    -- SHORE). Anywhere else a region is the continent.
+
+
+
+
+
     local Way = {
         ISLANDS = { [1457] = 1001, [1438] = 1001 },
         SHORE = { [1438] = { 0.84, 1002 } },
+
+
+
+
+
+
+
+
+
+
+        BOXES = { [1] = { { -5100.3, -4150.5, 3009.2, 3912.7, 1003, faction = "Alliance" } } },
         axes = {},
-        RIDE_COST = { boat = 1200, zeppelin = 1200, portal = 30 }, -- yards' worth of time: waiting for it and the crossing
-        RIDE_WORTH = 3000,  -- yards: a way this long in one region also looks for boats on the way
+        RIDE_COST = { boat = 1200, zeppelin = 1200, portal = 30 },
+        RIDE_WAIT = 900,
+        RIDE_WORTH = 3000,
         HEARTH_ITEM = 6948, HEARTH_SPELL = 8690,
-        HEARTH_CAST = 100,  -- yards' worth: casting it
-        HEARTH_SAVES = 800, -- yards: only said when it saves this much
-        HEARTH_NEAR = 300,  -- yards: standing about there already
-        -- hearthfar (2.1.1, M 20 Nov 2026, told to hearth from Riverglades to
-        -- Stormwind and fly to Southshore from there: "unless you're changing
-        -- continent, or you're maybe hearthing from Booty Bay to Ironforge,
-        -- just prefer taking the flight"): to a place on the same continent the
-        -- hearthstone is only said when it saves a trip about that long
-        -- (Booty Bay to Ironforge by air: some 5,700 yards' worth).
+        HEARTH_CAST = 100,
+        HEARTH_SAVES = 800,
+        HEARTH_NEAR = 300,
+
+
+
+
+
+
         HEARTH_SAVES_SAME = 4500,
-        NAME_NEAR = 600,    -- yards: a flight point this close to where a ride lands names the place
-        -- The capitals' innkeepers (Wowhead Forever): where a hearthstone
-        -- set there lands, with the English names of the place.
+        NAME_NEAR = 600,
+
+
         INNS = {
             { 1457, 0.672, 0.156, "Craftsmen's Terrace", "Darnassus" },
-            -- hearthhere (2.0.9): the Gilded Rose on Forever's Stormwind map
-            -- (Innkeeper Allison, spawn of NPC 6740); 52.6, 65.6 was its place
-            -- on the old map.
+
+
+
             { 1453, 0.604, 0.753, "Trade District", "Stormwind", "Stormwind City" },
             { 1455, 0.185, 0.515, "The Commons", "Ironforge" },
             { 1454, 0.541, 0.685, "Valley of Strength", "Orgrimmar" },
@@ -2610,7 +2864,7 @@ do
             { 1458, 0.674, 0.382, "Trade Quarter", "Undercity" },
         },
     }
-    -- Map y (0 north .. 1 south) of a world point on a map.
+
     function Way.MapY(mapID, wx, wy)
         local axis = Way.axes[mapID]
         if axis == nil then
@@ -2625,6 +2879,10 @@ do
         return ((wx - axis[1]) * axis[3] + (wy - axis[2]) * axis[4]) / len2
     end
     function Way.Region(continent, mapID, wx, wy)
+        for _, box in ipairs((continent and wx and wy and Way.BOXES[continent]) or {}) do
+            if wx >= box[1] and wx <= box[2] and wy >= box[3] and wy <= box[4]
+                and (not box.faction or box.faction == Faction()) then return box[5] end
+        end
         local region = mapID and Way.ISLANDS[mapID]
         if not region or not continent then return continent end
         local shore = Way.SHORE[mapID]
@@ -2635,46 +2893,55 @@ do
         return region
     end
 
-    -- Boats and zeppelins between the continents (WoW Forever's own routes,
-    -- Auberdine -> Menethil -> Southshore -> Auberdine being one way round):
-    -- from where it leaves to where it lands, { map, x, y }: where the game's
-    -- own NPCs stand at each dock (dock and zeppelin masters, sentries, the
-    -- dock's world marker; SOURCES.txt).
+
+
+
+
+
     local RIDES = {
-        { kind = "boat", faction = "Alliance", from = { 1453, 0.2322, 0.5505 }, to = { 1439, 0.3079, 0.4082 } }, -- Stormwind Harbor -> Auberdine
-        { kind = "boat", faction = "Alliance", from = { 1439, 0.3079, 0.4082 }, to = { 1453, 0.2322, 0.5505 } }, -- Auberdine -> Stormwind Harbor
-        { kind = "boat", faction = "Alliance", from = { 1439, 0.3230, 0.4376 }, to = { 1437, 0.0483, 0.5704 } }, -- Auberdine -> Menethil Harbor
-        { kind = "boat", faction = "Alliance", from = { 1424, 0.5068, 0.6935 }, to = { 1439, 0.3230, 0.4376 } }, -- Southshore -> Auberdine
-        { kind = "boat", faction = "Alliance", from = { 1437, 0.0521, 0.6371 }, to = { 1445, 0.7128, 0.5629 } }, -- Menethil Harbor -> Theramore
-        { kind = "boat", faction = "Alliance", from = { 1445, 0.7128, 0.5629 }, to = { 1437, 0.0521, 0.6371 } }, -- Theramore -> Menethil Harbor
-        { kind = "boat", from = { 1434, 0.2608, 0.7335 }, to = { 1413, 0.6374, 0.3850 } }, -- Booty Bay -> Ratchet
-        { kind = "boat", from = { 1413, 0.6374, 0.3850 }, to = { 1434, 0.2608, 0.7335 } }, -- Ratchet -> Booty Bay
-        { kind = "boat", from = { 1446, 0.6757, 0.2310 }, to = { 2548, 0.7938, 0.5341 } }, -- Steamwheedle Port -> Powderfuse Port
-        { kind = "boat", from = { 2548, 0.7938, 0.5341 }, to = { 1446, 0.6757, 0.2310 } }, -- Powderfuse Port -> Steamwheedle Port
-        { kind = "zeppelin", faction = "Horde", from = { 1411, 0.5082, 0.1354 }, to = { 1420, 0.6074, 0.5887 } }, -- Orgrimmar -> Undercity
-        { kind = "zeppelin", faction = "Horde", from = { 1420, 0.6074, 0.5887 }, to = { 1411, 0.5082, 0.1354 } }, -- Undercity -> Orgrimmar
-        { kind = "zeppelin", faction = "Horde", from = { 1411, 0.5069, 0.1289 }, to = { 1434, 0.3143, 0.2991 } }, -- Orgrimmar -> Grom'gol
-        { kind = "zeppelin", faction = "Horde", from = { 1434, 0.3143, 0.2991 }, to = { 1411, 0.5069, 0.1289 } }, -- Grom'gol -> Orgrimmar
-        { kind = "zeppelin", faction = "Alliance", from = { 2521, 0.6569, 0.8322 }, to = { 1416, 0.1230, 0.5649 } }, -- Zephras Isle -> Dalaran
-        { kind = "zeppelin", faction = "Horde", from = { 2521, 0.5798, 0.8057 }, to = { 1412, 0.3340, 0.2250 } }, -- Zephras Isle -> Mulgore
-        -- way (1.9.2): Teldrassil. The portals: west of the Temple Gardens
-        -- in Darnassus (30, 41) and on the hill in Rut'theran Village (55,
-        -- 89); the Moonspray's piers in Rut'theran (south of Nessa
-        -- Shadowsong, 56.2, 92.4) and Auberdine (the northern pier): where
-        -- they are on the maps, to a few yards.
-        { kind = "portal", from = { 1457, 0.3000, 0.4120 }, to = { 1438, 0.5530, 0.8930 } }, -- Darnassus -> Rut'theran Village
-        { kind = "portal", from = { 1438, 0.5520, 0.8920 }, to = { 1457, 0.3010, 0.4130 } }, -- Rut'theran Village -> Darnassus
-        { kind = "boat", from = { 1438, 0.5560, 0.9650 }, to = { 1439, 0.3240, 0.3980 } }, -- Rut'theran Village -> Auberdine
-        { kind = "boat", from = { 1439, 0.3240, 0.3980 }, to = { 1438, 0.5560, 0.9650 } }, -- Auberdine -> Rut'theran Village
+        { kind = "boat", faction = "Alliance", from = { 1453, 0.2322, 0.5505 }, to = { 1439, 0.3079, 0.4082 } },
+        { kind = "boat", faction = "Alliance", from = { 1439, 0.3079, 0.4082 }, to = { 1453, 0.2322, 0.5505 } },
+        { kind = "boat", faction = "Alliance", from = { 1439, 0.3230, 0.4376 }, to = { 1437, 0.0483, 0.5704 } },
+        { kind = "boat", faction = "Alliance", from = { 1424, 0.5068, 0.6935 }, to = { 1439, 0.3230, 0.4376 } },
+        { kind = "boat", faction = "Alliance", from = { 1437, 0.0521, 0.6371 }, to = { 1445, 0.7128, 0.5629 } },
+        { kind = "boat", faction = "Alliance", from = { 1445, 0.7128, 0.5629 }, to = { 1437, 0.0521, 0.6371 } },
+        { kind = "boat", from = { 1434, 0.2608, 0.7335 }, to = { 1413, 0.6374, 0.3850 } },
+        { kind = "boat", from = { 1413, 0.6374, 0.3850 }, to = { 1434, 0.2608, 0.7335 } },
+
+
+
+
+        { kind = "boat", from = { 1446, 0.6757, 0.2310 }, to = { 2548, 0.7980, 0.5400 } },
+        { kind = "boat", from = { 2548, 0.7980, 0.5400 }, to = { 1446, 0.6757, 0.2310 } },
+        { kind = "zeppelin", faction = "Horde", from = { 1411, 0.5082, 0.1354 }, to = { 1420, 0.6074, 0.5887 } },
+        { kind = "zeppelin", faction = "Horde", from = { 1420, 0.6074, 0.5887 }, to = { 1411, 0.5082, 0.1354 } },
+        { kind = "zeppelin", faction = "Horde", from = { 1411, 0.5069, 0.1289 }, to = { 1434, 0.3143, 0.2991 } },
+        { kind = "zeppelin", faction = "Horde", from = { 1434, 0.3143, 0.2991 }, to = { 1411, 0.5069, 0.1289 } },
+        { kind = "zeppelin", faction = "Alliance", from = { 2521, 0.6569, 0.8322 }, to = { 1416, 0.1230, 0.5649 } },
+        { kind = "zeppelin", faction = "Horde", from = { 2521, 0.5798, 0.8057 }, to = { 1412, 0.3340, 0.2250 } },
+
+
+
+
+
+        { kind = "portal", from = { 1457, 0.3000, 0.4120 }, to = { 1438, 0.5530, 0.8930 } },
+        { kind = "portal", from = { 1438, 0.5520, 0.8920 }, to = { 1457, 0.3010, 0.4130 } },
+        { kind = "boat", from = { 1438, 0.5560, 0.9650 }, to = { 1439, 0.3240, 0.3980 } },
+        { kind = "boat", from = { 1439, 0.3240, 0.3980 }, to = { 1438, 0.5560, 0.9650 } },
+
+
+
+        { kind = "boat", faction = "Alliance", from = { 1444, 0.4313, 0.4276 }, to = { 1444, 0.3101, 0.3951 } },
+        { kind = "boat", faction = "Alliance", from = { 1444, 0.3101, 0.3951 }, to = { 1444, 0.4313, 0.4276 } },
     }
     local rideWorld = {}
-    -- Both ends in world yards { x, y, continent } (nil: not on this client).
+
     local function Ends(ride)
         local hit = rideWorld[ride]
         if hit == nil then
             local fx, fy, fc = World(ride.from[1], ride.from[2], ride.from[3])
             local tx, ty, tc = World(ride.to[1], ride.to[2], ride.to[3])
-            -- way: each end's region and map too.
+
             hit = (fx and fc and tx and tc) and {
                 { fx, fy, fc, region = Way.Region(fc, ride.from[1], fx, fy), map = ride.from[1] },
                 { tx, ty, tc, region = Way.Region(tc, ride.to[1], tx, ty), map = ride.to[1] } } or false
@@ -2687,9 +2954,9 @@ do
         return not ride.faction or ride.faction == faction
     end
 
-    -- The flight points the character has found, by continent: the game's own
-    -- list (the world map's flight points), { x, y, name } in world yards.
-    local CONTINENT_MAPS = { 1415, 1414, 2665 } -- Eastern Kingdoms, Kalimdor, the Skyborne's isles
+
+
+    local CONTINENT_MAPS = { 1415, 1414, 2665 }
     local flights, flightsAt = nil, 0
     local function PlaceName(name)
         if type(name) ~= "string" then return "" end
@@ -2700,15 +2967,45 @@ do
         if nodeFaction == 2 then return faction == "Alliance" end
         return true
     end
-    -- The flight points this character has found, by the flight map's names
-    -- (lower case): the ones a flight master's map listed as where the
-    -- character is (CURRENT) or can fly to (REACHABLE), kept in the
-    -- character's saved variables. Only the flight map tells: the world
-    -- map's isUndiscovered is not to be trusted on WoW Forever. 1.7.4: the
-    -- list kept before took more than that, so it is started again once
-    -- (flightPointsVersion) and filled at the next flight master.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function Way.Retired(name)
+        if type(name) ~= "string" then return false end
+        local lower = name:lower()
+        if lower:sub(1, 2) == "zz" or lower:sub(1, 10) == "nighthaven" then return true end
+        if lower:sub(1, 16) == "plaguewood tower" or lower:sub(1, 15) == "northpass tower"
+            or lower:sub(1, 14) == "eastwall tower" or lower:sub(1, 17) == "crown guard tower" then return true end
+
+
+
+        return lower:sub(1, 10) == "quest path" or lower:sub(1, 9) == "transport" or lower:sub(1, 7) == "generic"
+            or lower == "naxxramas" or lower == "eastern plaguelands" or lower == "northshire abbey" or lower == "programmer isle"
+            or lower:sub(1, 15) == "fishing village" or lower:sub(1, 16) == "southshore ferry"
+    end
+
+
+
+
+
+
+
     local FLIGHT_POINTS_VERSION = 2
-    local flightsLearned = 0 -- goes up when the flight map shows a newly found one
+    local flightsLearned = 0
     local function FoundFlights()
         if type(ForeverDungeonJournalCharacterDB) ~= "table" then ForeverDungeonJournalCharacterDB = {} end
         local db = ForeverDungeonJournalCharacterDB
@@ -2718,24 +3015,24 @@ do
         end
         return db.flightPoints
     end
-    -- fpfix (2.0.8, M 15 Nov 2026: "Fly to Chillwind Camp" though he has
-    -- never been there): the flight map is the last word for every place it
-    -- lists: one it shows as not found is taken off the list again, so a
-    -- wrong entry is put right at the next flight master. Read only while
-    -- a flight map is open (FDJ.taxiMapOpen). What it listed last:
-    -- FDJ.lastTaxiTypes (for /dj flights).
-    -- fpdistant (2.0.8, M 15 Nov 2026, /dj flights at Southshore's gryphon
-    -- master): the Forever client calls the ones never found DISTANT, not
-    -- NONE (Chillwind Camp, Aerie Peak, Light's Hope: none of them on his
-    -- flight map, and Chillwind Camp and Aerie Peak fly straight to
-    -- Southshore), so only CURRENT and REACHABLE count as found; anything
-    -- else it lists is taken off.
+
+
+
+
+
+
+
+
+
+
+
+
     local function RecordFlightMap()
         if type(NumTaxiNodes) ~= "function" or type(TaxiNodeName) ~= "function" then return end
         if not FDJ.taxiMapOpen then return end
         local ok, count = pcall(NumTaxiNodes)
         local found, any = FoundFlights(), false
-        if type(TaxiNodeGetType) ~= "function" then return end -- no way to tell which are found
+        if type(TaxiNodeGetType) ~= "function" then return end
         FDJ.lastTaxiTypes = {}
         for i = 1, (ok and Number(count)) or 0 do
             local okType, kind = pcall(TaxiNodeGetType, i)
@@ -2748,17 +3045,54 @@ do
                     if not found[key] then any = true flightsLearned = flightsLearned + 1 end
                     found[key] = true
                 elseif found[key] then
-                    found[key] = nil -- fpfix, fpdistant: the flight map says it isn't found (NONE, DISTANT)
+                    found[key] = nil
                     any = true
                 end
             end
         end
         if any then flights = nil end
     end
-    FDJ.FoundFlightNames = FoundFlights -- fpfix: /dj flights (an FDJ field: no locals to spare here)
+    FDJ.FoundFlightNames = FoundFlights
     local function Found(node)
         local name = type(node.name) == "string" and string.lower(node.name) or nil
         return name ~= nil and FoundFlights()[name] == true
+    end
+
+
+
+
+
+
+
+
+    function Way.NodeRegion(c, wx, wy)
+        local boxed = Way.Region(c, nil, wx, wy)
+        if boxed ~= c then return boxed end
+        local best
+        for mapID, region in pairs(Way.ISLANDS) do
+            local frame = Way.frames and Way.frames[mapID]
+            if frame == nil then
+                local ax, ay, ac = World(mapID, 0, 0)
+                local bx, by = World(mapID, 1, 0)
+                local dx, dy = World(mapID, 0, 1)
+                frame = (ax and bx and dx) and { ax, ay, bx - ax, by - ay, dx - ax, dy - ay, c = ac } or false
+                Way.frames = Way.frames or {}
+                Way.frames[mapID] = frame
+            end
+            if frame and frame.c == c then
+                local ux = frame[3] * frame[3] + frame[4] * frame[4]
+                local uy = frame[5] * frame[5] + frame[6] * frame[6]
+                if ux > 0 and uy > 0 then
+                    local mx = ((wx - frame[1]) * frame[3] + (wy - frame[2]) * frame[4]) / ux
+                    local my = ((wx - frame[1]) * frame[5] + (wy - frame[2]) * frame[6]) / uy
+                    if mx >= 0 and mx <= 1 and my >= 0 and my <= 1 then
+                        local r = Way.Region(c, mapID, wx, wy)
+                        if r ~= region or not best then best = r end
+                    end
+                end
+            end
+        end
+        return best or c
     end
     local function ReadFlights()
         flights = {}
@@ -2770,16 +3104,16 @@ do
             local added = 0
             for _, node in ipairs(nodes) do
                 local id = type(node) == "table" and Number(node.nodeID)
-                if id and Found(node) and OurSide(node.faction, faction) and type(node.position) == "table" then
+                if id and Found(node) and OurSide(node.faction, faction) and not Way.Retired(node.name) and type(node.position) == "table" then
                     if seen[id] then
-                        if seen[id].maps then seen[id].maps[mapID] = true end -- the same flight point on another map (a city's and its zone's)
+                        if seen[id].maps then seen[id].maps[mapID] = true end
                     else
                         local nx, ny = node.position.x, node.position.y
                         if (nx == nil or ny == nil) and node.position.GetXY then nx, ny = node.position:GetXY() end
                         local wx, wy, c = World(mapID, Number(nx), Number(ny))
                         if wx and c then
-                            local entry = { wx, wy, name = PlaceName(node.name), node = node.name, c = c, maps = zoned and { [mapID] = true } or nil, -- routeauto: node = the flight map's own name
-                                region = Way.Region(c, zoned and mapID or nil, wx, wy) } -- way: Rut'theran's is on its own
+                            local entry = { wx, wy, name = PlaceName(node.name), node = node.name, c = c, maps = zoned and { [mapID] = true } or nil,
+                                region = Way.NodeRegion(c, wx, wy) }
                             seen[id] = entry
                             flights[c] = flights[c] or {}
                             table.insert(flights[c], entry)
@@ -2790,8 +3124,8 @@ do
             end
             return added
         end
-        -- Zone by zone (cities too), so each flight point knows the maps it
-        -- is on; the continent's own list only when a game has no zone lists.
+
+
         for _, mapID in ipairs(CONTINENT_MAPS) do
             local added = 0
             if C_Map and type(C_Map.GetMapChildrenInfo) == "function" then
@@ -2813,15 +3147,166 @@ do
         end
         return flights[continent]
     end
-    -- fpgossip (2.1.3, M 21 Nov 2026 at Aerie Peak: the arrow said "Fly to
-    -- Menethil Harbor" and led away from Aerie Peak's gryphon master, "it
-    -- should just send me to the flight path here"): the flight map is not
-    -- the only way a flight point is found. Talking to its flight master
-    -- finds it ("New flight path discovered!"), even for a quest, and one
-    -- found that way (Gryphon Master Talonaxe, a quest giver) was not known
-    -- here until his flight map was opened. On that message, or a gossip
-    -- with a flight option: this side's flight point nearest to the player,
-    -- within 100 yards, is kept as found.
+
+
+
+
+
+
+
+
+
+    function FDJ.FlightPathsNear(spots)
+        local FP_NEAR = 300
+        if not (C_TaxiMap and type(C_TaxiMap.GetTaxiNodesForMap) == "function") then return {} end
+        if not (C_Map and type(C_Map.GetMapChildrenInfo) == "function") then return {} end
+        local now = (GetTime and GetTime()) or 0
+        local missing = FDJ.fpMissing
+        if not missing or now - (FDJ.fpMissingAt or 0) > 60 then
+            missing = {}
+            local faction, seen, known = Faction(), {}, {}
+            for _, continentMap in ipairs(CONTINENT_MAPS) do
+                local okZ, zones = pcall(C_Map.GetMapChildrenInfo, continentMap, 3, true)
+                for _, zone in ipairs((okZ and type(zones) == "table") and zones or {}) do
+                    local okN, nodes = pcall(C_TaxiMap.GetTaxiNodesForMap, zone.mapID)
+                    for _, node in ipairs((okN and type(nodes) == "table") and nodes or {}) do
+                        local id = type(node) == "table" and Number(node.nodeID)
+                        if id and not seen[id] and type(node.name) == "string" and type(node.position) == "table" and OurSide(node.faction, faction) and not Way.Retired(node.name) then
+                            seen[id] = true
+                            local nx, ny = node.position.x, node.position.y
+                            if (nx == nil or ny == nil) and node.position.GetXY then nx, ny = node.position:GetXY() end
+                            nx, ny = Number(nx), Number(ny)
+                            local wx, wy, c = World(zone.mapID, nx, ny)
+                            if wx and c then
+                                if Found(node) then
+                                    known[c] = true
+                                else
+                                    local name = PlaceName(node.name)
+                                    missing[#missing + 1] = { wx, wy, c = c, name = name, key = string.lower(node.name),
+                                        spot = { mapID = zone.mapID, x = nx, y = ny, label = name, exact = true } }
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+            for i = #missing, 1, -1 do
+                if not known[missing[i].c] then table.remove(missing, i) end
+            end
+            FDJ.fpMissing, FDJ.fpMissingAt = missing, now
+        end
+        local out, taken = {}, {}
+        for _, spot in ipairs(type(spots) == "table" and spots or {}) do
+            local sx, sy, sc
+            if type(spot) == "table" and spot.mapID then sx, sy, sc = World(spot.mapID, Number(spot.x), Number(spot.y)) end
+            if sx and sc then
+                for _, fp in ipairs(missing) do
+                    if fp.c == sc and not taken[fp.key] and Yards(sx, sy, fp[1], fp[2]) <= FP_NEAR then
+                        taken[fp.key] = true
+                        out[#out + 1] = fp
+                    end
+                end
+            end
+        end
+        return out
+    end
+
+
+
+
+
+
+    function FDJ.FlightPathsByPlayer(radius)
+        radius = tonumber(radius) or 500
+        pcall(FDJ.FlightPathsNear, {})
+        local px, py, here = PlayerWorld()
+        local out = {}
+        if not (px and here) then return out end
+        for _, fp in ipairs(type(FDJ.fpMissing) == "table" and FDJ.fpMissing or {}) do
+            if fp.c == here then
+                local d = Yards(px, py, fp[1], fp[2])
+                if d <= radius then out[#out + 1] = fp end
+            end
+        end
+        return out
+    end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function Way.UnfoundHere(c, px, py)
+        local FP_HERE = 2500
+        local continentMap = c and CONTINENT_MAPS[c + 1]
+        if not (continentMap and px and py and C_TaxiMap and type(C_TaxiMap.GetTaxiNodesForMap) == "function"
+            and C_Map and type(C_Map.GetMapChildrenInfo) == "function") then return nil end
+        local now = (GetTime and GetTime()) or 0
+        local cache = Way.unfound
+        if not cache or cache.c ~= c or now - cache.at > 60 then
+
+
+            cache = { c = c, at = now, list = {} }
+            local faction, seen, any = Faction(), {}, false
+            local okZ, zones = pcall(C_Map.GetMapChildrenInfo, continentMap, 3, true)
+            for _, zone in ipairs((okZ and type(zones) == "table") and zones or {}) do
+                local okN, nodes = pcall(C_TaxiMap.GetTaxiNodesForMap, zone.mapID)
+                for _, node in ipairs((okN and type(nodes) == "table") and nodes or {}) do
+                    local id = type(node) == "table" and Number(node.nodeID)
+                    if id and not seen[id] and type(node.name) == "string" and type(node.position) == "table" and OurSide(node.faction, faction) and not Way.Retired(node.name) then
+                        seen[id] = true
+                        if Found(node) then
+                            any = true
+                        else
+                            local nx, ny = node.position.x, node.position.y
+                            if (nx == nil or ny == nil) and node.position.GetXY then nx, ny = node.position:GetXY() end
+                            local wx, wy, wc = World(zone.mapID, Number(nx), Number(ny))
+                            if wx and wc == c then
+                                cache.list[#cache.list + 1] = { wx, wy, c = wc, name = PlaceName(node.name), node = node.name,
+                                    key = string.lower(node.name), region = Way.NodeRegion(wc, wx, wy), unfound = true,
+                                    sided = node.faction == 1 or node.faction == 2 }
+                            end
+                        end
+                    end
+                end
+            end
+            if not any then cache.list = {} end
+            Way.unfound = cache
+        end
+        local found, near = FoundFlights(), {}
+        for _, fp in ipairs(cache.list) do
+            if not found[fp.key] then
+                local d = Yards(px, py, fp[1], fp[2])
+
+
+                if d <= 300 or (fp.sided and d <= FP_HERE) then near[#near + 1] = { fp, d } end
+            end
+        end
+        if #near == 0 then return nil end
+        table.sort(near, function(a, b) return a[2] < b[2] end)
+        local list = {}
+        for i = 1, math.min(3, #near) do list[i] = near[i][1] end
+        return { fp = list[1], list = list, px = px, py = py, c = c }
+    end
+
+
+
+
+
+
+
+
+
     function FDJ.FlightPathFoundHere()
         if not (C_TaxiMap and type(C_TaxiMap.GetTaxiNodesForMap) == "function" and C_Map and type(C_Map.GetBestMapForUnit) == "function") then return end
         local px, py, here = PlayerWorld()
@@ -2833,7 +3318,7 @@ do
             local okN, nodes = pcall(C_TaxiMap.GetTaxiNodesForMap, mapID)
             for _, node in ipairs((okN and type(nodes) == "table") and nodes or {}) do
                 if type(node) == "table" and type(node.name) == "string" and type(node.position) == "table"
-                    and OurSide(node.faction, faction) and not Found(node) then
+                    and OurSide(node.faction, faction) and not Way.Retired(node.name) and not Found(node) then
                     local nx, ny = node.position.x, node.position.y
                     if (nx == nil or ny == nil) and node.position.GetXY then nx, ny = node.position:GetXY() end
                     local wx, wy, c = World(mapID, Number(nx), Number(ny))
@@ -2853,7 +3338,7 @@ do
         flights, FDJ.fpMissing = nil, nil
         if FDJ.FollowRoutes then pcall(FDJ.FollowRoutes) end
     end
-    -- "New flight path discovered!"
+
     function FDJ.FlightPathHeard(...)
         local text = _G.ERR_NEWTAXIPATH
         if type(text) ~= "string" then return end
@@ -2861,7 +3346,7 @@ do
             if select(i, ...) == text then return FDJ.FlightPathFoundHere() end
         end
     end
-    -- A gossip with a flight option (the flight icon, or type "taxi")
+
     function FDJ.FlightMasterGossip()
         local taxi = false
         if C_GossipInfo and type(C_GossipInfo.GetOptions) == "function" then
@@ -2883,25 +3368,26 @@ do
         if taxi then FDJ.FlightPathFoundHere() end
     end
     do
-        -- A flight point found, or the flight map opened: read them again.
+
         local watch = CreateFrame("Frame")
         for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "TAXIMAP_OPENED", "TAXIMAP_CLOSED", "TAXI_NODE_STATUS_CHANGED", "UI_INFO_MESSAGE", "GOSSIP_SHOW" }) do
             pcall(watch.RegisterEvent, watch, event)
         end
         watch:SetScript("OnEvent", function(_, event, ...)
-            if event == "GOSSIP_SHOW" then pcall(FDJ.FlightMasterGossip) return end -- fpgossip
-            if event == "UI_INFO_MESSAGE" then pcall(FDJ.FlightPathHeard, ...) end -- fpgossip
-            if event == "TAXIMAP_OPENED" then FDJ.taxiMapOpen = true end -- fpfix
+            if event == "GOSSIP_SHOW" then pcall(FDJ.FlightMasterGossip) return end
+            if event == "UI_INFO_MESSAGE" then pcall(FDJ.FlightPathHeard, ...) end
+            if event == "TAXIMAP_OPENED" then FDJ.taxiMapOpen = true end
             if event == "TAXIMAP_CLOSED" then FDJ.taxiMapOpen = nil end
             if event == "TAXIMAP_OPENED" or event == "TAXI_NODE_STATUS_CHANGED" then pcall(RecordFlightMap) end
             flights = nil
+            FDJ.fpMissing = nil
         end)
     end
 
-    -- The flight under way: from / to (the flight map's names), at (when
-    -- picked), up (when it took off), guess (seconds, a first guess). How long
-    -- each flight took is kept (ForeverDungeonJournalDB.flightTimes, by
-    -- "from>to") for the count-down next time.
+
+
+
+
     local flight
     local function FlightTimes()
         if type(ForeverDungeonJournalDB) ~= "table" then ForeverDungeonJournalDB = {} end
@@ -2918,7 +3404,7 @@ do
         end
         return nil
     end
-    -- The flight map's names of where the player is and of the picked slot.
+
     local function TaxiName(i)
         if type(TaxiNodeName) ~= "function" or i == nil then return nil end
         local ok, name = pcall(TaxiNodeName, i)
@@ -2940,11 +3426,11 @@ do
         end
         return from, Name(slot)
     end
-    -- How long a flight takes the first time (1.8.5): the yards it flies
-    -- along its path, from Blizzard's TaxiPath tables of Classic Era (by way
-    -- of the travel tables gathered offline): the flight masters
-    -- { continent, wx, wy } by node id, and the one-way flights from, to,
-    -- yards. A flight that changes gryphons on the way flies each hop.
+
+
+
+
+
     local TAXI_NODES = {
         [2] = { 0, -8840.6, 489.7 }, [4] = { 0, -10628.9, 1036.7 }, [5] = { 0, -9429.1, -2231.4 }, [6] = { 0, -4821.8, -1155.4 },
         [7] = { 0, -3792.3, -783.3 }, [8] = { 0, -5421.9, -2930 }, [10] = { 0, 478.9, 1536.6 }, [11] = { 0, 1568.6, 268 },
@@ -3011,7 +3497,7 @@ do
         end
         return flown
     end
-    -- The node id of a flight point (one of FlightPoints'), by where it is.
+
     local function TaxiID(node)
         if type(node) ~= "table" then return nil end
         for id, n in pairs(TAXI_NODES) do
@@ -3019,8 +3505,8 @@ do
         end
         return nil
     end
-    -- The shortest way from node id a to b through the flights (only
-    -- through ids in allowed, when given): yards and hops.
+
+
     local function ShortestFlight(a, b, allowed)
         local graph = Flown()
         local dist, hops, done = { [a] = 0 }, { [a] = 0 }, {}
@@ -3039,9 +3525,9 @@ do
             end
         end
     end
-    -- Seconds a picked flight takes: hop by hop as the flight map lists
-    -- them, else the shortest way through the flight points the character
-    -- has found, else the straight line bent by FLIGHT_CURVE.
+
+
+
     local function FlightGuess(slot, from, to)
         local function Node(name) return name and NodeNamed(PlaceName(name)) or nil end
         if type(GetNumRoutes) == "function" and type(TaxiGetNodeSlot) == "function" then
@@ -3081,7 +3567,7 @@ do
         seconds = math.max(0, math.floor(seconds + 0.5))
         return string.format("%d:%02d", math.floor(seconds / 60), seconds % 60)
     end
-    -- Watches a picked flight take off and land (also with the arrow hidden).
+
     local clock = CreateFrame("Frame")
     clock:Hide()
     clock:SetScript("OnUpdate", function(self, elapsed)
@@ -3101,7 +3587,7 @@ do
             flight = nil
             self:Hide()
         elseif now - (flight.at or now) > 20 then
-            flight = nil -- never took off
+            flight = nil
             self:Hide()
         end
     end)
@@ -3119,19 +3605,19 @@ do
         end)
     end
 
-    -- The map the player stands on (a zone, or a city), for the zone rule.
+
     local function PlayerMap()
         if not (C_Map and type(C_Map.GetBestMapForUnit) == "function") then return nil end
         local ok, mapID = pcall(C_Map.GetBestMapForUnit, "player")
         return ok and Number(mapID) or nil
     end
-    -- swimstraight (2.1.3, M 21 Nov 2026 on Stranglethorn's Savage Coast,
-    -- the arrow to Enemies in the Water leading him up the coast: "it
-    -- should just point me straight into the water"): the walking net keeps
-    -- to the land, so a place out in the sea was reached round by the
-    -- shore. A spot marked swim is swum to in a straight line from its own
-    -- zone, within SWIM yards (further off, the roads are quicker).
-    -- (on Way: this scope is at Lua's limit of locals)
+
+
+
+
+
+
+
     function Way.SwimStraight(entry, plan, px, py)
         local spot = type(entry) == "table" and entry.spot or nil
         if type(spot) ~= "table" or not spot.swim or type(plan) ~= "table" then return false end
@@ -3141,22 +3627,70 @@ do
         if not goal or Yards(goal[1], goal[2], plan.x, plan.y) > 80 then return false end
         return Yards(px, py, plan.x, plan.y) <= 1000
     end
-    -- What a flight point costs on top when it is not on the given map
-    -- (nil map, or a flight point whose maps are not known: nothing).
+
+
+
+
+
+
+
+
+    function Way.ViasFor(spot)
+        if type(spot) ~= "table" then return nil end
+        local own = FDJ.ARROW_VIAS and FDJ.ARROW_VIAS[SpotKey(spot)]
+        if own ~= nil then return own end
+        local m, x, y = tonumber(spot.mapID), tonumber(spot.x), tonumber(spot.y)
+        if not (m and x and y) then return nil end
+        for _, place in ipairs(FDJ.ARROW_WALLED or {}) do
+            if type(place) == "table" and place.mapID == m and type(place.boxes) == "table" and type(place.way) == "table" then
+                for _, b in ipairs(place.boxes) do
+                    if x >= b[1] and x <= b[3] and y >= b[2] and y <= b[4] then
+                        if not place.vias then place.vias = { mapID = m, boxes = place.boxes, place.way } end
+                        return place.vias
+                    end
+                end
+            end
+        end
+        return nil
+    end
+
+
+
+
+
+
+    function Way.DirectLine(entry)
+        local spot = type(entry) == "table" and entry.spot or nil
+        local vias = type(spot) == "table" and Way.ViasFor(spot)
+        local box = type(vias) == "table" and vias.direct
+        if type(box) ~= "table" or type(vias.directLine) ~= "string" or not Indoors() then return nil end
+        local px, py, here = PlayerWorld()
+        local a = SpotWorld({ mapID = box.mapID, x = box.x0, y = box.y0 })
+        local b = SpotWorld({ mapID = box.mapID, x = box.x1, y = box.y1 })
+        if not (px and py and a and b and a[3] == here and b[3] == here
+            and px >= math.min(a[1], b[1]) and px <= math.max(a[1], b[1])
+            and py >= math.min(a[2], b[2]) and py <= math.max(a[2], b[2])) then
+            return nil
+        end
+        local text = FDJ.LocalizeFreeText and FDJ.LocalizeFreeText(vias.directLine) or vias.directLine
+        return "|cff8fd0ff" .. text .. "|r"
+    end
+
+
     local function Far(node, mapID)
         if not mapID or not node.maps then return 0 end
         return node.maps[mapID] and 0 or FAR_ZONE
     end
-    -- zonewalk (2.0.9, M at Stormwind's gryphon master, 15 Nov 2026, the
-    -- arrow to the Rebel Camp: "why is it not telling me to fly to the
-    -- closest spot? It should tell me to fly to Duskwood and then run"):
-    -- a walk was measured in a straight line, so 2,573 yards from Stormwind
-    -- across Elwynn and Duskwood beat the flight to Darkshire and 1,300
-    -- yards on foot. Every zone border a walk crosses now counts FAR_ZONE
-    -- (borders are mostly mountains and rivers, with few ways through): the
-    -- zones along the straight line are asked of the game's map, at 13
-    -- points. nil when the game cannot tell (then as before).
-    -- (on Way: this scope is at Lua's limit of locals)
+
+
+
+
+
+
+
+
+
+
     Way.borderCache, Way.borderCount = {}, 0
     function Way.Borders(c, ax, ay, bx, by)
         if not (C_Map and type(C_Map.GetMapInfoAtPosition) == "function" and type(C_Map.GetMapPosFromWorldPos) == "function") then return nil end
@@ -3182,13 +3716,13 @@ do
             if last and id ~= last then count = count + 1 end
             last = id
         end
-        if not count then return nil end -- (not kept: the game may tell next time)
+        if not count then return nil end
         if Way.borderCount > 400 then Way.borderCache, Way.borderCount = {}, 0 end
         Way.borderCache[key], Way.borderCount = count, Way.borderCount + 1
         return count
     end
-    -- A walk's yards with its zone borders; to or from a flight point: the
-    -- borders when the game tells them, else Far as before.
+
+
     function Way.Walk(c, ax, ay, bx, by)
         local borders = Way.Borders(c, ax, ay, bx, by)
         return Yards(ax, ay, bx, by) + (borders or 0) * FAR_ZONE
@@ -3199,7 +3733,158 @@ do
         return Yards(x, y, node[1], node[2]) + Far(node, mapID)
     end
 
-    -- The three flight points nearest to (x, y).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function Way.StartKey(node)
+        return string.format("%d:%d", math.floor(node[1] + 0.5), math.floor(node[2] + 0.5))
+    end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function Way.SwimWay(c, px, py, tx, ty)
+        for _, way in ipairs(FDJ.ARROW_SWIMWAYS or {}) do
+          for dir = 1, 2 do
+            local pts = type(way) == "table" and way.points
+            if dir == 2 and type(pts) == "table" then
+                if not way.fdjBack then
+                    way.fdjBack = {}
+                    for i = #pts, 1, -1 do way.fdjBack[#way.fdjBack + 1] = pts[i] end
+                end
+                pts = way.fdjBack
+            end
+            local last = type(pts) == "table" and pts[#pts]
+            if last and way.c == c and px and py and tx and ty and Yards(tx, ty, last[1], last[2]) <= 40 then
+                local bestD, bestK
+                for k = 1, #pts - 1 do
+                    local ax, ay, bx, by = pts[k][1], pts[k][2], pts[k + 1][1], pts[k + 1][2]
+                    local dx, dy = bx - ax, by - ay
+                    local len2 = dx * dx + dy * dy
+                    local t = 0
+                    if len2 > 0 then t = math.max(0, math.min(1, ((px - ax) * dx + (py - ay) * dy) / len2)) end
+                    local d = Yards(px, py, ax + t * dx, ay + t * dy)
+                    if not bestD or d <= bestD then bestD, bestK = d, k end
+                end
+                if bestD and bestD <= (tonumber(way.reach) or 150) then
+                    local k = bestK + 1
+                    while k < #pts and Yards(px, py, pts[k][1], pts[k][2]) <= 15 do k = k + 1 end
+                    local rest = 0
+                    for i = k, #pts - 1 do rest = rest + Yards(pts[i][1], pts[i][2], pts[i + 1][1], pts[i + 1][2]) end
+                    return { pts[k][1], pts[k][2] }, rest, way, dir
+                end
+            end
+          end
+        end
+        return nil
+    end
+
+
+
+
+
+
+
+
+
+
+
+
+    function Way.StartWalk(c, px, py, node, mapID)
+        local walk = Way.WalkNode(c, px, py, node, mapID)
+        local s = Way.startNet
+        if s and s.c == c and Yards(s.x, s.y, px, py) <= 300 then
+            local key = Way.StartKey(node)
+            local net = s.yards[key]
+            if net == nil and FDJ.WalkNetYards and Yards(px, py, node[1], node[2]) >= FLY_MIN then
+                net = FDJ.WalkNetYards(px, py, node[1], node[2], c) or false
+                s.yards[key] = net
+            end
+            if net then walk = net end
+        end
+        do
+            local aim, rest, way = Way.SwimWay(c, px, py, node[1], node[2])
+            if aim and tonumber(way.cost) and tonumber(way.yards) and way.yards > 0 then
+                local swum = (Yards(px, py, aim[1], aim[2]) + rest) / way.yards * way.cost
+                if swum < walk then walk = swum end
+            end
+        end
+        return walk
+    end
+
+    function Way.StartFar(c, px, py, node, mapID)
+        if not FDJ.WalkNetYards or Yards(px, py, node[1], node[2]) < FLY_MIN then return false end
+        local s = Way.startNet
+        if not (s and s.c == c and Yards(s.x, s.y, px, py) <= 300) then
+            s = { c = c, x = px, y = py, yards = {}, far = {} }
+            Way.startNet = s
+        end
+        local key = Way.StartKey(node)
+        local net = s.yards[key]
+        if net == nil then
+            net = FDJ.WalkNetYards(px, py, node[1], node[2], c) or false
+            s.yards[key] = net
+        end
+        local walk = Way.WalkNode(c, px, py, node, mapID)
+        if net and net > walk * 1.5 and net > walk + 800 then
+            s.far[key] = net
+            return true
+        end
+        return false
+    end
+    function Way.LandWalk(c, qx, qy, node, mapID, net)
+        local walk = Way.WalkNode(c, qx, qy, node, mapID)
+
+
+
+        if net and FDJ.WalkNetYards and (Yards(node[1], node[2], qx, qy) >= FLY_MIN or walk > Yards(node[1], node[2], qx, qy) + 1) then
+            local yards = FDJ.WalkNetYards(node[1], node[2], qx, qy, c)
+            if yards then walk = yards end
+        end
+        do
+            local aim, rest, way = Way.SwimWay(c, node[1], node[2], qx, qy)
+            if aim and tonumber(way.cost) and tonumber(way.yards) and way.yards > 0 then
+                local swum = (Yards(node[1], node[2], aim[1], aim[2]) + rest) / way.yards * way.cost
+                if swum < walk then walk = swum end
+            end
+        end
+        return walk
+    end
+
+
     local function Nearest(nodes, x, y)
         local a, b, c, da, db, dc
         for _, node in ipairs(nodes) do
@@ -3214,15 +3899,27 @@ do
         end
         return { a, b, c }
     end
-    -- The best flight from (px, py) to (qx, qy) on continent c: from, to and
-    -- what it costs (in yards on foot), counting the walks to and from it.
-    -- fromMap / toMap: the maps (zones) where (px, py) and (qx, qy) are; a
-    -- flight point on another map counts FAR_ZONE yards farther.
-    -- way: fromR / toR, the regions the flight leaves from and lands in
-    -- (nil: any).
-    local function FlyCost(c, px, py, qx, qy, fromMap, toMap, fromR, toR)
+
+
+
+
+
+
+
+    local function FlyCost(c, px, py, qx, qy, fromMap, toMap, fromR, toR, net)
         local nodes = FlightPoints(c)
-        if not nodes or #nodes < 2 then return nil end
+
+
+        local hereFP = Way.hereFP
+        if not (hereFP and hereFP.c == c and hereFP.px == px and hereFP.py == py) then hereFP = nil end
+        if hereFP then
+            local list = {}
+            for _, fp in ipairs(hereFP.list or { hereFP.fp }) do
+                if not fromR or (fp.region or c) == fromR then list[#list + 1] = fp end
+            end
+            hereFP = #list > 0 and list or nil
+        end
+        if not nodes or #nodes < (hereFP and 1 or 2) then return nil end
         local starts, ends = nodes, nodes
         if fromR or toR then
             starts, ends = {}, {}
@@ -3232,19 +3929,27 @@ do
                 if not toR or r == toR then ends[#ends + 1] = node end
             end
         end
+        if hereFP then
+            local list = {}
+            for i = 1, #hereFP do list[#list + 1] = hereFP[i] end
+            for i = 1, #starts do list[#list + 1] = starts[i] end
+            starts = list
+        end
         local best, bestTo, least
+        local land = {}
+        for _, b in ipairs(Nearest(ends, qx, qy)) do land[b] = Way.LandWalk(c, qx, qy, b, toMap, net) end
         for _, a in ipairs(Nearest(starts, px, py)) do
             for _, b in ipairs(Nearest(ends, qx, qy)) do
                 if a ~= b then
-                    local cost = Way.WalkNode(c, px, py, a, fromMap) + Yards(a[1], a[2], b[1], b[2]) / FLY_SPEED + FLY_EXTRA + Way.WalkNode(c, qx, qy, b, toMap)
+                    local cost = Way.StartWalk(c, px, py, a, fromMap) + Yards(a[1], a[2], b[1], b[2]) / FLY_SPEED + FLY_EXTRA + land[b]
                     if not least or cost < least then best, bestTo, least = a, b, cost end
                 end
             end
         end
         return best, bestTo, least
     end
-    -- How long the way is, in yards on foot: walking, or flying when quicker.
-    -- way: between two regions only a flight gets there (nil: none).
+
+
     local function Travel(c, px, py, qx, qy, fromMap, toMap, fromR, toR)
         if fromR and toR and fromR ~= toR then
             local _, _, cost = FlyCost(c, px, py, qx, qy, fromMap, toMap, fromR, toR)
@@ -3252,46 +3957,80 @@ do
         end
         local walk = Yards(px, py, qx, qy)
         if walk < FLY_MIN then return walk end
-        walk = Way.Walk(c, px, py, qx, qy) -- zonewalk
+        walk = Way.Walk(c, px, py, qx, qy)
         local _, _, cost = FlyCost(c, px, py, qx, qy, fromMap, toMap, fromR, toR)
         return (cost and cost < walk) and cost or walk
     end
-    -- The flight to take from (px, py) to (qx, qy), when it saves enough of
-    -- the way (keep: the one already chosen, kept while it saves any).
-    -- way: between two regions (fromR, toR) the flight is the only way.
-    -- netwalk (2.1.1): walkYards, the walking net's own yards for the way
-    -- (Plan), when longer than the straight line and its borders.
+
+
+
+
+
+
+
+
+
+
+    Way.FLY_SAVE = 600
+
+
+
+
+
+
+
+
+
+
+
+    Way.FLY_TIE, Way.FLY_TIE_MIN, Way.FLY_HERE = 1.1, 2000, 60
     local function Flight(c, px, py, qx, qy, keep, fromMap, toMap, fromR, toR, walkYards)
         local across = fromR ~= nil and toR ~= nil and fromR ~= toR
-        local walk = across and math.huge or math.max(Way.Walk(c, px, py, qx, qy), walkYards or 0) -- zonewalk
-        -- fpdistant: kept only while both ends are still found (a flight
-        -- map can take one off the list).
+        local walk = across and math.huge or math.max(Way.Walk(c, px, py, qx, qy), walkYards or 0)
+
+
         if keep and keep[1].c == c and (not fromR or (keep[1].region or keep[1].c) == fromR)
             and (not toR or (keep[2].region or keep[2].c) == toR)
             and Found({ name = keep[1].node }) and Found({ name = keep[2].node }) then
             local a, b = keep[1], keep[2]
-            local cost = Way.WalkNode(c, px, py, a, fromMap) + Yards(a[1], a[2], b[1], b[2]) / FLY_SPEED + FLY_EXTRA + Way.WalkNode(c, qx, qy, b, toMap)
-            if cost < walk then return a, b end
+            local cost = Way.StartWalk(c, px, py, a, fromMap) + Yards(a[1], a[2], b[1], b[2]) / FLY_SPEED + FLY_EXTRA + Way.LandWalk(c, qx, qy, b, toMap, true)
+
+
+
+
+
+
+
+
+
+            local KEEP_SLACK = 1.15
+            local _, _, fresh = FlyCost(c, px, py, qx, qy, fromMap, toMap, fromR, toR, true)
+            if cost < walk and (not fresh or cost <= fresh * KEEP_SLACK + 150) then return a, b end
         end
         if not across and walk < FLY_MIN then return nil end
-        local a, b, cost = FlyCost(c, px, py, qx, qy, fromMap, toMap, fromR, toR)
-        if a and (across or cost < walk * FLY_WORTH) then return a, b end
+        local a, b, cost = FlyCost(c, px, py, qx, qy, fromMap, toMap, fromR, toR, true)
+        if a and (across or cost < walk * FLY_WORTH or walk - cost >= Way.FLY_SAVE) then return a, b end
+        if a and walk >= Way.FLY_TIE_MIN and cost <= walk * Way.FLY_TIE and Yards(px, py, a[1], a[2]) <= Way.FLY_HERE
+            and Yards(a[1], a[2], b[1], b[2]) >= FLY_MIN then
+            local landWalk = Way.LandWalk(c, qx, qy, b, toMap, true)
+            if walk - landWalk >= Way.FLY_SAVE and landWalk < walk * FLY_WORTH then return a, b end
+        end
         return nil
     end
 
-    -- way (1.9.2): the quickest way from p to t, points { x, y, continent,
-    -- region =, map = }: on foot or by flight, and through as many boats,
-    -- zeppelins and portals as it takes (Darnassus -> the portal -> the
-    -- Moonspray -> Auberdine -> the boat to Stormwind). Returns the first
-    -- ride to take (nil: none, straight there or by flight) and what the
-    -- whole way costs in yards on foot (nil: no way known).
+
+
+
+
+
+
     function Way.Leg(a, b)
         if not a[3] or a[3] ~= b[3] then return nil end
         return Travel(a[3], a[1], a[2], b[1], b[2], a.map, b.map, a.region, b.region)
     end
-    -- Ride end to ride end: the same until another flight point is found.
+
     function Way.CachedLeg(a, b)
-        if Way.cacheFlights ~= flights then Way.cache, Way.cacheFlights = {}, flights end
+        if not Way.cache or Way.cacheFlights ~= flights then Way.cache, Way.cacheFlights = {}, flights end
         local row = Way.cache[a]
         if not row then
             row = {}
@@ -3304,6 +4043,23 @@ do
         end
         return hit or nil
     end
+
+
+
+
+
+
+
+
+
+    function Way.RideCost(r)
+        local cost = Way.RIDE_COST[r.ride.kind] or 0
+        if r.ride.kind ~= "portal" and r.from[3] == r.to[3] and r.from.region ~= r.to.region
+            and Way.CachedLeg(r.from, r.to) then
+            cost = cost + Way.RIDE_WAIT
+        end
+        return cost
+    end
     function Way.Search(p, t)
         local faction = Faction()
         local best = Way.Leg(p, t)
@@ -3312,13 +4068,17 @@ do
         for _, ride in ipairs(RIDES) do
             if Rides(faction, ride) then
                 local from, to = Ends(ride)
-                if from then rides[#rides + 1] = { ride = ride, from = from, to = to } end
+                if from then
+                    local r = { ride = ride, from = from, to = to }
+                    r.cost = Way.RideCost(r)
+                    rides[#rides + 1] = r
+                end
             end
         end
         local cost, first, done = {}, {}, {}
         for i, r in ipairs(rides) do
             local leg = r.from[3] == p[3] and Way.Leg(p, r.from) or nil
-            if leg then cost[i], first[i] = leg + (Way.RIDE_COST[r.ride.kind] or 0), r.ride end
+            if leg then cost[i], first[i] = leg + r.cost, r.ride end
         end
         while true do
             local u
@@ -3334,7 +4094,7 @@ do
                 if not done[i] and r.from[3] == land[3] then
                     local leg = Way.CachedLeg(land, r.from)
                     if leg then
-                        local c = cost[u] + leg + (Way.RIDE_COST[r.ride.kind] or 0)
+                        local c = cost[u] + leg + r.cost
                         if not cost[i] or c < cost[i] then cost[i], first[i] = c, first[u] end
                     end
                 end
@@ -3343,10 +4103,10 @@ do
         return bestFirst, best
     end
 
-    -- way: the hearthstone. Where it goes: where this character last set
-    -- it or came out of it (ForeverDungeonJournalCharacterDB.hearthSpot,
-    -- under the game's own name of the place), else the flight point of
-    -- that name (most inns stand by one), else a capital's inn.
+
+
+
+
     function Way.MapName(mapID)
         if not (C_Map and type(C_Map.GetMapInfo) == "function") then return "" end
         local ok, info = pcall(C_Map.GetMapInfo, mapID)
@@ -3365,7 +4125,7 @@ do
         if not w then return nil end
         return { w[1], w[2], w[3], region = Way.Region(w[3], mapID, w[1], w[2]), map = mapID }
     end
-    -- Every flight point of the world (found or not), for their names.
+
     function Way.AllNodes()
         if Way.nodes then return Way.nodes end
         local list = {}
@@ -3377,7 +4137,7 @@ do
                     local okNodes, nodes = pcall(C_TaxiMap.GetTaxiNodesForMap, zone.mapID)
                     for _, node in ipairs((okNodes and type(nodes) == "table") and nodes or {}) do
                         local id = type(node) == "table" and Number(node.nodeID)
-                        if id and not seen[id] and type(node.position) == "table" and type(node.name) == "string" then
+                        if id and not seen[id] and type(node.position) == "table" and type(node.name) == "string" and not Way.Retired(node.name) then
                             local nx, ny = node.position.x, node.position.y
                             if (nx == nil or ny == nil) and node.position.GetXY then nx, ny = node.position:GetXY() end
                             local point = Way.Point(zone.mapID, Number(nx), Number(ny))
@@ -3394,8 +4154,8 @@ do
         if #list > 0 then Way.nodes = list end
         return list
     end
-    -- The place a ride lands at, by the flight point there ("Rut'theran
-    -- Village", "Menethil Harbor"), else the zone or city.
+
+
     function Way.PlaceAt(mapID, x, y)
         local point = Way.Point(mapID, x, y)
         local best, bestD
@@ -3418,8 +4178,8 @@ do
         local name = Way.BindName()
         if not name then return nil end
         local saved = Way.CharDB().hearthSpot
-        -- hearthhere (2.0.9): a spot saved before could be where the
-        -- hearthstone was used from, not where it went (v 2: checked)
+
+
         if type(saved) == "table" and saved.v == 2 and saved.name == name and saved.mapID and saved.x and saved.y then
             local point = Way.Point(saved.mapID, saved.x, saved.y)
             if point then return name, point end
@@ -3448,17 +4208,17 @@ do
         local okCD, start, duration, enable = pcall(cooldown, Way.HEARTH_ITEM)
         if not okCD then return true end
         start, duration = Number(start) or 0, Number(duration) or 0
-        if enable == 0 or enable == false then return false end -- held back (in combat)
-        if start == 0 or duration <= 1.5 then return true end -- 1.5: the global cooldown
+        if enable == 0 or enable == false then return false end
+        if start == 0 or duration <= 1.5 then return true end
         return start + duration - ((GetTime and GetTime()) or 0) <= 0
     end
-    -- plan.hearth = the place's name when the hearthstone is ready and
-    -- going from there is the quicker way by HEARTH_SAVES at least (looked
-    -- at every 2 seconds).
-    -- hearthhere (2.0.9, M in Stormwind, 15 Nov 2026: "why does it say
-    -- hearth to Stormwind when I'm already in Stormwind"): standing in the
-    -- place the hearthstone goes to (its zone or sub-zone by name), it is
-    -- never the way.
+
+
+
+
+
+
+
     function Way.AtBind(name)
         if type(name) ~= "string" then return false end
         local lower = string.lower(name)
@@ -3482,17 +4242,23 @@ do
         if not spot then return end
         if spot[3] == p[3] and Yards(p[1], p[2], spot[1], spot[2]) < Way.HEARTH_NEAR then return end
         if Way.AtBind(name) then return end
+
+
+
+
+
+        if t[3] == p[3] and spot[3] ~= p[3] then return end
         local _, from = Way.Search(spot, t)
-        -- hearthfar: the stricter rule only for a way that stays on the
-        -- continent (crossover, 2.1.1, M at the Talondeep Path on his way to
-        -- Undercity: "my Hearthstone is ready, which will save a lot of time")
-        local need = (spot[3] == p[3] and t[3] == p[3]) and Way.HEARTH_SAVES_SAME or Way.HEARTH_SAVES -- hearthfar
+
+
+
+        local need = (spot[3] == p[3] and t[3] == p[3]) and Way.HEARTH_SAVES_SAME or Way.HEARTH_SAVES
         if from and Way.HEARTH_CAST + from + need <= cost then entry.hearth = name end
         plan.hearth = entry.hearth
     end
     do
-        -- Where the hearthstone goes: the inn where it is set, and where it
-        -- lands (any language: under the game's own name of the place).
+
+
         local pending
         local function Record()
             local name = Way.BindName()
@@ -3520,11 +4286,11 @@ do
             elseif event == "UNIT_SPELLCAST_SUCCEEDED" then
                 if unit == "player" and spellID == Way.HEARTH_SPELL then
                     pending = now
-                    -- hearthhere (2.0.9): where it was used from. Two seconds
-                    -- on, the spot is only taken once the player has really
-                    -- been moved: during a loading screen the game still gives
-                    -- the old place (that was saved as the hearthstone's
-                    -- place), so then the end of the loading screen records it.
+
+
+
+
+
                     local okP, fx, fy, _, fc = pcall(UnitPosition, "player")
                     local startX, startY, startC = okP and Number(fx) or nil, okP and Number(fy) or nil, okP and fc or nil
                     if C_Timer and C_Timer.After then
@@ -3547,48 +4313,55 @@ do
         end)
     end
 
-    -- What to do next on the way to the spot: x, y where the arrow points;
-    -- ride: the boat or zeppelin to take (aboard: at its dock or on it);
-    -- fly: the flight point to fly to (atMaster: at the flight master);
-    -- final: the arrow points at the spot itself. nil: no way known.
-    -- way (1.9.2): by regions (Teldrassil's portals and pier), through any
-    -- number of rides, and with the hearthstone when it is the quicker way.
+
+
+
+
+
+
     local function Plan(entry, px, py, here, target)
         local gx, gy = target[1], target[2]
         local playerMap, goalMap = PlayerMap(), target.map
         local hereR = Way.Region(here, playerMap, px, py)
         local goalR = Way.Region(target[3], goalMap, gx, gy)
         local plan = { here = hereR }
-        if not target[3] or not here or entry.source == "corpse" then -- (corpserun: a ghost walks; no flight, boat or hearthstone)
+        if not target[3] or not here or entry.source == "corpse" then
             plan.final, plan.x, plan.y = true, gx, gy
             return plan
         end
         local p = { px, py, here, region = hereR, map = playerMap }
         local t = { gx, gy, target[3], region = goalR, map = goalMap }
-        -- On the boat or zeppelin taken, until well away from where it left.
+        do
+            local s = Way.startNet
+            if not (s and s.c == here and Yards(s.x, s.y, px, py) <= 300) then
+                Way.startNet = { c = here, x = px, y = py, yards = {}, far = {} }
+            end
+        end
+        Way.hereFP = Way.UnfoundHere(here, px, py)
+
         local ride = entry.ride
         if ride then
             local from = Ends(ride)
             if from and from.region == hereR and Yards(px, py, from[1], from[2]) <= OFF_DOCK then
                 plan.ride, plan.aboard = ride, true
-                -- dockaim (2.0.11, M 18 Nov 2026 on Orgrimmar's zeppelin tower,
-                -- its two docks 24 yards apart: "it should point at the one
-                -- going to undercity here, not just lose the arrow"): at the
-                -- tower the arrow keeps pointing at this ride's own dock
-                -- (where its zeppelin master stands) until the player stands
-                -- there; after that it is gone, as before, for the crossing.
-                -- dockback (M, same night: "if i step away the arrow does not
-                -- reappear"): walked off the dock again (12 yards), the arrow
-                -- is back. Carried away without walking (the place changes
-                -- while the character's own speed is 0) is the crossing: no
-                -- arrow for the rest of it.
+
+
+
+
+
+
+
+
+
+
+
                 local d = Yards(px, py, from[1], from[2])
                 if type(GetUnitSpeed) == "function" and entry.rideLastX then
                     local ok, speed = pcall(GetUnitSpeed, "player")
-                    -- carriedtwice (M: "it worked ... then i tried again and it
-                    -- didnt reappear"): stopping after a few steps looked like
-                    -- being carried once (moved, speed 0). Carried only counts
-                    -- three looks in a row; walking near the dock clears it.
+
+
+
+
                     if ok and speed == 0 and Yards(px, py, entry.rideLastX, entry.rideLastY) > 1.5 then
                         entry.rideCarriedN = (entry.rideCarriedN or 0) + 1
                         if entry.rideCarriedN >= 3 then entry.rideCarried = true end
@@ -3598,14 +4371,14 @@ do
                     end
                 end
                 entry.rideLastX, entry.rideLastY = px, py
-                -- onboard (M, standing on the docked zeppelin: "the arrow should
-                -- understand when im on the zeppelin, its telling me to go
-                -- back"): the game does not say one stands on a zeppelin, so
-                -- it goes by the side of the dock one is on. Landward: toward
-                -- the middle of the tower (halfway to the tower's other dock)
-                -- or, at a dock on its own, toward where the player came
-                -- from. Past the dock on the far side is aboard: no arrow.
-                -- The arrow is back only on the landward side.
+
+
+
+
+
+
+
+
                 if ride.inland == nil then
                     ride.inland = false
                     for _, other in ipairs(RIDES) do
@@ -3630,12 +4403,12 @@ do
             entry.rideCarriedN = nil
         end
         local cost = hereR == goalR and Way.Leg(p, t) or nil
-        -- flyland (2.0.9, M 16 Nov 2026 in Hillsbrad, the arrow to The
-        -- Drowned City switching between "Take the boat to Auberdine" and
-        -- "Fly to Sentinel Hill": "I'm in the same continent as the
-        -- dungeon, and I have the flight path ... just fly"): on the
-        -- place's own continent (and land), when a flight gets there, no
-        -- boat, zeppelin or portal is looked for, even a quicker one.
+
+
+
+
+
+
         local flyHere = cost and here == target[3] and Flight(here, px, py, gx, gy, nil, playerMap, goalMap, hereR, goalR) ~= nil
         if hereR ~= goalR or not cost or (cost > Way.RIDE_WORTH and not flyHere) then
             ride, cost = Way.Search(p, t)
@@ -3648,10 +4421,10 @@ do
             plan.ride = ride
             local from = Ends(ride)
             if ride.kind ~= "portal" and Yards(px, py, from[1], from[2]) <= DOCK then
-                if entry.ride ~= ride then entry.rideAtDock, entry.rideFromX, entry.rideFromY = nil, px, py end -- dockaim, onboard
+                if entry.ride ~= ride then entry.rideAtDock, entry.rideFromX, entry.rideFromY = nil, px, py end
                 entry.ride = ride
                 plan.aboard = true
-                if Yards(px, py, from[1], from[2]) <= 8 then entry.rideAtDock = true end -- dockaim
+                if Yards(px, py, from[1], from[2]) <= 8 then entry.rideAtDock = true end
                 if not entry.rideAtDock then plan.dockX, plan.dockY = from[1], from[2] end
                 return plan
             end
@@ -3661,29 +4434,42 @@ do
             plan.final = true
         end
         local a, b = Flight(here, px, py, gx, gy, entry.fly, playerMap, goalMap, hereR, toR)
-        -- netwalk (2.1.1, M 20 Nov 2026 at the Talondeep Path, the arrow
-        -- saying to walk 7,219 yards to the zeppelin tower with Sun Rock
-        -- Retreat's wind rider right there: "there is no way the right call
-        -- here is to walk to get the Zeppelin"): the walk was weighed as a
-        -- straight line (4,065 yards and its borders) while the way on foot
-        -- is the walking net's, round the mountains: no flight chosen, the
-        -- flight is weighed again against the net's yards.
-        -- The way's cost (for the hearthstone) takes the net's yards too: on
-        -- foot to the flight master, or all the way when no flight.
-        if hereR == toR and FDJ.WalkNetYards and Yards(px, py, gx, gy) >= FLY_MIN then
-            local yards = not a and FDJ.WalkNetYards(px, py, gx, gy, here) or nil
-            if yards then
-                a, b = Flight(here, px, py, gx, gy, entry.fly, playerMap, goalMap, hereR, toR, yards)
-                if not a and cost then cost = cost + math.max(0, yards - Way.Walk(here, px, py, gx, gy)) end
-            end
-            if a and cost and Yards(px, py, a[1], a[2]) >= FLY_MIN then
-                local toMaster = FDJ.WalkNetYards(px, py, a[1], a[2], here)
-                if toMaster then cost = cost + math.max(0, toMaster - Way.WalkNode(here, px, py, a, playerMap)) end
-            end
+
+
+
+
+
+
+
+
+
+        local netOK = hereR == toR and FDJ.WalkNetYards and (Yards(px, py, gx, gy) >= FLY_MIN
+            or Way.Walk(here, px, py, gx, gy) > Yards(px, py, gx, gy) + 1)
+        local netYards
+        local function OnFoot()
+            if a or not netOK or netYards then return end
+            netYards = FDJ.WalkNetYards(px, py, gx, gy, here)
+            if netYards then a, b = Flight(here, px, py, gx, gy, entry.fly, playerMap, goalMap, hereR, toR, netYards) end
+        end
+        OnFoot()
+
+
+        local repicked = false
+        for _ = 1, 4 do
+            if not (a and Way.StartFar(here, px, py, a, playerMap)) then break end
+            a, b = Flight(here, px, py, gx, gy, nil, playerMap, goalMap, hereR, toR, netYards)
+            repicked = true
+            OnFoot()
+        end
+        if repicked and not ride and cost then cost = Way.Leg(p, t) or cost end
+        if not a and netYards and cost then cost = cost + math.max(0, netYards - Way.Walk(here, px, py, gx, gy)) end
+        if netOK and a and cost and Yards(px, py, a[1], a[2]) >= FLY_MIN then
+            local toMaster = FDJ.WalkNetYards(px, py, a[1], a[2], here)
+            if toMaster then cost = cost + math.max(0, toMaster - Way.StartWalk(here, px, py, a, playerMap)) end
         end
         entry.fly = a and { a, b } or nil
         if a then
-            plan.final, plan.fly, plan.flyFrom = nil, b, a -- flyfrom (2.1.3)
+            plan.final, plan.fly, plan.flyFrom = nil, b, a
             if Yards(px, py, a[1], a[2]) <= AT_MASTER then
                 plan.atMaster = true
                 return plan
@@ -3695,28 +4481,28 @@ do
         return plan
     end
 
-    -- arrowvia: the way to a spot the straight line does not reach
-    -- (FDJ.ARROW_VIAS[SpotKey]: a mountain in the way, a Horde post to go
-    -- round): the arrow leads to each point of a route in turn, then to
-    -- the spot. A spot has one route (a list of points) or several
-    -- ({ routes = { list, list } }: from each place players come from); the
-    -- route followed is the one whose next point is the quickest to reach
-    -- (on foot or by flight), and it is only changed for one whose next
-    -- point is much quicker (VIA_SWITCH). A point
-    -- counts as passed within VIA_REACHED yards of it, and so does every
-    -- point before it on its route (a player joining the route halfway).
+
+
+
+
+
+
+
+
+
+
     local VIA_REACHED = 30
-    local VIA_LEG = 25      -- yards from the way between a point and the next: already past the point
-    local VIA_AT_SPOT = 60  -- yards from the spot itself: no point on the way is left
+    local VIA_LEG = 25
+    local VIA_AT_SPOT = 60
     local VIA_SWITCH = 0.5
-    local VIA_JUMP = 200    -- yards moved since the last look (a flight, a hearthstone): the route is chosen afresh
+    local VIA_JUMP = 200
     local function ViaRoutes(entry)
-        local vias = FDJ.ARROW_VIAS and entry.spot and FDJ.ARROW_VIAS[SpotKey(entry.spot)]
+        local vias = entry.spot and Way.ViasFor(entry.spot)
         if type(vias) ~= "table" then return nil end
         if type(vias.routes) == "table" then return vias.routes end
         return { vias }
     end
-    -- Yards from (px, py) to the line between two points.
+
     local function LegYards(px, py, ax, ay, bx, by)
         local dx, dy = bx - ax, by - ay
         local len2 = dx * dx + dy * dy
@@ -3724,12 +4510,12 @@ do
         if len2 > 0 then t = math.max(0, math.min(1, ((px - ax) * dx + (py - ay) * dy) / len2)) end
         return Yards(px, py, ax + t * dx, ay + t * dy)
     end
-    -- climb (1.8.4): a point passed only once the player is up there (the
-    -- fallen cart at Thoradin's Wall). The game gives no height, so a small
-    -- grid of the place from walking maps (via.climb: rows of '#' only
-    -- raised ground, '.' only plain ground, '+' both or beside it) says it
-    -- by where the player stands: the cell under the player, or nil off the
-    -- grid.
+
+
+
+
+
+
     local climbFrames = setmetatable({}, { __mode = "k" })
     local function ClimbCell(grid, px, py, here)
         if type(grid) ~= "table" or type(grid.rows) ~= "table" then return nil end
@@ -3755,45 +4541,216 @@ do
         return line:sub(i, i)
     end
 
-    -- The route's next point for this player: its world position and the
-    -- point; nil when the route is walked or not for this faction. A point
-    -- is passed within VIA_REACHED yards of it, or VIA_LEG yards of the way
-    -- from it to the route's next point. A climb point only within its
-    -- reach (yards) or on its grid's raised ground; it is taken back on its
-    -- grid's plain ground and after a jump (the spirit healer, a flight).
-    -- ucelevator (2.0.7): down in Undercity, a way that leads out of the city
-    -- goes up one of the elevators first (east and west of the Trade
-    -- Quarter's ring): the arrow points at the nearer one, not straight
-    -- through the rock at the zeppelin tower. Not when the way stays in the
-    -- city (a quest giver there, the bat handler). Up in the ruins (the
-    -- same map) it is the straight line as before: outdoors, in the
-    -- subzone named Ruins of Lordaeron, in the hall north of the tomb, or
-    -- for a minute after standing at an elevator (riding it up).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     Way.UC = { map = 1458, center = { 0.6600, 0.4405 }, lifts = { { 0.6069, 0.4405 }, { 0.7136, 0.4405 } }, ruinsArea = 153 }
+
+
+
+
+
+
+
+
+
+
+
+    Way.UNDER = { ["The Slag Pit"] = true }
+    function Way.UnderHere()
+        if type(GetSubZoneText) ~= "function" then return nil end
+        local ok, sub = pcall(GetSubZoneText)
+        if not ok or type(sub) ~= "string" or sub == "" or (type(issecretvalue) == "function" and issecretvalue(sub)) then return nil end
+        return Way.UNDER[sub] and sub or nil
+    end
+    do
+        local strings = {
+            enUS = "You're underground: leave %s first", deDE = "Ihr seid unter der Erde: Verlasst zuerst %s",
+            frFR = "Vous êtes sous terre : quittez d'abord %s", esES = "Estás bajo tierra: sal primero de %s",
+            itIT = "Sei sottoterra: esci prima da %s", ptBR = "Você está no subsolo: saia primeiro de %s",
+            ruRU = "Вы под землёй: сначала выйдите из %s", koKR = "지하에 있습니다. 먼저 %s에서 나가세요",
+            zhCN = "你在地下：请先离开%s", zhTW = "你在地下：請先離開%s",
+        }
+        strings.esMX = strings.esES
+        for locale, value in pairs(strings) do
+            local t = FDJ.Locales and FDJ.Locales[locale]
+            if t and t.ARROW_UNDERGROUND == nil then t.ARROW_UNDERGROUND = value end
+        end
+    end
+
+    do
+        local strings = {
+            enUS = { "Die in the lava near the chain", "Talk to %s as a ghost" },
+            deDE = { "Stirb in der Lava bei der Kette", "Sprich als Geist mit %s" },
+            frFR = { "Mourez dans la lave près de la chaîne", "Parlez à %s sous forme de fantôme" },
+            esES = { "Muere en la lava cerca de la cadena", "Habla con %s como fantasma" },
+            itIT = { "Muori nella lava vicino alla catena", "Parla con %s come fantasma" },
+            ptBR = { "Morra na lava perto da corrente", "Fale com %s como fantasma" },
+            ruRU = { "Умрите в лаве у цепи", "Поговорите в облике призрака: %s" },
+            koKR = { "사슬 근처 용암에서 죽으세요", "유령 상태로 %s|1과;와; 대화하세요" },
+            zhCN = { "在锁链附近的熔岩中死亡", "以灵魂状态与%s交谈" },
+            zhTW = { "在鎖鏈附近的熔岩中死亡", "以靈魂狀態與%s交談" },
+        }
+        strings.esMX = strings.esES
+        for locale, value in pairs(strings) do
+            local t = FDJ.Locales and FDJ.Locales[locale]
+            if t then
+                if t.ARROW_DIE_LAVA == nil then t.ARROW_DIE_LAVA = value[1] end
+                if t.ARROW_TALK_GHOST == nil then t.ARROW_TALK_GHOST = value[2] end
+            end
+        end
+    end
+
+    do
+        local strings = {
+            enUS = "Open %s", deDE = "Öffne %s",
+            frFR = "Ouvrez %s", esES = "Abre %s",
+            itIT = "Apri %s", ptBR = "Abra %s",
+            ruRU = "Откройте: %s", koKR = "%s|1을;를; 여세요",
+            zhCN = "打开%s", zhTW = "打開%s",
+        }
+        strings.esMX = strings.esES
+        for locale, value in pairs(strings) do
+            local t = FDJ.Locales and FDJ.Locales[locale]
+            if t and t.ARROW_OPEN == nil then t.ARROW_OPEN = value end
+        end
+    end
+
+    do
+        local strings = {
+            enUS = "Equip %s", deDE = "Lege %s an",
+            frFR = "Équipez %s", esES = "Equipa %s",
+            itIT = "Equipaggia %s", ptBR = "Equipe %s",
+            ruRU = "Наденьте: %s", koKR = "%s|1을;를; 착용하세요",
+            zhCN = "装备%s", zhTW = "裝備%s",
+        }
+        strings.esMX = strings.esES
+        for locale, value in pairs(strings) do
+            local t = FDJ.Locales and FDJ.Locales[locale]
+            if t and t.ARROW_EQUIP == nil then t.ARROW_EQUIP = value end
+        end
+    end
+    Way.UC.quarters = { "Magic Quarter", "War Quarter", "Rogues' Quarter", "The Apothecarium", "Trade Quarter", "Royal Quarter" }
+    function Way.UCQuarterHere()
+        if type(GetSubZoneText) ~= "function" then return false end
+        local ok, sub = pcall(GetSubZoneText)
+        if not ok or type(sub) ~= "string" or sub == "" or (type(issecretvalue) == "function" and issecretvalue(sub)) then return false end
+        for _, english in ipairs(Way.UC.quarters) do
+            if sub == english then return true end
+            for _, localized in pairs(FDJ.CITY_DISTRICT_NAMES and FDJ.CITY_DISTRICT_NAMES[english] or {}) do
+                if sub == localized then return true end
+            end
+        end
+        return false
+    end
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function Way.UCRuinsHere()
+        local ruins = "Ruins of Lordaeron"
+        if C_Map and type(C_Map.GetAreaInfo) == "function" then
+            local okA, name = pcall(C_Map.GetAreaInfo, Way.UC.ruinsArea)
+            if okA and type(name) == "string" and name ~= "" and not (type(issecretvalue) == "function" and issecretvalue(name)) then ruins = name end
+        end
+        for _, fn in ipairs({ GetSubZoneText, GetMinimapZoneText, GetZoneText, GetRealZoneText }) do
+            if type(fn) == "function" then
+                local ok, text = pcall(fn)
+                if ok and type(text) == "string" and text ~= "" and not (type(issecretvalue) == "function" and issecretvalue(text))
+                    and (text == ruins or text == "Ruins of Lordaeron") then
+                    return true
+                end
+            end
+        end
+        return false
+    end
+    Way.UC.ruinsWay = { { 0.6600, 0.4375 }, { 0.6431, 0.3919 }, { 0.6604, 0.3333 }, { 0.6604, 0.2747 }, { 0.6431, 0.2422 },
+        { 0.6431, 0.2227 }, { 0.6561, 0.2031 }, { 0.6561, 0.1250 }, { 0.6648, 0.0860 }, { 0.6691, 0.0274 } }
+
+
+
+    function Way.UCRuinsAim(px, py, out)
+        local pts = {}
+        for i, p in ipairs(Way.UC.ruinsWay) do
+            local w = SpotWorld({ mapID = Way.UC.map, x = p[1], y = p[2] })
+            if not w then return nil end
+            pts[i] = w
+        end
+
+        if px >= pts[#pts][1] - 3 then return nil end
+        local bestI, bestD
+        for i = 1, #pts - 1 do
+            local ax, ay, bx, by = pts[i][1], pts[i][2], pts[i + 1][1], pts[i + 1][2]
+            local dx, dy = bx - ax, by - ay
+            local len2 = dx * dx + dy * dy
+            local t = len2 > 0 and math.max(0, math.min(1, ((px - ax) * dx + (py - ay) * dy) / len2)) or 0
+            local d = Yards(px, py, ax + t * dx, ay + t * dy)
+            if not bestD or d < bestD then bestI, bestD = i, d end
+        end
+        if not bestI or bestD > 70 then return nil end
+        local j
+        if out then
+
+            j = (bestD > 12) and bestI or bestI + 1
+            if bestD <= 12 and Yards(px, py, pts[j][1], pts[j][2]) <= 8 then j = j + 1 end
+            if j > #pts then return nil end
+        else
+
+            if bestD > 12 and bestI == 1 then return nil end
+            j = bestI
+            if bestD <= 12 and Yards(px, py, pts[j][1], pts[j][2]) <= 8 then j = j - 1 end
+            if j < 1 then return nil end
+        end
+        local rest, step = 0, out and 1 or -1
+        local k = j
+        while true do
+            local n = k + step
+            if n < 1 or n > #pts then break end
+            rest = rest + Yards(pts[k][1], pts[k][2], pts[n][1], pts[n][2])
+            k = n
+        end
+        return pts[j], rest, pts[k]
+    end
     function Way.UndercityLift(entry, plan, px, py, here, target)
         local UC = Way.UC
         if PlayerMap() ~= UC.map then entry.ucTop, entry.ucRode = nil, nil return nil end
         local c = SpotWorld({ mapID = UC.map, x = UC.center[1], y = UC.center[2] })
         if not c or c[3] ~= here then return nil end
-        if not Indoors() then entry.ucTop = true return nil end
+        local quarter = Way.UCQuarterHere()
+        if quarter then entry.ucTop = nil end
+        if not Indoors() and not quarter then entry.ucTop = true return nil end
         local now = (GetTime and GetTime()) or 0
         local d, north = Yards(px, py, c[1], c[2]), px - c[1]
-        -- the subzone's name, where the game gives it
-        if C_Map and type(C_Map.GetAreaInfo) == "function" and type(GetSubZoneText) == "function" then
-            local okA, ruins = pcall(C_Map.GetAreaInfo, UC.ruinsArea)
-            local okS, sub = pcall(GetSubZoneText)
-            if okA and okS and type(ruins) == "string" and ruins ~= "" and type(sub) == "string"
-                and not (type(issecretvalue) == "function" and (issecretvalue(sub) or issecretvalue(ruins))) and sub == ruins then
-                entry.ucTop = true
-            end
-        end
+
+        if Way.UCRuinsHere() then entry.ucTop = true end
+        if quarter then entry.ucTop = nil end
         if entry.ucTop then
-            if d > 70 and north < 70 then entry.ucTop = nil end -- far from the tomb, not towards the throne room: down in the city
+            if d > 70 and north < 70 and not Way.UCRuinsHere() then entry.ucTop = nil end
         elseif north >= 88 and north <= 104 and math.abs(py - c[2]) < 12 then
             entry.ucTop = true
         end
         if entry.ucTop then return nil end
-        -- does the way stay in the city?
+
         if plan.final and target and target.map == UC.map then return nil end
         if plan.fly and plan.x and Yards(plan.x, plan.y, c[1], c[2]) <= 80 then return nil end
         local best, bestD
@@ -3809,35 +4766,45 @@ do
         if entry.ucRode and now - entry.ucRode < 60 then return nil end
         return best
     end
-    -- ucway (2.0.11, M 18 Nov 2026 on the road from the zeppelin tower, the
-    -- arrow to a quest giver down in Undercity: "its not understanding the
-    -- road to undercity, im standing here and its telling me to go back"):
-    -- the walking net knows no elevators, so its only way down into the city
-    -- was round by the sewers. To a spot down in the city, from outside or
-    -- from up in the ruins, the way is the front door: the ruins' gate, the
-    -- throne room, then the nearer elevator down. The gate and the throne
-    -- room lie straight north of the tomb the city's map is centred on (the
-    -- throne room hall 88 to 104 yards north of it, as above; the gate by
-    -- the Tirisfal map, 61.9, 65.1). Returns the point to aim at, and
-    -- whether the walking net may lead to it (outside the walls).
+
+
+
+
+
+
+
+
+
+
+
     Way.UC.gate, Way.UC.throne = { 0.6600, 0.0124 }, { 0.6600, 0.2858 }
     function Way.UndercityIn(entry, plan, px, py, here, target)
         local UC = Way.UC
+
+        if plan and PlayerMap() == UC.map and (entry.ucTop or Way.UCRuinsHere()) and not Way.UCQuarterHere()
+            and not (plan.final and target and target.map == UC.map) then
+            local p, rest, last = Way.UCRuinsAim(px, py, true)
+            if p then
+                plan.ucRest = rest + ((plan.x and plan.y) and Yards(last[1], last[2], plan.x, plan.y) or 0)
+                return p, false
+            end
+        end
         if not (plan and plan.final and target and target.map == UC.map) then return nil end
-        if PlayerMap() == UC.map and not entry.ucTop then return nil end -- down in the city already
+        if PlayerMap() == UC.map and not entry.ucTop then return nil end
+        if PlayerMap() == UC.map and Way.UCQuarterHere() then entry.ucTop = nil return nil end
         local c = SpotWorld({ mapID = UC.map, x = UC.center[1], y = UC.center[2] })
         if not c or c[3] ~= here or target[3] ~= here then return nil end
-        -- a spot up in the ruins themselves (not down in the city): as before
+
         if Yards(target[1], target[2], c[1], c[2]) > 330 then return nil end
         local north, side = px - c[1], math.abs(py - c[2])
-        -- ucdown (M, down in the Apothecarium, the quest giver on his left and
-        -- the arrow sending him 1,850 yards the other way): parts of the city
-        -- below count as outdoors to the game, which looked like standing up
-        -- in the ruins. On the city's map, up in the ruins is only their own
-        -- strip (the tomb, the throne room, the courtyard: within 75 yards
-        -- east or west of the middle, not south of the tomb); anywhere else
-        -- is down in the city. Having stood at an elevator, it is the ride
-        -- down for the next minute and a half.
+
+
+
+
+
+
+
+
         if PlayerMap() == UC.map then
             if side > 75 or north < -30 then return nil end
             local now = (GetTime and GetTime()) or 0
@@ -3847,7 +4814,15 @@ do
         local throne = SpotWorld({ mapID = UC.map, x = UC.throne[1], y = UC.throne[2] })
         if not gate or not throne then return nil end
         if north > (gate[1] - c[1]) + 10 or (side > 45 and north > 110) or north < -60 or side > 150 then
-            return gate, true -- outside the walls: to the gate, along the roads
+            return gate, true
+        end
+
+        do
+            local p, rest, last = Way.UCRuinsAim(px, py, false)
+            if p then
+                plan.ucRest = rest + Yards(last[1], last[2], target[1], target[2])
+                return p, false
+            end
         end
         if north > (throne[1] - c[1]) + 6 then return throne, false end
         local best, bestD
@@ -3858,17 +4833,18 @@ do
                 if not bestD or ld < bestD then best, bestD = w, ld end
             end
         end
-        if best and bestD <= 14 then entry.ucDownAt = (GetTime and GetTime()) or 0 return nil end -- ucdown: on the elevator
+        if best and bestD <= 14 then entry.ucDownAt = (GetTime and GetTime()) or 0 return nil end
         return best, false
     end
-    -- ucroyal (2.0.12): up in the ruins (as Way.UndercityIn tells it), not down in the city
+
     function Way.UCUp(entry, px, py)
         local UC = Way.UC
         if PlayerMap() ~= UC.map then return false end
-        -- (ucTop alone is not enough: the Apothecarium and other parts of the
-        -- city below count as outdoors to the game, which sets it; M 18 Nov
-        -- 2026, still the straight line at the door)
+
+
+
         if not entry.ucTop then return false end
+        if Way.UCQuarterHere() then return false end
         local c = SpotWorld({ mapID = UC.map, x = UC.center[1], y = UC.center[2] })
         if not c then return false end
         local north, side = px - c[1], math.abs(py - c[2])
@@ -3877,19 +4853,19 @@ do
         if entry.ucDownAt and now - entry.ucDownAt < 90 then return false end
         return true
     end
-    -- orgroads (2.0.8): inside Orgrimmar the arrow follows the roads. The
-    -- straight line to Borstan in the Drag from the Valley of Strength went
-    -- through the cliff (M, 15 Nov 2026). The city's roads from the patrol
-    -- paths drawn on M's Orgrimmar map (orange lines, walked ground: the Valley of Strength's
-    -- ring, the Drag, the north road, the west road, the Cleft of Shadow),
-    -- read off M's map screenshot; the Valleys of Honor, Wisdom and Spirits
-    -- and the two gates from the map's art (rougher). The arrow aims at the
-    -- next corner of the shortest way along them; the yards are the whole
-    -- way. A way that leaves the city (a zeppelin, a spot outside) goes to
-    -- the gate first. Only while the player is on the city's map.
+
+
+
+
+
+
+
+
+
+
     Way.ROADS = {
         [1454] = {
-            near = 220, -- yards: further than this from every road is not in the city
+            near = 220,
             gates = { "G2", "P6" },
             nodes = {
                 S1 = { 0.4945, 0.6012 }, S2 = { 0.5041, 0.6263 }, S3 = { 0.5089, 0.6371 }, S4 = { 0.5041, 0.6515 }, S5 = { 0.4873, 0.6587 },
@@ -3909,18 +4885,18 @@ do
                 C10 = { 0.4489, 0.5184 }, C11 = { 0.4417, 0.5328 }, C12 = { 0.4465, 0.5472 }, C13 = { 0.4393, 0.5616 }, C14 = { 0.4201, 0.5724 },
                 C15 = { 0.4082, 0.5580 }, P1 = { 0.3190, 0.7190 }, P2 = { 0.2940, 0.6590 }, P3 = { 0.2790, 0.5910 }, P4 = { 0.2390, 0.5690 },
                 P5 = { 0.2000, 0.5910 }, P6 = { 0.1800, 0.6050 },
-                -- orgtower (2.0.9, M 16 Nov 2026 in the Valley of Strength at
-                -- 48.5, 66.0, the wind rider tower on his right and the arrow
-                -- sending him back round the city): the ramp up the tower
-                -- starts at S7, at the valley's west end (the walking map has
-                -- its floors climbing there, 35 to 61 yards up); Doras on top.
+
+
+
+
+
                 FM = { 0.4512, 0.6392 },
-                -- orgauction (2.0.10, M 17 Nov 2026 on the road to the
-                -- auction house, the arrow sending him back round by the
-                -- Drag): the road east from the Valley of Strength into the
-                -- auction house, its only way in (the Forever client's
-                -- walking map with its floors, the navigation grid, read
-                -- as data: 82 yards from 51.5, 64.3 to the auctioneers).
+
+
+
+
+
+
                 AH1 = { 0.5263, 0.6469 }, AH2 = { 0.5530, 0.6469 },
             },
             edges = {
@@ -3935,17 +4911,17 @@ do
                 { "N2", "C1" }, { "C1", "C2" }, { "C2", "C3" }, { "C3", "C4" }, { "C4", "C5" }, { "C5", "C6" }, { "C6", "C7" }, { "C7", "C8" },
                 { "C8", "C9" }, { "C9", "C10" }, { "C10", "C11" }, { "C11", "C12" }, { "C12", "C13" }, { "C13", "C14" }, { "C14", "C15" }, { "C15", "W4" },
                 { "W12", "P1" }, { "P1", "P2" }, { "P2", "P3" }, { "P3", "P4" }, { "P4", "P5" }, { "P5", "P6" },
-                { "S7", "FM" }, -- orgtower (2.0.9)
-                { "S3", "AH1" }, { "S4", "AH1" }, { "AH1", "AH2" }, -- orgauction (2.0.10)
+                { "S7", "FM" },
+                { "S3", "AH1" }, { "S4", "AH1" }, { "AH1", "AH2" },
             },
         },
-        -- bbroads (2.0.9, M 16 Nov 2026 on Booty Bay's west dock, the arrow
-        -- to Scooty pointing at the cliff, 360 yards round: "I don't think it
-        -- understands Booty Bay's structure"): the town's docks, stairs and
-        -- piers, walked between its NPCs and the tunnel north on the
-        -- Forever client's walking map with its floors (the navigation grid,
-        -- read as data), cut down to their corners. Rides (the boat) leave
-        -- from inside the town (docks): not through the tunnel.
+
+
+
+
+
+
+
         [1434] = {
             near = 60, docks = true,
             gates = { "GT" },
@@ -4019,15 +4995,15 @@ do
                 { "B160", "B166" }, { "B167", "B168" },
             },
         },
-        -- dalroads (2.0.9, M 16 Nov 2026 on Dalaran's great stairs, the arrow
-        -- to Abra Cadabra pointing left, at the wall: "I don't think he
-        -- understands that I'm on the stairs ... without understanding the
-        -- buildings"): the city's streets, stairs and bridges, walked
-        -- between its NPCs and the foot of the great stairs (the way out) on
-        -- the Forever client's walking map with its floors (the navigation grid,
-        -- read as data), cut down to their corners.
+
+
+
+
+
+
+
         [1416] = {
-            near = 45, targetNear = 160, -- (a place this near the streets is in the city: no way out by the stairs)
+            near = 45, targetNear = 160,
             gates = { "DG" },
             nodes = {
                 D1 = { 0.1958, 0.6846 }, D2 = { 0.2016, 0.6861 }, D3 = { 0.1985, 0.6894 }, D4 = { 0.1662, 0.6695 }, D5 = { 0.1617, 0.6714 },
@@ -4065,13 +5041,13 @@ do
                 D161 = { 0.1034, 0.6864 }, D162 = { 0.1569, 0.5442 }, D163 = { 0.2318, 0.6789 }, D164 = { 0.2374, 0.6842 }, D165 = { 0.1866, 0.7263 },
                 D166 = { 0.1950, 0.7176 }, D167 = { 0.1230, 0.6640 }, DG = { 0.2167, 0.8271 }, D169 = { 0.1516, 0.5846 }, D170 = { 0.2030, 0.6363 },
                 D171 = { 0.1128, 0.5595 }, D172 = { 0.2031, 0.6708 }, D173 = { 0.2028, 0.6785 },
-                -- dalout (2.1.1, M 20 Nov 2026 on the road east of the city, the arrow
-                -- to Ranath Nightstride straight through the walls: "instead of
-                -- telling me to take the road and then the stairs"): the roads
-                -- outside, round the plaza with the pond at the foot of the great
-                -- stairs: from the north-east (where M stood), the east and the
-                -- south (the walking map's walks from each into the inn, by way of
-                -- the plaza and the stairs, cut down to their corners).
+
+
+
+
+
+
+
                 DP = { 0.2373, 0.8225 }, DJ = { 0.2641, 0.7801 }, DN = { 0.2680, 0.7000 },
                 DE1 = { 0.2493, 0.8047 }, DE2 = { 0.2760, 0.8114 }, DE3 = { 0.2954, 0.7846 }, DE4 = { 0.3000, 0.7700 },
                 DS1 = { 0.2180, 0.8426 }, DS2 = { 0.2299, 0.8605 }, DS3 = { 0.2400, 0.8600 },
@@ -4112,17 +5088,17 @@ do
                 { "D131", "D132" }, { "D131", "D133" }, { "D132", "D153" }, { "D133", "D134" }, { "D134", "D153" }, { "D135", "D137" }, { "D137", "D160" }, { "D138", "D139" },
                 { "D140", "D141" }, { "D140", "D146" }, { "D142", "D144" }, { "D143", "D148" }, { "D143", "D170" }, { "D149", "D159" }, { "D150", "D157" }, { "D152", "D163" },
                 { "D158", "D159" }, { "D163", "D164" }, { "D172", "D173" },
-                { "DG", "DP" }, { "DP", "DJ" }, { "DJ", "DN" }, { "DP", "DE1" }, { "DE1", "DE2" }, { "DE2", "DE3" }, { "DE3", "DE4" }, -- dalout
+                { "DG", "DP" }, { "DP", "DJ" }, { "DJ", "DN" }, { "DP", "DE1" }, { "DE1", "DE2" }, { "DE2", "DE3" }, { "DE3", "DE4" },
                 { "DG", "DS1" }, { "DS1", "DS2" }, { "DS2", "DS3" },
             },
         },
-        -- tbroads (2.0.11, M 18 Nov 2026 on the bridge from Hunter Rise, the
-        -- arrow to Auld Stonespire: "i think the arrow has no idea about
-        -- thunder bluff, its sending me nowhere"): Thunder Bluff's rises and
-        -- the bridges between them. The walking net lies flat, so it mixed
-        -- the city up on the mesas with the plains under them (noNet: it is
-        -- left out here). The rises, bridge ends and the two elevators read
-        -- off M's map screenshot (rough: one corner per rise and bridge end).
+
+
+
+
+
+
+
         [1456] = {
             near = 200, targetNear = 200, noNet = true,
             gates = { "ES", "EN" },
@@ -4138,100 +5114,112 @@ do
                 { "L4", "SB1" }, { "SB1", "SB2" }, { "SB2", "SRC" }, { "L1", "M1" }, { "L4", "M1" }, { "M1", "H1" }, { "M1", "NR" },
                 { "NR", "EN" }, { "NR", "H1" }, { "H1", "EB1" }, { "EB1", "EB2" }, { "EB2", "ERC" },
             },
-            -- tbopen (2.0.12, M 18 Nov 2026 on the main rise at 39.9, 57.0,
-            -- "Fly to Ratchet", the arrow sending him right round the road:
-            -- "it does not understand that I can just walk straight to the
-            -- big tower"): the rises are open ground. Standing on one, the
-            -- arrow goes straight to a spot on the same rise, and straight to
-            -- whichever of its corners (bridge ends, elevators) starts the
-            -- shortest way off it. The outlines read off M's map screenshot,
-            -- kept a little inside the edges.
+
+
+
+
+
+
+
+
             areas = {
-                { -- the main rise (the wind rider tower)
+                {
                     poly = { { 0.340, 0.440 }, { 0.375, 0.400 }, { 0.420, 0.345 }, { 0.470, 0.315 }, { 0.530, 0.305 }, { 0.575, 0.330 },
                         { 0.610, 0.365 }, { 0.645, 0.405 }, { 0.660, 0.470 }, { 0.660, 0.560 }, { 0.635, 0.620 }, { 0.585, 0.645 },
                         { 0.530, 0.660 }, { 0.490, 0.690 }, { 0.450, 0.685 }, { 0.400, 0.665 }, { 0.360, 0.640 }, { 0.340, 0.600 }, { 0.335, 0.520 } },
                     nodes = { "L1", "L2", "L3", "ES", "L4", "SB1", "M1", "H1", "NR", "EN", "EB1", "HB2" },
                 },
-                { -- the Spirit Rise
+                {
                     poly = { { 0.180, 0.150 }, { 0.240, 0.120 }, { 0.300, 0.140 }, { 0.320, 0.210 }, { 0.315, 0.290 }, { 0.270, 0.315 }, { 0.205, 0.290 }, { 0.175, 0.220 } },
                     nodes = { "SRC", "SB2" },
                 },
-                { -- the Elder Rise
+                {
                     poly = { { 0.700, 0.230 }, { 0.770, 0.215 }, { 0.835, 0.240 }, { 0.840, 0.310 }, { 0.790, 0.340 }, { 0.720, 0.335 }, { 0.695, 0.290 } },
                     nodes = { "ERC", "EB2" },
                 },
-                { -- the Hunter Rise
+                {
                     poly = { { 0.515, 0.745 }, { 0.570, 0.715 }, { 0.640, 0.725 }, { 0.665, 0.800 }, { 0.650, 0.900 }, { 0.580, 0.935 }, { 0.520, 0.890 }, { 0.505, 0.810 } },
                     nodes = { "HRC", "HB1" },
                 },
             },
         },
-        -- ucroyal (2.0.12, M 18 Nov 2026 in the Apothecarium at 53.1, 64.0,
-        -- An Unholy Alliance to Varimathras, the arrow pointing straight at
-        -- him: "arrow needs to understand that to reach this npc i need to
-        -- enter this door"): the Royal Quarter is only reached through the
-        -- door at the top of the Apothecarium's stairs (the Royal Dreadguards)
-        -- and the long hall behind it, which bends west before it reaches the
-        -- throne room; Varimathras and Sylvanas stand up on its dais, its
-        -- steps on the west side. The corners: the shortest walks on the
-        -- Eastern Kingdoms walking maps (the Forever client's
-        -- navigation grid with its floors, a walking router run offline) to
-        -- Varimathras from the Apothecarium, the Rogues' Quarter, the War
-        -- Quarter and the elevator, merged. Only for a spot in the Royal
-        -- Quarter (onlyNear) and only down in the city (ucDown: up in the
-        -- ruins the elevator comes first, as before).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         [1458] = {
             near = 140, targetNear = 30, onlyNear = true, ucDown = true, close = 12, pass = 5,
             gates = { "S" },
-            -- the spot's nearest stretch must touch the throne room: the
-            -- Apothecarium's lab lies under the hall (Master Apothecary
-            -- Faranell, 28 yards lower) and is not reached through it
+
+
+
             targetNodes = { VT = true, R4 = true, R3b = true, R3 = true, R1 = true },
-            -- uclab (2.0.13, M 18 Nov 2026 at Doctor Martin Felben, "Fly to
-            -- The Sepulcher", the arrow pointing straight at the bat handler:
-            -- "it doesn't understand that I have to go back up here through
-            -- this passage"): the Apothecarium's lab lies under the hall, and
-            -- its way out is the ramp on its south-east side, up to the canal
-            -- ring (L1 ... L8; LW the passage on its west side). From there
-            -- round the ring, in through the south-east passage and up over
-            -- the middle of the Trade Quarter to the bat handler on the upper
-            -- ring (T1 ... FM). The same source as the corners above, run
-            -- from Felben to Michael Garrett. The game does not tell floors
-            -- apart, so which of the two the player is on (the hall or the
-            -- lab under it) is the last of these passed: the hall's door and
-            -- far end, or the lab's ramp.
+
+
+
+
+
+
+
+
+
+
+
+
+
             hallNodes = { VT = true, R4 = true, R3b = true, R3 = true, R1 = true, H8 = true, H7 = true, H6 = true, H5 = true, H4 = true, H3 = true, H2 = true },
             labNodes = { L1 = true, L2 = true, L3 = true, L4 = true, L5 = true, L6 = true, L7 = true, LW = true,
-                P7 = true }, -- (labwest: the passage's foot; labjoin: the rest of it on no floor, the way down from the ring)
-            -- labjoin (2.0.13, M 19 Nov 2026 at the Royal Quarter's door,
-            -- "not the big entrance with the royal guards"): into the lab
-            -- only by the west passage, never up the south-east ramp's way
-            -- (L8 to L9); the ways out of it stay as they were
+                P7 = true },
+
+
+
+
             labNotIn = { L8 = "L9" },
-            tradeNodes = { T5 = true, T6 = true, T8 = true, T9 = true, FM = true, F11 = true }, -- (ucring: the ramp and the Trade Quarter's upper ring only)
-            -- ucring: the stairs up to the Royal Quarter's door and the War
-            -- Quarter's way there (Varimathras's ways), kept apart from the
-            -- bat handler's ways (F...): each place uses its own
+            tradeNodes = { T5 = true, T6 = true, T8 = true, T9 = true, FM = true, F11 = true, PG = true },
+
+
+
             royalNodes = { D = true, S = true, N1 = true, N2 = true, N3 = true, N4 = true, N5 = true, N6 = true, N7 = true },
-            -- ucring (2.0.13, M 18 Nov 2026 on the canal ring at 52.1, 51.3,
-            -- "Fly to The Sepulcher": "it's not following the circle of
-            -- Undercity ... it's sending me back"): the ways from anywhere
-            -- in the lower city (the canal ring, the four quarters, the
-            -- bridges into the Trade Quarter) to the bat handler, up the ramp
-            -- to the Trade Quarter's upper ring: the shortest walks to
-            -- Michael Garrett from 245 places of the lower city (every 24
-            -- yards; a walking router on the Forever client's walking maps,
-            -- run offline), cut to their corners and merged (F1 ... and the
-            -- corners above). The upper ring is right over the lower floor:
-            -- come from out in the city, the arrow stays on the lower floor's
-            -- ways until the top of the ramp is passed (tradeUp), and back
-            -- there once a lower corner of the Trade Quarter is (tradeDown).
-            tradeUp = { T5 = 5, T6 = 4 }, -- (the ramp and its top; the lower floor runs right under the ring and the platform)
-            tradeDown = { T1 = 6, F10 = 6, F74 = 6, F114 = 6, F115 = 6, F123 = 6, F165 = 6, F166 = 6, F189 = 6, F203 = 6 },
+
+
+
+
+
+
+
+
+
+
+
+
+
+            tradeUp = { T5 = 5, T6 = 4 },
+            tradeDown = { T1 = 6, F10 = 6, F74 = 6, F114 = 6, F115 = 6, F123 = 6, F165 = 6, F166 = 6, F189 = 6 },
             farNodes = { FM = true, T9 = true },
+
+
+
+
+
+
+
+
+
+
+
+            landing = "FM",
             floorMarks = { hall = { D = 5, H5 = 10, H6 = 10, H7 = 10, H8 = 10, R1 = 10 }, lab = { L5 = 10, L6 = 10, L7 = 10, L9 = 8, P7 = 8 } },
-            labSpots = { { 0.4661, 0.7412 } }, -- Doctor Martin Felben
+            labSpots = { { 0.4661, 0.7412 } },
             nodes = {
                 VT = { 0.5624, 0.9248 }, R4 = { 0.5606, 0.9518 }, R3b = { 0.5606, 0.9582 }, R3 = { 0.5562, 0.9582 }, R1 = { 0.5475, 0.9257 },
                 H8 = { 0.5258, 0.8932 }, H7 = { 0.4910, 0.8801 }, H6 = { 0.4824, 0.8737 }, H5 = { 0.4607, 0.8346 }, H4 = { 0.4563, 0.7890 },
@@ -4240,29 +5228,30 @@ do
                 B6 = { 0.6648, 0.5612 }, B7 = { 0.7039, 0.5156 }, B8 = { 0.7082, 0.4961 }, C1 = { 0.5779, 0.6848 }, C2 = { 0.5997, 0.7109 },
                 C3 = { 0.7082, 0.7109 }, N1 = { 0.5041, 0.6003 }, N2 = { 0.5041, 0.5808 }, N3 = { 0.4954, 0.5676 }, N4 = { 0.4954, 0.5417 },
                 N5 = { 0.4824, 0.5156 }, N6 = { 0.4824, 0.3594 }, N7 = { 0.4868, 0.3138 },
-                -- uclab
+
                 L1 = { 0.4868, 0.7304 }, L2 = { 0.4780, 0.7499 }, L3 = { 0.4780, 0.7629 }, L4 = { 0.4868, 0.7824 }, L5 = { 0.5084, 0.8020 },
                 L6 = { 0.5258, 0.7956 }, L7 = { 0.5258, 0.7824 }, L8 = { 0.5518, 0.6718 }, LW = { 0.4563, 0.7304 },
-                L9 = { 0.5431, 0.7087 }, -- (ucring: 25 yards down the ramp, past the stairs to the hall: in the lab from here)
-                -- labwest (2.0.13, M 19 Nov 2026 on the canal ring by the
-                -- Apothecarium at 46.9, 59.7, the arrow to Doctor Martin
-                -- Felben leading back east round to the south-east ramp:
-                -- "Source of Power is actually below through this little
-                -- passage"): the passage from the ring down to the lab's west
-                -- side (a walking router on the Forever client's walking
-                -- maps, to Felben's own spot, z -80: 145 yards, was 278). Only
-                -- a way in: its top is not joined to the ring's ways, so the
-                -- ways out of the lab (to the bat handler) stay as they were.
-                -- (labjoin, M 19 Nov 2026 at 48.6, 56.5, "this little passage after
-                -- the two abominations is where you have to go ... not the big
-                -- entrance with the royal guards": its top joined to the ring's
-                -- way, P0, so the arrow comes to it from anywhere on the ring)
+                L9 = { 0.5431, 0.7087 },
+
+
+
+
+
+
+
+
+
+
+
+
+
                 P0 = { 0.4690, 0.5872 },
                 P1 = { 0.4520, 0.5872 }, P2 = { 0.4433, 0.6002 }, P3 = { 0.4476, 0.6653 }, P4 = { 0.4433, 0.6718 },
                 P5 = { 0.4346, 0.6913 }, P6 = { 0.4389, 0.7044 }, P7 = { 0.4476, 0.7109 },
                 T1 = { 0.6995, 0.5026 }, T2 = { 0.6735, 0.4570 }, T4 = { 0.6778, 0.4309 }, T5 = { 0.6821, 0.4375 }, T6 = { 0.6648, 0.4375 },
                 T8 = { 0.6604, 0.4570 }, T9 = { 0.6518, 0.4895 }, FM = { 0.6324, 0.4858 },
-                -- ucring (2.0.13): the lower city's ways to the bat handler
+                PG = { 0.6240, 0.4840 },
+
                 F1 = { 0.4607, 0.1315 }, F2 = { 0.5302, 0.1315 }, F3 = { 0.5779, 0.1771 }, F4 = { 0.6387, 0.1706 }, F5 = { 0.6431, 0.1771 }, F6 = { 0.6431, 0.2227 },
                 F7 = { 0.6561, 0.2552 }, F8 = { 0.6648, 0.3203 }, F9 = { 0.6995, 0.3659 }, F10 = { 0.6995, 0.3789 }, F11 = { 0.6604, 0.4440 }, F12 = { 0.5432, 0.1380 },
                 F13 = { 0.5692, 0.1771 }, F14 = { 0.5084, 0.1380 }, F15 = { 0.5562, 0.1445 }, F16 = { 0.6561, 0.2357 }, F17 = { 0.7516, 0.1706 }, F18 = { 0.7430, 0.1836 },
@@ -4312,16 +5301,16 @@ do
                 F277 = { 0.5692, 0.7044 }, F278 = { 0.6257, 0.7239 }, F279 = { 0.7430, 0.7044 }, F280 = { 0.7647, 0.7369 }, F281 = { 0.7560, 0.7564 }, F282 = { 0.7734, 0.7499 },
             },
             edges = {
-                { "N3", "P0" }, { "P0", "P1" }, { "P1", "P2" }, { "P2", "P3" }, { "P3", "P4" }, { "P4", "P5" }, { "P5", "P6" }, { "P6", "P7" }, { "P7", "LW" }, -- labwest
+                { "N3", "P0" }, { "P0", "P1" }, { "P1", "P2" }, { "P2", "P3" }, { "P3", "P4" }, { "P4", "P5" }, { "P5", "P6" }, { "P6", "P7" }, { "P7", "LW" },
                 { "VT", "R4" }, { "R4", "R3b" }, { "R3b", "R3" }, { "R3", "R1" }, { "R1", "H8" }, { "H8", "H7" }, { "H7", "H6" }, { "H6", "H5" },
                 { "H5", "H4" }, { "H4", "H3" }, { "H3", "H2" }, { "H2", "D" }, { "D", "S" }, { "D", "N1" }, { "N1", "N2" }, { "N2", "N3" },
                 { "N3", "N4" }, { "N4", "N5" }, { "S", "A1" }, { "A1", "B1" }, { "B1", "B2" }, { "B2", "B3" }, { "B3", "B4" }, { "B4", "B5" },
                 { "B5", "B6" }, { "B6", "B7" }, { "B7", "B8" }, { "A1", "C1" }, { "C1", "C2" }, { "C2", "C3" }, { "N5", "N6" }, { "N6", "N7" },
-                -- uclab
+
                 { "L1", "L2" }, { "L2", "L3" }, { "L3", "L4" }, { "LW", "L4" }, { "L4", "L5" }, { "L5", "L6" }, { "L6", "L7" }, { "L7", "L9" }, { "L9", "L8" },
                 { "L8", "A1" }, { "B7", "T1" }, { "T1", "T2" }, { "T2", "T4" }, { "T4", "T5" }, { "T5", "T6" }, { "T6", "T8" }, { "T8", "T9" },
-                { "T9", "FM" },
-                -- ucring
+                { "T9", "FM" }, { "FM", "PG" },
+
                 { "A1", "B2" }, { "A1", "F150" }, { "A1", "F195" }, { "A1", "L8" }, { "B1", "B2" }, { "B1", "F224" }, { "B2", "B3" }, { "B2", "B4" }, { "B2", "F151" },
                 { "B2", "F224" }, { "B3", "F229" }, { "B4", "B5" }, { "B5", "B6" }, { "B5", "F151" }, { "B5", "F152" }, { "B5", "F231" }, { "B5", "F251" }, { "B5", "F262" },
                 { "B5", "F263" }, { "B6", "B7" }, { "B6", "F152" }, { "B6", "F207" }, { "B6", "F231" }, { "B6", "F251" }, { "B6", "F262" }, { "B7", "F153" }, { "B7", "F189" },
@@ -4363,15 +5352,15 @@ do
                 { "F99", "T4" }, { "FM", "T9" }, { "T1", "T2" }, { "T2", "T4" }, { "T4", "T5" }, { "T5", "T6" }, { "T8", "T9" },
             },
         },
-        -- menethildocks (2.0.13, M 18 Nov 2026 on Menethil Harbor's quay,
-        -- "Take the boat to Theramore", the arrow pointing straight over the
-        -- water at the far pier: "it's not really understanding that I'm on
-        -- the dock where I have to go ... the one for Theramore is the one
-        -- on the left"): the quay and the two piers (the boat to Theramore
-        -- leaves from the southern one, TH; the boat from Auberdine lands at
-        -- the northern one, AU): the walk between them on the Forever
-        -- client's walking map (the navigation grid, a walking router run
-        -- offline), cut down to its corners. Only for a place on the piers.
+
+
+
+
+
+
+
+
+
         [1437] = {
             near = 70, targetNear = 25, onlyNear = true, docks = true, close = 12, pass = 6,
             gates = { "Q1" },
@@ -4381,15 +5370,43 @@ do
             },
             edges = { { "TH", "S2" }, { "S2", "S1" }, { "S1", "SR" }, { "SR", "Q1" }, { "Q1", "NR" }, { "NR", "N2" }, { "N2", "AU" } },
         },
-        -- orggate (2.0.8, M 15 Nov 2026: off the zeppelin in Durotar the
-        -- arrow pointed at Orgrimmar through the cliff): the walk between
-        -- the zeppelin tower's two feet and Orgrimmar's gate, the shortest
-        -- one on the Kalimdor walking maps (the Forever
-        -- client's navigation grid, read as data), cut down to its corners.
-        -- toCity: only for a way into that city (its gate OG is the city
-        -- roads' G2) or to a place right by these roads (reach yards: the
-        -- zeppelin docks, coming out of the gate); anything else in Durotar
-        -- is left alone.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        [1453] = {
+            near = 60, targetNear = 40, onlyNear = true, docks = true, close = 15, pass = 8,
+            gates = { "FM" },
+            leave = { FM = "RF" },
+            nodes = {
+                FM = { 0.7125, 0.7220 }, RF = { 0.6853, 0.7493 }, TS = { 0.6870, 0.7360 }, TW = { 0.6442, 0.6698 }, TN = { 0.6610, 0.6436 },
+                OB = { 0.6945, 0.6275 }, O1 = { 0.7193, 0.6071 }, O2 = { 0.7462, 0.6206 }, O3 = { 0.7585, 0.6300 }, O4 = { 0.7640, 0.6370 },
+                SO = { 0.7744, 0.6531 }, SA = { 0.7763, 0.6622 }, SC = { 0.8036, 0.7098 }, SD = { 0.8055, 0.7096 }, SH = { 0.7828, 0.7073 },
+            },
+            edges = {
+                { "FM", "RF" }, { "RF", "TS" }, { "TS", "TW" }, { "TW", "TN" }, { "TN", "OB" }, { "OB", "O1" }, { "O1", "O2" }, { "O2", "O3" },
+                { "O3", "O4" }, { "O4", "SO" }, { "SO", "SA" }, { "SA", "SC" }, { "SC", "SD" }, { "SD", "SH" },
+            },
+        },
+
+
+
+
+
+
+
+
+
         [1411] = {
             near = 150, reach = 40, toCity = 1454,
             gates = { "OG" },
@@ -4409,7 +5426,7 @@ do
         local net = map and Way.ROADS[map]
         if not net or not plan.x or not plan.y then
             entry.road = nil
-            if not net then Way.ucFloor, entry.ucOuter, entry.ucTradeUp = nil, nil, nil end -- uclab, ucring: out of the city
+            if not net then Way.ucFloor, entry.ucOuter, entry.ucTradeUp = nil, nil, nil end
             return nil
         end
         local tx, ty = plan.x, plan.y
@@ -4433,8 +5450,8 @@ do
                     adj[e[1]] = adj[e[1]] or {}
                     adj[e[2]] = adj[e[2]] or {}
                     adj[e[1]][e[2]], adj[e[2]][e[1]] = d, d
-                    -- uclab: the stretches of the hall, of the lab under it, of the Trade Quarter
-                    -- (ucring: and the Royal Quarter's ways apart from the bat handler's)
+
+
                     local function In(set) return set and (set[e[1]] or set[e[2]]) end
                     local function Tree(n) return n:sub(1, 1) == "F" and n ~= "FM" end
                     if In(net.tradeNodes) then e.group = "trade"
@@ -4444,7 +5461,7 @@ do
                     elseif net.royalNodes and (Tree(e[1]) or Tree(e[2])) then e.group = "fm" end
                 end
                 net.adj = adj
-                for _, area in ipairs(net.areas or {}) do -- tbopen: the open rises' outlines in world yards
+                for _, area in ipairs(net.areas or {}) do
                     area.wpoly = {}
                     for i, p in ipairs(area.poly) do
                         local s = SpotWorld({ mapID = map, x = p[1], y = p[2] })
@@ -4459,8 +5476,8 @@ do
         local w = net.w
         if not w then return nil end
         if w[net.gates[1]][3] ~= here then entry.road = nil return nil end
-        -- The road nearest a place: its two ends, the point on it, how far.
-        local function Nearest(x, y, net, w, skip, skip2, skip3, only) -- (orggate: another map's roads too; uclab: not the stretches of the other floor; ucring: nor the Trade Quarter's upper ring, nor the other place's ways; or only one group's)
+
+        local function Nearest(x, y, net, w, skip, skip2, skip3, only)
             local best
             for _, e in ipairs(net.edges) do if not ((e.group and (e.group == skip or e.group == skip2 or e.group == skip3)) or (only and e.group ~= only)) then
                 local a, b = w[e[1]], w[e[2]]
@@ -4478,8 +5495,8 @@ do
             entry.road = { map = map, tx = tx, ty = ty, px = px, py = py, ride = plan.ride and true or false, aim = aim, rest = rest }
             return aim, rest
         end
-        -- uclab: the floor the player is on (the last of its marks passed),
-        -- and whether the spot is down in the lab
+
+
         local skipP, skipT, skipNet, noIn
         if net.floorMarks then
             for floor, marks in pairs(net.floorMarks) do
@@ -4493,22 +5510,22 @@ do
                 if s and Yards(tx, ty, s[1], s[2]) <= 20 then labSpot = true end
             end
             skipT = labSpot and "hall" or "lab"
-            if labSpot and Way.ucFloor ~= "lab" then noIn = net.labNotIn end -- labjoin
+            if labSpot and Way.ucFloor ~= "lab" then noIn = net.labNotIn end
             local T0 = Nearest(tx, ty, net, w, skipT)
             local royal = T0 and net.targetNodes and (net.targetNodes[T0.a] or net.targetNodes[T0.b]) and true or false
-            -- ucring: the bat handler's ways, or the Royal Quarter's
+
             if net.royalNodes then
-                -- (ucfar: the bat handler by his own stretch up on the
-                -- ring; the lower floor's ways run right under him and
-                -- were the nearer ones for the game's own flight point)
+
+
+
                 local F = net.farNodes and Nearest(tx, ty, net, w, nil, nil, nil, "trade")
                 skipNet = (F and F.d <= 30 and (net.farNodes[F.a] or net.farNodes[F.b])) and "royal" or "fm"
             end
-            -- not known (the arrow started here): the hall for a spot in the
-            -- Royal Quarter, as before; the lab for any other
+
+
             if Way.ucFloor == "lab" then skipP = "hall" elseif Way.ucFloor == "hall" then skipP = "lab" else skipP = royal and "lab" or "hall" end
         end
-        -- ucring: up on the Trade Quarter's ring or down under it (the last mark passed)
+
         local skipTrade
         if net.tradeUp then
             for name, r in pairs(net.tradeDown or {}) do
@@ -4517,34 +5534,48 @@ do
             for name, r in pairs(net.tradeUp) do
                 if w[name] and Yards(px, py, w[name][1], w[name][2]) <= r then entry.ucTradeUp = true end
             end
-            -- the arrow started right on the upper ring (by the bat handler)
+
+            if net.landing and w[net.landing] and Way.onTaxiAt and ((GetTime and GetTime()) or 0) - Way.onTaxiAt < 30
+                and Yards(px, py, w[net.landing][1], w[net.landing][2]) <= 10 then
+                entry.ucTradeUp, entry.ucOuter = true, nil
+            end
+
             if not entry.ucTradeUp and not entry.ucOuter then
                 local A = Nearest(px, py, net, w, skipP)
                 if A and A.group == "trade" and A.d <= 4 then entry.ucTradeUp = true end
             end
-            if not entry.ucTradeUp and skipNet == "royal" then skipTrade = "trade" end -- (the bat handler's way only)
+            if not entry.ucTradeUp and skipNet == "royal" then skipTrade = "trade" end
         end
         local P = Nearest(px, py, net, w, skipP, skipTrade, skipNet)
-        -- ucring: up on the ring, its own ways first (the lower floor's are under them)
+
         if net.tradeUp and entry.ucTradeUp and skipNet == "royal" then
             local up = Nearest(px, py, net, w, nil, nil, nil, "trade")
             if up and up.d <= 12 then P = up end
         end
-        if not P or P.d > net.near then return Keep(nil) end -- not by the roads
-        if net.ucDown and Way.UCUp and Way.UCUp(entry, px, py) then return Keep(nil) end -- ucroyal: up in the ruins
-        if Yards(px, py, tx, ty) < (net.close or 40) -- (ucroyal: the dais's steps are 14 yards from Varimathras)
-            and not (skipTrade and skipNet == "royal") then return Keep(nil) end -- (ucring: under the bat handler's platform, not by him)
-        local T = Nearest(tx, ty, net, w, skipT, nil, skipNet, skipNet == "royal" and "trade" or nil) -- (ucring: the bat handler stands up on the ring)
-        if net.onlyNear and (T.d > (net.targetNear or net.near) -- ucroyal: only for a spot by these ways
+        if not P or P.d > net.near then return Keep(nil) end
+        if net.ucDown and Way.UCUp and Way.UCUp(entry, px, py) then return Keep(nil) end
+        if Yards(px, py, tx, ty) < (net.close or 40)
+            and not (skipTrade and skipNet == "royal") then return Keep(nil) end
+        local T = Nearest(tx, ty, net, w, skipT, nil, skipNet, skipNet == "royal" and "trade" or nil)
+        if net.onlyNear and (T.d > (net.targetNear or net.near)
             or (net.targetNodes and not (net.targetNodes[T.a] or net.targetNodes[T.b]
-                or (skipT == "hall" and T.group == "lab") -- uclab: a spot in the lab
-                or (net.farNodes and (net.farNodes[T.a] or net.farNodes[T.b]))))) then return Keep(nil) end -- uclab: the bat handler
-        if P.group == "lab" and T.group == "lab" and Yards(px, py, tx, ty) < 40 then return Keep(nil) end -- uclab: across the lab, straight
-        -- uclab: to the bat handler from out in the city. (ucring: off an
-        -- elevator too: they come down beside the Trade Quarter, its lower
-        -- floor, and the bat handler is up its ramp.)
+                or (skipT == "hall" and T.group == "lab")
+                or (net.farNodes and (net.farNodes[T.a] or net.farNodes[T.b]))))) then
+
+
+
+            local out = net.leave and P.d <= 12 and ((net.leave[P.a] == P.b and P.b) or (net.leave[P.b] == P.a and P.a))
+            if out and Yards(P.qx, P.qy, w[out][1], w[out][2]) > (net.pass or 10) then
+                return Keep(w[out], Yards(w[out][1], w[out][2], tx, ty))
+            end
+            return Keep(nil)
+        end
+        if P.group == "lab" and T.group == "lab" and Yards(px, py, tx, ty) < 40 then return Keep(nil) end
+
+
+
         if net.farNodes and (net.farNodes[T.a] or net.farNodes[T.b]) and P.group ~= "trade" then entry.ucOuter = true end
-        -- tbopen (2.0.12): the open rise a place stands on
+
         local function Area(x, y)
             for _, area in ipairs(net.areas or {}) do
                 local poly = area.wpoly
@@ -4560,29 +5591,29 @@ do
             end
         end
         local PA, TA = Area(px, py), (T.d <= (net.targetNear or net.near)) and Area(tx, ty) or nil
-        if PA and PA == TA then return Keep(nil) end -- tbopen: across the same rise, straight
-        -- flyride (2.0.9, M 16 Nov 2026 in the Valley of Strength, "Fly to
-        -- Ratchet" to Scooty in Booty Bay, the arrow sending him back to
-        -- the gate): a boat later on (plan.ride) is no way out of the city
-        -- when a flight comes first: the flight master is the place to go.
-        local outside = (plan.ride and not plan.fly and not net.docks) or T.d > (net.targetNear or net.near) -- (bbroads: Booty Bay's boat leaves from inside)
-        if net.toCity then -- orggate
+        if PA and PA == TA then return Keep(nil) end
+
+
+
+
+        local outside = (plan.ride and not plan.fly and not net.docks) or T.d > (net.targetNear or net.near)
+        if net.toCity then
             outside = T.d > (net.reach or 0)
             if outside then
-                -- only a way into the city itself
+
                 local city = Way.ROADS[net.toCity]
-                if (plan.ride and not plan.fly) or not city then return Keep(nil) end -- flyride (2.0.9)
+                if (plan.ride and not plan.fly) or not city then return Keep(nil) end
                 Build(city, net.toCity)
                 local C = city.w and city.w[city.gates[1]][3] == here and Nearest(tx, ty, city, city.w)
                 if not C or C.d > city.near then return Keep(nil) end
             end
         end
-        if not outside and ((P.a == T.a and P.b == T.b) or (P.a == T.b and P.b == T.a)) then return Keep(nil) end -- the same stretch
-        -- the shortest way along the roads, from where the player joins them
+        if not outside and ((P.a == T.a and P.b == T.b) or (P.a == T.b and P.b == T.a)) then return Keep(nil) end
+
         local dist, prev, done = {}, {}, {}
         dist[P.a] = P.d + Yards(P.qx, P.qy, w[P.a][1], w[P.a][2])
         dist[P.b] = P.d + Yards(P.qx, P.qy, w[P.b][1], w[P.b][2])
-        if PA then -- tbopen: on an open rise each of its corners is a straight walk away
+        if PA then
             for _, name in ipairs(PA.nodes) do
                 local d = w[name] and Yards(px, py, w[name][1], w[name][2])
                 if d and (not dist[name] or d < dist[name]) then dist[name], prev[name] = d, nil end
@@ -4611,19 +5642,19 @@ do
             end
         else
             local ends = { T.a, T.b }
-            for _, name in ipairs(TA and TA.nodes or {}) do ends[#ends + 1] = name end -- tbopen
+            for _, name in ipairs(TA and TA.nodes or {}) do ends[#ends + 1] = name end
             for i, name in ipairs(ends) do
                 if dist[name] and w[name] then
                     local c
-                    if i > 2 then c = dist[name] + Yards(w[name][1], w[name][2], tx, ty) -- tbopen: straight across the target's rise
+                    if i > 2 then c = dist[name] + Yards(w[name][1], w[name][2], tx, ty)
                     else c = dist[name] + Yards(w[name][1], w[name][2], T.qx, T.qy) + T.d end
                     if not total or c < total then goal, total = name, c end
                 end
             end
         end
         if not goal then return Keep(nil) end
-        -- bbroads (2.0.9): out past the gate (Booty Bay's tunnel, on the road
-        -- north): not led back to it
+
+
         if outside and Yards(px, py, tx, ty) <= Yards(w[goal][1], w[goal][2], tx, ty) + 15 then return Keep(nil) end
         local way = {}
         local at = goal
@@ -4631,23 +5662,23 @@ do
             table.insert(way, 1, at)
             at = prev[at]
         end
-        -- the corners already reached are behind
+
         local i = 1
-        while way[i] and Yards(px, py, w[way[i]][1], w[way[i]][2]) <= (net.pass or 10) do i = i + 1 end -- (ucroyal: the door 9 yards up the stairs is not passed)
+        while way[i] and Yards(px, py, w[way[i]][1], w[way[i]][2]) <= (net.pass or 10) do i = i + 1 end
         if not way[i] then return Keep(nil) end
         return Keep(w[way[i]], total - dist[way[i]])
     end
-    -- forward (2.0.12, a route with forward = true: the ways round Dalaran):
-    -- a point is also passed once the player is nearer the route's next
-    -- point (the spot, after the last) than the point itself is, so a
-    -- player who joins the route anywhere along it is not sent back.
-    -- nearest (2.0.29, a route with nearest = true: a long way walked corner
-    -- by corner, Razorfen Kraul's): the route is joined at the stretch
-    -- nearest the player and followed from there, each point passed in turn;
-    -- a point with maps = { [map] = true } only counts while the player
-    -- stands on one of those maps (the points above the Great Lift and
-    -- those below it lie over each other). Its points are passed closer by
-    -- (route.reach, route.leg yards), so no corner is cut.
+
+
+
+
+
+
+
+
+
+
+
     local function RouteNext(route, done, px, py, here, faction, jumped, spotWorld)
         local worlds = route.nearest and route.fdjWorlds or nil
         if not worlds then
@@ -4659,8 +5690,8 @@ do
             end
             if route.nearest and all then
                 route.fdjWorlds = worlds
-                -- What is left of the way from each point on (yards), for
-                -- choosing between a spot's routes by the whole way.
+
+
                 local rest, n = {}, #route
                 rest[n] = (spotWorld and worlds[n] and spotWorld[3] == worlds[n][3]) and Yards(worlds[n][1], worlds[n][2], spotWorld[1], spotWorld[2]) or 0
                 for i = n - 1, 1, -1 do
@@ -4672,14 +5703,14 @@ do
         local map = nil
         if route.nearest then
             map = PlayerMap() or 0
-            -- A point counts while the player stands on its level's maps.
+
             local function On(i)
                 local w, via = worlds[i], route[i]
                 return w ~= nil and w[3] == here and (not via.maps or via.maps[map] == true)
             end
-            -- The stretch of the way the player is on: the nearest one, but
-            -- the one walked last (or the next two) while still by it, so
-            -- another part of the way coming close does not take over.
+
+
+
             local best, bestD, near, nearD
             for i = 1, #route do
                 if On(i) then
@@ -4703,8 +5734,8 @@ do
                 if keep then best = keep end
             end
             done.at = best
-            -- The points ahead, passed one after the other: by standing at
-            -- one, or (on its own level) once past it.
+
+
             local k = (best or (near and near - 1) or 0) + 1
             while k <= #route do
                 local w = worlds[k]
@@ -4721,27 +5752,27 @@ do
                 k = k + 1
             end
             if k > #route then return nil end
-            -- smoothturn (2.0.37): the arrow does not aim at the next corner
-            -- itself (passing beside it, it swung sideways for a moment) but
-            -- at the way a little ahead: the place 12 yards further along it
-            -- from where the player is on it, so it turns into each bend
-            -- gently. Up to the end of the level (the lift) or of the way.
+
+
+
+
+
             if best and k <= best + 1 then
                 local a, b = worlds[best], worlds[best + 1]
                 local dx, dy = b[1] - a[1], b[2] - a[2]
                 local len2 = dx * dx + dy * dy
                 local t = len2 > 0 and math.max(0, math.min(1, ((px - a[1]) * dx + (py - a[2]) * dy) / len2)) or 0
                 local cx, cy = a[1] + t * dx, a[2] + t * dy
-                -- farahead (2.0.39): 12 yards only for a player on the way.
-                -- Standing beside it (round a mob, along the other side of
-                -- the road) those 12 yards lay almost straight across, and
-                -- the arrow pointed sideways at the way instead of along it:
-                -- from 4 yards off the way on, the place aimed at lies 2
-                -- more yards ahead for each yard further off (40 at most:
-                -- further ahead the straight line there left the walkable
-                -- ground by the lift), so near the way the arrow leads along
-                -- it and back onto it at a slant, and far off it, back to
-                -- it. On the way itself nothing changes.
+
+
+
+
+
+
+
+
+
+
                 local need, i = math.min(40, 12 + 2 * math.max(0, Yards(px, py, cx, cy) - 4)), best
                 while true do
                     local n = worlds[i + 1]
@@ -4772,9 +5803,19 @@ do
                     end
                 else
                     if Yards(px, py, w[1], w[2]) <= (route.reach or VIA_REACHED) then reached = i break end
+
+
+
+
+
+                    if via.inside and spotWorld and spotWorld[3] == here and Indoors()
+                        and Yards(px, py, spotWorld[1], spotWorld[2]) <= Yards(w[1], w[2], spotWorld[1], spotWorld[2]) + 10 then
+                        reached = i
+                        break
+                    end
                     local n
                     for j = i + 1, #route do if worlds[j] then n = worlds[j] break end end
-                    -- nearest: the other level's points only by standing at them.
+
                     local level = not map or not via.maps or via.maps[map]
                     if level and n and n[3] == here and LegYards(px, py, w[1], w[2], n[1], n[2]) <= (route.leg or VIA_LEG) then reached = i break end
                     if route.forward and level then
@@ -4795,28 +5836,28 @@ do
         end
         return nil
     end
-    -- direct (2.0.12): a part of the map from where the straight line is
-    -- the way ({ mapID, x0, y0, x1, y1 }: Lordamere Lake north-west of
-    -- Dalaran): no point on the way for a player standing in it.
-    -- gate (2.0.28): one place the way has to pass through, from certain
-    -- zones only ({ gate = { mapID, x, y, label, fromMaps = { [map] = true } } }:
-    -- the Great Lift between the Barrens and Thousand Needles). Standing on
-    -- one of those maps the arrow leads to the gate, until the player is at
-    -- it; on any other map (through it, or never behind it) straight on.
+
+
+
+
+
+
+
+
     local function NextVia(entry, px, py, here)
-        -- buildingexit (2.0.13, M 19 Nov 2026 in the temple of Shen'dralas
-        -- after Meeting the Magister, the arrow to Mithera through its walls:
-        -- "it should point me to the exit, because the NPC is outside"): a
-        -- building with one way out (FDJ.ARROW_EXITS: its middle, radius in
-        -- yards, door): indoors in it, with the place to go outside it, the
-        -- arrow leads to the door first.
+
+
+
+
+
+
         for _, exit in ipairs(FDJ.ARROW_EXITS or {}) do
             if type(exit) == "table" and PlayerMap() == exit.mapID and Indoors() then
                 local c, door = SpotWorld(exit), SpotWorld(exit.door)
                 local t = SpotWorld(FDJ.ArrowSpawn(entry) or entry.spot)
                 local r = tonumber(exit.radius) or 60
-                -- (to the door all the time indoors, up to the doorway: the
-                -- arrow turns to the place only once outside, M 19 Nov 2026)
+
+
                 if c and door and c[3] == here and door[3] == here and Yards(px, py, c[1], c[2]) <= r
                     and not (t and t[3] == here and Yards(t[1], t[2], c[1], c[2]) <= r)
                     and Yards(px, py, door[1], door[2]) > 5 then
@@ -4826,8 +5867,8 @@ do
         end
         local routes = ViaRoutes(entry)
         if not routes then return nil end
-        -- (Inline: this file's main chunk is at Lua's limit of 200 locals.)
-        local vias = FDJ.ARROW_VIAS and entry.spot and FDJ.ARROW_VIAS[SpotKey(entry.spot)]
+
+        local vias = entry.spot and Way.ViasFor(entry.spot)
         if type(vias) == "table" and type(vias.gate) == "table" then
             local gate = vias.gate
             if not (type(gate.fromMaps) == "table" and gate.fromMaps[PlayerMap() or 0]) then return nil end
@@ -4835,78 +5876,77 @@ do
             if not w or w[3] ~= here or Yards(px, py, w[1], w[2]) <= VIA_REACHED then return nil end
             return w, gate
         end
-        local box = type(vias) == "table" and vias.direct
-        if type(box) == "table" then
-            local a = SpotWorld({ mapID = box.mapID, x = box.x0, y = box.y0 })
-            local b = SpotWorld({ mapID = box.mapID, x = box.x1, y = box.y1 })
-            if a and b and a[3] == here and b[3] == here
-                and px >= math.min(a[1], b[1]) and px <= math.max(a[1], b[1])
-                and py >= math.min(a[2], b[2]) and py <= math.max(a[2], b[2]) then
-                entry.viaRoute = nil
-                return nil
-            end
+
+
+        if Way.InDirectBox(entry, px, py, here) then
+            entry.viaRoute = nil
+            return nil
         end
-        local target = SpotWorld(FDJ.ArrowSpawn(entry) or entry.spot) -- spawns: the place being tried
+        local target = SpotWorld(FDJ.ArrowSpawn(entry) or entry.spot)
         local nearSpot = target and target[3] == here and Yards(px, py, target[1], target[2]) <= VIA_AT_SPOT
         local faction = Faction()
         entry.viaDone = entry.viaDone or {}
         local jumped = entry.viaX and Yards(px, py, entry.viaX, entry.viaY) > VIA_JUMP or false
         if jumped then entry.viaRoute = nil end
-        -- A flight point newly found: the route is chosen afresh (flying
-        -- there may now be the quicker way).
+
+
         if entry.viaLearned ~= flightsLearned then entry.viaRoute, entry.viaLearned = nil, flightsLearned end
         entry.viaX, entry.viaY = px, py
         local best, bestW, bestVia, bestD
         local playerMap = PlayerMap()
         for r, route in ipairs(routes) do
-            -- zones (2.0.16): a route with zones = { [map] = true } (the
-            -- Monastery's) is only for a player standing in one of them.
-            if type(route) == "table" and not (type(route.zones) == "table" and not route.zones[playerMap or 0]) then
+
+
+
+
+            if type(route) == "table" and not (type(route.zones) == "table" and not route.zones[playerMap or 0])
+                and not (route.indoors and not Indoors())
+                and not (route.outdoors and Indoors()) then
                 if type(entry.viaDone[r]) ~= "table" then entry.viaDone[r] = {} end
                 local w, via = RouteNext(route, entry.viaDone[r], px, py, here, faction, jumped, target)
-                -- bynet (2.0.9, M 16 Nov 2026, on Stranglethorn's road 1,900
-                -- yards south of the Rebel Camp: the arrow led back, to the
-                -- nearest corner of a hand-made way far off to the side:
-                -- "not only rely on these points that you made"): such a
-                -- way (byNet) only leads a player who is by it; from
-                -- further off the walking net leads to the place itself.
+
+
+
+
+
+
                 if w and route.byNet and FDJ.WalkNetAim and w[3] == here
                     and Yards(px, py, w[1], w[2]) > ((r == entry.viaRoute) and 250 or 150) then
                     w, via = nil, nil
                 end
-                if not w and r == entry.viaRoute then return nil end -- the route followed is walked: the spot itself
+                if not w and r == entry.viaRoute then return nil end
                 if w then
-                    -- the way there on foot or by flight (Travel): from
-                    -- Orgrimmar the Sun Rock Retreat route, by wind rider
+
+
                     local d = w[3] == here and Travel(here, px, py, w[1], w[2], playerMap, w.map) or Yards(px, py, w[1], w[2]) + FAR_ZONE * 10
-                    -- nearest (2.0.29): a long way is chosen by all of it (to
-                    -- its next point, then along it to the spot), not by how
-                    -- near its next point is.
-                    -- The stretch to its next point is off the way (a straight
-                    -- line, over whatever lies between): counted two and a
-                    -- half times; a next point on the other level (above or
-                    -- below the Great Lift) is no way at all.
+
+
+
+
+
+
+
                     if route.nearest and route.fdjRest then
-                        d = d * (route.off or 2.5) -- off (2.0.8): more where the straight line is a hillside (the Wetlands' ways)
+                        d = d * (route.off or 2.5)
                         for i = 1, #route do
                             if route[i] == via then d = d + (route.fdjRest[i] or 0) break end
                         end
                         if via.maps and not via.maps[playerMap or 0] then d = d + FAR_ZONE * 10 end
                     end
-                    if r == entry.viaRoute then d = d * (route.nearest and 0.9 or VIA_SWITCH) end -- the route being followed keeps the arrow
+                    if r == entry.viaRoute then d = d * (route.nearest and 0.9 or VIA_SWITCH) end
                     if not bestD or d < bestD then best, bestW, bestVia, bestD = r, w, via, d end
                 end
             end
         end
         entry.viaRoute = best
-        -- Near the spot: straight to it, unless a climb comes first (the
-        -- Messenger Bag is up on the wall, over the heads of those below).
-        -- (dorncave, 2.0.13: nor a point with keep = true, the way up into a
-        -- cave whose mouth is within those yards: Dorn Plainstalker's)
+
+
+
+
         if nearSpot and not (bestVia and (bestVia.climb or bestVia.keep)) then return nil end
-        -- wholeway (2.0.34): what is left of the way after its next point
-        -- (yards along its points to the spot), so the arrow can tell the
-        -- distance to the spot itself, not to the next corner.
+
+
+
         if bestVia then
             local route, rest = routes[best], nil
             if route.fdjRest then
@@ -4934,13 +5974,66 @@ do
         return bestW, bestVia
     end
 
-    -- Distance (yards) and the turn from where the player faces to where the
-    -- arrow points, and the plan (Plan above). nil: no position, or no way.
-    -- spawns (2.0.36): a spot with several places it can be found
-    -- (spot.spawns = { { x, y }, ... }, on the spot's map: Lonebrow's
-    -- Journal): the arrow leads to the nearest not tried yet, kept once the
-    -- player is within 150 yards of it; at it, "Not found? Next spot" sends
-    -- it to the next (after the last, the first again).
+
+
+
+
+
+    function Way.InDirectBox(entry, px, py, here)
+        local vias = entry and entry.spot and Way.ViasFor(entry.spot)
+        local box = type(vias) == "table" and vias.direct
+
+        if type(vias) == "table" and type(vias.boxes) == "table" then
+            for _, one in ipairs(vias.boxes) do
+                local a = SpotWorld({ mapID = vias.mapID, x = one[1], y = one[2] })
+                local b = SpotWorld({ mapID = vias.mapID, x = one[3], y = one[4] })
+                if a and b and a[3] == here and b[3] == here
+                    and px >= math.min(a[1], b[1]) and px <= math.max(a[1], b[1])
+                    and py >= math.min(a[2], b[2]) and py <= math.max(a[2], b[2]) then
+                    return true
+                end
+            end
+            return false
+        end
+
+
+
+
+
+
+
+
+        if type(box) ~= "table" and entry and type(entry.spot) == "table" and type(entry.spot.direct) == "table" then
+            local d = entry.spot.direct
+            if type(d[1]) == "table" then
+                for _, one in ipairs(d) do
+                    local a = SpotWorld({ mapID = entry.spot.mapID, x = one[1], y = one[2] })
+                    local b = SpotWorld({ mapID = entry.spot.mapID, x = one[3], y = one[4] })
+                    if a and b and a[3] == here and b[3] == here
+                        and px >= math.min(a[1], b[1]) and px <= math.max(a[1], b[1])
+                        and py >= math.min(a[2], b[2]) and py <= math.max(a[2], b[2]) then
+                        return true
+                    end
+                end
+                return false
+            end
+            box = { mapID = entry.spot.mapID, x0 = d[1], y0 = d[2], x1 = d[3], y1 = d[4] }
+        end
+        if type(box) ~= "table" then return false end
+        local a = SpotWorld({ mapID = box.mapID, x = box.x0, y = box.y0 })
+        local b = SpotWorld({ mapID = box.mapID, x = box.x1, y = box.y1 })
+        return (a and b and a[3] == here and b[3] == here
+            and px >= math.min(a[1], b[1]) and px <= math.max(a[1], b[1])
+            and py >= math.min(a[2], b[2]) and py <= math.max(a[2], b[2])) and true or false
+    end
+
+
+
+
+
+
+
+
     FDJ.ArrowSpawn = function(entry)
         local spot = entry and entry.spot
         local list = spot and spot.spawns
@@ -4975,27 +6068,27 @@ do
         local px, py, here = PlayerWorld()
         if not px then return nil end
         entry.viaRest = nil
-        local viaWorld, via = NextVia(entry, px, py, here) -- arrowvia
+        local viaWorld, via = NextVia(entry, px, py, here)
         if viaWorld then target = viaWorld end
-        -- Worked out again every half second, or sooner after a jump (a
-        -- hearthstone, a landing).
+
+
         local now = (GetTime and GetTime()) or 0
         local plan = entry.plan
         local moved = entry.plannedX and Yards(px, py, entry.plannedX, entry.plannedY) or math.huge
-        local region = Way.Region(here, PlayerMap(), px, py) -- way
+        local region = Way.Region(here, PlayerMap(), px, py)
         if plan == nil or now - (entry.plannedAt or 0) >= PLAN_EVERY or moved > 25 or (plan and plan.here ~= region) then
-            -- flyfirst (2.0.33): a walked way (Razorfen Kraul's) is for
-            -- walking. When a flight, boat or portal is the quicker way to
-            -- the spot itself, that is taken first (from Theramore's dock
-            -- the gryphon to Ratchet, not the long walk); the walked way
-            -- is picked up again wherever the ride lands.
+
+
+
+
+
             local direct = (via and via.maps) and Plan(entry, px, py, here, SpotWorld(entry.spot)) or nil
-            -- walkfirst (2.0.16, a route with walkfirst = true: the
-            -- Monastery's): the flight master or dock to leave from lies
-            -- further along the walked way (Chillwind Camp's gryphon, coming
-            -- from the Monastery): the way is walked while it leads nearer
-            -- to him (100 yards or more), not the straight line over the
-            -- mountains; the flight is offered once he is near.
+
+
+
+
+
+
             if direct and (direct.fly or direct.ride) and not direct.atMaster and not direct.aboard and direct.x then
                 local routes = ViaRoutes(entry)
                 local route = routes and routes[entry.viaRoute or 0]
@@ -5012,11 +6105,11 @@ do
                     end
                 end
             end
-            -- flyahead (2.0.16, walkfirst routes): a flight that lands on
-            -- the walked way ahead (Southshore to Chillwind Camp, on the
-            -- way to the Monastery) is weighed by the way really left to
-            -- walk, not the straight line: taken when it leaves less than
-            -- FLY_WORTH of it.
+
+
+
+
+
             if via and via.maps and not (direct and (direct.fly or direct.ride or direct.aboard or direct.atMaster)) then
                 local routes = ViaRoutes(entry)
                 local route = routes and routes[entry.viaRoute or 0]
@@ -5035,8 +6128,8 @@ do
                             local w = worlds[i]
                             if w and Yards(w[1], w[2], b[1], b[2]) <= 60 then
                                 local flown = Yards(px, py, a[1], a[2]) + Yards(a[1], a[2], b[1], b[2]) / FLY_SPEED + FLY_EXTRA + route.fdjRest[i]
-                                if flown < walk * FLY_WORTH then
-                                    direct = { here = region, fly = b, flyFrom = a } -- flyfrom (2.1.3)
+                                if flown < walk * FLY_WORTH or walk - flown >= Way.FLY_SAVE then
+                                    direct = { here = region, fly = b, flyFrom = a }
                                     if Yards(px, py, a[1], a[2]) <= AT_MASTER then
                                         direct.atMaster = true
                                     else
@@ -5054,10 +6147,10 @@ do
                 plan = direct
             else
                 plan = Plan(entry, px, py, here, target) or false
-                if plan and via then plan.via, plan.final = via, nil end -- arrowvia: not the spot itself yet
+                if plan and via then plan.via, plan.final = via, nil end
             end
-            -- wholeway (2.0.34): walking to a point on the way (no ride or
-            -- flight first): the rest of the way from it counts too.
+
+
             if plan then
                 plan.rest = (plan.via and not plan.fly and not plan.ride) and entry.viaRest or nil
             end
@@ -5066,7 +6159,7 @@ do
         if not plan then return nil end
         if plan.aboard or plan.atMaster then
             plan.elevator = nil
-            -- dockaim (2.0.11): at the tower, the turn to this ride's own dock
+
             if plan.aboard and plan.dockX and type(GetPlayerFacing) == "function" then
                 local ok, facing = pcall(GetPlayerFacing)
                 facing = ok and Number(facing) or nil
@@ -5075,27 +6168,27 @@ do
             return nil, nil, plan
         end
         local ax, ay = plan.x, plan.y
-        local lift = Way.UndercityLift and Way.UndercityLift(entry, plan, px, py, here, SpotWorld(FDJ.ArrowSpawn(entry) or entry.spot)) -- ucelevator (2.0.7)
+        local lift = Way.UndercityLift and Way.UndercityLift(entry, plan, px, py, here, SpotWorld(FDJ.ArrowSpawn(entry) or entry.spot))
         plan.elevator = lift and true or nil
         if lift then ax, ay = lift[1], lift[2] end
-        -- orgroads (2.0.8): in a city with its roads known, the next corner
+
         local road, roadRest
         if not lift and Way.RoadAim then road, roadRest = Way.RoadAim(entry, plan, px, py, here) end
-        -- walknet (2.0.9, M 16 Nov 2026 in Westfall, the arrow to a tablet in
-        -- Stranglethorn "wants me to go through the mountain"): a walk into
-        -- another zone follows the continent's walking net, corner by corner
-        -- (Systems/WalkNet.lua). A hand-made way (a via) keeps its own corners
-        -- while the player is on it; a corner of it far off in another zone
-        -- (M in Westfall again, "legit nothing changed": the tablet's own way
-        -- starts in Stranglethorn, its nearest corner lay over the mountain)
-        -- is walked to along the net like any place.
-        -- walkgrid (2.0.9, M in the Ruins of Zul'Kunda: "It's just sending me
-        -- through walls"): where a place's ground is known cell by cell, the
-        -- arrow walks round its walls, to a hand-made way's near corner too
-        -- (the last argument: only the cells may lead there, not the net).
-        -- ucway (2.0.11): down into Undercity by the front door (no new
-        -- local: this scope is at Lua's limit)
-        plan.ucIn, plan.ucNet = nil, nil
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        plan.ucIn, plan.ucNet, plan.ucRest = nil, nil, nil
         if not lift and not road and Way.UndercityIn then
             plan.ucIn, plan.ucNet = Way.UndercityIn(entry, plan, px, py, here, SpotWorld(FDJ.ArrowSpawn(entry) or entry.spot))
         end
@@ -5104,12 +6197,30 @@ do
             if road then
                 roadRest = (roadRest or 0) + Yards(plan.ucIn[1], plan.ucIn[2], plan.x, plan.y)
             else
-                road, roadRest = plan.ucIn, Yards(plan.ucIn[1], plan.ucIn[2], plan.x, plan.y)
+                road, roadRest = plan.ucIn, plan.ucRest or Yards(plan.ucIn[1], plan.ucIn[2], plan.x, plan.y)
+            end
+        end
+        plan.swimWay, plan.swimTo = nil, nil
+        if not lift and not road and plan.fly and plan.x and plan.y then
+            local aim, rest = Way.SwimWay(here, px, py, plan.x, plan.y)
+            if aim then road, roadRest, plan.swimWay = aim, rest, true end
+        end
+        if not lift and not road and plan.final and plan.x and plan.y then
+            local aim, rest, way, dir = Way.SwimWay(here, px, py, plan.x, plan.y)
+            if aim and tonumber(way.cost) and tonumber(way.yards) and way.yards > 0 then
+                local net = FDJ.WalkNetYards and FDJ.WalkNetYards(px, py, plan.x, plan.y, here)
+                if not net or (Yards(px, py, aim[1], aim[2]) + rest) / way.yards * way.cost < net then
+                    road, roadRest, plan.swimWay = aim, rest, true
+                    local maps = type(way.maps) == "table" and way.maps or {}
+                    plan.swimTo = Way.MapName(maps[dir == 2 and 1 or 2])
+                end
             end
         end
         if not lift and not road and FDJ.WalkNetAim and plan.x and plan.y
-            and not (Way.ROADS[PlayerMap() or 0] or {}).noNet -- tbroads
-            and not Way.SwimStraight(entry, plan, px, py) then -- swimstraight (2.1.3)
+            and not (Way.ROADS[PlayerMap() or 0] or {}).noNet
+            and not Way.SwimStraight(entry, plan, px, py)
+            and not Way.InDirectBox(entry, px, py, here) then
+            entry.netTrust = (type(plan.via) == "table" and plan.via.netWay) and true or nil
             road, roadRest = FDJ.WalkNetAim(entry, plan.x, plan.y, px, py, here, plan.via and Yards(px, py, plan.x, plan.y) <= 150 or false)
         end
         plan.road = road and true or nil
@@ -5129,7 +6240,7 @@ do
         if type(text) ~= "string" then return nil end
         return FDJ.LocalizeFreeText and FDJ.LocalizeFreeText(text) or text
     end
-    -- "Burned-Out Remains — Westfall" -> "Burned-Out Remains"
+
     local function SpotName(spot)
         local label = FreeText(spot.label) or ""
         return label:match("^(.-)%s+\226\128\148") or label
@@ -5143,23 +6254,24 @@ do
     end
     local function QuestName(spot)
         local title = spot.questTitle
-        if spot.markerType ~= "dungeon" and type(title) == "string" and title ~= "" then return title end
+
+        if (spot.markerType ~= "dungeon" or spot.questNamed) and type(title) == "string" and title ~= "" then return title end
         return nil
     end
-    -- What the NPC is called for /targetexact (nil: not an NPC).
+
     local function NPC(spot)
-        -- (npclocation, 2.0.13, M 19 Nov 2026 targeting Rok'Alim, no picture on
-        -- the arrow: a place on the map, not a quest giver's pin - no raid mark,
-        -- no click macro - can still name the NPC met there: Grenka
-        -- Bloodscreech in her cave, Rok'Alim on his path. Their picture and
-        -- "Kill <name>" go by that name.)
+
+
+
+
+
         if spot and spot.markerType == "location" and type(spot.targetName) == "string" and spot.targetName ~= "" then return spot.targetName end
         if not spot or not IsTargetableNPCMarker(spot) then return nil end
         return QuestGiverName(spot)
     end
-    -- How far below (-) or above (+) the ground around it the spot's NPC
-    -- stands, in yards (nil: at ground level, or not known): FDJ.NPC_FLOORS
-    -- (Data/QuestUpdates.lua), and all of Undercity, under the ruins.
+
+
+
     local FLOOR_MAPS = { [1458] = -100 }
     local function Floor(entry)
         if entry.floor ~= nil then return entry.floor or nil end
@@ -5181,13 +6293,13 @@ do
         return found or nil
     end
 
-    -- getto (2.0.22): "Get to Dalaran" under the yards, while the spot is in a
-    -- city or a named town and the player is not there yet. A spot out in
-    -- the open says nothing: its zone alone would be too broad. The place:
-    -- the city whose map the spot is on; else a town named in the spot's own
-    -- label ("Magus Olvek — Dalaran") or detail; else the flight point
-    -- right by it (the game's own name). Gone once inside: the city's map,
-    -- the place's name as the game calls where one stands, or close by.
+
+
+
+
+
+
+
     Way.GET_TO_CITY = { [1453] = true, [1454] = true, [1455] = true, [1456] = true, [1457] = true, [1458] = true }
     Way.GET_TO_PLACES = {
         "Dalaran", "Southshore", "Tarren Mill", "Hammerfall", "Refuge Pointe", "Kargath", "Ratchet",
@@ -5202,16 +6314,64 @@ do
         "Auberdine", "Stonetalon Peak", "Talonbranch Glade", "Bloodvenom Post", "Nighthaven", "Cenarion Hold",
         "Dolanaar", "Stonewatch", "Raven Hill", "Westbrook Garrison", "Steamwheedle Port", "Mudsprocket",
     }
-    Way.GET_TO_NODE = 200 -- yards: a flight point this close to the spot names its place
-    Way.GET_TO_IN = 150   -- yards: this close to the spot counts as there
-    Way.GET_TO_OUT = 220  -- yards: and this far, as gone again
+    Way.GET_TO_NODE = 200
+    Way.GET_TO_IN = 150
+    Way.GET_TO_OUT = 220
+
+
+
+
+
+
+
+
+    function Way.District(entry)
+        local spot = entry and entry.spot
+        if type(spot) ~= "table" then return "" end
+        if entry.district == nil then
+            local list = FDJ.CITY_DISTRICTS and FDJ.CITY_DISTRICTS[tonumber(spot.mapID) or 0]
+            local name = type(spot.targetName) == "string" and spot.targetName ~= "" and spot.targetName
+                or (type(spot.label) == "string" and (spot.label:match("^%s*(.-)%s+\226\128\148") or spot.label)) or nil
+            entry.district = (list and name and list[name]) or false
+        end
+        local english = entry.district
+        if not english then return "" end
+        local names = FDJ.CITY_DISTRICT_NAMES and FDJ.CITY_DISTRICT_NAMES[english] or {}
+        if type(GetSubZoneText) == "function" then
+            local okT, text = pcall(GetSubZoneText)
+            if okT and type(text) == "string" and text ~= "" and not (type(issecretvalue) == "function" and issecretvalue(text)) then
+                if text == english then return "" end
+                for _, localized in pairs(names) do
+                    if text == localized then return "" end
+                end
+            end
+        end
+        local lang = FDJ.GetLanguage and FDJ.GetLanguage() or "enUS"
+        return names[lang] or english
+    end
     function Way.GetTo(entry)
         local spot = entry and entry.spot
         if type(spot) ~= "table" then return "" end
-        -- (nogetto, 2.0.13, M 19 Nov 2026 on Rok'Alim's path: "Why does it
-        -- say get to Thalanaar?": his path's far end is near that flight
-        -- point, but the place to go is the path itself: spot.noGetTo)
+
+
+
         if spot.noGetTo then return "" end
+
+
+
+
+        if spot.getToKey then
+            local w = SpotWorld(spot)
+            local px, py, here = PlayerWorld()
+            if w and px and here == w[3] then
+                local d = Yards(px, py, w[1], w[2])
+                if d <= Way.GET_TO_IN then entry.getToThere = true elseif d >= Way.GET_TO_OUT then entry.getToThere = nil end
+            else
+                entry.getToThere = nil
+            end
+            if entry.getToThere then return "" end
+            return FDJ.L(spot.getToKey)
+        end
         if entry.getTo == nil then
             local found = false
             local city = tonumber(spot.mapID)
@@ -5250,7 +6410,7 @@ do
         if place.city then
             local okMap, mapID = false, nil
             if C_Map and type(C_Map.GetBestMapForUnit) == "function" then okMap, mapID = pcall(C_Map.GetBestMapForUnit, "player") end
-            if okMap and Number(mapID) == place.city then return "" end
+            if okMap and Number(mapID) == place.city then return Way.District(entry) end
         else
             for _, fn in ipairs({ GetSubZoneText, GetMinimapZoneText, GetRealZoneText, GetZoneText }) do
                 if type(fn) == "function" then
@@ -5277,24 +6437,34 @@ do
         return FDJ.L("ARROW_GET_TO", place.name)
     end
 
-    -- The plan's next thing to do, in words ("" when it is just walking).
-    -- flyicon (2.0.8, M): "Fly to ..." starts with the cursor the game shows
-    -- over a flight master (Interface\Cursor\Taxi). No new local here: this
-    -- file is at Lua's limit of 200 locals in one scope.
+
+
+
+
     local function Doing(plan)
         if not plan then return "" end
-        -- flyfrom (2.1.3, M 21 Nov 2026 at Aerie Peak, "Fly to Menethil
-        -- Harbor": "I don't know which flight path it wants me to take"):
-        -- on the way to the flight master, where the flight leaves from too.
+
+        if plan.fly and plan.flyFrom and plan.flyFrom.unfound and type(plan.flyFrom.name) == "string" and plan.flyFrom.name ~= "" then
+            return "|TInterface\\Cursor\\Taxi:0|t " .. FDJ.L("ARROW_GET_FLIGHT_PATH", plan.flyFrom.name)
+        end
+
+
+
+        if plan.swimWay and not plan.fly and type(plan.swimTo) == "string" and plan.swimTo ~= "" then
+            return FDJ.L("ARROW_SWIM_TO", plan.swimTo)
+        end
+        if plan.fly and plan.flyFrom and not plan.atMaster and plan.swimWay and type(plan.flyFrom.name) == "string" and plan.flyFrom.name ~= "" then
+            return "|TInterface\\Cursor\\Taxi:0|t " .. FDJ.L("ARROW_SWIM_FLY", plan.flyFrom.name, plan.fly.name or "")
+        end
         if plan.fly and plan.flyFrom and not plan.atMaster and type(plan.flyFrom.name) == "string" and plan.flyFrom.name ~= "" then
             return "|TInterface\\Cursor\\Taxi:0|t " .. FDJ.L("ARROW_FLY_FROM", plan.flyFrom.name, plan.fly.name or "")
         end
         if plan.fly then return "|TInterface\\Cursor\\Taxi:0|t " .. FDJ.L("ARROW_FLY", plan.fly.name or "") end
         local ride = plan.ride
-        if not ride then -- arrowvia: the point on the way
-            -- labelnear (2.1.1, the Dor'Danil Barrow Den's "Into the barrow
-            -- den" not shown from Stonetalon): a point's label only within
-            -- via.labelNear yards of it
+        if not ride then
+
+
+
             local via = plan.via
             if via and tonumber(via.labelNear) then
                 local w = SpotWorld(via)
@@ -5303,17 +6473,17 @@ do
             end
             return via and FreeText(via.label) or ""
         end
-        -- way: the place it lands at ("Rut'theran Village", "Auberdine").
+
         if not ride.toName or ride.toName == "" then ride.toName = Way.PlaceAt(ride.to[1], ride.to[2], ride.to[3]) end
         if ride.kind == "portal" then return FDJ.L("ARROW_PORTAL", ride.toName) end
         return FDJ.L(ride.kind == "zeppelin" and "ARROW_ZEPPELIN" or "ARROW_BOAT", ride.toName)
     end
 
-    local manual          -- the spot last shown on the map
-    local follows = {}    -- [source] = the spot a tracked chain page is at
-    local shown           -- what the arrow points at now
+    local manual
+    local follows = {}
+    local shown
     local frame
-    -- spawns (2.0.36): "Not found? Next spot" (FDJ.ArrowSpawn, above).
+
     FDJ.NextArrowSpawn = function()
         local entry = shown
         local list = entry and entry.spot and entry.spot.spawns
@@ -5326,7 +6496,7 @@ do
         entry.spawnLocked, entry.spawnAt = nil, nil
         entry.plan, entry.plannedAt, entry.viaRoute = nil, nil, nil
         local f = _G.ForeverDungeonJournalArrow
-        if f then f.fdjWait = 0 end -- redrawn on the next frame
+        if f then f.fdjWait = 0 end
     end
     local Choose
 
@@ -5340,12 +6510,12 @@ do
         Choose()
     end
 
-    -- Right-click: a chain followed since Show on Map (1.9.9, not tracked)
-    -- stops, its spot shown on the map and all; else as when reached (a
-    -- tracked chain's spot steps aside until its next step).
+
+
+
     local function Dismiss(entry)
         if not entry then return end
-        if entry.source == "corpse" then -- corpserun: hidden until alive again
+        if entry.source == "corpse" then
             Way.corpseOff = true
             Choose()
             return
@@ -5360,8 +6530,8 @@ do
         Reached(entry)
     end
 
-    -- A click targets and marks the NPC (the map pins' own macro), set up
-    -- out of combat only (the click does nothing in combat).
+
+
     local NOTHING = { markerType = "location" }
     local function ClickTargets(f, spot)
         if not f._fdjCanTarget then return end
@@ -5371,11 +6541,11 @@ do
         if InCombatLockdown and InCombatLockdown() then return end
         ConfigureTargetAndMarkAction(f, name and spot or NOTHING, false)
         f.fdjClickKey = key
-        f.fdjTargets = name ~= nil -- a left-click targets the NPC (and does not open the map)
+        f.fdjTargets = name ~= nil
     end
 
-    -- flybar (2.1.1): the flight's bar (and icon, unless keepIcon) away, the
-    -- way line back under the yards.
+
+
     function Way.FlyBarOff(f, keepIcon)
         if f.taxiBar and f.taxiBar:IsShown() then f.taxiBar:Hide() end
         if f.taxiIcon and not keepIcon and f.taxiIcon:IsShown() then f.taxiIcon:Hide() end
@@ -5386,18 +6556,33 @@ do
         end
     end
     local function Redraw(f)
+        if FDJ.ArrowOnWay then FDJ.ArrowOnWay(f, nil) end
         local entry = shown
         if not entry then
             f:Hide()
             return
         end
         local inside = InInstance()
+
+
+
+
+
+
+
+
+        if (type(entry.spot.goalLines) == "table" and not inside) ~= (f.fdjGoalBig == true) then
+            f.fdjGoalBig = (type(entry.spot.goalLines) == "table" and not inside) or nil
+            FDJ.ArrowGoalFont(f)
+            if not f.fdjGoalBig then FDJ.ArrowGoalBox(f, false) end
+        end
         if not inside and OnTaxi() then
-            -- In the air: how long the flight still takes (as long as it took
-            -- last time; a guess the first time; else the time so far).
+            Way.onTaxiAt = (GetTime and GetTime()) or 0
+
+
             ClickTargets(f, nil)
             f.arrow:Hide()
-            if f.swords then f.swords:Hide() end -- killswords
+            if f.swords then f.swords:Hide() end
             if f.fdjHidden then
                 f.fdjHidden = false
                 f:SetAlpha(1)
@@ -5408,11 +6593,11 @@ do
             flight.up = flight.up or now
             local gone = now - flight.up
             local took = flight.from and flight.to and FlightTimes()[flight.from .. ">" .. flight.to]
-            -- Past the count-down's end (a slower flight than thought):
-            -- nothing, not 0:00 for the rest of the way.
-            -- flybar (2.1.1): the time left as the yellow bar emptying (and on
-            -- it), the flight master icon where the arrow was. No time to go
-            -- by (a flight never timed nor guessed): the time so far, as before.
+
+
+
+
+
             local total = (type(took) == "number" and took) or (type(flight.guess) == "number" and flight.guess) or nil
             if f.taxiIcon then f.taxiIcon:Show() end
             if f.taxiBar and total and total > 0 then
@@ -5438,51 +6623,62 @@ do
             end
             f.route:SetText(flight.to and FDJ.L("ARROW_FLYING", PlaceName(flight.to)) or "")
             f.hearth:SetText("")
-            if f.skipNow then f.skipNow:Hide() end -- skipnow
+            if f.skipNow then f.skipNow:Hide() end
             return
         end
-        Way.FlyBarOff(f) -- flybar: landed
+        Way.FlyBarOff(f)
         local distance, turn, plan
         if not inside then distance, turn, plan = Measure(entry) end
-        local final = plan and plan.final and not plan.elevator and not plan.road -- ucelevator, orgroads: at the elevator / a corner is not at the spot
-        -- An NPC under the ground (or up a tower): standing over them outside
-        -- is not there yet.
+        local final = plan and plan.final and not plan.elevator and not plan.road
+
+
         local floor = final and distance and distance <= FLOOR_NEAR and Floor(entry) or nil
         local below = floor ~= nil and floor < 0 and not Indoors()
         local above = floor ~= nil and floor > 0
-        -- spawns (2.0.36): standing at one of a spot's places: the arrow stays,
-        -- with "Not found? Next spot" under it.
+
+
         local spawnHere = type(entry.spot.spawns) == "table" and #entry.spot.spawns > 1
             and distance ~= nil and final and not below and distance <= ARRIVED + 4 or false
         if distance and final and not below and distance <= ARRIVED and entry.source == "manual" and not spawnHere then
             Reached(entry)
             return
         end
-        -- A chain's spot steps out of the way while the player stands at it,
-        -- and comes back if they walk off before the step moves on.
+
+
         local near = distance ~= nil and final and not below and (distance <= ARRIVED or (f.fdjNear and distance <= ARRIVED + 4)) or false
         f.fdjNear = near
-        -- questrp (2.0.8): while the NPC's scene runs, the arrow stays at him
+
+
+
+        if entry.spot.crumbQuest and not inside and distance then
+            if near then
+                entry.crumbAt = true
+            elseif entry.crumbAt and distance > ARRIVED + 30 then
+                entry.crumbAt = nil
+                if FDJ.RouteCrumbPassed then FDJ.RouteCrumbPassed(entry.spot.crumbQuest) end
+            end
+        end
+
         local hide = inside or (near and not spawnHere and not (FDJ.ArrowRPWait and FDJ.ArrowRPWait(NPC(entry.spot))))
-        if f.skipNow then f.skipNow:SetShown(entry.spot.skipQuest ~= nil and not inside) end -- skipnow (2.0.13)
+        if f.skipNow then f.skipNow:SetShown(entry.spot.skipQuest ~= nil and not inside) end
         if f.nextSpawn then
             f.nextSpawn:SetShown(spawnHere and not inside)
             if spawnHere then
                 f.nextSpawn:SetText(FDJ.L("ARROW_NEXT_SPAWN", (entry.spawnAt or 1) + 1 > #entry.spot.spawns and 1 or (entry.spawnAt or 1) + 1, #entry.spot.spawns))
             end
         end
-        -- goalhere (2.0.9, M 16 Nov 2026): at the place to kill / collect the
-        -- arrow stays, standing right at its spot too.
+
+
         if type(entry.spot.goalLines) == "table" then hide = inside end
-        -- pickup (2.0.9, M 16 Nov 2026 at the tablets: "I don't like how the
-        -- arrow disappears when reaching a pick up item, it should just
-        -- switch to text: Pick it up"): at a thing to pick up the arrow stays.
+
+
+
         if entry.spot.pickUp then hide = inside end
-        -- talkto (2.0.9, M 16 Nov 2026 at Nogg and Sovik in Orgrimmar, two
-        -- quest givers side by side: "Let's just stop making the arrow
-        -- disappear ... once we are close, just have the explanation of
-        -- what we have to do ... talk to X NPC"): the arrow no longer goes
-        -- away at its spot; there it says who to talk to.
+
+
+
+
+
         hide = inside
         if hide ~= f.fdjHidden then
             f.fdjHidden = hide
@@ -5490,42 +6686,47 @@ do
             f:EnableMouse(not hide)
         end
         ClickTargets(f, (not hide and final and distance and distance <= NEAR_NPC) and entry.spot or nil)
-        if FDJ.ArrowItemButton then FDJ.ArrowItemButton(f, (not hide) and entry.spot or nil) end -- arrowitem (2.0.13)
-        -- npcicon (2.0.13)
+
+
+        local useLater = entry.spot.useAtGoal and type(entry.spot.goalLines) ~= "table"
+        if FDJ.ArrowItemButton then FDJ.ArrowItemButton(f, ((not hide) and not useLater) and entry.spot or nil) end
+
         if f.npc then
-            -- (seenportrait, 2.0.13: a spot with seenPortrait = true - Rok'Alim on
-            -- his patrol - shows the NPC's picture as soon as the game shows him
-            -- (target, mouseover, nameplate), wherever the arrow's spot is)
+
+
+
             local on = ((f.fdjTargets or (entry.spot.seenPortrait and FDJ.ArrowNpcSeen and FDJ.ArrowNpcSeen(f, NPC(entry.spot)))) and not hide) and true or false
             if on ~= (f.fdjNpcOn or false) then
                 f.fdjNpcOn, f.fdjNpcUnit, f.fdjNpcAt = on, nil, nil
                 f.npc:SetShown(on)
                 f.title:SetText((on and "" or (f.fdjMark or "")) .. (f.fdjName or ""))
-                -- npcbig (2.0.16): the picture is bigger (32, was 22), left of the
-                -- name and level with it; a short name moves it out past the
-                -- line under it (FDJ.ArrowPlacePicture), so the two never overlap.
+
+
+
                 f.fdjPicKey = nil
                 FDJ.ArrowPlacePicture(f, on)
-                -- npchover (2.0.16, picture only 2.0.17): the mouse already on the
-                -- arrow when the NPC comes in reach (or goes): the next frame's
-                -- check picks the glow (on the picture) or the tooltip again,
-                -- the tooltip rebuilt for the new click.
+
+
+
+
                 if f.npcHl and not on then f.npcHl:Hide() end
                 f.fdjHoverState = nil
             end
-            -- portraitfirst (2.0.14): the NPC's portrait before any click, as the
-            -- journal's boss portraits are made: a hidden model of the NPC
-            -- (FDJ.ARROW_NPC_IDS, by name) tells its display, whose portrait
-            -- the game draws. Looked up as soon as the arrow leads to the NPC,
-            -- so it is there by the time the NPC is in reach.
+
+
+
+
+
             do
-                local npcID = FDJ.ARROW_NPC_IDS and FDJ.ARROW_NPC_IDS[NPC(entry.spot) or ""]
+
+                local npcID = not (FDJ.ARROW_NPC_ICONS and FDJ.ARROW_NPC_ICONS[NPC(entry.spot) or ""])
+                    and FDJ.ARROW_NPC_IDS and FDJ.ARROW_NPC_IDS[NPC(entry.spot) or ""] or nil
                 FDJ.arrowDisplayIDs = FDJ.arrowDisplayIDs or {}
-                -- loadpause (2.0.7): not during a loading screen or the first
-                -- seconds after it (FDJ.PauseArrowLookup puts the model away).
-                -- portraitretry (2.0.18): a look another page already learned
-                -- (saved) is used at once; a lookup that gave up is tried again
-                -- half a minute later instead of never.
+
+
+
+
+
                 if npcID and FDJ.arrowDisplayIDs[npcID] == nil and type(ForeverDungeonJournalDB) == "table"
                     and type(ForeverDungeonJournalDB.displayIDs) == "table"
                     and tonumber(ForeverDungeonJournalDB.displayIDs[npcID]) then
@@ -5541,51 +6742,51 @@ do
                     local now = (GetTime and GetTime()) or 0
                     if f.fdjResolving ~= npcID then
                         f.fdjResolving, f.fdjResolveAt, f.fdjResolveTries = npcID, now, 1
-                        -- ownmodel (2.0.13, M 19 Nov 2026: Mithera's arrow with
-                        -- Magister Kirandis's face): each lookup its own hidden
-                        -- model (FDJ.ArrowTakeModel), so the last NPC's model
-                        -- still loading can no longer be read as this one's.
+
+
+
+
                         FDJ.ArrowFreeModel(f)
                         f.model = FDJ.ArrowTakeModel()
                         FDJ.arrowLookupFrame = f
                         if f.model then
                             f.model:Show()
                             if f.model.ClearModel then pcall(f.model.ClearModel, f.model) end
-                            FDJ.ArrowModelAsk(f.model) -- arrowsafe
+                            FDJ.ArrowModelAsk(f.model)
                             if not pcall(f.model.SetCreature, f.model, npcID) then FDJ.arrowDisplayIDs[npcID] = false end
                         else
                             FDJ.arrowDisplayIDs[npcID] = false
                         end
                     elseif f.model then
                         local okD, display = pcall(f.model.GetDisplayInfo, f.model)
-                        if okD and type(display) == "number" and display > 0 and FDJ.ArrowModelGood(f.model, display) then -- arrowsafe
+                        if okD and type(display) == "number" and display > 0 and FDJ.ArrowModelGood(f.model, display) then
                             FDJ.arrowDisplayIDs[npcID] = display
                             f.fdjResolving, f.fdjNpcUnit, f.fdjNpcAt = nil, nil, nil
-                            if type(ForeverDungeonJournalDB) == "table" then -- portraitretry: kept for next time
+                            if type(ForeverDungeonJournalDB) == "table" then
                                 ForeverDungeonJournalDB.displayIDs = ForeverDungeonJournalDB.displayIDs or {}
                                 ForeverDungeonJournalDB.displayIDs[npcID] = display
                             end
-                            FDJ.ArrowFreeModel(f) -- ownmodel
+                            FDJ.ArrowFreeModel(f)
                         elseif now - (f.fdjResolveAt or now) >= 2.5 then
-                            -- portraitretry (2.0.18): ask again, as the trash mob
-                            -- portraits do: an NPC this client has not met comes
-                            -- in a moment after the server answers, and one ask
-                            -- was never answered. 12 asks, then the mark for
-                            -- half a minute and the asking starts over.
+
+
+
+
+
                             f.fdjResolveTries = (f.fdjResolveTries or 1) + 1
                             f.fdjResolveAt = now
                             local asked = false
                             if f.fdjResolveTries <= 12 then
                                 if f.model.ClearModel then pcall(f.model.ClearModel, f.model) end
-                                FDJ.ArrowModelAsk(f.model) -- arrowsafe
+                                FDJ.ArrowModelAsk(f.model)
                                 asked = pcall(f.model.SetCreature, f.model, npcID)
                             end
                             if not asked then
-                                FDJ.arrowDisplayIDs[npcID] = false -- the mark meanwhile
+                                FDJ.arrowDisplayIDs[npcID] = false
                                 FDJ.arrowDisplayRetry = FDJ.arrowDisplayRetry or {}
                                 FDJ.arrowDisplayRetry[npcID] = now + 30
                                 f.fdjResolving = nil
-                                FDJ.ArrowFreeModel(f) -- ownmodel
+                                FDJ.ArrowFreeModel(f)
                             end
                         end
                     end
@@ -5611,35 +6812,41 @@ do
                         if not unit and C_NamePlate and type(C_NamePlate.GetNamePlates) == "function" then
                             local okP, plates = pcall(C_NamePlate.GetNamePlates)
                             for _, plate in ipairs(okP and type(plates) == "table" and plates or {}) do
-                                local token = plate and (plate.namePlateUnitToken or (plate.UnitFrame and plate.UnitFrame.unit)) -- (arrowsafe: either)
+                                local token = plate and (plate.namePlateUnitToken or (plate.UnitFrame and plate.UnitFrame.unit))
                                 if Is(token) then unit = token break end
                             end
                         end
                     end
                     local npcID = name and FDJ.ARROW_NPC_IDS and FDJ.ARROW_NPC_IDS[name]
-                    if unit and npcID and FDJ.ArrowLearnFromUnit then FDJ.ArrowLearnFromUnit(npcID, unit) end -- arrowsafe
+                    if unit and npcID and FDJ.ArrowLearnFromUnit then FDJ.ArrowLearnFromUnit(npcID, unit) end
                     local display = npcID and FDJ.arrowDisplayIDs and FDJ.arrowDisplayIDs[npcID] or nil
                     local key = unit or (display and ("display" .. display)) or "none"
                     if key ~= f.fdjNpcUnit or unit then
                         f.fdjNpcUnit = key
                         local drawn = false
-                        if unit and type(SetPortraitTexture) == "function" then
+
+
+
+
+
+                        drawn = FDJ.ArrowObjectIcon(f, FDJ.ARROW_NPC_ICONS and FDJ.ARROW_NPC_ICONS[name or ""])
+                        if not drawn and unit and type(SetPortraitTexture) == "function" then
                             f.npc:SetTexCoord(0, 1, 0, 1)
                             drawn = pcall(SetPortraitTexture, f.npc, unit)
                         end
-                        if not drawn and display then -- portraitfirst
+                        if not drawn and display then
                             f.npc:SetTexCoord(0, 1, 0, 1)
                             drawn = pcall(SetPortraitTextureFromCreatureDisplayID, f.npc, display)
                         end
-                        -- objectmark (2.1.3, M 21 Nov 2026 at the Battered Dwarven
-                        -- Skeleton: "when I get close to items on the floor that I have
-                        -- to click to complete the quest ... I get the raid mark. I don't
-                        -- like it. The raid mark should just be the yellow question mark
-                        -- to turn in the quest itself"): a thing to click, no NPC (none
-                        -- of that name in FDJ.ARROW_NPC_IDS; a raid mark can't go on
-                        -- it): the quest's own mark, big, in place of the picture - the
-                        -- yellow ? where it is handed in, the ! where it starts, the
-                        -- blue ? of a repeatable - and nothing where it is only clicked.
+
+
+
+
+
+
+
+
+
                         if not drawn and not npcID then
                             local art = type(f.fdjMark) == "string" and f.fdjMark:match("^|T(.-):") or nil
                             if art then
@@ -5664,48 +6871,49 @@ do
         end
         if hide then return end
         local doing = Doing(plan)
-        -- routeauto (2.0.8): the flight the arrow says to take, for
-        -- Systems/RouteAuto.lua (no new local: this scope is at Lua's limit).
+
+
         FDJ.arrowFly, FDJ.arrowFlyAt = plan and plan.fly or nil, (GetTime and GetTime()) or 0
-        -- lootitem (2.0.36): the item that starts the quest is in the bags
-        -- but the quest is not taken yet: say to use it.
+
+
         local use = entry.spot.useItem
         if type(use) == "table" and (doing == nil or doing == "") then
             doing = "|cff59ff59" .. FDJ.L("ARROW_USE_ITEM", FreeText(use[2]) or use[2]) .. "|r"
         end
-        -- way: the hearthstone, when it is the quicker way: a line of its
-        -- own under the next step (or in its place when there is none).
+
+
         local hearth = plan and plan.hearth and FDJ.L("ARROW_HEARTH", plan.hearth) or ""
         if plan and (plan.aboard or plan.atMaster) then
             f.distance:SetText(doing)
             f.route:SetText("")
             f.hearth:SetText("")
         elseif distance then
-            -- wholeway (2.0.34): on a way walked point by point, the yards
-            -- to the spot itself along it, not to the next corner (to the
-            -- flight master or the dock when a ride comes first, as before).
+
+
+
             f.distance:SetText(FDJ.L("ARROW_DISTANCE", math.floor(distance + ((plan and plan.rest) or 0) + 0.5)))
-            -- upstairs (2.0.8): an NPC up the stairs (FDJ.NPC_UPSTAIRS), once
-            -- its portrait shows: "Go upstairs" (no new local: at Lua's limit)
+
+
             local step = (below and FDJ.L("ARROW_BELOW")) or (above and FDJ.L("ARROW_ABOVE"))
-                or (FDJ.ArrowRPWait and FDJ.ArrowRPWait(NPC(entry.spot))) -- questrp (2.0.8)
+                or Way.DirectLine(entry)
+                or (FDJ.ArrowRPWait and FDJ.ArrowRPWait(NPC(entry.spot)))
                 or (f.fdjNpcOn and FDJ.NPC_UPSTAIRS and FDJ.NPC_UPSTAIRS[NPC(entry.spot) or ""] and FDJ.L("ARROW_GO_UP")) or doing
-            -- hearthfirst (2.0.13, M 19 Nov 2026 in Dalaran, "Fly to Undercity"
-            -- over "Hearth to Freewind Post": "one might get confused ... let's
-            -- just always use the option that's faster first"): the hearthstone
-            -- the quicker way: that line alone, in place of the way's own (the
-            -- flight, the boat, where to get to); the way shows when it is on
-            -- cooldown or no quicker.
+
+
+
+
+
+
             if hearth ~= "" then step, hearth = "|cff8fd0ff" .. hearth .. "|r", "" end
-            -- getto (2.0.22): the place to get to, on its own line under the
-            -- yards, the next step (if any) under it.
+
+
             local getTo = Way.GetTo(entry)
-            -- onedest (2.0.7): "Take the zeppelin to Orgrimmar" / "Fly to
-            -- Undercity" already names where to: no "Get to Orgrimmar" over
-            -- it. It shows again once the ride or flight is behind.
-            if plan and (plan.fly or plan.ride or plan.hearth) then getTo = "" end -- (hearthfirst: nor over the hearthstone)
+
+
+
+            if plan and (plan.fly or plan.ride or plan.hearth) then getTo = "" end
             if plan and plan.elevator and not plan.hearth then
-                -- ucelevator (2.0.7): the ride first, how to get out under it
+
                 local lift = FDJ.L("ARROW_ELEVATOR")
                 step = (step ~= "" and (step .. "\n" .. lift)) or lift
             elseif getTo ~= "" then
@@ -5715,39 +6923,52 @@ do
             f.hearth:SetText(hearth)
         else
             f.distance:SetText(entry.zone)
-            f.route:SetText(Way.GetTo(entry)) -- getto (2.0.22)
+            f.route:SetText(Way.GetTo(entry))
             f.hearth:SetText("")
         end
-        -- goalhere (2.0.9): there: what to kill / collect in place of the
-        -- yards (as the tracker shows it), nothing about the way; the arrow
-        -- keeps pointing into the area (not while standing on its spot).
+
+
+
         if type(entry.spot.goalLines) == "table" then
-            f.distance:SetText(#entry.spot.goalLines > 0 and table.concat(entry.spot.goalLines, "\n") or (FreeText(entry.spot.detail) or ""))
+            f.distance:SetText(#entry.spot.goalLines > 0 and table.concat(entry.spot.goalLines, "\n") or Way.TwoLines(FreeText(entry.spot.detail) or ""))
+
+
+
+            if entry.spot.goalLines.detail and #entry.spot.goalLines > 0 and (FreeText(entry.spot.detail) or "") ~= "" then
+                f.distance:SetText("|cff59ff59" .. Way.TwoLines(FreeText(entry.spot.detail)):gsub("\n", "|r\n|cff59ff59") .. "|r\n" .. (f.distance:GetText() or ""))
+            end
+
+
+
+            if FDJ.arrowTrackerDocked and #entry.spot.goalLines > 0 then
+                local here = (entry.spot.goalLines.detail and FreeText(entry.spot.detail)) or ""
+                f.distance:SetText(here ~= "" and ("|cff59ff59" .. Way.TwoLines(here):gsub("\n", "|r\n|cff59ff59") .. "|r") or "")
+            end
             f.route:SetText("")
             f.hearth:SetText("")
             FDJ.arrowFly = nil
-            -- nopointhere (2.0.9, M 16 Nov 2026 at the Balia'mah Ruins, Troll
-            -- Witchery's trolls in front of him: "my character is literally
-            -- facing where he has to go, but the arrow points to go back"):
-            -- the place is an area (its spot is only the middle of where the
-            -- mobs stand, here 200 yards behind him), so inside it nothing
-            -- points anywhere: the name and what to kill / collect only.
+
+
+
+
+
+
             turn = nil
         end
-        -- pickup (2.0.9): standing at a thing to pick up: "Pick it up" in
-        -- place of the yards, no pointer. swimunder (2.0.9, M at The Second
-        -- Troll Legend, on the bottom of the Vile Reef: "here it should say
-        -- Swim underwater, once water has been reached"): a thing lying under
-        -- water, the player in the water and near it: "Swim underwater" under
-        -- the yards, and over "Pick it up" right above it.
+
+
+
+
+
+
         if entry.spot.pickUp and not inside and not (type(entry.spot.goalLines) == "table") then
             if entry.spot.underwater and distance and distance <= 150
                 and type(IsSwimming) == "function" and select(2, pcall(IsSwimming)) == true then
                 if near then
-                    -- divedown (M over the tablet, "it's telling me to pick it up
-                    -- now but I'm still so far up in the water"): the game tells
-                    -- an addon no height, so over the thing it says to dive, and
-                    -- where to pick it up, not that it is in reach.
+
+
+
+
                     f.distance:SetText("|cff8fd0ff" .. FDJ.L("ARROW_DIVE_DOWN") .. "|r\n|cff59ff59" .. FDJ.L("ARROW_PICK_UP_BOTTOM") .. "|r")
                     f.route:SetText("")
                     f.hearth:SetText("")
@@ -5762,87 +6983,240 @@ do
                 turn = nil
             end
         end
-        -- talkto (2.0.9): at the spot of an NPC: "Talk to <NPC>" in place
-        -- of the yards, no pointer (not while the NPC's scene runs, at a
-        -- place to kill / collect, a thing to pick up or one of several
-        -- places to look).
+
+
+
+
         if near and not inside and not spawnHere and not entry.spot.pickUp and type(entry.spot.goalLines) ~= "table"
             and NPC(entry.spot) and not (FDJ.ArrowRPWait and FDJ.ArrowRPWait(NPC(entry.spot))) then
-            -- arrowkill (2.0.13, M 18 Nov 2026 at Ricter: "these NPCs need to be killed, so the text should not be talk to"): a spot with kill = true
-            f.distance:SetText("|cff59ff59" .. FDJ.L(entry.spot.kill and "ARROW_KILL" or "ARROW_TALK_TO", FreeText(NPC(entry.spot)) or NPC(entry.spot)) .. "|r")
+
+
+
+            f.distance:SetText("|cff59ff59" .. (entry.spot.nearKey and FDJ.WrapHint(FDJ.L(entry.spot.nearKey))
+                or FDJ.L(entry.spot.kill and "ARROW_KILL" or "ARROW_TALK_TO", FreeText(NPC(entry.spot)) or NPC(entry.spot))) .. "|r")
             f.route:SetText("")
             f.hearth:SetText("")
             turn = nil
         end
-        -- swimplace (2.1.3, M 21 Nov 2026 swimming to the Drowned City's
-        -- cavern for Locating the Lost City: "It should say swim underwater,
-        -- by the way"): a place under water that is no thing to pick up
-        -- (spot.underwater): swimming within 150 yards of it, "Swim
-        -- underwater" under the yards.
+
+
+
+
+
+
+
+        if entry.spot.ghostTalk and not inside then
+            local okD, dead = pcall(UnitIsDeadOrGhost, "player")
+            local text
+            if okD and dead then
+                text = FDJ.L("ARROW_TALK_GHOST", FreeText(NPC(entry.spot)) or NPC(entry.spot) or tostring(entry.spot.targetName or ""))
+            elseif distance and distance <= 150 then
+                text = FDJ.L("ARROW_DIE_LAVA")
+            end
+            if text and near then
+                f.distance:SetText("|cff59ff59" .. text .. "|r")
+                f.route:SetText("")
+                f.hearth:SetText("")
+            elseif text then
+                f.route:SetText("|cff8fd0ff" .. text .. "|r")
+            end
+        end
+
+
+
+
+
         if entry.spot.underwater and not entry.spot.pickUp and not inside
             and not (type(entry.spot.goalLines) == "table") and distance and distance <= 150
             and type(IsSwimming) == "function" and select(2, pcall(IsSwimming)) == true then
             f.route:SetText("|cff8fd0ff" .. FDJ.L("ARROW_SWIM_UNDER") .. "|r")
         end
-        -- upstairs (2.0.13, M 18 Nov 2026 at Kegan Darkmar, on the upper floor
-        -- of the camp's big house: "if the arrow could understand that we
-        -- need to get upstairs"): the game tells an addon no height, so a
-        -- spot with upstairs = true says so near it: "Go upstairs" under the
-        -- yards, and over "Kill <name>" at the spot itself.
-        -- upnpc (2.1.1, M 20 Nov 2026 in Farholde Keep under Ashe Amberhall:
-        -- "here it should say to go upstairs"): an NPC of FDJ.NPC_UPSTAIRS
-        -- gets it too, whichever of the NPC's spots the arrow leads to.
+
+
+
+
+
+
+
+
         if (entry.spot.upstairs or (FDJ.NPC_UPSTAIRS and FDJ.NPC_UPSTAIRS[NPC(entry.spot) or ""]))
             and not inside and distance and distance <= 60 then
-            if near then
+
+
+
+
+            if near or (entry.spot.useAtGoal and type(entry.spot.goalLines) == "table") then
                 f.distance:SetText("|cff8fd0ff" .. FDJ.L("ARROW_UPSTAIRS") .. "|r\n" .. (f.distance:GetText() or ""))
             else
                 f.route:SetText("|cff8fd0ff" .. FDJ.L("ARROW_UPSTAIRS") .. "|r")
             end
         end
-        -- spothint (2.0.13, M 18 Nov 2026 at the Warden's Footlocker: "it
-        -- should say open the box in the house for the key"): a spot's own
-        -- line (spot.hint), near it: under the yards, and over "Pick it up"
-        -- at the spot itself.
-        -- grouphint (2.0.13): a line shown at any distance (spot.hintAlways), over the yards
-        -- (plankjump, 2.0.13: spot.hintKey, the line in the player's language)
-        if (type(entry.spot.hint) == "string" or entry.spot.hintKey) and not inside and distance and (distance <= 60 or entry.spot.hintAlways) then
-            if near or entry.spot.hintAlways then
+
+
+
+
+
+
+
+
+
+
+        if (type(entry.spot.hint) == "string" or entry.spot.hintKey) and not inside and distance and ((distance <= (tonumber(entry.spot.hintNear) or 60) and final) or entry.spot.hintAlways)
+            and not (entry.spot.useAtGoal and type(entry.spot.goalLines) ~= "table")
+            and not (entry.spot.runIn and type(entry.spot.goalLines) == "table") then
+            if near or entry.spot.hintAlways or (entry.spot.useAtGoal and type(entry.spot.goalLines) == "table") then
                 f.distance:SetText("|cff8fd0ff" .. FDJ.WrapHint(entry.spot.hintKey and FDJ.L(entry.spot.hintKey) or entry.spot.hint) .. "|r\n" .. (f.distance:GetText() or ""))
             else
                 f.route:SetText("|cff8fd0ff" .. FDJ.WrapHint(entry.spot.hintKey and FDJ.L(entry.spot.hintKey) or entry.spot.hint) .. "|r")
             end
         end
-        -- elitenote (2.1.1, M 20 Nov 2026, Bring Me His Head: "under the usual
-        -- yards stuff, you should put level 46 elite quest, find the group"): a
-        -- spot's noteKey (Systems/QuestText.lua: FDJ.RouteNoted), a line of its
-        -- own under the yards (or under what to kill there), at any distance.
-        if entry.spot.noteKey and not (f.distance:GetText() or ""):find(FDJ.L(entry.spot.noteKey, entry.spot.noteArg), 1, true) then
-            f.distance:SetText(((f.distance:GetText() or "") ~= "" and ((f.distance:GetText() or "") .. "\n") or "")
-                .. "|cffff8040" .. FDJ.L(entry.spot.noteKey, entry.spot.noteArg) .. "|r")
+
+
+
+
+
+
+        do
+        local wear = entry.spot.equipItem
+        if type(wear) == "table" and wear[1] and not inside then
+            local worn
+            local isOn = (C_Item and type(C_Item.IsEquippedItem) == "function" and C_Item.IsEquippedItem) or IsEquippedItem
+            if type(isOn) == "function" then
+                local okW, w = pcall(isOn, wear[1])
+                if okW then worn = w and true or false end
+            end
+            if worn == nil and type(GetInventoryItemID) == "function" then
+                worn = false
+                for _, slot in ipairs({ 16, 17, 18 }) do
+                    local okS, id = pcall(GetInventoryItemID, "player", slot)
+                    if okS and id == wear[1] then worn = true end
+                end
+            end
+            if worn == false then
+                local getInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+                local okN, itemName = pcall(getInfo, wear[1])
+                itemName = (okN and type(itemName) == "string" and itemName ~= "") and itemName or tostring(wear[2] or "")
+                local text = "|cff8fd0ff" .. FDJ.L("ARROW_EQUIP", itemName) .. "|r"
+                local now = f.route:GetText() or ""
+                if not now:find(text, 1, true) then
+                    f.route:SetText(now ~= "" and (now .. "\n" .. text) or text)
+                end
+            end
         end
-        if f.fdjNpcOn then FDJ.ArrowPlacePicture(f, true) end -- picgap (2.1.3)
+        end
+
+
+
+
+
+
+
+        do
+        local open = entry.spot.openItem
+        if type(open) == "table" and open[1] and open[3] and not inside then
+            local count = (C_Item and type(C_Item.GetItemCount) == "function" and C_Item.GetItemCount) or GetItemCount
+            local okA, have = pcall(count, open[1])
+            local okB, got = pcall(count, open[3])
+            if okA and okB and (tonumber(have) or 0) > 0 and (tonumber(got) or 0) == 0 then
+                local getInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+                local okN, itemName = pcall(getInfo, open[1])
+                itemName = (okN and type(itemName) == "string" and itemName ~= "") and itemName or tostring(open[2] or "")
+                local text = "|cff8fd0ff" .. FDJ.L("ARROW_OPEN", itemName) .. "|r"
+                local now = f.route:GetText() or ""
+                if not now:find(text, 1, true) then
+                    f.route:SetText(now ~= "" and (now .. "\n" .. text) or text)
+                end
+            end
+        end
+        end
+
+
+
+
+
+        local noteArg = entry.spot.noteArg
+        if entry.spot.noteArgDungeon and FDJ.LocalizeDungeonName then noteArg = FDJ.LocalizeDungeonName(noteArg) or noteArg end
+
+
+
+
+
+        if entry.spot.noteKey and not (f.distance:GetText() or ""):find(FDJ.L(entry.spot.noteKey, noteArg), 1, true) then
+            if plan and (plan.fly or plan.ride or plan.hearth) and not (plan.aboard or plan.atMaster) and (f.route:GetText() or "") ~= "" then
+                if not (f.route:GetText() or ""):find(FDJ.L(entry.spot.noteKey, noteArg), 1, true) then
+                    f.route:SetText(f.route:GetText() .. "\n|cffff8040" .. FDJ.L(entry.spot.noteKey, noteArg) .. "|r")
+                end
+            else
+            f.distance:SetText(((f.distance:GetText() or "") ~= "" and ((f.distance:GetText() or "") .. "\n") or "")
+                .. "|cffff8040" .. FDJ.L(entry.spot.noteKey, noteArg) .. "|r")
+            end
+        end
+
+
+
+
+        if not entry.spot.turnIn and type(entry.spot.repNeeds) == "table" and FDJ.RepNeedLines then
+            local okRep, repLines = pcall(FDJ.RepNeedLines, entry.spot.repNeeds)
+            local now = f.distance:GetText() or ""
+            if okRep and repLines and not now:find(repLines, 1, true) then
+                f.distance:SetText((now ~= "" and (now .. "\n") or "") .. repLines)
+            end
+        end
+
+
+
+
+
+
+
+        if not entry.spot.goTo and type(entry.spot.goalLines) ~= "table" and Way.UnderHere then
+            local under = Way.UnderHere()
+
+
+
+            if under then
+                f.distance:SetText("|cffff8040" .. FDJ.L("ARROW_UNDERGROUND", under) .. "|r")
+                turn = nil
+            end
+        end
+        if FDJ.ArrowBuyLines then FDJ.ArrowBuyLines(f, entry.spot, inside) end
+        if f.fdjNpcOn or (f.fdjItem and f.fdjItem:IsShown()) then FDJ.ArrowPlacePicture(f, f.fdjNpcOn and true or false) end
+        if f.fdjGoalBig then FDJ.ArrowGoalBox(f, true) end
+        FDJ.ArrowOnWay(f, (not inside) and entry.spot.onWayLines or nil)
         if turn then
             if f.arrow.SetRotation then f.arrow:SetRotation(turn) end
             f.arrow:Show()
         else
             f.arrow:Hide()
         end
-        -- killswords (2.1.1, M 20 Nov 2026 in Sunnyglade, the arrow gone among
-        -- the cultists to kill): in a place to kill / collect, the game's own
-        -- crossed combat swords (the player portrait's) stand where the arrow was.
-        -- lootbag (2.1.1, M 20 Nov 2026 at the Legacy of the Aspects: "once
-        -- we have to pick up an item and not kill a mob, make the arrow become
-        -- the loot ... the one that we use for trash mobs ... if there is both
-        -- killing and pickup, just the sword. And if we are done killing
-        -- before picking up, switch the sword to pick up"): the Trash Drops
-        -- bag at a thing to pick up, and in a place where only things to
-        -- pick up are left to do (goalLines.pickUpOnly, Systems/QuestText.lua).
+
+
+
+
+
+
+
+
+
+
         if f.swords then
             local goal = type(entry.spot.goalLines) == "table" and entry.spot.goalLines or nil
             local loot = (goal and goal.pickUpOnly) or (not goal and entry.spot.pickUp and near and not inside)
-            if not turn and (goal or loot) then
-                if loot then
+
+            if not turn and (goal or loot) and not (goal and entry.spot.clickItem) then
+
+
+
+
+
+                if goal and goal.talkOnly and not loot then
+                    if f.swords.fdjArt ~= "talk" then
+                        f.swords:SetTexture("Interface\\Cursor\\Speak")
+                        f.swords:SetTexCoord(0, 1, 0, 1)
+                        f.swords:SetSize(44, 44)
+                        f.swords.fdjArt = "talk"
+                    end
+                elseif loot then
                     if f.swords.fdjArt ~= "loot" then
                         f.swords:SetTexture("Interface\\AddOns\\ForeverDungeonJournal\\Media\\TrashDropsIcon")
                         f.swords:SetTexCoord(0, 1, 0, 1)
@@ -5860,21 +7234,35 @@ do
         end
     end
 
-    -- A left-click on the arrow: its spot (the objective, not a point on
-    -- the way) on the world map, as Show on Map does. The arrow keeps where
-    -- it was on the way (the points passed).
-    -- killswords (2.1.1): the crossed swords the player portrait shows in
-    -- combat, taken from the game's own frame (the classic portrait's
-    -- PlayerAttackIcon, or the newer frame's atlas), else its texture file.
-    -- swordsharp (2.1.1, M 20 Nov 2026: "it's very pixelated"): the art is
-    -- small (32 pixels in the portrait's file); drawn at 40 it was stretched.
-    -- Now at the size the game draws it, without snapping to the screen's
-    -- pixel grid, so it stays smooth.
-    -- warswords (2.1.1, M 20 Nov 2026: "way too small ... try with the War
-    -- Mode ones"): the game's War Mode crossed swords first, drawn 44 high
-    -- (their own shape kept); the portrait's swords only when this client
-    -- has none of them.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     FDJ.ArrowCombatArt = function(tex)
+        local okT, hasCursor = pcall(tex.SetTexture, tex, "Interface\\Cursor\\Attack")
+        if okT and hasCursor ~= false then
+            tex:SetTexCoord(0, 1, 0, 1)
+            tex:SetSize(44, 44)
+            if tex.SetSnapToPixelGrid then tex:SetSnapToPixelGrid(false) end
+            if tex.SetTexelSnappingBias then tex:SetTexelSnappingBias(0) end
+            tex.fdjArt = true
+            return
+        end
         local info = C_Texture and C_Texture.GetAtlasInfo
         for _, atlas in ipairs({ "pvptalents-warmode-swords", "worldquest-icon-pvp-ffa" }) do
             local a = info and info(atlas)
@@ -5917,9 +7305,9 @@ do
     local function ShowOnMap(entry)
         local show = FDJ.MapMarkers and FDJ.MapMarkers.ShowRecordedLocationOnMap
         if not entry or type(entry.spot) ~= "table" or not show then return end
-        -- (patrolnopin, 2.0.13, M 19 Nov 2026: "remove the X mark when clicking
-        -- on the map for this quest ... it's just a patrol"): a patrol's spot
-        -- is only the end of its line: the line alone, no pin.
+
+
+
         if type(entry.spot.patrol) == "table" and FDJ.MapMarkers.ShowRouteOnMap then
             FDJ.MapMarkers.ShowRouteOnMap(entry.spot.patrol)
             return
@@ -5937,16 +7325,16 @@ do
 
     local function Build()
         if frame then return frame end
-        -- The insecure action template lets a click run the target-and-mark
-        -- macro out of combat without making the arrow a protected frame.
+
+
         local ok, made = pcall(CreateFrame, "Button", "ForeverDungeonJournalArrow", UIParent, "InsecureActionButtonTemplate")
         local f = ok and made or CreateFrame("Button", "ForeverDungeonJournalArrow", UIParent)
         frame = f
         f._fdjCanTarget = (ok and made) and true or false
         if f._fdjCanTarget then f:SetAttribute("useOnKeyDown", false) end
         f:SetSize(150, 84)
-        -- Only the arrow itself (52 x 52 at the top) takes the mouse: not the
-        -- text under it nor the space round it.
+
+
         if f.SetHitRectInsets then f:SetHitRectInsets(49, 49, 0, 32) end
         f:SetFrameStrata("MEDIUM")
         f:SetClampedToScreen(true)
@@ -5964,7 +7352,7 @@ do
         f.arrow:SetSize(52, 52)
         f.arrow:SetPoint("TOP", f, "TOP", 0, 0)
         if f.arrow:SetTexture(ART) == false then f.arrow:SetTexture(FALLBACK_ART) end
-        f.swords = f:CreateTexture(nil, "ARTWORK") -- killswords (2.1.1)
+        f.swords = f:CreateTexture(nil, "ARTWORK")
         f.swords:SetSize(40, 40)
         f.swords:SetPoint("CENTER", f.arrow, "CENTER", 0, 0)
         f.swords:Hide()
@@ -5972,12 +7360,12 @@ do
         f.title:SetPoint("TOP", f.arrow, "BOTTOM", 0, -1)
         f.distance = f:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlightSmall")
         f.distance:SetPoint("TOP", f.title, "BOTTOM", 0, -2)
-        -- flybar (2.1.1, M 20 Nov 2026 on a flight: "I would like to see the
-        -- flight icon ... on top of the quest and then have the timer of the
-        -- flight in a bar ... from filled to empty ... The bar should be
-        -- yellow"): in the air, the game's flight master icon where the arrow
-        -- was, and under the quest's name a yellow bar that empties as the
-        -- flight goes on, the time left on it.
+
+
+
+
+
+
         f.taxiIcon = f:CreateTexture(nil, "ARTWORK")
         f.taxiIcon:SetSize(34, 34)
         f.taxiIcon:SetPoint("CENTER", f.arrow, "CENTER", 0, 0)
@@ -6011,15 +7399,15 @@ do
                 f.taxiBar = holder
             end
         end
-        -- npcicon (2.0.13): the NPC in reach of a click: in place of the !
-        -- or ?, the NPC's own picture (once the game shows the unit: target,
-        -- mouseover or nameplate), else the mark the click puts on it.
+
+
+
         f.npc = f:CreateTexture(nil, "OVERLAY")
-        f.npc:SetSize(32, 32) -- npcbig (2.0.16): was 22
+        f.npc:SetSize(32, 32)
         f.npc:SetPoint("RIGHT", f.title, "LEFT", -3, 0)
         f.npc:Hide()
-        -- npchover (2.0.16): the soft glow the journal's round icons get under
-        -- the mouse (the Onyxia and Sleeping Bag icons), over the NPC's picture.
+
+
         f.npcHl = f:CreateTexture(nil, "OVERLAY", nil, 7)
         f.npcHl:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask")
         f.npcHl:SetBlendMode("ADD")
@@ -6028,11 +7416,11 @@ do
         f.npcHl:Hide()
         f.route = f:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlightSmall")
         f.route:SetPoint("TOP", f.distance, "BOTTOM", 0, -2)
-        -- way: "Hearth to Auberdine", in the hearthstone's blue.
+
         f.hearth = f:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlightSmall")
         f.hearth:SetPoint("TOP", f.route, "BOTTOM", 0, -2)
         f.hearth:SetTextColor(0.56, 0.82, 1.00)
-        -- spawns (2.0.36): "Not found? Next spot", at one of a spot's places.
+
         do
             local okB, b = pcall(CreateFrame, "Button", nil, f, "UIPanelButtonTemplate")
             if okB and b then
@@ -6043,9 +7431,9 @@ do
                 f.nextSpawn = b
             end
         end
-        -- skipnow (2.0.13): "Skip for now" under the arrow, at a Route's step
-        -- inside another dungeon (Rot and Regret, in Maraudon): leaves its
-        -- quest off the Route (FDJ.RouteSkipNow).
+
+
+
         do
             local okS, b = pcall(CreateFrame, "Button", nil, f, "UIPanelButtonTemplate")
             if okS and b then
@@ -6068,22 +7456,62 @@ do
                 f.skipNow = b
             end
         end
+
+
+
+
+
+
+
+
+
+
+        if f.SetDontSavePosition then pcall(f.SetDontSavePosition, f, true) end
+        if f.SetUserPlaced then pcall(f.SetUserPlaced, f, false) end
+        f.fdjDrag = CreateFrame("Frame")
+        f.fdjDrag:Hide()
+        f.fdjDrag.To = function(d)
+            local x, y = GetCursorPosition()
+            local s = f:GetEffectiveScale() or 1
+            local left, top = d.left + (x - d.x) / s, d.top + (y - d.y) / s
+            local u = ((UIParent and UIParent:GetEffectiveScale()) or 1) / s
+            local sw, sh = ((UIParent and UIParent:GetWidth()) or 0) * u, ((UIParent and UIParent:GetHeight()) or 0) * u
+            local w, h = f:GetWidth() or 0, f:GetHeight() or 0
+            if sw > w then left = math.max(0, math.min(left, sw - w)) end
+            if sh > h then top = math.max(h, math.min(top, sh)) end
+            f:ClearAllPoints()
+            f:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", left, top)
+            return left, top
+        end
+        f.fdjDrag.End = function(d)
+            if not d:IsShown() then return end
+            d:Hide()
+            local left, top = d:To()
+            f.fdjDragging = nil
+            f.fdjDragEnd = (GetTime and GetTime()) or 0
+            Saved().point = { "TOPLEFT", "BOTTOMLEFT", math.floor(left + 0.5), math.floor(top + 0.5) }
+        end
+        f.fdjDrag:SetScript("OnUpdate", function(d)
+            d:To()
+            if IsMouseButtonDown and not IsMouseButtonDown("LeftButton") then d:End() end
+        end)
         f:SetScript("OnDragStart", function(self)
+            local d = self.fdjDrag
+            local left, top = self:GetLeft(), self:GetTop()
+            if not (d and left and top) then return end
             self.fdjDragging = true
-            self:StartMoving()
+            d.left, d.top = left, top
+            d.x, d.y = GetCursorPosition()
+            d:Show()
         end)
         f:SetScript("OnDragStop", function(self)
-            self.fdjDragging = nil
-            self.fdjDragEnd = (GetTime and GetTime()) or 0
-            self:StopMovingOrSizing()
-            local p, _, rp, x, y = self:GetPoint(1)
-            if p then Saved().point = { p, rp, x, y } end
+            if self.fdjDrag then self.fdjDrag:End() end
         end)
-        -- PostClick keeps the template's own click (the target macro).
+
         f:SetScript(f._fdjCanTarget and "PostClick" or "OnClick", function(self, button)
-            -- shiftdismiss (2.0.10, M 17 Nov 2026: "so many times I right
-            -- click it by mistake"): only Shift + right-click hides it; a
-            -- plain right-click does nothing.
+
+
+
             if button == "RightButton" then
                 if IsShiftKeyDown and IsShiftKeyDown() then
                     GameTooltip:Hide()
@@ -6095,8 +7523,8 @@ do
                 ShowOnMap(shown)
             end
         end)
-        -- The arrow's tooltip (its spot, the quest, what a click does, move,
-        -- right-click to hide).
+
+
         local function ShowTip(self)
             local entry = shown
             if not entry then return end
@@ -6115,8 +7543,8 @@ do
             GameTooltip:AddLine(FDJ.L("ARROW_TIP_HIDE"), 0.55, 0.55, 0.55)
             GameTooltip:Show()
         end
-        -- npchover (2.0.17): is the mouse on the NPC's picture itself (not the
-        -- arrow, not the name)?
+
+
         local function OnPicture(self)
             local pic = self.npc
             if not (self.fdjNpcOn and pic and pic:IsShown()) or type(GetCursorPosition) ~= "function" then return false end
@@ -6128,10 +7556,10 @@ do
             x, y = x / scale, y / scale
             return x >= l - 1 and x <= r + 1 and y >= b - 1 and y <= t + 1
         end
-        -- npchover (2.0.17): the glow only on the NPC's picture (no tooltip
-        -- there: a click targets and marks); the arrow and the name keep the
-        -- arrow's tooltip (right-click to hide, ...). Checked every frame
-        -- while the mouse is on the arrow.
+
+
+
+
         local function Hover(self)
             local want
             if not self.fdjMouseIn or self.fdjHidden or not shown then
@@ -6166,18 +7594,32 @@ do
             self.fdjWait = (self.fdjWait or 0) - (elapsed or 0)
             if self.fdjWait > 0 then return end
             self.fdjWait = STEP
-            Redraw(self)
+
+
+
+
+
+            local okR, errR = pcall(Redraw, self)
+            if not okR then
+                FDJ.arrowError = tostring(errR)
+                if self.fdjHidden and not InInstance() then
+                    self.fdjHidden = false
+                    self:SetAlpha(1)
+                    self:EnableMouse(true)
+                end
+                if FDJ.OnArrowError then pcall(FDJ.OnArrowError, FDJ.arrowError) end
+            end
         end)
         f:Hide()
         return f
     end
 
-    -- corpserun (2.0.13, M 18 Nov 2026, a ghost at the graveyard with the
-    -- arrow to the Grimy Key: "when I'm dead, the arrow prioritizes pointing
-    -- me to my body"): while the character is a ghost the arrow leads to the
-    -- corpse (where the game shows it on the map), in front of anything
-    -- else; alive again, back to what it was at. (Way fields: this scope
-    -- has no locals to spare.)
+
+
+
+
+
+
     ;(function()
         local strings = { enUS = "Your corpse", deDE = "Dein Leichnam", frFR = "Votre cadavre", esES = "Tu cadáver", itIT = "Il tuo cadavere",
             ptBR = "Seu cadáver", ruRU = "Ваше тело", koKR = "내 시체", zhCN = "你的尸体", zhTW = "你的屍體" }
@@ -6204,7 +7646,7 @@ do
                 x, y = pos.x, pos.y
                 if (x == nil or y == nil) and pos.GetXY then x, y = pos:GetXY() end
             elseif okPos and type(pos) == "number" then
-                x, y = pos, posY -- (x and y as two numbers)
+                x, y = pos, posY
             end
             if Way.Spot(x, y) then
                 Way.corpse = { spot = { mapID = map, x = x, y = y, label = FDJ.L("ARROW_CORPSE"), corpse = true, markerType = "location" }, source = "corpse", key = "corpse" }
@@ -6215,17 +7657,17 @@ do
             if map == 0 then map = nil end
             guard = guard + 1
         end
-        -- corpsefallback (2.1.1, M 20 Nov 2026, a ghost at Farholde Keep's
-        -- graveyard with the arrow on A Small Favor's hand-in: "it's telling me
-        -- to turn in the quest when I'm dead instead of getting to the body"):
-        -- the game gave no place for the corpse: where the character died.
+
+
+
+
         if type(Way.diedAt) == "table" then
             Way.corpse = { spot = { mapID = Way.diedAt.mapID, x = Way.diedAt.x, y = Way.diedAt.y, label = FDJ.L("ARROW_CORPSE"), corpse = true, markerType = "location" }, source = "corpse", key = "corpse" }
             return Way.corpse
         end
         return nil
     end
-    -- A place on a map: two plain numbers inside it.
+
     function Way.Spot(x, y)
         if type(issecretvalue) == "function" and (issecretvalue(x) or issecretvalue(y)) then return false end
         return Number(x) ~= nil and Number(y) ~= nil and x > 0 and y > 0 and x < 1 and y < 1
@@ -6238,7 +7680,7 @@ do
     end)()
     Way.corpseWatch:SetScript("OnEvent", function(_, event)
         Way.corpse = nil
-        -- corpsefallback: where the character died is kept until alive again
+
         if event == "PLAYER_DEAD" then
             Way.diedAt = nil
             local map = PlayerMap()
@@ -6256,52 +7698,86 @@ do
         end
         local function again() if Choose then pcall(Choose) end end
         again()
-        if C_Timer and C_Timer.After then C_Timer.After(1, again) end -- (the ghost and the corpse's place come a moment after)
+        if C_Timer and C_Timer.After then C_Timer.After(1, again) end
     end)
-    -- corpsefallback: a ghost whose corpse was not known yet when the arrow
-    -- was chosen: asked again every second until it is.
+
+
+
+
+
+
+
+
+
+    function Way.GhostNear(entry)
+        local spot = type(entry) == "table" and entry.spot
+        if type(spot) ~= "table" or not spot.ghostTalk or type(UnitIsDeadOrGhost) ~= "function" then return false end
+        local okD, dead = pcall(UnitIsDeadOrGhost, "player")
+        if not okD or (type(issecretvalue) == "function" and issecretvalue(dead)) or dead ~= true then return false end
+        local okY, yards = pcall(FDJ.YardsToSpot, spot)
+        return (okY and type(yards) == "number" and yards <= 250) and true or false
+    end
     Way.corpseWatch:SetScript("OnUpdate", function(self, elapsed)
         self.fdjWait = (self.fdjWait or 0) - (elapsed or 0)
         if self.fdjWait > 0 then return end
         self.fdjWait = 1
+
+        if Way.lastPick and Way.GhostNear(Way.lastPick) ~= (Way.ghostNearShown or false) and Choose then pcall(Choose) return end
         if Way.corpse or Way.corpseOff or not shown or shown.source == "corpse" then return end
         if Way.Corpse() and Choose then pcall(Choose) end
     end)
 
-    -- The spot shown on the map first, else the one a tracked chain is at.
+
     Choose = function()
         local pick = manual
         if not pick then
+
+
+
+
+
+
+
+
             local done = Done()
+            local bestRank, bestSeq
             for source, entry in pairs(follows) do
-                if done[source] ~= entry.key then pick = entry break end
+                if done[source] ~= entry.key then
+                    local rank = (FDJ.IsRouteOn and FDJ.IsRouteOn(source)) and 1 or 2
+                    local seq = entry.seq or 0
+                    if not pick or rank < bestRank or (rank == bestRank and seq > bestSeq) then
+                        pick, bestRank, bestSeq = entry, rank, seq
+                    end
+                end
             end
         end
-        if pick then pick = Way.Corpse() or pick end -- corpserun (only while the arrow is in use)
+        Way.lastPick = pick
+        Way.ghostNearShown = pick and Way.GhostNear(pick) or false
+        if pick and not Way.ghostNearShown then pick = Way.Corpse() or pick end
         shown = pick
         if not pick then
             if frame then frame:Hide() end
             return
         end
         local f = Build()
-        -- A quest's spot says whether it is picked up (!) or handed in (?)
-        -- there: the same object can be both, in two places (the Burned-Out
-        -- Remains). The arrow carries the quest's name; the spot's own name is
-        -- in its tooltip.
+
+
+
+
         local quest = QuestName(pick.spot)
         local mark = ""
-        -- repeaticon (2.0.44): the arrow to a repeatable quest: the blue ?
+
         local repeatOnly = FDJ.IsRepeatableQuest ~= nil and pick.spot.fdjAutoQuest ~= nil
             and FDJ.IsRepeatableQuest(pick.spot.fdjAutoQuest)
-        -- sharpmark (2.1.3, M 21 Nov 2026 at the Battered Dwarven Skeleton:
-        -- "the question mark is so low quality though"): the arrow's ? and !
-        -- are the journal's own drawings (Media/ArrowTurnIn, ArrowPickUp,
-        -- ArrowRepeatable, 128 x 128), sharp at the picture's size too
-        -- (objectmark), in place of the game's 16 x 16 gossip marks.
+
+
+
+
+
         if repeatOnly and (pick.spot.turnIn or quest) then
             mark = "|TInterface\\AddOns\\ForeverDungeonJournal\\Media\\ArrowRepeatable:0|t "
         elseif pick.spot.goTo then
-            mark = "" -- gotomark
+            mark = ""
         elseif pick.spot.turnIn then
             mark = "|TInterface\\AddOns\\ForeverDungeonJournal\\Media\\ArrowTurnIn:0|t "
         elseif quest then
@@ -6324,13 +7800,13 @@ do
         return copy
     end
 
-    -- Show on Map and the rest (Systems/MapMarkers.lua above). Off for now
-    -- (1.9.0) but for the Cozy Sleeping Bag: Show on Map on one of its spots
-    -- (1.9.7, FDJ.IsSleepingBagSpot) and its tracked chain page
-    -- (FDJ.FollowWaypoint). FDJ.ARROW_MANUAL = true turns it on everywhere.
-    -- 1.9.9: after the spot shown, the arrow goes on with the chain (picked
-    -- up, handed in, the next step...) as for a tracked chain, until it is
-    -- right-clicked away (Systems/QuestText.lua: FDJ.FollowChainArrow).
+
+
+
+
+
+
+
     function FDJ.SetWaypointArrow(spot)
         local chain = FDJ.IsSleepingBagSpot and FDJ.IsSleepingBagSpot(spot) and FDJ.SLEEPING_BAG_PAGE or nil
         if not FDJ.ARROW_MANUAL and not chain then return end
@@ -6342,8 +7818,8 @@ do
         manual = { spot = Copy(spot), source = "manual", key = SpotKey(spot), chain = chain }
         Choose()
     end
-    -- Its map pin removed: the arrow goes too (a chain followed since Show
-    -- on Map with it, unless tracked).
+
+
     function FDJ.ClearWaypointArrow(spot)
         if type(spot) ~= "table" or not manual or manual.key ~= SpotKey(spot) then return end
         local chain = manual.chain
@@ -6351,11 +7827,13 @@ do
         if chain and FDJ.StopChainArrow and FDJ.StopChainArrow(chain) then follows[chain] = nil end
         Choose()
     end
-    -- A followed chain page's next spot (nil: nothing more, or not followed).
-    -- The chain moving on or ending takes its spot shown on the map along.
-    -- goalhere (2.0.9): goalLines, at the place to kill / collect (a route's
-    -- stop, Systems/QuestText.lua): the lines shown in place of the yards.
-    function FDJ.FollowWaypoint(source, spot, questTitle, turnIn, goalLines, goTo, skipQuest)
+
+
+
+
+
+
+    function FDJ.FollowWaypoint(source, spot, questTitle, turnIn, goalLines, goTo, skipQuest, onWay)
         if source == nil then return end
         if type(spot) ~= "table" or not spot.mapID then
             if follows[source] then
@@ -6365,16 +7843,23 @@ do
             end
             return
         end
-        local key = SpotKey(spot) .. (turnIn and "|in" or "|up") .. (spot.useItem and "|use" or "") -- lootitem: the reminder comes and goes
+        local key = SpotKey(spot) .. (turnIn and "|in" or "|up") .. (spot.useItem and "|use" or "")
         local old = follows[source]
-        -- goalhere (2.0.9): the same spot, there or not (yet): the lines kept
-        -- up to date as kills and loot come in; the arrow stays as it is
-        -- (right-clicked away: still away). The next quest at the same place
-        -- (The Second Rebellion done, Bad Medicine left): its name on it.
+
+
+
+
         if old and old.key == key then
-            old.spot.goTo = goTo and true or nil -- gotomark
+            old.spot.goTo = goTo and true or nil
             old.spot.goalLines = type(goalLines) == "table" and goalLines or nil
-            old.spot.noteKey, old.spot.noteArg = spot.noteKey, spot.noteArg -- elitenote (2.1.1)
+            old.spot.onWayLines = type(onWay) == "table" and onWay or nil
+            old.spot.noteKey, old.spot.noteArg = spot.noteKey, spot.noteArg
+            old.spot.noteArgDungeon = spot.noteArgDungeon
+            old.spot.buyLines = spot.buyLines
+            old.spot.skipQuest = skipQuest
+            old.spot.crumbQuest = spot.crumbQuest
+            old.spot.questNamed = spot.questNamed
+            old.spot.repNeeds = spot.repNeeds
             if type(questTitle) == "string" and old.spot.questTitle ~= questTitle then
                 old.spot.questTitle = questTitle
                 if shown == old then Choose() end
@@ -6386,52 +7871,107 @@ do
         local copy = Copy(spot)
         copy.questTitle = questTitle
         copy.turnIn = turnIn and true or nil
-        -- gotomark (2.0.13, M 18 Nov 2026, the arrow to where Dalaran
-        -- Patrols' mobs are, with the yellow ?: "why is it telling me to go
-        -- turn in the quest when I haven't completed the quest yet?"): a
-        -- place to kill or collect at is no hand-in: no ? on the arrow, and
-        -- no "Turn in here" on its map pin.
+
+
+
+
+
         copy.goTo = goTo and true or nil
         copy.goalLines = type(goalLines) == "table" and goalLines or nil
-        copy.skipQuest = skipQuest -- skipnow (2.0.13): the Route's quest the arrow's "Skip for now" leaves off
-        follows[source] = { spot = copy, source = source, key = key }
+        copy.onWayLines = type(onWay) == "table" and onWay or nil
+        copy.skipQuest = skipQuest
+        Way.followSeq = (Way.followSeq or 0) + 1
+        follows[source] = { spot = copy, source = source, key = key, seq = Way.followSeq }
         Choose()
     end
-    -- picgap (2.1.3, M 21 Nov 2026 at the Battered Dwarven Skeleton, "Talk to
-    -- Battered Dwarven Skeleton" running under the ?: "the little green text
-    -- should never overlap with portraits or question mark icons"): the
-    -- picture (32 high, level with the name) reaches down into the first line
-    -- under the name; it stands left of that line, measured every frame (the
-    -- yards become "Talk to <name>" once there, after the picture came).
-    -- The picture and the name take the click too, not only the arrow (the
-    -- picture sits left of the name, past the frame's own edge when the name
-    -- is long: the hit area reaches out to it; not in combat).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function FDJ.ArrowObjectIcon(f, icon)
+        if not (f and f.npc) then return false end
+        if icon and not f.npcRound and f.CreateMaskTexture and f.npc.AddMaskTexture then
+            local okM, mask = pcall(f.CreateMaskTexture, f)
+            if okM and mask then
+                mask:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+                mask:SetAllPoints(f.npc)
+                f.npcRound = mask
+            end
+        end
+        local round = icon ~= nil and f.npcRound ~= nil
+        if f.npcRound and round ~= (f.fdjNpcRound or false) then
+            if round then
+                pcall(f.npc.AddMaskTexture, f.npc, f.npcRound)
+            elseif f.npc.RemoveMaskTexture then
+                pcall(f.npc.RemoveMaskTexture, f.npc, f.npcRound)
+            end
+            f.fdjNpcRound = round
+        end
+        if not icon or f.npc:SetTexture(icon) == false then return false end
+        f.npc:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+        f.npc:Show()
+        return true
+    end
     function FDJ.ArrowPlacePicture(f, on)
-        if not (f and f.npc and f.title and f.distance) then return end
+        if not (f and f.title and f.distance) then return end
+        local item = f.fdjItem and f.fdjItem:IsShown() and f.fdjItem or nil
         local half = (tonumber(f.title:GetStringWidth()) or 110) / 2
         local wide = 0
-        if on then
+        if on or item then
             if not f.fdjMeasure then
                 f.fdjMeasure = f:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlightSmall")
                 f.fdjMeasure:Hide()
             end
             local first = (f.distance:GetText() or ""):match("^([^\n]*)") or ""
-            if first ~= f.fdjMeasureText then
+            local font = f.distance:GetFontObject()
+            if first ~= f.fdjMeasureText or font ~= f.fdjMeasureFont then
+                if font then f.fdjMeasure:SetFontObject(font) end
+                if f.fdjGoalBig and FDJ.ArrowGoalScale and FDJ.ArrowGoalScale() ~= 1 then
+                    local path, size, flags = f.distance:GetFont()
+                    if path and tonumber(size) then f.fdjMeasure:SetFont(path, size, flags) end
+                end
                 f.fdjMeasure:SetText(first)
-                f.fdjMeasureText, f.fdjMeasureWide = first, tonumber(f.fdjMeasure:GetStringWidth()) or 0
+                f.fdjMeasureText, f.fdjMeasureFont, f.fdjMeasureWide = first, font, tonumber(f.fdjMeasure:GetStringWidth()) or 0
             end
             wide = f.fdjMeasureWide or 0
         end
         local out = math.max(0, math.floor(wide / 2 - half + 3.5))
-        local key = (on and "on" or "off") .. ":" .. math.floor(half + 0.5) .. ":" .. out
+        local key = (on and "on" or "off") .. (item and ":item" or "") .. ":" .. math.floor(half + 0.5) .. ":" .. out
         if key == f.fdjPicKey then return end
-        f.npc:ClearAllPoints()
-        f.npc:SetPoint("RIGHT", f.title, "LEFT", -3 - out, 0)
+        local extra = 0
+        if item then
+            item:ClearAllPoints()
+            item:SetPoint("RIGHT", f.title, "LEFT", -3 - out, 0)
+            extra = (tonumber(item:GetWidth()) or 32) + 3
+        end
+        if f.npc then
+            f.npc:ClearAllPoints()
+            if item then
+                f.npc:SetPoint("RIGHT", item, "LEFT", -3, 0)
+            else
+                f.npc:SetPoint("RIGHT", f.title, "LEFT", -3 - out, 0)
+            end
+        end
         if f.SetHitRectInsets then
-            if InCombatLockdown and InCombatLockdown() then return end -- (tried again next frame)
+            if InCombatLockdown and InCombatLockdown() then return end
             if on then
                 local tall = tonumber(f.title:GetStringHeight()) or 14
-                f:SetHitRectInsets(75 - (half + out + 39), 75 - (half + 2), 0,
+                f:SetHitRectInsets(75 - (half + out + extra + 39), 75 - (half + 2), 0,
                     math.max(0, math.floor(84 - (53 + tall / 2 + 18))))
             else
                 f:SetHitRectInsets(49, 49, 0, 32)
@@ -6439,16 +7979,334 @@ do
         end
         f.fdjPicKey = key
     end
+
+
+
+
+
+
+
+
+
+
+    function Way.TwoLines(text)
+        if type(text) ~= "string" or #text <= 40 or text:find("[|\n]") then return text end
+        local mid, best = #text / 2, nil
+        local at = text:find(" ", 1, true)
+        while at do
+            if not best or math.abs(at - mid) < math.abs(best - mid) then best = at end
+            at = text:find(" ", at + 1, true)
+        end
+        if not best then return text end
+        return text:sub(1, best - 1) .. "\n" .. text:sub(best + 1)
+    end
+
+
+
+
+
+
+    function FDJ.ArrowGoalScale(set)
+        local db = type(ForeverDungeonJournalDB) == "table" and ForeverDungeonJournalDB.arrow
+        if set and type(db) ~= "table" then
+            if type(ForeverDungeonJournalDB) ~= "table" then ForeverDungeonJournalDB = {} end
+            ForeverDungeonJournalDB.arrow = {}
+            db = ForeverDungeonJournalDB.arrow
+        end
+        if set then db.goalScale = math.max(0.6, math.min(1.6, set)) end
+        local scale = type(db) == "table" and tonumber(db.goalScale) or 1
+        return math.max(0.6, math.min(1.6, scale))
+    end
+
+
+
+
+
+
+
+    function Way.SetSized(fs, objectName, scale)
+        fs:SetFontObject(objectName)
+        local object = _G[objectName]
+        local path, size, flags
+        if object and object.GetFont then path, size, flags = object:GetFont() end
+        if path and tonumber(size) then fs:SetFont(path, size * scale, flags or "") end
+    end
+    function FDJ.ArrowGoalFont(f)
+        if not (f and f.title and f.distance) then return end
+        local scale = f.fdjGoalBig and FDJ.ArrowGoalScale() or 1
+        Way.SetSized(f.distance, f.fdjGoalBig and "ForeverDJ_GameFontHighlightMedium" or "ForeverDJ_GameFontHighlightSmall", scale)
+        Way.SetSized(f.title, "ForeverDJ_GameFontNormal", scale)
+        if f.fdjGoalBig then
+            local _, lineSize = f.distance:GetFont()
+            local path, _, flags = f.title:GetFont()
+            if path and tonumber(lineSize) then f.title:SetFont(path, lineSize, flags or "") end
+        end
+        f.fdjMeasureText = nil
+        f.fdjBoxText = nil
+    end
+    function FDJ.ArrowGoalGrip(f)
+        if f.goalGrip or type(CreateFrame) ~= "function" then return end
+        local grip = CreateFrame("Button", nil, f)
+        f.goalGrip = grip
+        grip:EnableMouse(true)
+        grip:SetSize(16, 16)
+        grip:SetPoint("BOTTOMRIGHT", f.goalBox, "BOTTOMRIGHT", 0, 0)
+        if grip.SetFrameLevel and f.GetFrameLevel then grip:SetFrameLevel((f:GetFrameLevel() or 1) + 5) end
+        grip:SetNormalTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
+        grip:SetHighlightTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Highlight")
+        grip:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
+
+        grip:SetAlpha(0)
+        grip:SetScript("OnEnter", function(self) self:SetAlpha(1) end)
+        grip:SetScript("OnLeave", function(self) if not self.fdjFromX then self:SetAlpha(0) end end)
+
+
+
+
+
+
+        local function Cursor()
+            local x = type(GetCursorPosition) == "function" and GetCursorPosition() or nil
+            local ui = f.GetEffectiveScale and f:GetEffectiveScale() or 1
+            local mid = f.goalBox and f.goalBox.GetCenter and f.goalBox:GetCenter() or nil
+            if not (tonumber(x) and tonumber(mid)) then return nil end
+            return x / (ui > 0 and ui or 1) - mid
+        end
+        grip:SetScript("OnMouseDown", function(self)
+            local from = Cursor()
+            if from and from > 4 then self.fdjFromX, self.fdjFromScale = from, FDJ.ArrowGoalScale() end
+        end)
+        grip:SetScript("OnMouseUp", function(self)
+            self.fdjFromX = nil
+            if not (self.IsMouseOver and self:IsMouseOver()) then self:SetAlpha(0) end
+        end)
+        grip:SetScript("OnHide", function(self) self.fdjFromX = nil; self:SetAlpha(0) end)
+        grip:SetScript("OnUpdate", function(self)
+            if not self.fdjFromX then return end
+            if type(IsMouseButtonDown) == "function" and not IsMouseButtonDown("LeftButton") then
+                self.fdjFromX = nil
+                if not (self.IsMouseOver and self:IsMouseOver()) then self:SetAlpha(0) end
+                return
+            end
+            local x = Cursor()
+            if not x then return end
+            local scale = math.max(0.6, math.min(1.6, self.fdjFromScale * math.max(x, 1) / self.fdjFromX))
+            scale = math.floor(scale * 50 + 0.5) / 50
+            if scale ~= FDJ.ArrowGoalScale() then
+                FDJ.ArrowGoalScale(scale)
+                FDJ.ArrowGoalFont(f)
+                if f.fdjGoalBig then FDJ.ArrowGoalBox(f, true) end
+            end
+        end)
+    end
+
+
+
+
+
+
+
+
+
+
+    function FDJ.ArrowGoalBox(f, show)
+        if not (f and f.title and f.distance) then return end
+        if not f.goalBox then
+            if not show then return end
+            f.goalBox = f:CreateTexture(nil, "BACKGROUND")
+            if f.goalBox.SetColorTexture then
+                f.goalBox:SetColorTexture(0, 0, 0, 0)
+            else
+                f.goalBox:SetTexture("Interface\\Buttons\\WHITE8X8")
+                f.goalBox:SetVertexColor(0, 0, 0, 0)
+            end
+            f.goalBox:SetPoint("TOP", f.title, "TOP", 0, 6)
+            f.goalBox:SetPoint("BOTTOM", f.distance, "BOTTOM", 0, -6)
+        end
+        if not show then
+            f.goalBox:Hide()
+            if f.goalGrip then f.goalGrip:Hide() end
+            f.fdjBoxText = nil
+            if f.fdjTrackerLook then
+                f.fdjTrackerLook = nil
+                f.title:SetWidth(0)
+                f.title:SetJustifyH("CENTER")
+                f.distance:ClearAllPoints()
+                f.distance:SetPoint("TOP", f.title, "BOTTOM", 0, -2)
+                f.distance:SetWidth(0)
+                f.distance:SetJustifyH("CENTER")
+            end
+            return
+        end
+        pcall(FDJ.ArrowGoalGrip, f)
+        if f.goalGrip then f.goalGrip:Show() end
+        local text = (f.title:GetText() or "") .. "\001" .. (f.distance:GetText() or "")
+        if text ~= f.fdjBoxText then
+            f.fdjBoxText = text
+            if not f.fdjBoxMeasure then
+                f.fdjBoxMeasure = f:CreateFontString(nil, "OVERLAY")
+                f.fdjBoxMeasure:Hide()
+            end
+            f.fdjBoxMeasure:SetFontObject("ForeverDJ_GameFontHighlightMedium")
+            do
+                local path, size, flags = f.distance:GetFont()
+                if path and tonumber(size) then f.fdjBoxMeasure:SetFont(path, size, flags) end
+            end
+            local indent = math.floor(10 * FDJ.ArrowGoalScale() + 0.5)
+            local wide = tonumber(f.title:GetStringWidth()) or 0
+            for line in ((f.distance:GetText() or "") .. "\n"):gmatch("(.-)\n") do
+                f.fdjBoxMeasure:SetText(line)
+                wide = math.max(wide, (tonumber(f.fdjBoxMeasure:GetStringWidth()) or 0) + indent)
+            end
+            wide = math.ceil(wide) + 2
+            f.fdjTrackerLook = true
+            f.title:SetJustifyH("LEFT")
+            f.title:SetWidth(wide)
+            f.distance:ClearAllPoints()
+            f.distance:SetPoint("TOPLEFT", f.title, "BOTTOMLEFT", indent, -2)
+            f.distance:SetJustifyH("LEFT")
+            f.distance:SetWidth(wide - indent)
+            f.goalBox:SetWidth(math.floor(wide + 16.5))
+        end
+        f.goalBox:Show()
+    end
+
+
+
+
+
+
+    function FDJ.ArrowOnWay(f, lines)
+        if not (f and f.hearth) then return end
+        if type(lines) ~= "table" or #lines == 0 then
+            if f.onWay then
+                f.onWay:Hide()
+                f.onWayBox:Hide()
+            end
+            return
+        end
+        if not f.onWay then
+            f.onWay = f:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlight")
+            f.onWay:SetJustifyH("CENTER")
+            f.onWayBox = f:CreateTexture(nil, "BACKGROUND")
+            if f.onWayBox.SetColorTexture then
+                f.onWayBox:SetColorTexture(0, 0, 0, 0.75)
+            else
+                f.onWayBox:SetTexture("Interface\\Buttons\\WHITE8X8")
+                f.onWayBox:SetVertexColor(0, 0, 0, 0.75)
+            end
+            f.onWayBox:SetPoint("TOP", f.onWay, "TOP", 0, 6)
+            f.onWayBox:SetPoint("BOTTOM", f.onWay, "BOTTOM", 0, -6)
+            f.onWayMeasure = f:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlight")
+            f.onWayMeasure:Hide()
+        end
+        local anchor = f.hearth
+        if f.skipNow and f.skipNow:IsShown() then
+            anchor = f.skipNow
+        elseif f.nextSpawn and f.nextSpawn:IsShown() then
+            anchor = f.nextSpawn
+        end
+        if f.fdjOnWayAnchor ~= anchor then
+            f.fdjOnWayAnchor = anchor
+            f.onWay:ClearAllPoints()
+            f.onWay:SetPoint("TOP", anchor, "BOTTOM", 0, -12)
+        end
+        local text = table.concat(lines, "\n")
+        if f.onWay:GetText() ~= text then
+            f.onWay:SetText(text)
+            local wide = 0
+            for line in (text .. "\n"):gmatch("(.-)\n") do
+                f.onWayMeasure:SetText(line)
+                wide = math.max(wide, tonumber(f.onWayMeasure:GetStringWidth()) or 0)
+            end
+            f.onWayBox:SetWidth(math.floor(wide + 18.5))
+        end
+        f.onWay:Show()
+        f.onWayBox:Show()
+    end
     function FDJ.WaypointArrowTarget()
         return shown and shown.spot or nil, shown and shown.source or nil
     end
 
-    -- dungeonroute (2.0.5): what the way from one spot to another costs, in
-    -- yards on foot, counted as the arrow counts it (flight points found,
-    -- boats, zeppelins, portals). from = nil: from where the player stands,
-    -- and then with the hearthstone when it is ready and the quicker way.
-    -- nil: no way known.
-    function FDJ.WayCost(from, to)
+
+
+
+    function FDJ.ArrowStackBottom()
+        local f = frame
+        if not (f and f:IsShown()) then return nil end
+        local low
+        local function Take(r)
+            if not (r and r.IsShown and r:IsShown() and r.GetBottom) then return end
+            if r.GetAlpha and (r:GetAlpha() or 1) < 0.02 then return end
+            if r.GetText and (r:GetText() or "") == "" then return end
+            local b = r:GetBottom()
+            if b and (not low or b < low) then low = b end
+        end
+        for _, r in ipairs({ f:GetRegions() }) do Take(r) end
+        for _, c in ipairs({ f:GetChildren() }) do Take(c) end
+        return low
+    end
+
+
+    function FDJ.ArrowSpotNames(spot)
+        if type(spot) ~= "table" then return nil, nil end
+        local npc = NPC(spot)
+        return npc and (FreeText(npc) or npc) or nil, SpotName(spot)
+    end
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function FDJ.WayHearthCost(to)
+        if type(to) ~= "table" or not to.mapID or not Way.HearthReady() then return nil end
+        local t = Way.Point(to.mapID, tonumber(to.x) or 0, tonumber(to.y) or 0)
+        local _, bind = Way.BindSpot()
+        if not t or not bind then return nil end
+        local _, after = Way.Search(bind, t)
+        return after and (Way.HEARTH_CAST + after) or nil
+    end
+
+
+
+
+
+
+
+
+
+    function FDJ.WayFliesFrom(from, to, fp)
+        if type(to) ~= "table" or not to.mapID or type(fp) ~= "table" or not fp[1] then return false end
+        local t = Way.Point(to.mapID, tonumber(to.x) or 0, tonumber(to.y) or 0)
+        local p
+        if from then
+            p = type(from) == "table" and from.mapID and Way.Point(from.mapID, tonumber(from.x) or 0, tonumber(from.y) or 0) or nil
+        else
+            local px, py, here = PlayerWorld()
+            if px and here then
+                local map = PlayerMap()
+                p = { px, py, here, region = Way.Region(here, map, px, py), map = map }
+            end
+        end
+        if not (p and t) or p[3] ~= t[3] or p[3] ~= fp.c then return false end
+        if Yards(p[1], p[2], t[1], t[2]) < FLY_MIN then return false end
+        local kept = Way.hereFP
+        local start = { fp[1], fp[2], c = fp.c, name = fp.name, node = fp.name, key = fp.key, region = Way.NodeRegion(fp.c, fp[1], fp[2]), unfound = true }
+        Way.hereFP = { fp = start, list = { start }, px = p[1], py = p[2], c = p[3] }
+        local ok, best, _, least = pcall(FlyCost, p[3], p[1], p[2], t[1], t[2], p.map, t.map, p.region, t.region)
+        Way.hereFP = kept
+        if not (ok and best == start and least) then return false end
+        return least < Way.Walk(p[3], p[1], p[2], t[1], t[2])
+    end
+    function FDJ.WayCost(from, to, net, noHearth)
         if type(to) ~= "table" or not to.mapID then return nil end
         local t = Way.Point(to.mapID, tonumber(to.x) or 0, tonumber(to.y) or 0)
         if not t then return nil end
@@ -6468,11 +8326,23 @@ do
             local _, found = Way.Search(p, t)
             cost = found or cost
         end
-        if not from and Way.HearthReady() then
+        if net and not from and cost and p.region == t.region and p[3] == t[3] and FDJ.WalkNetYards
+            and Yards(p[1], p[2], t[1], t[2]) >= FLY_MIN then
+            local walk = Way.Walk(p[3], p[1], p[2], t[1], t[2])
+            if cost >= walk - 1 then
+                local yards = FDJ.WalkNetYards(p[1], p[2], t[1], t[2], p[3])
+                if yards and yards > walk then
+                    local _, _, fly = FlyCost(p[3], p[1], p[2], t[1], t[2], p.map, t.map, p.region, t.region, true)
+                    cost = math.min(yards, fly or yards)
+                end
+            end
+        end
+        if not from and not noHearth and Way.HearthReady() then
             local bindName, bind = Way.BindSpot()
-            if bind and not (bind[3] == p[3] and Yards(p[1], p[2], bind[1], bind[2]) < Way.HEARTH_NEAR) and not Way.AtBind(bindName) then
+            if bind and not (bind[3] == p[3] and Yards(p[1], p[2], bind[1], bind[2]) < Way.HEARTH_NEAR) and not Way.AtBind(bindName)
+                and not (t[3] == p[3] and bind[3] ~= p[3]) then
                 local _, after = Way.Search(bind, t)
-                local need = bind[3] == p[3] and Way.HEARTH_SAVES_SAME or Way.HEARTH_SAVES -- hearthfar
+                local need = bind[3] == p[3] and Way.HEARTH_SAVES_SAME or Way.HEARTH_SAVES
                 if after and (not cost or Way.HEARTH_CAST + after + need <= cost) then
                     cost = Way.HEARTH_CAST + after
                 end
@@ -6480,34 +8350,48 @@ do
         end
         return cost
     end
-    -- Where the arrow leads right now (world yards) and, on the way round
-    -- something, that point's label (2.0.12; for tests and /dj debugging).
+
+
     function FDJ.WaypointArrowAim()
         local plan = shown and shown.plan
         if not plan then return nil end
-        if plan.elevator and plan.aimX then return plan.aimX, plan.aimY, "elevator" end -- ucelevator (2.0.7)
-        if plan.road and plan.aimX then return plan.aimX, plan.aimY, "road" end -- orgroads (2.0.8)
+        if plan.elevator and plan.aimX then return plan.aimX, plan.aimY, "elevator" end
+        if plan.road and plan.aimX then return plan.aimX, plan.aimY, "road" end
         return plan.x, plan.y, plan.via and plan.via.label or nil
     end
-    -- A route switched on again: its arrow comes back if it was hidden.
+
     function FDJ.ResetWaypointDone(source)
         if source ~= nil then Done()[source] = nil end
     end
-end
--- END arrow
 
--- loadpause (2.0.7): a loading screen starts: the arrow's hidden NPC model
--- is put away; the lookup starts over a few seconds after arriving.
+    function FDJ.ArrowDebugInfo()
+        local out, done = {}, Done()
+        local f = _G.ForeverDungeonJournalArrow
+        out[#out + 1] = "frame=" .. tostring(f ~= nil) .. " shown=" .. tostring(f and f:IsShown()) .. " faded=" .. tostring(f and f.fdjHidden)
+            .. " inside=" .. tostring(InInstance()) .. " showing=" .. tostring(shown and (shown.spot.questTitle or shown.spot.label) or "nothing")
+        for source, entry in pairs(follows) do
+            out[#out + 1] = "follows " .. tostring(source) .. ": " .. tostring(entry.spot.questTitle or entry.spot.label) .. " key=" .. tostring(entry.key)
+                .. (done[source] == entry.key and " (HIDDEN: shift+right-clicked away)" or "")
+        end
+        if manual then out[#out + 1] = "manual: " .. tostring(manual.spot.label) end
+        out[#out + 1] = "last error: " .. tostring(FDJ.arrowError or "none")
+        return out
+    end
+end
+
+
+
+
 function FDJ.PauseArrowLookup()
     local f = FDJ.arrowLookupFrame
     if not (f and f.model) then return end
-    FDJ.ArrowFreeModel(f) -- ownmodel
+    FDJ.ArrowFreeModel(f)
     f.fdjResolving = nil
 end
 
--- ownmodel (2.0.13): the hidden models the arrow learns NPC portraits with.
--- A model put away is only taken again 10 seconds later: anything it was
--- still loading has come in by then.
+
+
+
 do
     local pool = {}
     function FDJ.ArrowTakeModel()
@@ -6528,15 +8412,15 @@ do
         pool[#pool + 1] = m
         return m
     end
-    -- arrowsafe (2.0.13, M 19 Nov 2026, Dorn Plainstalker's arrow with an
-    -- undead face: "a lot of quests have been doing this"): a model asked
-    -- for an NPC it has not loaded yet still shows what it showed before
-    -- (the last NPC, or the player's own look), and that was being saved as
-    -- the NPC's face. Now a look only counts once the model has loaded the
-    -- new one, or it differs from what the model showed before asking - and
-    -- never the player's own. And once the NPC itself is seen (target,
-    -- mouseover, nameplate), its real look is learned from it, mending a
-    -- wrong one saved before.
+
+
+
+
+
+
+
+
+
     local function Display(m)
         local ok, d = pcall(m.GetDisplayInfo, m)
         return ok and type(d) == "number" and d or nil
@@ -6574,10 +8458,10 @@ do
         if display == PlayerDisplay() then return false end
         return m.fdjLoaded == true or display ~= m.fdjBefore
     end
-    -- seenportrait (2.0.13, M 19 Nov 2026, on Rok'Alim's path: "make his
-    -- portrait appear once the game loads him ... so I don't have to spam
-    -- target macro him"): is the NPC shown by the game right now (target,
-    -- mouseover, a nameplate)? Looked at twice a second.
+
+
+
+
     function FDJ.ArrowNpcSeen(f, name)
         if not (f and type(name) == "string") then return false end
         local now = (GetTime and GetTime()) or 0
@@ -6644,13 +8528,13 @@ do
     end
 end
 
--- questrp (2.0.8, M 15 Nov 2026): a hand-in that starts a scene before the
--- next quest (FDJ.QUEST_RP, Data/QuestUpdates.lua): from the hand-in until the
--- NPC's last scene line, FDJ.ArrowRPWait(name) gives the arrow's line for
--- that NPC ("Wait for the RP", with the seconds left once the scene has been
--- timed once: ForeverDungeonJournalDB.rpTimes, account-wide). The NPC is
--- known by the NPC ID in the chat line's sender (any client language), or by
--- its name. Given up after 60 seconds (or 15 past the time it took before).
+
+
+
+
+
+
+
 do
     local wait
     local frame = CreateFrame("Frame")
@@ -6696,13 +8580,13 @@ do
     end
 end
 
--- arrowitem (2.0.13, M 19 Nov 2026 at the western pylon with the Pile of
--- Pylon Parts in the bags: "the pylon parts item that's clickable should
--- appear at the arrow ... instead of the raid mark, and you can just click
--- on it, and it's gonna use the item"): a spot with an item to use there
--- (spot.clickItem = { itemID, name }) shows the item's icon left of the
--- arrow's name while the item is in the bags; a click uses it (out of
--- combat: the game's action button template, as the tracker's start items).
+
+
+
+
+
+
+
 ;(function()
     local SIZE = 32
     local function Count(itemID)
@@ -6734,7 +8618,7 @@ end
         lit:SetBlendMode("ADD")
         b:SetScript("PreClick", function(self)
             if InCombatLockdown and InCombatLockdown() then
-                self:SetAttribute("type", nil) -- (no use in combat: the game would block it)
+                self:SetAttribute("type", nil)
                 if UIErrorsFrame and ERR_NOT_IN_COMBAT then UIErrorsFrame:AddMessage(ERR_NOT_IN_COMBAT, 1, 0.1, 0.1) end
             end
         end)
@@ -6758,7 +8642,10 @@ end
         local itemID = use and tonumber(use[1])
         local on = itemID and Count(itemID) > 0
         if not on then
-            if f.fdjItem then f.fdjItem:Hide() end
+            if f.fdjItem and f.fdjItem:IsShown() then
+                f.fdjItem:Hide()
+                f.fdjPicKey = nil
+            end
             return
         end
         f.fdjItem = f.fdjItem or Build(f)
@@ -6769,23 +8656,27 @@ end
             b:SetAttribute("item", "item:" .. itemID)
             b.icon:SetTexture(Icon(itemID) or "Interface\\Icons\\INV_Misc_QuestionMark")
         end
-        b:ClearAllPoints()
-        b:SetPoint("RIGHT", f.title, "LEFT", -3, 0)
-        b:Show()
+
+        if not b:IsShown() then
+            b:ClearAllPoints()
+            b:SetPoint("RIGHT", f.title, "LEFT", -3, 0)
+            b:Show()
+            f.fdjPicKey = nil
+        end
     end
 end)()
 
--- hintwrap (2.0.13, M 19 Nov 2026, the pylon line under the arrow: "can we
--- have this blue text on two lines? It's way too long like this on one
--- line"): a spot's line longer than 45 letters is split in two at the
--- space nearest its middle (a comma there first).
+
+
+
+
 function FDJ.WrapHint(text)
     if type(text) ~= "string" or #text <= 45 or text:find("\n", 1, true) then return text end
     local mid, best = #text / 2, nil
     for i = 2, #text - 1 do
         if text:sub(i, i) == " " and (not best or math.abs(i - mid) < math.abs(best - mid)) then best = i end
     end
-    -- a comma within 20 letters of the middle: the break after it
+
     for i = math.floor(mid) - 20, math.floor(mid) + 20 do
         if i > 1 and i < #text and text:sub(i, i + 1) == ", " then best = i + 1 break end
     end

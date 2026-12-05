@@ -15,8 +15,8 @@ local Reactive = App:From("LibTSMReactive"):Include("Reactive")
 local UIManager = App:From("LibTSMReactive"):IncludeClassType("UIManager")
 local Container = App:From("LibTSMWoW"):Include("API.Container")
 local InboxAPI = App:From("LibTSMWoW"):Include("API.Inbox")
-local ScriptWrapper = App:From("LibTSMWoW"):Include("API.ScriptWrapper")
 local DelayTimer = App:From("LibTSMWoW"):IncludeClassType("DelayTimer")
+local Move = App:From("LibTSMWoW"):Include("Service.Move")
 local DefaultUI = App:From("LibTSMWoW"):Include("UI.DefaultUI")
 local Lifecycle = App:From("LibTSMService"):Include("Util.Lifecycle")
 local UIElements = App:From("LibTSMUI"):Include("UIElements")
@@ -89,13 +89,6 @@ AddonSettings.RegisterOnLoad(MailingUI, function(db)
 			private.manager:ProcessAction("ACTION_HANDLE_FRAME_HIDE")
 		end
 	end)
-	InboxAPI.GetMailFrame():UnregisterEvent("MAIL_SHOW")
-	ScriptWrapper.Set(InboxAPI.GetMailFrame(), "OnHide", function()
-		if not private.settings.showDefault then
-			return
-		end
-		private.manager:ProcessAction("ACTION_HANDLE_FRAME_HIDE")
-	end)
 
 	-- Close the frame on logout
 	Lifecycle.RegisterCallback(private.HandleLogout, Lifecycle.EVENT.LOGOUT)
@@ -158,7 +151,7 @@ function private.ActionHandler(manager, state, action, ...)
 			Container.OpenAllBags()
 		end
 		InboxAPI.Check()
-		InboxAPI.HideMailFrame()
+		Move.SetDefaultUIOffScreen(InboxAPI.GetMailFrame())
 		assert(not state.frame)
 		state.frame = private.CreateMainFrame()
 		state.frame:Show()
@@ -171,7 +164,7 @@ function private.ActionHandler(manager, state, action, ...)
 		state.frame = nil
 		UIUtils.AnalyticsRecordClose("mailing")
 	elseif action == "ACTION_SHOW_DEFAULT" then
-		InboxAPI.ShowMailFrame()
+		Move.RestoreDefaultUI(InboxAPI.GetMailFrame())
 		state.switchButton = state.switchButton or private.CreateSwitchButton()
 		state.switchButton:Show()
 		state.switchButton:Draw()
@@ -192,9 +185,7 @@ function private.ActionHandler(manager, state, action, ...)
 			return
 		end
 		state.isMailOpen = false
-		if state.showDefault then
-			manager:ProcessAction("ACTION_HIDE_DEFAULT")
-		else
+		if not state.showDefault then
 			manager:ProcessAction("ACTION_HIDE_FRAME")
 		end
 		InboxAPI.CloseMail()

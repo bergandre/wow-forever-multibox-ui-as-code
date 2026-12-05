@@ -20,7 +20,7 @@ end
 local configDb, cfg = LibFroznFunctions:CreateDbWithLibAceDB("TipTac_Config");
 
 -- constants
-local TT_OPTIONS_CATEGORY_LIST_WIDTH = 117;
+local TT_OPTIONS_CATEGORY_LIST_WIDTH = 135;
 
 -- DropDown Lists
 local DROPDOWN_FONTFLAGS = {
@@ -108,6 +108,10 @@ local ttOptionsGeneral = {
 	{ type = "Check", var = "hideSkyborneTitle", label = "Hide High Order/Windshaper Title", tip = "This will remove the words \"High Order\" or \"Windshaper\" from the beginning of the Skyborne race name (e.g. \"High Order Skyborne\" becomes \"Skyborne\") to save space on the tooltip.", enabled = function(factory) return factory:GetConfigValue("showUnitTip") end },
 	{ type = "Check", var = "showFullLevelText", label = "Show full level text (ex. Level 10 Warlock)", tip = "Will show \"Level 10\" instead of just \"10\" in the level line of unit tooltips." },
 	{ type = "Check", var = "colorLevelByDifficultyForAllUnits", label = "Color Level by Difficulty for Friendly Units", tip = "By default the level is colored by difficulty (grey/green/yellow/orange/red) only for units you can attack. With this option the level of friendly units is colored by difficulty too." },
+	{ type = "Check", var = "showCreatureTypeWithFamily", label = "Show Creature Type with Family (ex. Beast (Wolf))", tip = "Will show \"Beast (Wolf)\" instead of just \"Wolf\" for creatures that have a family." },
+	{ type = "Check", var = "showCreatureTypeOnSeparateLine", label = "Show Creature Type on Separate Line", tip = "Shows the creature type (e.g. \"Beast\" or \"Humanoid\") on a separate line below the level line, like the player's class. The level line only shows the creature family (e.g. \"Wolf\"). Overrides \"Show Creature Type with Family\"." },
+	{ type = "Check", var = "hideGameCreatureTypeLine", label = "Hide Game's Creature Type Line (like TipTac Reborn)", tip = "Hides the separate creature type line of the game (e.g. \"Humanoid\") for creatures without a family and shows the creature type in the level line instead. If quest text disappears from tooltips, disable this option." },
+	{ type = "Check", var = "hideCreatureTypeNotSpecified", label = "Hide Creature Type \"Not specified\"", tip = "Will not show the creature type \"Not specified\" for creatures that have no specific type." },
 	{ type = "Check", var = "showCurrentUnitSpeed", label = "Show Current Unit Speed", tip = "This will show the current speed of the unit after race & class.", enabled = function(factory) return factory:GetConfigValue("showUnitTip") end }
 };
 
@@ -647,6 +651,8 @@ local options = {
 			{ type = "Slider", var = "preFadeTime", label = "Prefade Time", min = 0, max = 5, step = 0.05, enabled = function(factory) return factory:GetConfigValue("overrideFade") end, y = 10 },
 			{ type = "Slider", var = "fadeTime", label = "Fadeout Time", min = 0, max = 5, step = 0.05, enabled = function(factory) return factory:GetConfigValue("overrideFade") end },
 			
+			{ type = "Check", var = "fadeOutStaleUnitTips", label = "Fade Out Unit Tooltips That Stay After the Unit Is Gone", tip = "Fades out unit tooltips in the world that stay on the screen although the mouse is no longer over the unit (e.g. after pressing the right mouse button while hovering a player). Off by default." },
+			
 			{ type = "Header", label = "Others" },
 			
 			{ type = "Check", var = "hideWorldTips", label = "Instantly Hide World Frame Tips", tip = "This option will make most tips which appear from objects in the world disappear instantly when you take the mouse off the object. Examples such as mailboxes, herbs or chests.\nNOTE: Does not work for all world objects." },
@@ -776,6 +782,8 @@ if (TipTacTalents) then
 	tinsert(tttOptions, { type = "DropDown", var = "t_gearScoreAlgorithm", label = "GearScore Algorithm", list = { ["TacoTip"] = { value = LFF_GEAR_SCORE_ALGORITHM.TacoTip, tip = "The de-facto standard algorithm from addon TacoTip" }, ["TipTac"] = { value = LFF_GEAR_SCORE_ALGORITHM.TipTac, tip = PARENT_MOD_NAME .. "'s own implementation to simply calculate the GearScore is used here. This is the sum of all item levels weighted by performance per item level above/below base level of first tier set of current expansion, inventory type and item quality. Inventory slots for shirt, tabard and ranged are excluded." },}, tip = "Switch between different GearScore implementations", enabled = function(factory) return factory:GetConfigValue("t_enable") and factory:GetConfigValue("t_showGearScore") end });
 	
 	tinsert(tttOptions, { type = "Check", var = "t_colorAILAndGSTextByQuality", label = "Color Average Item Level and GearScore Text\nby Quality Color", tip = "With this option on, average item level and GearScore text is colored by the quality", enabled = function(factory) return factory:GetConfigValue("t_enable") and (factory:GetConfigValue("t_showAverageItemLevel") or factory:GetConfigValue("t_showGearScore")) end, y = 10 });
+	tinsert(tttOptions, { type = "Check", var = "t_hideOtherItemLevelLines", label = "Hide \"Item Level\" Lines from Other Addons", tip = "Hides lines starting with \"Item Level\" that are added by other addons or the game, even if TipTac shows its own average item level. Useful if such a line flickers or duplicates TipTac's own." });
+	tinsert(tttOptions, { type = "Check", var = "t_hideOtherGearScoreLines", label = "Hide \"Gear score\" Lines from Other Addons", tip = "Hides lines starting with \"Gear score\" that are added by other addons or the game. Useful if such a line flickers or duplicates TipTac's own GearScore." });
 	
 	tinsert(tttOptions, { type = "Header", label = "Others" });
 		
@@ -951,7 +959,7 @@ tinsert(UISpecialFrames, f:GetName()); -- hopefully no taint
 
 f.options = options;
 
-f:SetSize(440 + TT_OPTIONS_CATEGORY_LIST_WIDTH,398);
+f:SetSize(580 + TT_OPTIONS_CATEGORY_LIST_WIDTH,560);
 f:SetBackdrop({ bgFile = "Interface\\ChatFrame\\ChatFrameBackground", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", tile = 1, tileSize = 16, edgeSize = 16, insets = { left = 3, right = 3, top = 3, bottom = 3 } });
 f:SetBackdropColor(0, 0.137, 0.208, 1); -- #002335 (darker than #002F45 for better text contrast)
 f:SetBackdropBorderColor(0.1,0.1,0.1,1);

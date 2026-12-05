@@ -1,5 +1,17 @@
 
 
+local addonName, addonTable = ...
+local ns = addonTable or (XToLevel and XToLevel._ns) or {}
+
+local L = setmetatable({}, {
+    __index = function(_, k)
+        if ns and ns.L and ns.L[k] ~= nil then return ns.L[k] end
+        if XToLevel and XToLevel.L and XToLevel.L[k] ~= nil then return XToLevel.L[k] end
+        if _G and _G.L and _G.L[k] ~= nil then return _G.L[k] end
+        return k
+    end
+})
+
 XToLevel.Tooltip = 
 {
     initialized = false,
@@ -9,8 +21,8 @@ XToLevel.Tooltip =
 
     headerColor = { r = 1.0, g = 0.82, b = 0.0 },
     labelColor = { r = 0.75, g = 0.75, b = 0.75 },
-    dataColor = {},
-    footerColor = {},
+    dataColor = { r = 0.9, g = 1.0, b = 0.9 },
+    footerColor = { r = 0.6, g = 0.6, b = 0.6 },
 
     FALLBACK_PROFILES = {
         ["Default"] = {
@@ -553,7 +565,7 @@ XToLevel.Tooltip =
         local lg = (self.labelColor and self.labelColor.g) or 0.75
         local lb = (self.labelColor and self.labelColor.b) or 0.75
 
-        local locL = (XToLevel and XToLevel.L) or _G.L or {}
+        local locL = (ns and ns.L) or (XToLevel and XToLevel.L) or L
         local now = (GetTime and GetTime()) or 0
         local foodRem = (food.expires and food.expires > now) and (food.expires - now) or 0
         local bagRem = (bag.expires and bag.expires > now) and (bag.expires - now) or 0
@@ -600,7 +612,7 @@ XToLevel.Tooltip =
 
     AddKills = function(self)
         local lr, lg, lb = self:GetLabelColor("playerKills")
-        GameTooltip:AddDoubleLine(" " .. L["Kills"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetAverageKillsRemaining()) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(XToLevel.Player:GetAverageKillXP(), 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["Kills"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetAverageKillsRemaining()) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(XToLevel.Player:GetAverageKillXP(), 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
         local tCfg = XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.tooltip
         if not tCfg or tCfg.showRestedExhaustion ~= false then
             local forecast = XToLevel.Player and XToLevel.Player.GetRestedDepletionForecast and XToLevel.Player:GetRestedDepletionForecast()
@@ -620,13 +632,13 @@ XToLevel.Tooltip =
     AddKillRange = function(self)
         local range = XToLevel.Player:GetKillXpRange();
         local lr, lg, lb = self:GetLabelColor("playerKills")
-        GameTooltip:AddDoubleLine(" " .. L["Average"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetKillsRequired(range.average)) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(range.average, 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
-        GameTooltip:AddDoubleLine(" " .. L["Min"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetKillsRequired(range.high)) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(range.high, 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
-        GameTooltip:AddDoubleLine(" " .. L["Max"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetKillsRequired(range.low)) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(range.low, 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["Average"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetKillsRequired(range.average)) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(range.average, 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["Min"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetKillsRequired(range.high)) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(range.high, 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["Max"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetKillsRequired(range.low)) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(range.low, 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
         local lastKillXP = (XToLevel.Player.GetLastKillXP and XToLevel.Player:GetLastKillXP()) or 0
-        GameTooltip:AddDoubleLine(" " .. L["Last Kill XP"] .. ":" , XToLevel.Lib:NumberFormat(lastKillXP) .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
-        GameTooltip:AddDoubleLine(" " , " ", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
-        GameTooltip:AddDoubleLine(" " .. L["XP Rested"] .. ": " , XToLevel.Lib:NumberFormat(XToLevel.Player:IsRested() or 0) .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["Last Kill XP"] .. ":" , XToLevel.Lib:NumberFormat(lastKillXP) .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " , " ", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["XP Rested"] .. ": " , XToLevel.Lib:NumberFormat(XToLevel.Player:IsRested() or 0) .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
         local tCfg = XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.tooltip
         if not tCfg or tCfg.showRestedExhaustion ~= false then
             local forecast = XToLevel.Player and XToLevel.Player.GetRestedDepletionForecast and XToLevel.Player:GetRestedDepletionForecast()
@@ -657,18 +669,18 @@ XToLevel.Tooltip =
 
     AddQuests = function(self)
         local lr, lg, lb = self:GetLabelColor("playerQuests")
-        GameTooltip:AddDoubleLine(" " .. L["Quests"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetAverageQuestsRemaining()) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(XToLevel.Player:GetAverageQuestXP(), 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["Quests"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetAverageQuestsRemaining()) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(XToLevel.Player:GetAverageQuestXP(), 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
     end,
     
 
     AddQuestRange = function(self)
         local range = XToLevel.Player:GetQuestXpRange();
         local lr, lg, lb = self:GetLabelColor("playerQuests")
-        GameTooltip:AddDoubleLine(" " .. L["Average"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetQuestsRequired(range.average)) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(range.average, 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
-        GameTooltip:AddDoubleLine(" " .. L["Min"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetQuestsRequired(range.high)) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(range.high, 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
-        GameTooltip:AddDoubleLine(" " .. L["Max"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetQuestsRequired(range.low)) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(range.low, 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["Average"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetQuestsRequired(range.average)) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(range.average, 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["Min"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetQuestsRequired(range.high)) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(range.high, 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["Max"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetQuestsRequired(range.low)) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(range.low, 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
         local lastQuestXP = (XToLevel.Player.GetLastQuestXP and XToLevel.Player:GetLastQuestXP()) or 0
-        GameTooltip:AddDoubleLine(" " .. L["Last Quest XP"] .. ":" , XToLevel.Lib:NumberFormat(lastQuestXP) .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["Last Quest XP"] .. ":" , XToLevel.Lib:NumberFormat(lastQuestXP) .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
                 
         
         if XToLevel.Player.sessionXP and XToLevel.Player.sessionXP.quests > 0 then
@@ -718,7 +730,7 @@ XToLevel.Tooltip =
 
     AddDungeonInfo = function(self)
         local lr, lg, lb = self:GetLabelColor("playerDungeons")
-        GameTooltip:AddDoubleLine(" " .. L['Dungeons'] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetAverageDungeonsRemaining()) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(XToLevel.Player:GetAverageDungeonXP(), 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L['Dungeons'] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetAverageDungeonsRemaining()) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(XToLevel.Player:GetAverageDungeonXP(), 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
     end,
     
 
@@ -738,7 +750,7 @@ XToLevel.Tooltip =
                     if averageRaw > 0 then
                         averageFormatted = XToLevel.Lib:NumberFormat(XToLevel.Lib:round(averageRaw, 0))
                         needed = XToLevel.Player:GetKillsRequired(tonumber(averageRaw))
-                        GameTooltip:AddDoubleLine(" ".. name .. ": " , needed .. " @ ".. averageFormatted .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+                        GameTooltip:AddDoubleLine(" ".. name .. ": " , needed .. " @ ".. averageFormatted .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
                     end
                 end
                 GameTooltip:AddLine(" ")
@@ -762,14 +774,14 @@ XToLevel.Tooltip =
         		dungeonName = XToLevel.db.char.data.dungeonList[1].name
             end
             
-            GameTooltip:AddDoubleLine(" ".. L['Name'] ..": " , dungeonName, lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
-            GameTooltip:AddDoubleLine(" ".. L['Kills'] ..": " , XToLevel.Lib:NumberFormat(latestData.killCount) .." @ ".. XToLevel.Lib:NumberFormat(latestData.xpPerKill) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+            GameTooltip:AddDoubleLine(" ".. L['Name'] ..": " , dungeonName, lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
+            GameTooltip:AddDoubleLine(" ".. L['Kills'] ..": " , XToLevel.Lib:NumberFormat(latestData.killCount) .." @ ".. XToLevel.Lib:NumberFormat(latestData.xpPerKill) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
             
             if latestData.rested > 0 then
             	local total = latestData.totalXP + latestData.rested
-            	GameTooltip:AddDoubleLine(" ".. L['Total XP'] ..": " , XToLevel.Lib:NumberFormat(total) .. " (" .. XToLevel.Lib:NumberFormat(latestData.rested) .. " " .. L['XP Rested'] ..")", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+            	GameTooltip:AddDoubleLine(" ".. L['Total XP'] ..": " , XToLevel.Lib:NumberFormat(total) .. " (" .. XToLevel.Lib:NumberFormat(latestData.rested) .. " " .. L['XP Rested'] ..")", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
             else
-            	GameTooltip:AddDoubleLine(" ".. L['Total XP'] ..": " , XToLevel.Lib:NumberFormat(latestData.totalXP), lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+            	GameTooltip:AddDoubleLine(" ".. L['Total XP'] ..": " , XToLevel.Lib:NumberFormat(latestData.totalXP), lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
             end
             dungeons = nil 
             latestData = nil 
@@ -789,9 +801,9 @@ XToLevel.Tooltip =
         local xpNeededTotal = XToLevel.Player.maxXP - XToLevel.Player.currentXP
         local xpNeededActual = XToLevel.Player:GetKillsRequired(1) or "~"
 		
-        GameTooltip:AddDoubleLine(" " .. L["XP Progress"] .. ": " , XToLevel.Lib:ShrinkNumber(XToLevel.Player.currentXP) .. " / " .. XToLevel.Lib:ShrinkNumber(XToLevel.Player.maxXP) .. " [" .. tostring(xpProgress) .. "%" .. "]", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
-        GameTooltip:AddDoubleLine(" " .. L["XP Bars Remaining"] .. ": " , xpProgressBars .. " bars", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
-        GameTooltip:AddDoubleLine(" " .. L["XP Rested"] .. ": " , XToLevel.Lib:ShrinkNumber(XToLevel.Player:IsRested() or 0) .. " [" .. XToLevel.Lib:round(XToLevel.Player:GetRestedPercentage(1)) .. "%]", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["XP Progress"] .. ": " , XToLevel.Lib:ShrinkNumber(XToLevel.Player.currentXP) .. " / " .. XToLevel.Lib:ShrinkNumber(XToLevel.Player.maxXP) .. " [" .. tostring(xpProgress) .. "%" .. "]", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["XP Bars Remaining"] .. ": " , xpProgressBars .. " bars", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["XP Rested"] .. ": " , XToLevel.Lib:ShrinkNumber(XToLevel.Player:IsRested() or 0) .. " [" .. XToLevel.Lib:round(XToLevel.Player:GetRestedPercentage(1)) .. "%]", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
         local tCfg = XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.tooltip
         if not tCfg or tCfg.showRestedExhaustion ~= false then
             local forecast = XToLevel.Player and XToLevel.Player.GetRestedDepletionForecast and XToLevel.Player:GetRestedDepletionForecast()
@@ -807,8 +819,8 @@ XToLevel.Tooltip =
                 self:ResizeTooltip()
             end
         end
-        GameTooltip:AddDoubleLine(" " .. L["Quest XP Required"] .. ": " , XToLevel.Lib:NumberFormat(xpNeededTotal) .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
-        GameTooltip:AddDoubleLine(" " .. L["Kill XP Required"] .. ": " , XToLevel.Lib:NumberFormat(xpNeededActual) .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["Quest XP Required"] .. ": " , XToLevel.Lib:NumberFormat(xpNeededTotal) .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["Kill XP Required"] .. ": " , XToLevel.Lib:NumberFormat(xpNeededActual) .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
     
         
         if XToLevel.Player.sessionXP and XToLevel.Player.sessionXP.tradeskill and XToLevel.Player.sessionXP.tradeskill > 0 then
@@ -826,8 +838,8 @@ XToLevel.Tooltip =
 
     AddBattlegroundInfo = function(self)
         local lr, lg, lb = self:GetLabelColor("playerBGs")
-        GameTooltip:AddDoubleLine(" " .. L["Battles"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetAverageBGsRemaining() or 0) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(XToLevel.Player:GetAverageBGXP(), 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
-        GameTooltip:AddDoubleLine(" " .. L["Objectives"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetAverageBGObjectivesRemaining() or 0) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(XToLevel.Player:GetAverageBGObjectiveXP(), 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["Battles"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetAverageBGsRemaining() or 0) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(XToLevel.Player:GetAverageBGXP(), 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["Objectives"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Player:GetAverageBGObjectivesRemaining() or 0) .." @ ".. XToLevel.Lib:NumberFormat(XToLevel.Lib:round(XToLevel.Player:GetAverageBGObjectiveXP(), 0)) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
     end,
     
 
@@ -847,7 +859,7 @@ XToLevel.Tooltip =
                     end
                     averageFormatted = XToLevel.Lib:NumberFormat(XToLevel.Lib:round(averageRaw, 0))
                     needed = XToLevel.Player:GetQuestsRequired(tonumber(averageRaw))
-                    GameTooltip:AddDoubleLine(" ".. name .. ": " , needed .. " @ ".. averageFormatted .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+                    GameTooltip:AddDoubleLine(" ".. name .. ": " , needed .. " @ ".. averageFormatted .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
                 end
             GameTooltip:AddLine(" ")
             
@@ -857,13 +869,13 @@ XToLevel.Tooltip =
 	            else
 	                GameTooltip:AddLine(L['Last Battleground'] .. ":")
 	                if XToLevel.db.char.data.bgList[1].name ~= false then
-	                    GameTooltip:AddDoubleLine(" ".. L['Name'] ..": " , XToLevel.db.char.data.bgList[1].name, lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+	                    GameTooltip:AddDoubleLine(" ".. L['Name'] ..": " , XToLevel.db.char.data.bgList[1].name, lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
 	                end
 	            end
 	            
-	            GameTooltip:AddDoubleLine(" ".. L['Total XP'] ..": " , XToLevel.Lib:NumberFormat(latestData.totalXP), lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
-	            GameTooltip:AddDoubleLine(" ".. L['Objectives'] ..": " , XToLevel.Lib:NumberFormat(latestData.objCount) .." @ ".. XToLevel.Lib:NumberFormat(latestData.xpPerObj) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
-	            GameTooltip:AddDoubleLine(" ".. L['NPC Kills'] ..": " , XToLevel.Lib:NumberFormat(latestData.killCount) .." @ ".. XToLevel.Lib:NumberFormat(latestData.xpPerKill) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+	            GameTooltip:AddDoubleLine(" ".. L['Total XP'] ..": " , XToLevel.Lib:NumberFormat(latestData.totalXP), lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
+	            GameTooltip:AddDoubleLine(" ".. L['Objectives'] ..": " , XToLevel.Lib:NumberFormat(latestData.objCount) .." @ ".. XToLevel.Lib:NumberFormat(latestData.xpPerObj) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
+	            GameTooltip:AddDoubleLine(" ".. L['NPC Kills'] ..": " , XToLevel.Lib:NumberFormat(latestData.killCount) .." @ ".. XToLevel.Lib:NumberFormat(latestData.xpPerKill) .." xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
             end
             bgs = nil 
             latestData = nil 
@@ -879,7 +891,7 @@ XToLevel.Tooltip =
 
     AddPet = function(self)
         local lr, lg, lb = self:GetLabelColor("petDetails")
-        GameTooltip:AddDoubleLine(" " .. L["Kills"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Pet:GetAverageKillsRemaining()).." @ "..XToLevel.Lib:NumberFormat(XToLevel.Lib:round(XToLevel.Pet:GetAverageKillXP(), 0)).." xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)     
+        GameTooltip:AddDoubleLine(" " .. L["Kills"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Pet:GetAverageKillsRemaining()).." @ "..XToLevel.Lib:NumberFormat(XToLevel.Lib:round(XToLevel.Pet:GetAverageKillXP(), 0)).." xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)     
     end,
     
 
@@ -888,9 +900,9 @@ XToLevel.Tooltip =
         local xpProgress = XToLevel.Pet:GetProgressAsPercentage(1) 
         local xpBars = XToLevel.Pet:GetProgressAsBars()
         
-        GameTooltip:AddDoubleLine(" " .. L["XP Progress"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Lib:round((XToLevel.Pet.xp or 0))).." / "..XToLevel.Lib:NumberFormat(XToLevel.Lib:round((XToLevel.Pet.maxXP or 0))).." [".. tostring(xpProgress) .."%]", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
-        GameTooltip:AddDoubleLine(" " .. L["XP Bars Remaining"] .. ": " , tostring(xpBars) .. " bars", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
-        GameTooltip:AddDoubleLine(" " .. L["Kill XP Required"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Lib:round((XToLevel.Pet.maxXP or 0) - (XToLevel.Pet.xp or 0))) .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.b, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["XP Progress"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Lib:round((XToLevel.Pet.xp or 0))).." / "..XToLevel.Lib:NumberFormat(XToLevel.Lib:round((XToLevel.Pet.maxXP or 0))).." [".. tostring(xpProgress) .."%]", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["XP Bars Remaining"] .. ": " , tostring(xpBars) .. " bars", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
+        GameTooltip:AddDoubleLine(" " .. L["Kill XP Required"] .. ":" , XToLevel.Lib:NumberFormat(XToLevel.Lib:round((XToLevel.Pet.maxXP or 0) - (XToLevel.Pet.xp or 0))) .. " xp", lr, lg, lb, self.dataColor.r, self.dataColor.g, self.dataColor.b)
         xpProgress = nil
     end,
 	
@@ -931,15 +943,15 @@ XToLevel.Tooltip =
             if showWarning then
                 GameTooltip:AddDoubleLine(" " .. L["Data"] .. ": ", mode, clrDataR, clrDataG, clrDataB, 1.0, 0.0, 0.0);
             else
-                GameTooltip:AddDoubleLine(" " .. L["Data"] .. ": ", mode, clrDataR, clrDataG, clrDataB, self.dataColor.r, self.dataColor.b, self.dataColor.b);
+                GameTooltip:AddDoubleLine(" " .. L["Data"] .. ": ", mode, clrDataR, clrDataG, clrDataB, self.dataColor.r, self.dataColor.g, self.dataColor.b);
             end
             local clrTTLR, clrTTLG, clrTTLB = self:GetLabelColor("timerTTL")
-			GameTooltip:AddDoubleLine(" " .. L["Time to level"] .. ": ", timeToLevel, clrTTLR, clrTTLG, clrTTLB, self.dataColor.r, self.dataColor.b, self.dataColor.b);
+			GameTooltip:AddDoubleLine(" " .. L["Time to level"] .. ": ", timeToLevel, clrTTLR, clrTTLG, clrTTLB, self.dataColor.r, self.dataColor.g, self.dataColor.b);
 			if not mininmal then
 				GameTooltip:AddLine(" ")
 			end
             local clrElapR, clrElapG, clrElapB = self:GetLabelColor("timerElapsed")
-			GameTooltip:AddDoubleLine(" " ..L["Time elapsed"].. ": ", XToLevel.Lib:TimeFormat(timePlayed), clrElapR, clrElapG, clrElapB, self.dataColor.r, self.dataColor.b, self.dataColor.b);
+			GameTooltip:AddDoubleLine(" " ..L["Time elapsed"].. ": ", XToLevel.Lib:TimeFormat(timePlayed), clrElapR, clrElapG, clrElapB, self.dataColor.r, self.dataColor.g, self.dataColor.b);
 
             local tCfg = XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.ldb and XToLevel.db.profile.ldb.tooltip or {}
 
@@ -950,13 +962,13 @@ XToLevel.Tooltip =
             if tCfg.showTotalTimePlayed ~= false then
                 if totalPlayedSec then
                     local clrTPR, clrTPG, clrTPB = self:GetLabelColor("timerTotalPlayed")
-                    GameTooltip:AddDoubleLine(" " .. L["Total Played"] .. ": ", XToLevel.Lib:TimeFormat(totalPlayedSec), clrTPR, clrTPG, clrTPB, self.dataColor.r, self.dataColor.b, self.dataColor.b);
+                    GameTooltip:AddDoubleLine(" " .. L["Total Played"] .. ": ", XToLevel.Lib:TimeFormat(totalPlayedSec), clrTPR, clrTPG, clrTPB, self.dataColor.r, self.dataColor.g, self.dataColor.b);
                 elseif XToLevel.RequestTimePlayed then
                     XToLevel:RequestTimePlayed(false)
                 end
                 if levelPlayedSec and XToLevel.Player and XToLevel.Player.level and XToLevel.Player.maxLevel and XToLevel.Player.level < XToLevel.Player.maxLevel then
                     local clrLPR, clrLPG, clrLPB = self:GetLabelColor("timerLevelPlayed")
-                    GameTooltip:AddDoubleLine(" " .. L["Level Played"] .. ": ", XToLevel.Lib:TimeFormat(levelPlayedSec), clrLPR, clrLPG, clrLPB, self.dataColor.r, self.dataColor.b, self.dataColor.b);
+                    GameTooltip:AddDoubleLine(" " .. L["Level Played"] .. ": ", XToLevel.Lib:TimeFormat(levelPlayedSec), clrLPR, clrLPG, clrLPB, self.dataColor.r, self.dataColor.g, self.dataColor.b);
                 end
             end
             local cTimeSession = (XToLevel.db.char.data.timer and XToLevel.db.char.data.timer.combatTime_accumulated) or 0
@@ -1025,11 +1037,11 @@ XToLevel.Tooltip =
                 end
             end
             local clrTXR, clrTXG, clrTXB = self:GetLabelColor("timerTotalXP")
-			GameTooltip:AddDoubleLine(" " ..L["Total XP"] .. ": ", XToLevel.Lib:NumberFormat(totalXP), clrTXR, clrTXG, clrTXB, self.dataColor.r, self.dataColor.b, self.dataColor.b);
+			GameTooltip:AddDoubleLine(" " ..L["Total XP"] .. ": ", XToLevel.Lib:NumberFormat(totalXP), clrTXR, clrTXG, clrTXB, self.dataColor.r, self.dataColor.g, self.dataColor.b);
             local clrXPR, clrXPG, clrXPB = self:GetLabelColor("timerXPPerHour")
-			GameTooltip:AddDoubleLine(" " ..L["XP per hour"] .. ": ", XToLevel.Lib:NumberFormat(xpPerHour), clrXPR, clrXPG, clrXPB, self.dataColor.r, self.dataColor.b, self.dataColor.b);
+			GameTooltip:AddDoubleLine(" " ..L["XP per hour"] .. ": ", XToLevel.Lib:NumberFormat(xpPerHour), clrXPR, clrXPG, clrXPB, self.dataColor.r, self.dataColor.g, self.dataColor.b);
             local clrXNR, clrXNG, clrXNB = self:GetLabelColor("timerXPNeeded")
-			GameTooltip:AddDoubleLine(" " ..L["XP Needed"] .. ": ", XToLevel.Lib:NumberFormat(XToLevel.Player.maxXP - XToLevel.Player.currentXP), clrXNR, clrXNG, clrXNB, self.dataColor.r, self.dataColor.b, self.dataColor.b);
+			GameTooltip:AddDoubleLine(" " ..L["XP Needed"] .. ": ", XToLevel.Lib:NumberFormat(XToLevel.Player.maxXP - XToLevel.Player.currentXP), clrXNR, clrXNG, clrXNB, self.dataColor.r, self.dataColor.g, self.dataColor.b);
 			
             if XToLevel.db.profile.timer.showSmoothingDebug then
                 GameTooltip:AddLine(" ")

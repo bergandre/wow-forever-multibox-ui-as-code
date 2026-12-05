@@ -1,6 +1,17 @@
 
 
 local _, addonTable = ...
+local ns = addonTable or (XToLevel and XToLevel._ns) or {}
+
+local L = setmetatable({}, {
+    __index = function(_, k)
+        if ns and ns.L and ns.L[k] ~= nil then return ns.L[k] end
+        if XToLevel and XToLevel.L and XToLevel.L[k] ~= nil then return XToLevel.L[k] end
+        if _G and _G.L and _G.L[k] ~= nil then return _G.L[k] end
+        return k
+    end
+})
+
 XToLevel = XToLevel or {}
 XToLevel.DeathMarks = {}
 
@@ -8,7 +19,7 @@ local DM = XToLevel.DeathMarks
 
 local VISIBILITY_FLAG = { [1] = 0, [2] = 1, [3] = 2, [4] = 3 }
 local VISIBILITY_NONE = 1
-local VISIBILITY_DEFAULT = 4
+local VISIBILITY_DEFAULT = 2
 
 function DM:GetVisibility()
     local cfg = XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.deathMarks
@@ -62,21 +73,21 @@ end
 local hbdp = LibStub and LibStub("HereBeDragons-Pins-2.0", true)
 
 DM.SOUNDS = {
-    [1] = { name = L["DM Sound Raid Warning"], id = 8959, kit = "RAID_WARNING" },
-    [2] = { name = L["DM Sound Murloc Aggro"], id = 416, kit = "MURLOC_AGGRO" },
-    [3] = { name = L["DM Sound Alarm Bell"], id = 11771, kit = "ALARM_CLOCK_WARNING_3" },
-    [4] = { name = L["DM Sound Ready Check"], id = 8960, kit = "READY_CHECK" },
+    [1] = { nameKey = "DM Sound Raid Warning", id = 8959, kit = "RAID_WARNING" },
+    [2] = { nameKey = "DM Sound Murloc Aggro", id = 416, kit = "MURLOC_AGGRO" },
+    [3] = { nameKey = "DM Sound Alarm Bell", id = 11771, kit = "ALARM_CLOCK_WARNING_3" },
+    [4] = { nameKey = "DM Sound Ready Check", id = 8960, kit = "READY_CHECK" },
 }
 
-local pinPool = {}              
-local usedPins = 0              
+local deathMarkTooltip = nil
+local RemoveWorldMapPins = nil
+local RemoveMinimapPins = nil
+
 local spatialIndex = {}         
 local zoneNameToMapID = {}      
 local activeCooldowns = {}      
 local activeInRange = {}        
 local tickerHandle = nil        
-local lastPlayerMapID = nil     
-local lastPlayerX, lastPlayerY  
 local discoveredZonesCache = nil 
 local menuFrame = nil           
 if CreateFrame then
@@ -85,7 +96,8 @@ end
 
 function DM:GetMapIDForZone(zoneName)
     if not zoneName or zoneName == "" or zoneName == "Unknown" then return nil end
-    if zoneNameToMapID[zoneName] then return zoneNameToMapID[zoneName] end
+    local cached = zoneNameToMapID[zoneName]
+    if cached ~= nil then return cached or nil end
 
     if C_Map and C_Map.GetMapInfo then
         local curMap = C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
@@ -107,7 +119,10 @@ function DM:GetMapIDForZone(zoneName)
             end
         end
     end
-    return zoneNameToMapID[zoneName]
+    if zoneNameToMapID[zoneName] == nil then
+        zoneNameToMapID[zoneName] = false
+    end
+    return zoneNameToMapID[zoneName] or nil
 end
 
 function DM:GetMapWorldSize(mapID)
@@ -1031,6 +1046,8 @@ function DM:InvalidateCache()
     self.cachedRecords = nil
     self.cachedClusters = nil
     spatialIndex = {}
+    if RemoveWorldMapPins then RemoveWorldMapPins() end
+    if RemoveMinimapPins then RemoveMinimapPins() end
 end
 
 function DM:BuildSpatialIndex(records)
@@ -1378,8 +1395,7 @@ function DM:ShowPinContextMenu(pin)
     end
 end
 
-local deathMarkTooltip = nil
-if CreateFrame then
+if CreateFrame and not deathMarkTooltip then
     deathMarkTooltip = CreateFrame("GameTooltip", "XToLevelDeathMarkTooltip", UIParent, "GameTooltipTemplate")
 end
 
@@ -1509,6 +1525,8 @@ end
 local worldMapOverlay = nil
 local worldMapPinPool = {}
 local activeWorldMapPins = {}
+local minimapPinPool = {}
+local activeMinimapPins = {}
 
 local function EnsureWorldMapOverlay()
     if worldMapOverlay then
@@ -1616,7 +1634,7 @@ local function RecycleWorldMapPin(pin)
     table.insert(worldMapPinPool, pin)
 end
 
-local function RemoveWorldMapPins()
+RemoveWorldMapPins = function()
     for i = #activeWorldMapPins, 1, -1 do
         RecycleWorldMapPin(activeWorldMapPins[i])
         activeWorldMapPins[i] = nil
@@ -1737,6 +1755,136 @@ local function DrawWorldMapPins()
     end
 end
 
+local function ConfigureMinimapPin(pin)
+    if pin._deathMarkConfigured then
+        return
+    end
+
+    pin._deathMarkConfigured = true
+    pin:RegisterForClicks("RightButtonUp")
+    pin:EnableMouse(true)
+
+    local tex = pin:CreateTexture(nil, "OVERLAY")
+    tex:SetAllPoints()
+    tex:SetBlendMode("BLEND")
+    pin.icon = tex
+
+    local countFs = pin:CreateFontString(nil, "OVERLAY")
+    countFs:SetFont("Fonts\\FRIZQT__.TTF", 9, "OUTLINE")
+    countFs:SetPoint("BOTTOMRIGHT", pin, "BOTTOMRIGHT", 2, -1)
+    countFs:SetJustifyH("RIGHT")
+    countFs:Hide()
+    pin.count = countFs
+
+    pin:SetScript("OnEnter", OnPinEnter)
+    pin:SetScript("OnLeave", OnPinLeave)
+    pin:SetScript("OnClick", function(self, button)
+        if button ~= "RightButton" then
+            return
+        end
+        DM:ShowPinContextMenu(self)
+    end)
+end
+
+local function AcquireMinimapPin()
+    local pin = table.remove(minimapPinPool)
+    if pin then
+        return pin
+    end
+
+    pin = CreateFrame("Button", nil, Minimap or UIParent)
+    pin:SetSize(14, 14)
+    pin:SetFrameStrata("MEDIUM")
+    pin:SetFrameLevel(20)
+    ConfigureMinimapPin(pin)
+
+    return pin
+end
+
+local function RecycleMinimapPin(pin)
+    if not pin then
+        return
+    end
+
+    if hbdp and pin._hbdRegistered then
+        pcall(hbdp.RemoveMinimapIcon, hbdp, DM, pin)
+        pin._hbdRegistered = nil
+    end
+
+    pin.cluster = nil
+    pin.point = nil
+
+    if pin.count then
+        pin.count:SetText("")
+        pin.count:Hide()
+    end
+
+    pin:Hide()
+    table.insert(minimapPinPool, pin)
+end
+
+RemoveMinimapPins = function()
+    for i = #activeMinimapPins, 1, -1 do
+        RecycleMinimapPin(activeMinimapPins[i])
+        activeMinimapPins[i] = nil
+    end
+end
+
+local function DrawMinimapPins()
+    if RemoveMinimapPins then
+        RemoveMinimapPins()
+    end
+
+    local cfg = XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.deathMarks
+    if not DM:IsFeatureEnabled() then
+        return
+    end
+
+    if not cfg or cfg.showMinimapPins ~= true then
+        return
+    end
+
+    local visibility = DM:GetVisibility()
+    if visibility == VISIBILITY_NONE then
+        return
+    end
+
+    DM:GetAllDeathRecords(false)
+
+    if not hbdp and LibStub then
+        hbdp = LibStub("HereBeDragons-Pins-2.0", true)
+    end
+
+    if not hbdp then
+        return
+    end
+
+    for mapID in pairs(spatialIndex) do
+        if not DM:IsZoneExcluded(mapID) then
+            local clusters = DM:GetClusteredPointsForMap(mapID)
+            for _, cl in ipairs(clusters) do
+                local pin = AcquireMinimapPin()
+                if pin then
+                    UpdateWorldMapPinVisual(pin, cl, cfg, mapID)
+
+                    local nx = (cl.x > 1) and (cl.x / 100) or cl.x
+                    local ny = (cl.y > 1) and (cl.y / 100) or cl.y
+
+                    hbdp:AddMinimapIconMap(DM, pin, mapID, nx, ny, true, false)
+                    pin._hbdRegistered = true
+                    pin:Show()
+
+                    activeMinimapPins[#activeMinimapPins + 1] = pin
+                end
+            end
+        end
+    end
+end
+
+function DM:RefreshMinimapPins()
+    DrawMinimapPins()
+end
+
 function DM:AttachMapProvider()
     
     
@@ -1756,6 +1904,7 @@ function DM:RefreshMap()
     if WorldMapFrame and WorldMapFrame.IsShown and WorldMapFrame:IsShown() then
         DrawWorldMapPins()
     end
+    DrawMinimapPins()
 end
 
 function DM:PlayAlertSound()
@@ -1849,8 +1998,6 @@ function DM:CheckProximity()
         if pTime then XToLevel:ProfileStop("DeathMarks:CheckProximity", pTime) end
         return
     end
-
-    lastPlayerX, lastPlayerY, lastPlayerMapID = x, y, mapID
 
     local clusters = self:GetClusteredPointsForMap(mapID)
     if not clusters or #clusters == 0 then
@@ -1966,7 +2113,7 @@ function DM:Initialize()
     end
 end
 
-if WorldMapFrame then
+if WorldMapFrame and XToLevel.db then
     DM:AttachMapProvider()
     DM:StartProximityEngine()
 end

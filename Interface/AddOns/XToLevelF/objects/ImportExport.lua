@@ -1,5 +1,8 @@
 
 
+local _, addonTable = ...
+local ns = addonTable or (XToLevel and XToLevel._ns) or {}
+
 local HEADER = "!XTL1!"
 local FORMAT_VERSION = 1
 
@@ -7,7 +10,7 @@ XToLevel.ImportExport = XToLevel.ImportExport or {}
 local IE = XToLevel.ImportExport
 
 local function GetL()
-    return XToLevel.L or _G.L or {}
+    return (ns and ns.L) or (XToLevel and XToLevel.L) or (_G and _G.L) or {}
 end
 
 local function DeepCopyTable(orig)
@@ -313,8 +316,136 @@ function IE:BuildExportPayload(scope, targetCharKey, selectedLevels)
     return payload
 end
 
+local function FormatClockTime(seconds)
+    seconds = math.floor(tonumber(seconds) or 0)
+    if seconds < 0 then seconds = 0 end
+    local h = math.floor(seconds / 3600)
+    local m = math.floor((seconds % 3600) / 60)
+    local s = math.floor(seconds % 60)
+    return string.format("%02d:%02d:%02d", h, m, s)
+end
+
+function IE:GetCharacterLevelHistory(targetCharKey)
+    local sv = _G["XToLevelFDB"]
+    local svChar = (sv and sv.char) or (XToLevel.db and XToLevel.db.sv and XToLevel.db.sv.char) or {}
+    local currentKey = XToLevel.db and XToLevel.db.keys and XToLevel.db.keys.char
+    targetCharKey = targetCharKey or currentKey
+    local cEntry = (targetCharKey and svChar[targetCharKey]) or (targetCharKey and targetCharKey == currentKey and XToLevel.db and XToLevel.db.char)
+    if not cEntry then return {}, targetCharKey end
+
+    local lh = (cEntry.data and cEntry.data.levelHistory) or {}
+    if currentKey and targetCharKey == currentKey and XToLevel.db and XToLevel.db.char and XToLevel.db.char.data and XToLevel.db.char.data.levelHistory then
+        local liveLH = XToLevel.db.char.data.levelHistory
+        local combined = {}
+        for l, r in pairs(lh) do combined[l] = r end
+        for l, r in pairs(liveLH) do combined[l] = r end
+        lh = combined
+    end
+    return lh, targetCharKey, cEntry.info
+end
+
+function IE:ExportCSV(targetCharKey, selectedLevels)
+    local lh, charKey = self:GetCharacterLevelHistory(targetCharKey)
+    local levelFilter = nil
+    if selectedLevels and (type(selectedLevels) == "table" or (type(selectedLevels) == "string" and not selectedLevels:match("^%s*$"))) then
+        local filter, err = NormalizeLevelSelection(selectedLevels)
+        if not filter then
+            return nil, err
+        end
+        levelFilter = filter
+    end
+
+    local sorted = {}
+    for lvl, rec in pairs(lh) do
+        if type(lvl) == "number" and type(rec) == "table" then
+            if not levelFilter or levelFilter[lvl] then
+                table.insert(sorted, lvl)
+            end
+        end
+    end
+    table.sort(sorted)
+
+    if #sorted == 0 then
+        local L = GetL()
+        return nil, L["Export Err No Matching Levels"] or "No recorded level history matches the specified levels"
+    end
+
+    local lines = {}
+    table.insert(lines, "Level,Duration,CumulativeTime,TotalXP,Kills,Quests,Deaths,Zone")
+
+    local runningCum = 0
+    for _, lvl in ipairs(sorted) do
+        local rec = lh[lvl]
+        local dur = tonumber(rec.activeTime) or tonumber(rec.totalTime) or tonumber(rec.duration) or 0
+        runningCum = runningCum + dur
+        local cum = tonumber(rec.cumulativeTime) or tonumber(rec.cumulativeRuntime) or runningCum
+        local xp = tonumber(rec.totalXP) or tonumber(rec.xp) or 0
+        local kills = tonumber(rec.kills) or tonumber(rec.totalKills) or (type(rec.killList) == "table" and #rec.killList) or 0
+        local quests = tonumber(rec.totalQuests) or tonumber(rec.quests) or (type(rec.questList) == "table" and #rec.questList) or 0
+        local deaths = (type(rec.deaths) == "table" and #rec.deaths) or tonumber(rec.deaths) or 0
+        local zone = tostring(rec.primaryZone or "Unknown"):gsub('"', '""')
+
+        table.insert(lines, string.format('%d,%s,%s,%d,%d,%d,%d,"%s"', lvl, FormatClockTime(dur), FormatClockTime(cum), xp, kills, quests, deaths, zone))
+    end
+
+    return table.concat(lines, "\n")
+end
+
+function IE:ExportMarkdown(targetCharKey, selectedLevels)
+    local lh, charKey = self:GetCharacterLevelHistory(targetCharKey)
+    local levelFilter = nil
+    if selectedLevels and (type(selectedLevels) == "table" or (type(selectedLevels) == "string" and not selectedLevels:match("^%s*$"))) then
+        local filter, err = NormalizeLevelSelection(selectedLevels)
+        if not filter then
+            return nil, err
+        end
+        levelFilter = filter
+    end
+
+    local sorted = {}
+    for lvl, rec in pairs(lh) do
+        if type(lvl) == "number" and type(rec) == "table" then
+            if not levelFilter or levelFilter[lvl] then
+                table.insert(sorted, lvl)
+            end
+        end
+    end
+    table.sort(sorted)
+
+    if #sorted == 0 then
+        local L = GetL()
+        return nil, L["Export Err No Matching Levels"] or "No recorded level history matches the specified levels"
+    end
+
+    local lines = {}
+    table.insert(lines, "| Level | Time | Cumulative | XP | Kills | Quests | Deaths | Zone |")
+    table.insert(lines, "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |")
+
+    local runningCum = 0
+    for _, lvl in ipairs(sorted) do
+        local rec = lh[lvl]
+        local dur = tonumber(rec.activeTime) or tonumber(rec.totalTime) or tonumber(rec.duration) or 0
+        runningCum = runningCum + dur
+        local cum = tonumber(rec.cumulativeTime) or tonumber(rec.cumulativeRuntime) or runningCum
+        local xp = tonumber(rec.totalXP) or tonumber(rec.xp) or 0
+        local xpFormatted = (XToLevel.Lib and XToLevel.Lib.NumberFormat and XToLevel.Lib:NumberFormat(xp)) or tostring(xp)
+        local kills = tonumber(rec.kills) or tonumber(rec.totalKills) or (type(rec.killList) == "table" and #rec.killList) or 0
+        local quests = tonumber(rec.totalQuests) or tonumber(rec.quests) or (type(rec.questList) == "table" and #rec.questList) or 0
+        local deaths = (type(rec.deaths) == "table" and #rec.deaths) or tonumber(rec.deaths) or 0
+        local zone = tostring(rec.primaryZone or "Unknown"):gsub("|", "/")
+
+        table.insert(lines, string.format("| %d | %s | %s | %s | %d | %d | %d | %s |", lvl, FormatClockTime(dur), FormatClockTime(cum), xpFormatted, kills, quests, deaths, zone))
+    end
+
+    return table.concat(lines, "\n")
+end
+
 function IE:ExportString(scope, targetCharKey, selectedLevels)
-    if scope == "GHOST" then
+    if scope == "CSV" then
+        return self:ExportCSV(targetCharKey, selectedLevels)
+    elseif scope == "MARKDOWN" then
+        return self:ExportMarkdown(targetCharKey, selectedLevels)
+    elseif scope == "GHOST" then
         if not XToLevel.GhostRace or not XToLevel.GhostRace.ExportGhostString then
             return nil, "Ghost Race module not loaded"
         end
@@ -582,11 +713,16 @@ function IE:ApplyImport(parsed, mode)
 
     
     if XToLevel.Visualizer then
+        XToLevel.Visualizer.sidebarLevelCache = nil
         if XToLevel.Visualizer.BuildRows then XToLevel.Visualizer:BuildRows() end
         if XToLevel.Visualizer.frame and XToLevel.Visualizer.frame:IsShown() then
             if XToLevel.Visualizer.Render then XToLevel.Visualizer:Render() end
             if XToLevel.Visualizer.RefreshCharDropdown then XToLevel.Visualizer:RefreshCharDropdown() end
         end
+    end
+    if XToLevel.DeathMarks and XToLevel.DeathMarks.InvalidateCache then
+        XToLevel.DeathMarks:InvalidateCache()
+        if XToLevel.DeathMarks.RefreshMap then XToLevel.DeathMarks:RefreshMap() end
     end
     if XToLevel.Average and XToLevel.Average.Update then
         XToLevel.Average:Update()
@@ -612,7 +748,7 @@ function IE:ApplyImportString(str, mode)
                     isGhost = true,
                     runId = runIdOrErr,
                     runName = runDesc and runDesc.name or runIdOrErr,
-                    levelRange = runDesc and runDesc.levelRange or "",
+                    levelRange = (runDesc and runDesc.levelRange) or (runDesc and runDesc.minLevel and runDesc.maxLevel and ((runDesc.minLevel == runDesc.maxLevel) and tostring(runDesc.minLevel) or (runDesc.minLevel .. "-" .. runDesc.maxLevel))) or "",
                     charsAdded = 1,
                     levelsAdded = lCount,
                     levelsUpdated = 0,
@@ -1240,7 +1376,7 @@ function IE:ConvertRoadToSixtyLevels(rtsDB)
                 or 1
             local soloXP = (totalEarned > 0) and totalEarned or reqXP
 
-            local zoneName = detectedZone or globalZoneName or "Tirisfal Glades"
+            local zoneName = detectedZone or globalZoneName or "Unknown"
             local zones = {}
             if zoneName then
                 zones[zoneName] = { time = actTime, xp = soloXP, deaths = deathCount }
@@ -1555,8 +1691,15 @@ end
 function IE:CreateExportDialog()
     if self.exportDialog then return self.exportDialog end
 
-    local L = XToLevel.L or {}
+    local L = GetL()
     local f = CreateFrame("Frame", "XToLevel_ExportDialog", UIParent, BackdropTemplateMixin and "BackdropTemplate")
+    if UISpecialFrames then
+        local found = false
+        for _, n in ipairs(UISpecialFrames) do
+            if n == "XToLevel_ExportDialog" then found = true break end
+        end
+        if not found then table.insert(UISpecialFrames, "XToLevel_ExportDialog") end
+    end
     f:SetSize(580, 480)
     f:SetPoint("CENTER")
     f:SetFrameStrata("DIALOG")
@@ -1628,7 +1771,19 @@ function IE:CreateExportDialog()
             f.btnScopeGhost:SetText(prefixGhost .. (L["Export Scope Ghost"] or "Ghost Run") .. suffixGhost)
         end
 
-        if f.selectedScope == "LEVELS" or f.selectedScope == "GHOST" then
+        if f.btnScopeCSV then
+            local prefixCSV = (f.selectedScope == "CSV") and "|cFFFFD100[x] " or "[ ] "
+            local suffixCSV = (f.selectedScope == "CSV") and "|r" or ""
+            f.btnScopeCSV:SetText(prefixCSV .. (L["Export Scope CSV"] or "CSV") .. suffixCSV)
+        end
+
+        if f.btnScopeMarkdown then
+            local prefixMD = (f.selectedScope == "MARKDOWN") and "|cFFFFD100[x] " or "[ ] "
+            local suffixMD = (f.selectedScope == "MARKDOWN") and "|r" or ""
+            f.btnScopeMarkdown:SetText(prefixMD .. (L["Export Scope Markdown"] or "Markdown") .. suffixMD)
+        end
+
+        if f.selectedScope == "LEVELS" or f.selectedScope == "GHOST" or f.selectedScope == "CSV" or f.selectedScope == "MARKDOWN" then
             f.levelsInput:Show()
             f.levelsLabel:Show()
         else
@@ -1638,8 +1793,8 @@ function IE:CreateExportDialog()
     end
 
     local btnScopeAll = CreateFrame("Button", nil, exportPanel, "UIPanelButtonTemplate")
-    btnScopeAll:SetSize(75, 20)
-    btnScopeAll:SetPoint("LEFT", scopeLabel, "RIGHT", 10, 0)
+    btnScopeAll:SetSize(56, 20)
+    btnScopeAll:SetPoint("LEFT", scopeLabel, "RIGHT", 6, 0)
     btnScopeAll:SetScript("OnClick", function()
         f.selectedScope = "ALL"
         UpdateScopeButtons()
@@ -1648,8 +1803,8 @@ function IE:CreateExportDialog()
     f.btnScopeAll = btnScopeAll
 
     local btnScopeChar = CreateFrame("Button", nil, exportPanel, "UIPanelButtonTemplate")
-    btnScopeChar:SetSize(100, 20)
-    btnScopeChar:SetPoint("LEFT", btnScopeAll, "RIGHT", 6, 0)
+    btnScopeChar:SetSize(76, 20)
+    btnScopeChar:SetPoint("LEFT", btnScopeAll, "RIGHT", 4, 0)
     btnScopeChar:SetScript("OnClick", function()
         f.selectedScope = "CHAR"
         UpdateScopeButtons()
@@ -1658,8 +1813,8 @@ function IE:CreateExportDialog()
     f.btnScopeChar = btnScopeChar
 
     local btnScopeLevels = CreateFrame("Button", nil, exportPanel, "UIPanelButtonTemplate")
-    btnScopeLevels:SetSize(85, 20)
-    btnScopeLevels:SetPoint("LEFT", btnScopeChar, "RIGHT", 6, 0)
+    btnScopeLevels:SetSize(66, 20)
+    btnScopeLevels:SetPoint("LEFT", btnScopeChar, "RIGHT", 4, 0)
     btnScopeLevels:SetScript("OnClick", function()
         f.selectedScope = "LEVELS"
         UpdateScopeButtons()
@@ -1668,14 +1823,34 @@ function IE:CreateExportDialog()
     f.btnScopeLevels = btnScopeLevels
 
     local btnScopeGhost = CreateFrame("Button", nil, exportPanel, "UIPanelButtonTemplate")
-    btnScopeGhost:SetSize(95, 20)
-    btnScopeGhost:SetPoint("LEFT", btnScopeLevels, "RIGHT", 6, 0)
+    btnScopeGhost:SetSize(80, 20)
+    btnScopeGhost:SetPoint("LEFT", btnScopeLevels, "RIGHT", 4, 0)
     btnScopeGhost:SetScript("OnClick", function()
         f.selectedScope = "GHOST"
         UpdateScopeButtons()
         f:Generate()
     end)
     f.btnScopeGhost = btnScopeGhost
+
+    local btnScopeCSV = CreateFrame("Button", nil, exportPanel, "UIPanelButtonTemplate")
+    btnScopeCSV:SetSize(56, 20)
+    btnScopeCSV:SetPoint("LEFT", btnScopeGhost, "RIGHT", 4, 0)
+    btnScopeCSV:SetScript("OnClick", function()
+        f.selectedScope = "CSV"
+        UpdateScopeButtons()
+        f:Generate()
+    end)
+    f.btnScopeCSV = btnScopeCSV
+
+    local btnScopeMarkdown = CreateFrame("Button", nil, exportPanel, "UIPanelButtonTemplate")
+    btnScopeMarkdown:SetSize(82, 20)
+    btnScopeMarkdown:SetPoint("LEFT", btnScopeCSV, "RIGHT", 4, 0)
+    btnScopeMarkdown:SetScript("OnClick", function()
+        f.selectedScope = "MARKDOWN"
+        UpdateScopeButtons()
+        f:Generate()
+    end)
+    f.btnScopeMarkdown = btnScopeMarkdown
 
     
     local levelsLabel = exportPanel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
@@ -1734,9 +1909,16 @@ function IE:CreateExportDialog()
         local str, err = IE:ExportString(f.selectedScope, f.targetCharKey, f.levelsInput:GetText())
         if str then
             f.edit:SetText(str)
-            local readyMsg = (f.selectedScope == "GHOST")
-                and (L["Export Ghost Ready Hint"] or "Ghost Run ready. Click text and press Ctrl+C to copy.")
-                or (L["Export Ready Hint"] or "Ready. Click text and press Ctrl+C to copy.")
+            local readyMsg
+            if f.selectedScope == "GHOST" then
+                readyMsg = L["Export Ghost Ready Hint"] or "Ghost Run ready. Click text and press Ctrl+C to copy."
+            elseif f.selectedScope == "CSV" then
+                readyMsg = L["Export CSV Ready Hint"] or "CSV split table ready. Click text and press Ctrl+C to copy."
+            elseif f.selectedScope == "MARKDOWN" then
+                readyMsg = L["Export Markdown Ready Hint"] or "Markdown split table ready. Click text and press Ctrl+C to copy."
+            else
+                readyMsg = L["Export Ready Hint"] or "Ready. Click text and press Ctrl+C to copy."
+            end
             f.statusText:SetText(string.format("|cFF00FF00%s|r", readyMsg))
             f.edit:HighlightText()
         else
@@ -1990,7 +2172,7 @@ function IE:CreateExportDialog()
 
     local btnDonor = CreateFrame("Button", nil, importPanel, "UIPanelButtonTemplate")
     btnDonor:SetSize(140, 24)
-    btnDonor:SetPoint("BOTTOMRIGHT", -18, 14)
+    btnDonor:SetPoint("RIGHT", f.btnClose, "LEFT", -8, 0)
     btnDonor:SetText(L["Donor Import Scan Button"] or "Import From Addons")
     btnDonor:SetScript("OnClick", function()
         local donors = IE:DetectAvailableDonors()

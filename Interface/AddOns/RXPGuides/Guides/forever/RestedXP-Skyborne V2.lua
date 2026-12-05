@@ -5,15 +5,14 @@ RXPGuides.RegisterGuide([[
 #disabledungeons
 #version 1
 #name 1-9 Zephras Isle V2
-#displayname 1-9 Skyborne V2 << Alliance
-#displayname 1-9 Skyborne V2 << Horde
+#displayname 1-9 Skyborne << Alliance
+#displayname 1-9 Skyborne << Horde
 #group RestedXP Forever Guide (A) << Alliance
 #group RestedXP Forever Guide (H) << Horde
 #subgroup Speedrun Guide 1-20 << Alliance
 #subgroup Speedrun Guide 1-22 << Horde
 #next 9-13 Zephras Isle V2
 #defaultfor Skyborne
-#internal
 
 step
     .goto 2521,42.82,23.41
@@ -979,7 +978,7 @@ step
 -- ============================================================================
 
 step
-    #completewith SkybornePart1End
+    #completewith SkybornePart1PreEnd
     #hidewindow
     +Possible Tornado Spawn Location
     #icon |TInterface/Icons/Spell_Nature_Cyclone:0|t
@@ -2040,7 +2039,7 @@ step
 --     .usespell 1259416
 step
     .goto 2521/2991,1716.200,3380.100,25,0
-    .goto 2521/2991,1703.900,3310.000,25,0
+    -- .goto 2521/2991,1703.900,3310.000,25,0
     .goto 2521,45.67,45.50
     *Jump onto the corner of the wooden plank or simply enter the house from the side.
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Constable Aonda::251523|r.
@@ -2112,19 +2111,20 @@ step
 step
     #label VulgarasHeadA
     .itemcount 255663,<1 --Windstones
-    .goto 2521/2991,1821.700,3268.300,20,0
-    .goto 2521/2991,1810.800,3220.500,20,0
+    --.goto 2521/2991,1821.700,3268.300,20,0
+    --.goto 2521/2991,1810.800,3220.500,20,0
     .goto 2521,42.75,52.68
     >>Kill |cRXP_ENEMY_Vulgara::254589|r |cRXP_WARN_(level 8 elite)|r on the mountain. Loot it for |T4218759:0|t[|cRXP_LOOT_Vulgara's Head|r].
     *|cRXP_WARN_Kill it solo, find a group, or skip the quest|r.
     *|cRXP_WARN_Do not use|r |T132845:0|t[Walk on Air] |cRXP_WARN_during this step. You will need it shortly afterward|r.
+    *|cRXP_WARN_Use|r |T1029587:0|t[Skysight] |cRXP_WARN_if you have to get some distance.|r
     .complete 93318,1 --1/1 Vulgara's Head
     .mob Vulgara::254589
 step
     #label VulgarasHeadA
     .itemcount 255663,1 --Windstones
-    .goto 2521/2991,1821.700,3268.300,20,0
-    .goto 2521/2991,1810.800,3220.500,20,0
+    --.goto 2521/2991,1821.700,3268.300,20,0
+    --.goto 2521/2991,1810.800,3220.500,20,0
     .goto 2521,42.75,52.68
     >>Kill |cRXP_ENEMY_Vulgara::254589|r |cRXP_WARN_(level 8 elite)|r on the mountain. Loot it for |T4218759:0|t[|cRXP_LOOT_Vulgara's Head|r].
     *|cRXP_WARN_Use your Windstones to help solo it, find a group, or skip the quest|r.
@@ -2202,7 +2202,7 @@ step
     *|cRXP_WARN_Be careful: |cRXP_ENEMY_Living Lightning|r use an ability similar to Thunder Clap that deals three times their melee damage in a single hit|r.
     .complete 92550,2 --4/4 Living Lightning slain
     .mob Living Lightning::251662
-step
+step << Alliance
     .isOnQuest 93926 --The Western Watch
     .isQuestNotComplete 93926 --The Western Watch
     #completewith next
@@ -2738,6 +2738,7 @@ step
     .isQuestComplete 92516 -- Hippogryph Harassment
     .train 2550,3 -- Cooking Trained
     .itemcount 6889,1 -- Small Egg
+    .itemcount 2678,1 -- Mild Spices
     .goto 2521,43.86,43.85
     +Use the |T132834:0|t[Herb Baked Egg] macro below to craft as many as possible.
     *|cRXP_WARN_Skip this step if you mailed yourself buff food|r.
@@ -2753,6 +2754,7 @@ step
     .train 2550,3 -- Cooking Trained
     .itemcount 6888,<1 -- Herb Baked Egg
     .itemcount 6889,1 -- Small Egg
+    .itemcount 2678,1 -- Mild Spices
     .goto 2521,43.86,43.85
     +Use the |T132834:0|t[Herb Baked Egg] macro below to craft 1 for the experience buff.
     *|cRXP_WARN_Skip this step if you mailed yourself buff food|r.
@@ -2766,6 +2768,7 @@ step
     .isQuestComplete 92516 -- Hippogryph Harassment
     .train 2550,3 -- Cooking Trained
     .itemcount 6889,>3 -- Small Egg
+    .itemcount 2678,1 -- Mild Spices
     .goto 2521,43.86,43.85
     +Use the |T132834:0|t[Herb Baked Egg] macro below to craft every Small Egg beyond the 3 reserved for Restocking the Larders.
     *|cRXP_WARN_Skip this step if you mailed yourself buff food|r.
@@ -2907,6 +2910,7 @@ step << Hunter
     .skipgossipid 136808
     .target Elayaa Easewind::254084
 step
+    #label SkybornePart1PreEnd
     .goto 2521,45.24,45.19
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Danarii Bellowveil::252172|r.
     .turnin 92551 >>Turn in Stolen Supplies
@@ -2953,8 +2957,8 @@ RXPGuides.RegisterGuide([[
 #disabledungeons
 #version 1
 #name 9-13 Zephras Isle V2
-#displayname 9-13 Skyborne V2 << Alliance
-#displayname 9-12 Skyborne V2 << Horde
+#displayname 9-13 Skyborne << Alliance
+#displayname 9-12 Skyborne << Horde
 #group RestedXP Forever Guide (A) << Alliance
 #group RestedXP Forever Guide (H) << Horde
 #subgroup Speedrun Guide 1-20 << Alliance
@@ -2964,7 +2968,6 @@ RXPGuides.RegisterGuide([[
 #next 12-14 Silverpine Forest << Horde !Hunter
 #next 12-17 The Barrens << Horde Hunter
 #defaultfor Skyborne
-#internal
 
 step
     #optional
@@ -3485,12 +3488,13 @@ step << Horde
     .cast 1259416 >>Jump off the tower and use |T132845:0|t[Walk on Air] to fly towards the waypoint locations.
     .usespell 1259416
     .macro Cancel Walk on Air,132845 >>/cancelaura Walk on Air
--- step << Horde Hunter
---     .goto 2521,63.027,77.807
---     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Antelariaa Cloudgaze::252390|r.
---     >>|cRXP_BUY_Buy|r 600 |T132382:0|t[Rough Arrows]
---     .collect 2512,600 --Rough Arrow (600)
---     .target Antelariaa Cloudgaze::252390
+step << Horde Hunter
+    .goto 2521,63.027,77.807
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Antelariaa Cloudgaze::252390|r.
+    >>|cRXP_BUY_Buy|r 400 |T132382:0|t[Rough Arrows] and 1000 |T132382:0|t[Sharp Arrows]
+    .collect 2512,400 --Rough Arrow (400)
+    .collect 2515,1000 --Sharp Arrow (1000)
+    .target Antelariaa Cloudgaze::252390
 step << Horde
     .goto 2521,61.491,76.893,15,0
     .goto 2521,59.349,77.930,45,0
@@ -3928,7 +3932,7 @@ step
     >>Kill |cRXP_ENEMY_Bandit Highwaymen::252820|r. Loot them for the |T133693:0|t[|cRXP_LOOT_Blood-Stained Bandit Masks|r].
     *|cRXP_WARN_Watch for stealthed enemies in the apple orchard|r.
     .complete 92685,1 --7/7 Blood-Stained Bandit Mask
-    .mob Bandit Highwaymen::252820
+    .mob Bandit Highwayman::252820
     .use 263329 << Rogue -- Flutterfly Swatter
 step
     #completewith Bandit Highwaymen
@@ -3946,7 +3950,7 @@ step
     -- .goto 2521,45.760,78.419,35,0
     >>Kill |cRXP_ENEMY_Bandit Highwaymen::252820|r. Loot them for the |T133693:0|t[|cRXP_LOOT_Blood-Stained Bandit Masks|r].
     .complete 92685,1 --7/7 Blood-Stained Bandit Mask
-    .mob Bandit Highwaymen::252820
+    .mob Bandit Highwayman::252820
 step << Horde
     #loop
     .goto 2521,45.615,72.361,35,0
@@ -5472,12 +5476,12 @@ step << Alliance
     >>Kill |cRXP_ENEMY_Al'Aketh Assassins::254626|r.
     *|cRXP_WARN_Be careful: |cRXP_ENEMY_Al'Aketh Assassins|r use|r |T132357:0|t[Slam] |cRXP_WARN_to knock you down and|r |T136189:0|t[Sinister Strike] |cRXP_WARN_alongside their melee attacks|r.
     .complete 98512,1 --10/10 Al'Aketh Assassin slain
-    .mob Al'Aketh Assassin::254626
+    .mob Al'Aketh Assassin::254626s
 step << Alliance
     #label secluded house
     .goto 2521,56.13,60.26
     >>Follow the Arrow
-    -- *|cRXP_WARN_Be careful while Resurrection Sickness is active|r.
+    *|cRXP_WARN_Wait if Resurrection Sickness is still active|r.
     .complete 92643,1 --1/1 Find the secluded house in Shen'dar Highlands
 step << Alliance
     .goto 2521,56.05,58.79
@@ -5836,7 +5840,7 @@ step
     *Loot them for |T4622283:0|t[|cRXP_LOOT_Bloody Heirlooms|r]. << Horde
     .complete 94487,1 --10/10 Bloody Heirloom
     .complete 92834,1 << Alliance --10/10 Al'Aketh Windstone Charm
-    .complete 93165,1 << Alliance --10/10 Al'Aketh Cultist's Ear
+    .complete 93165,1 << Alliance --5/5 Al'Aketh Cultist's Ear
     .mob Al'Aketh Footsoldier::252665
     .mob Al'Aketh Stormchaser::252664
 step
@@ -5989,7 +5993,7 @@ step << Horde
     .goto 2521,65.63,35.57,40,0
     >>Kill |cRXP_ENEMY_Al'Aketh Footsoldiers::252665|r and |cRXP_ENEMY_Al'Aketh Stormchasers::252664|r.
     *Loot them for the |T133856:0|t[|cRXP_LOOT_Al'Aketh Cultist's Ears|r].
-    .complete 93165,1 --10/10 Al'Aketh Cultist's Ear
+    .complete 93165,1 --5/5 Al'Aketh Cultist's Ear
     .mob Al'Aketh Footsoldier::252665
     .mob Al'Aketh Stormchaser::252664
 step << Alliance
@@ -6483,14 +6487,17 @@ step << Alliance
     .goto 2521,69.6,51.64,10,0
     .goto 2521,70.04,51.63,10,0
     .goto 2521,71.24,51.04,10,0
-    .goto 2521,74.17,52.57,290 >>Go around the plateau and take the windstream to |cRXP_FRIENDLY_Elaadrin Evengale|r
+    .goto 2521,74.17,52.57,200 >>Go around the plateau and take the windstream to |cRXP_FRIENDLY_Elaadrin Evengale|r
     *|cRXP_WARN_If the windstream is not active, wait for it to appear|r
 step << Alliance
     .subzoneskip 16630,1
     #completewith next
-    .gossipoption 137230 >>Talk to |cRXP_FRIENDLY_Elaadrin Evengale|r to begin the event.
+    .goto 2521/2991,106.100,3007.100,0
+    .goto 2521/2991,106.100,3007.100,30
+    >>|cRXP_WARN_Another player may have already started the event. If it is in progress, skip this step|r.
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Elaadrin Evengale|r to begin the event if it has not started.
+    .gossipoption 137230
     .timer 117,RP
-    *|cRXP_WARN_Another player may have already started it|r
     .target Elaadrin Evengale
 step << Alliance
     .goto 2521,74.16,52.54,25,0
@@ -6552,21 +6559,25 @@ step << Alliance
     .turnin 93089 >>Turn in What Comes Next
     .accept 94946 >>Accept The Magical City of Dalaran
     .target Elaadrin Evengale
+--Discovery
+-- step << Alliance
+--     .goto 2521,66.63,79.94
+--     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Elaadrin Evengale|r.
+--     .accept 92709 >>Accept A Grand Adventure
+--     .timer 70, Talk RP
+--     .target Elaadrin Evengale
+-- step << Alliance
+--     *Return |cRXP_FRIENDLY_Elaadrin Evengale|r early enough to reach her before the timer ends.
+--     .complete 92709,1 --1/1 Listen to Elaadrin
+--     .mob skyhopper
 step << Alliance
-    .goto 2521,66.63,79.94
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Elaadrin Evengale|r.
-    .accept 92709 >>Accept A Grand Adventure
-    .timer 70, Talk RP
-    .target Elaadrin Evengale
-step << Alliance
-    *Return |cRXP_FRIENDLY_Elaadrin Evengale|r early enough to reach her before the timer ends.
-    .complete 92709,1 --1/1 Listen to Elaadrin
-    .mob skyhopper
-step << Alliance
+    .isQuestComplete 92709
     .goto 2521,66.63,79.94
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Elaadrin Evengale|r.
     .turnin 92709 >>Turn in A Grand Adventure
     .target Elaadrin Evengale
+
+
 --UNUSED likely train in sw/og because of portal from quest before takes you near zeppelin
 
 -- step << Warrior
@@ -6698,7 +6709,6 @@ step << Alliance
     -- .goto 2521,65.44,80.46,15,0
     -- .goto 2521,65.25,81.64,25,0
     *|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Denaaris Stargale::259084|r.
-    -- .turnin -94946 >>Turn in The Magical City of Dalaran
     .accept 94947 >>Accept Welcome to Azeroth
     .skipgossipid 137530
     .target Denaaris Stargale::259084
@@ -6710,11 +6720,18 @@ step << Alliance
     .zone 1424 >>Take the Zeppelin to Dalaran City
 step << Alliance
     #requires Magical City of Dalaran
+    .isQuestComplete 94946
     .goto 1416/0,438.93,448.88
     >>|cRXP_WARN_Do not jump off the zeppelin early, as you may be pushed off the platform|r.
     *|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Denaaris Stargale::259084|r.
     .target Denaaris Stargale::259084
-    -- .turnin -94946 >>Turn in The Magical City of Dalaran
+    .turnin 94946 >>Turn in The Magical City of Dalaran
+step << Alliance
+    #requires Magical City of Dalaran
+    .goto 1416/0,438.93,448.88
+    >>|cRXP_WARN_Do not jump off the zeppelin early, as you may be pushed off the platform|r.
+    *|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Denaaris Stargale::259084|r.
+    .target Denaaris Stargale::259084
     .accept 94947 >>Accept Welcome to Azeroth
 step << Alliance Druid
     .goto 1416/0,385.700,385.400

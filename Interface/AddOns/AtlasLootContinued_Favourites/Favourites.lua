@@ -34,7 +34,8 @@ local KEY_WEAK_MT = { __mode = "k" }
 local ChatLinkPending = false
 local ChatLinkData = false
 local TooltipsHooked = false
-local TooltipCache, TooltipTextCache = {}, nil
+local TooltipCache = AtlasLoot.Caches:New("Favourites.itemID", { weak = true }) -- item link -> item id
+local TooltipTextCache -- cache: registered as "Favourites.tooltipText"
 local ListNameCache
 local ListNoteCache
 local ListBiSCache
@@ -42,7 +43,6 @@ local ItemCountCache
 local ItemListMembershipCache
 local ItemListMembershipGlobalCache
 local PluginOutfitterLoading
-setmetatable(TooltipCache, KEY_WEAK_MT)
 
 Favourites.BASE_NAME_P, Favourites.BASE_NAME_G = BASE_NAME_P, BASE_NAME_G
 
@@ -392,7 +392,7 @@ end
 
 local function OnTooltipSetItem_Hook(self)
 	if self:IsForbidden() or not Favourites.db.enabled or (not Favourites.db.showIconInTT and not Favourites.db.showListInTT) then return end
-	local _, item = self:GetItem()
+	local _, item = Tooltip.GetItem(self)
 	if not item then return end
 	if not TooltipCache[item] then
 		TooltipCache[item] = tonumber(strmatch(item, "item:(%d+)"))
@@ -1290,6 +1290,13 @@ end
 function Favourites:ClearCountCache()
 	ItemCountCache = {}
 end
+
+-- The caches of this file. The tooltip texts and the counts are made when they are asked for, so clearing them is enough.
+-- The names, notes, BiS marks and memberships of the lists are made from the saved lists by UpdateDb and read directly, so
+-- clearing them is making them again (which also resets the two above).
+AtlasLoot.Caches:Register("Favourites.tooltipText", function() TooltipTextCache = setmetatable({}, KEY_WEAK_MT) end)
+AtlasLoot.Caches:Register("Favourites.itemCount", function() Favourites:ClearCountCache() end)
+AtlasLoot.Caches:Register("Favourites.lists", function() if Favourites.db then Favourites:UpdateDb() end end)
 
 function Favourites:GetMainListItems()
 	return self.activeList and self.activeList.mainItems or nil

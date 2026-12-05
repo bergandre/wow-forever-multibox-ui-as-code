@@ -1672,8 +1672,7 @@ function addon.UpdateQuestCompletionData(self)
         end
         if obj.type == "item" then
             icon = addon.icons.collect
-        elseif obj.type == "monster" and
-            (addon.v2:IsEnabled() or t:find(questMonster) or obj.questie) then
+        elseif obj.type == "monster" and (t:find(questMonster) or obj.questie) then
             icon = addon.icons.combat
         end
         if element.rawtext then
@@ -1751,6 +1750,9 @@ function addon.UpdateQuestCompletionData(self)
                 element.icon = icon
                 element.tooltip = nil
             end
+        elseif addon.v2:IsEnabled() then
+            element.icon = icon
+            element.tooltip = nil
         end
     else
         element.icon = icon
@@ -5700,7 +5702,8 @@ function addon.functions.skipgossip(self, text, ...)
     local currentMap = C_Map.GetBestMapForUnit("player")
     local args = element.args or {}
     local nArgs = #args
-    if nArgs == 0 and addon.arrowFrame:IsShown() and addon.arrowFrame.element.zone ~= currentMap then
+    if nArgs == 0 and addon.arrowFrame:IsShown() and addon.arrowFrame.element and
+       addon.arrowFrame.element.zone ~= currentMap then
         return
     end
     local event = text
@@ -5717,7 +5720,9 @@ function addon.functions.skipgossip(self, text, ...)
         local trainerId,name = addon.SelectGossipType("trainer",true)
         local npcId = addon.GetNpcId()
 
-        if id ~= npcId and trainerId and (GossipGetNumOptions() >= 2 and name and strupper(name):find(strupper(localizedClass))) then
+        name = not addon.IsSecretValue(name) and name and strupper(name) or nil
+
+        if id ~= npcId and trainerId and GossipGetNumOptions() >= 2 and name and name:find(strupper(localizedClass)) then
             --Ignores respec/dualspec prompt
             return
         elseif nArgs == 0 or not id then
@@ -8438,6 +8443,63 @@ function addon.functions.chromietime(self,text,id)
             return
         end
     end
+end
+
+events.chromieon = {"PLAYER_ENTERING_WORLD", "QUEST_LOG_UPDATE"}
+events.chromieoff = events.chromieon
+
+function addon.functions.chromieon(self, ...)
+    if type(self) == "string" then
+        local element = {}
+
+        local text, skipTo = ...
+        element.text = text
+        element.skipTo = skipTo
+
+        return element
+    end
+
+    if not (C_PlayerInfo and C_PlayerInfo.IsPlayerInChromieTime) then
+        return
+    end
+
+    local element = self.element
+    local step = element.step
+
+    if not step.active then
+        return
+    end
+
+    local inChromieTime = C_PlayerInfo.IsPlayerInChromieTime()
+    if element.reverse then
+        inChromieTime = not inChromieTime
+    end
+
+    if not addon.settings.profile.disableAutoSkip and not inChromieTime and not addon.isHidden then
+        step.completed = true
+
+        addon.updateSteps = true
+        local ref = element.skipTo
+        local guide = addon.currentGuide
+        if ref and guide.labels[ref] then
+            addon.nextStep = guide.labels[ref]
+        end
+    end
+end
+
+function addon.functions.chromieoff(self, ...)
+    if type(self) == "string" then
+        local element = {}
+
+        local text, skipTo = ...
+        element.text = text
+        element.reverse = true
+        element.skipTo = skipTo
+
+        return element
+    end
+
+    return addon.functions.chromieon(self, ...)
 end
 
 

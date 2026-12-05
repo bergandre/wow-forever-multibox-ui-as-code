@@ -10,6 +10,10 @@
 --   Search:Pump()           one step of indexing the module, then of naming its items; called often while Search:IsBusy()
 --   Search:OnItemInfo(id, success)   the game answered a name request (GET_ITEM_INFO_RECEIVED)
 --
+-- In the Crafting module the tables hold recipe spells: the item a spell makes is found by the name of the item, and a
+-- spell that makes no item (an enchant) by the name of the spell, which the game gives (Search:ResolveSpell). Both are
+-- listed with the items in the results, but are kept out of index.ids/sources, which other modules read as loot.
+--
 -- The loot tables of the module say which item is on which page and entry. They do not say what the items are called:
 -- that is asked from the game, a batch every step, from the moment the search box is first used (focused or typed in)
 -- and for the modules opened after that. Opening a module costs nothing until then: indexing and asking for ten
@@ -44,13 +48,14 @@ local type, pairs, ipairs, pcall, tonumber = type, pairs, ipairs, pcall, tonumbe
 local slower, sfind, sgsub, smatch, sgmatch = string.lower, string.find, string.gsub, string.match, string.gmatch
 local tsort = table.sort
 
-local Search = { started = false, wanted = false, mods = {}, building = {}, names = {}, requestedAt = {}, failed = {}, outstanding = 0 }
+local Search = { started = false, wanted = false, mods = {}, building = {}, names = {}, requestedAt = {}, failed = {}, outstanding = 0, spellNames = {}, spellFailed = {} }
 GUI.NavSearch = Search
 
 local BATCH = 100 -- items looked at per step
 local INDEX_MS = 4 -- milliseconds per step spent on indexing a module
 local MAX_OUTSTANDING = 600 -- names asked from the game and not answered yet
 local TIMEOUT = 4 -- seconds until an item that the game does not answer is given up
+local SPELL_PASSES, SPELL_PAUSE = 3, 1 -- a spell the game has no name for yet is tried again this many times, this many seconds apart
 local MIN_ITEM_TEXT = 2 -- letters needed before a text is looked up in the item names
 local LIMIT_INSTANCES, LIMIT_BOSSES, LIMIT_ITEMS = 12, 25, 40
 
@@ -91,6 +96,9 @@ function Search:Invalidate()
 	self.building = {}
 end
 
+-- the index of the modules is made again the next time a module is searched; the item names are the game's own and stay
+AtlasLoot.Caches:Register("NavSearch.index", function() Search:Invalidate() end)
+
 -- The search box is in use: the open module is indexed and its items are named from now on.
 function Search:Activate(module)
 	self.wanted = true
@@ -119,7 +127,11 @@ end
 -- The index of a module: its pages and entries, and the items on them
 -- ----------------------------------------------------------------------------
 -- the item ids of a loot table: the columns of the table that hold an item (the others hold spells, sets, icons ...)
-local function CollectItems(data, content, boss, diffTable, add)
+-- addCrafted is called for the item that a Profession column makes (the column holds the spell): the search finds crafted
+-- items by name, but they are not loot, so the Favourites catalog (which reads ids/sources) never sees them. Upgrades reads sids/ssources, which
+-- have them, and offers a crafted item that is not bound when picked up (it can be bought from the crafter).
+-- addSpell is called for a Profession spell that makes no item (an enchant): it is found by the name of the spell.
+local function CollectItems(data, content, boss, diffTable, add, addCrafted, addSpell)
 	local typeIndex = diffTable.TableType or boss.TableType or content.items.TableType or content.TableType or 1
 	local format = data.GetItemTableType and data:GetItemTableType(typeIndex)
 	for i = 1, #diffTable do
@@ -127,7 +139,20 @@ local function CollectItems(data, content, boss, diffTable, add)
 		if type(entry) == "table" then
 			if format then
 				for column = 1, #format do
-					if format[column] == "Item" and type(entry[column + 1]) == "number" then add(entry[column + 1]) end
+					local value = entry[column + 1]
+					if type(value) == "number" then
+						if format[column] == "Item" then
+							add(value)
+						elseif format[column] == "Profession" and addCrafted then
+							local profession = AtlasLoot.Data and AtlasLoot.Data.Profession
+							local created = profession and profession.GetCreatedItemID(value)
+							if created then
+								addCrafted(created)
+							elseif profession and addSpell and profession.IsProfessionSpell(value) then
+								addSpell(value)
+							end
+						end
+					end
 				end
 			elseif type(entry[2]) == "number" then
 				add(entry[2])
@@ -148,6 +173,8 @@ local function BeginIndex(module)
 		comingSoon = AL["Coming Soon"],
 		dummy = token and token.GetTokenDummyNumberRange and token.GetTokenDummyNumberRange() or math.huge,
 		contents = {}, bossInfo = {}, ids = {}, sources = {},
+		sids = {}, ssources = {}, -- what the search itself looks in: ids/sources plus the items that are crafted
+		spells = {}, spsources = {}, -- the spells (enchants) that make no item: they are found by their own name
 	}
 end
 
@@ -155,16 +182,18 @@ end
 local function IndexPage(state, key)
 	local data, comingSoon, dummy = state.data, state.comingSoon, state.dummy
 	local contents, bossInfo, ids, sources = state.contents, state.bossInfo, state.ids, state.sources
+	local sids, ssources = state.sids, state.ssources
+	local spells, spsources = state.spells, state.spsources
 	local content = data[key]
 	if type(content) == "table" and type(content.items) == "table" then
 		local nameOk, name = pcall(content.GetName, content, true)
 		name = nameOk and Strip(name) or ""
 		if name ~= "" then
-			local entry = { content = key, name = name, lower = slower(name), bosses = {} }
+			local entry = { content = key, name = name, lower = slower(name), bosses = {}, items = {}, levelRange = content.LevelRange } -- levelRange: { level to enter, lowest, highest } of an instance; items = { { id, boss, diffs } }: what is on the page, entry by entry
 			local bosses = {}
 			for b = 1, #content.items do
 				local boss = content.items[b]
-				if type(boss) == "table" then
+				if type(boss) == "table" and not boss.NoIndex then -- NoIndex: an entry with no loot of its own (the live "Upgrades for you" entry of a page)
 					local bossOk, bossName = pcall(content.GetNameForItemTable, content, b, true)
 					bossName = bossOk and Strip(bossName) or ""
 					if bossName ~= "" and bossName ~= comingSoon then
@@ -175,36 +204,64 @@ local function IndexPage(state, key)
 						-- An item is listed once per entry, with the difficulties it is in: a Horde mount is not on the Alliance
 						-- page of the same entry, so opening the item has to open its difficulty too.
 						local here, hereOrder, difficulties = {}, {}, 0
+						local crafted, craftedOrder = {}, {}
+						local spellHere, spellOrder = {}, {}
+						local currentDif
+						local function Collector(map, order, anyId)
+							return function(id)
+								if anyId or id < dummy then -- a spell id has no dummy range
+									local list = map[id]
+									if not list then
+										list = {}
+										map[id] = list
+										order[#order + 1] = id
+									end
+									if list[#list] ~= currentDif then list[#list + 1] = currentDif end
+								end
+							end
+						end
+						local addItem, addCrafted = Collector(here, hereOrder), Collector(crafted, craftedOrder)
+						local addSpell = Collector(spellHere, spellOrder, true)
 						for dif, diffTable in pairs(boss) do
 							if type(dif) == "number" and type(diffTable) == "table" then
 								difficulties = difficulties + 1
-								pcall(CollectItems, data, content, boss, diffTable, function(id)
-									if id < dummy then
-										local list = here[id]
-										if not list then
-											list = {}
-											here[id] = list
-											hereOrder[#hereOrder + 1] = id
-										end
-										if list[#list] ~= dif then list[#list + 1] = dif end
-									end
-								end)
+								currentDif = dif
+								pcall(CollectItems, data, content, boss, diffTable, addItem, addCrafted, addSpell)
 							end
 						end
 						record.difficulties = difficulties
-						for n = 1, #hereOrder do
-							local id = hereOrder[n]
-							local list = here[id]
-							tsort(list)
-							local found = sources[id]
+						local function Record(idList, map, id, list)
+							local found = map[id]
 							if not found then
 								found = {}
-								sources[id] = found
-								ids[#ids + 1] = id
+								map[id] = found
+								idList[#idList + 1] = id
 							end
 							found[#found + 1] = key
 							found[#found + 1] = b
 							found[#found + 1] = list
+						end
+						for n = 1, #hereOrder do
+							local id = hereOrder[n]
+							local list = here[id]
+							tsort(list)
+							Record(ids, sources, id, list)
+							Record(sids, ssources, id, list)
+							entry.items[#entry.items + 1] = { id = id, boss = b, diffs = list }
+						end
+						for n = 1, #craftedOrder do
+							local id = craftedOrder[n]
+							if not here[id] then -- an item that is loot of this entry as well is there already
+								local list = crafted[id]
+								tsort(list)
+								Record(sids, ssources, id, list)
+							end
+						end
+						for n = 1, #spellOrder do
+							local id = spellOrder[n]
+							local list = spellHere[id]
+							tsort(list)
+							Record(spells, spsources, id, list)
 						end
 					end
 				end
@@ -242,7 +299,10 @@ function Search:StepIndex(module, budget)
 	end
 	if state.pos <= #list then return nil end
 	tsort(state.ids)
-	local index = { module = module, contents = state.contents, bossInfo = state.bossInfo, ids = state.ids, sources = state.sources, cursor = 1 }
+	tsort(state.sids)
+	tsort(state.spells)
+	local index = { module = module, contents = state.contents, bossInfo = state.bossInfo, ids = state.ids, sources = state.sources,
+		sids = state.sids, ssources = state.ssources, spells = state.spells, spsources = state.spsources, cursor = 1, spellCursor = 1, spellQueue = state.spells, spellPass = 0, spellNext = 0 }
 	self.mods[module] = index
 	self.building[module] = nil
 	return index
@@ -285,11 +345,21 @@ function Search:Resolve(id)
 	return true
 end
 
+-- the name of a spell (an enchant), when the game has it
+function Search:ResolveSpell(id)
+	local compat = AtlasLoot.Compat
+	local info = compat and compat.GetSpellInfo and compat.GetSpellInfo(id)
+	local name = type(info) == "table" and info.name
+	if type(name) ~= "string" or name == "" then return false end
+	self.spellNames[id] = { name = name, lower = slower(name), color = "ffffff00", icon = info.iconID }
+	return true
+end
+
 function Search:IsBusy()
 	if not self.wanted or not self.module then return false end
 	local index = self.mods[self.module]
 	if not index then return ModuleData(self.module) ~= nil end
-	return index.cursor <= #index.ids or self.outstanding > 0
+	return index.cursor <= #index.sids or self.outstanding > 0 or #index.spellQueue > 0
 end
 
 -- One step of naming the items of the open module. Returns true when names arrived.
@@ -299,7 +369,7 @@ function Search:Pump()
 	if not index then return false end
 	local now = _G.GetTime()
 	local changed = false
-	local ids, names = index.ids, self.names
+	local ids, names = index.sids, self.names
 	local budget = BATCH
 	while index.cursor <= #ids and budget > 0 and self.outstanding < MAX_OUTSTANDING do
 		local id = ids[index.cursor]
@@ -312,6 +382,29 @@ function Search:Pump()
 				self.requestedAt[id] = now
 				self.outstanding = self.outstanding + 1
 			end
+		end
+	end
+	-- the spells that make no item: their names are there at once or after a few tries
+	local queue = index.spellQueue
+	local spellBudget = BATCH
+	while index.spellCursor <= #queue and spellBudget > 0 do
+		local id = queue[index.spellCursor]
+		index.spellCursor = index.spellCursor + 1
+		spellBudget = spellBudget - 1
+		if not self.spellNames[id] and self:ResolveSpell(id) then changed = true end
+	end
+	if #queue > 0 and index.spellCursor > #queue and now >= index.spellNext then
+		local left = {}
+		for i = 1, #queue do
+			if not self.spellNames[queue[i]] then left[#left + 1] = queue[i] end
+		end
+		index.spellPass = index.spellPass + 1
+		if #left > 0 and index.spellPass < SPELL_PASSES then
+			index.spellQueue, index.spellCursor, index.spellNext = left, 1, now + SPELL_PAUSE
+		else
+			for i = 1, #left do self.spellFailed[left[i]] = true end
+			index.spellQueue = {}
+			changed = true
 		end
 	end
 	-- an item the game never answers (a number that is not an item) is given up after a while
@@ -347,16 +440,23 @@ end
 
 -- how much of the naming of a module is done: nil when there is nothing left to wait for
 function Search:Progress(index)
-	if not index or #index.ids == 0 then return nil end
-	if index.cursor > #index.ids and self.outstanding == 0 then return nil end
+	if not index then return nil end
+	local total = #index.sids + #index.spells
+	if total == 0 then return nil end
+	if index.cursor > #index.sids and self.outstanding == 0 and #index.spellQueue == 0 then return nil end
 	local done = 0
 	local names, failed = self.names, self.failed
-	for i = 1, #index.ids do
-		local id = index.ids[i]
+	for i = 1, #index.sids do
+		local id = index.sids[i]
 		if names[id] or failed[id] then done = done + 1 end
 	end
-	if done >= #index.ids then return nil end
-	return done / #index.ids
+	local spellNames, spellFailed = self.spellNames, self.spellFailed
+	for i = 1, #index.spells do
+		local id = index.spells[i]
+		if spellNames[id] or spellFailed[id] then done = done + 1 end
+	end
+	if done >= total then return nil end
+	return done / total
 end
 
 -- ----------------------------------------------------------------------------
@@ -458,8 +558,8 @@ function Search:Query(text, module)
 
 	-- items: by id straight from the loot tables, by name from what the game has told us so far
 	local hits = {}
-	local function AddItem(itemId, record, exact)
-		local sources = index.sources[itemId]
+	local function AddItem(itemId, record, exact, sources)
+		sources = sources or index.ssources[itemId]
 		for s = 1, #sources, 3 do
 			local content, boss, diffs = sources[s], sources[s + 1], sources[s + 2]
 			if Shown(content) then
@@ -484,7 +584,7 @@ function Search:Query(text, module)
 			end
 		end
 	end
-	if id and index.sources[id] then
+	if id and index.ssources[id] then
 		local record = self.names[id]
 		if not record and AtlasLoot.Compat and AtlasLoot.Compat.GetItemIconByID then
 			record = { icon = AtlasLoot.Compat.GetItemIconByID(id) }
@@ -493,11 +593,19 @@ function Search:Query(text, module)
 	end
 	if #words > 0 and #lower >= MIN_ITEM_TEXT then
 		local names = self.names
-		for i = 1, #index.ids do
-			local itemId = index.ids[i]
+		for i = 1, #index.sids do
+			local itemId = index.sids[i]
 			local record = names[itemId]
 			if record and itemId ~= id and MatchesAll(record.lower, words) then
 				AddItem(itemId, record, false)
+			end
+		end
+		-- the spells that make no item (enchants): in the same list, by the name of the spell
+		for i = 1, #index.spells do
+			local spellId = index.spells[i]
+			local record = self.spellNames[spellId]
+			if record and MatchesAll(record.lower, words) then
+				AddItem(spellId, record, false, index.spsources[spellId])
 			end
 		end
 	end

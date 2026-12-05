@@ -83,7 +83,7 @@ AtlasLoot.AtlasLootDBDefaults = {
 			showbutton = true,
 			buttonOnTitleBar = true,
 		},
-		minimap = {
+		minimap = { -- only read once to hand over to global.minimap (AtlasLoot:GetMinimapDB); older versions use it
 			shown = true,
 			locked = false,
 			minimapPos = 218,
@@ -98,6 +98,11 @@ AtlasLoot.AtlasLootDBDefaults = {
 		Addons = {},
 	},
 	global = {
+		minimap = { -- account wide, see AtlasLoot:GetMinimapDB
+			shown = true,
+			locked = false,
+			minimapPos = 218,
+		},
 		Addons = {},
 		VendorPrice = {},
 		Changelog = { -- Core\Changelog.lua; lastSeen is the id of the newest changelog entry the player has been shown

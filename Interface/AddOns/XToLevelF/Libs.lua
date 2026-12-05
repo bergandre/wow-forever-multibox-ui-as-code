@@ -1,11 +1,17 @@
 
 
-console = { }
-function console:log(message)
-    if XToLevel and XToLevel.Messages and XToLevel.Messages.Debug then
-        XToLevel.Messages:Debug(message)
+local addonName, addonTable = ...
+local ns = addonTable or (XToLevel and XToLevel._ns) or {}
+
+local console = (ns and ns.console) or (XToLevel and XToLevel.console) or {
+    log = function(_, message)
+        if XToLevel and XToLevel.Messages and XToLevel.Messages.Debug then
+            XToLevel.Messages:Debug(message)
+        end
     end
-end
+}
+XToLevel.console = console
+if ns then ns.console = console end
 
 XToLevel.Lib = { }
 
@@ -118,7 +124,7 @@ end
 
 function XToLevel.Lib:GetClassColorHex(classToken)
     local r, g, b = self:GetClassColor(classToken)
-    return string.format("|cFF%02X%02X%02X|r", math.floor(r * 255), math.floor(g * 255), math.floor(b * 255))
+    return string.format("|cFF%02X%02X%02X|r", math.floor(r * 255 + 0.5), math.floor(g * 255 + 0.5), math.floor(b * 255 + 0.5))
 end
 
 function XToLevel.Lib:GetClassColorRGBA(classToken)
@@ -177,74 +183,6 @@ function XToLevel.Lib:ConvertGlobalToRegexp(input)
     return reg
 end
 
-function XToLevel.Lib:GetFactionInfoByName(searchName)
-    if not GetNumFactions or not GetFactionInfo then return nil end
-    local factionIndex = 1
-    while factionIndex <= GetNumFactions() do
-        local name, description, standingId, bottomValue, topValue, earnedValue, atWarWith,
-              canToggleAtWar, isHeader, isCollapsed, hasRep, isWatched, isChild = GetFactionInfo(factionIndex)
-        if isHeader == nil and name == searchName then
-            local repAmountPerLevel = nil
-            if bottomValue < 0 then
-                repAmountPerLevel = math.abs(tonumber(bottomValue)) + tonumber(topValue)
-            else
-                repAmountPerLevel = tonumber(topValue) - tonumber(bottomValue)
-            end
-            
-            return description, bottomValue, repAmountPerLevel, earnedValue, atWarWith, isWatched
-        elseif isHeader and isCollapsed and ExpandFactionHeader then
-            ExpandFactionHeader(factionIndex)
-        end
-        factionIndex = factionIndex + 1
-    end
-end
-
-function XToLevel.Lib:GetRepLevelName(currentRep)
-    local repLevels = (XToLevel.Tables and XToLevel.Tables.REP_LEVELS) or (XToLevelF and XToLevelF.REP_LEVELS)
-    if not repLevels then return nil end
-    for index, value in ipairs(repLevels) do
-        if value[2] <= currentRep and (value[2] + value[3]) > currentRep then
-            local currentName = value[1]
-            local upName = nil
-            local downName = nil
-            if index > 1 then
-                downName = repLevels[index - 1][1]
-            end
-            if index < #repLevels then
-                upName = repLevels[index + 1][1]
-            end
-            return currentName, upName, downName
-        end
-    end
-end
-
-function XToLevel.Lib:GetRepGainsToLevel(gain, lvlStart, lvlAmount, currentRep)
-    if not gain or gain == 0 then return nil end
-    return math.ceil(((lvlStart + lvlAmount) - currentRep) / gain)
-end
-
-function XToLevel.Lib:GetRepGainsToTarget(gain, currentRep, targetName)
-    if not gain or gain == 0 then return nil end
-    local targetLower = nil
-    local repLevels = (XToLevel.Tables and XToLevel.Tables.REP_LEVELS) or (XToLevelF and XToLevelF.REP_LEVELS)
-    if not repLevels then return nil end
-    for _, value in ipairs(repLevels) do
-        if targetName == value[1] then
-            targetLower = value[2]
-            break
-        end
-    end
-    if not targetLower then
-        return nil
-    elseif gain > 0 and targetLower <= currentRep then
-        return nil
-    elseif gain < 0 and targetLower >= currentRep then
-        return nil
-    else
-        return math.ceil((targetLower - currentRep) / gain)
-    end
-end
-
 function XToLevel.Lib:ZoneID()
     if C_Map and C_Map.GetBestMapForUnit then
         local mapID = C_Map.GetBestMapForUnit("player")
@@ -258,30 +196,12 @@ function XToLevel.Lib:ZoneID()
     return nil
 end
 
-function XToLevel.Lib:IsPlayerRafEligable()
-    if not IsInGroup or not IsInGroup() then
-        return false
-    end
-    local numMembers = GetNumGroupMembers and GetNumGroupMembers() or 0
-    for i = 1, numMembers do
-        local member = "party" .. i
-        if UnitExists(member) and UnitIsVisible(member) and IsReferAFriendLinked and IsReferAFriendLinked(member) then
-            return true
-        end
-    end
-    return false
-end
-
 function XToLevel.Lib:GetXpRateModifier()
     local rate = XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.general and XToLevel.db.profile.general.xpRateModifier
     if type(rate) ~= "number" or rate <= 0 then
         return 1.0
     end
     return rate
-end
-
-function XToLevel.Lib:IsRafApplied()
-    return false
 end
 
 function XToLevel.Lib:ZeroDifference(charLevel)
@@ -756,7 +676,7 @@ function XToLevel.Lib:GetProgressColor(pro)
         self.progressColor.rgb.b = 0
         self.progressColor.hex = string.format("%02X%02X00", self.progressColor.rgb.r, self.progressColor.rgb.g)
     end
-    return self.progressColor.hex, self.progressColor.rgb
+    return self.progressColor.hex, { r = self.progressColor.rgb.r, g = self.progressColor.rgb.g, b = self.progressColor.rgb.b }
 end
 
 XToLevel.Lib.progressColorS = { pro = 0, proa = 0, hex = 0, rgb = { r = 0, g = 0, b = 0 } }
@@ -778,7 +698,7 @@ function XToLevel.Lib:GetBGObjectiveMinXP()
         local bgMin = {
             ["Alterac Valley"] = 750,
             ["Isle of Conquest"] = 250,
-            ["Strand of the Anchients"] = 500,
+            ["Strand of the Ancients"] = 500,
             ["Eye of the Storm"] = 500,
             ["Arathi Basin"] = 250,
             ["Warsong Gulch"] = 250,
@@ -808,7 +728,7 @@ end
 function XToLevel.Lib:FindAnchor(frame)
     local xcenter, ycenter = frame:GetCenter()
     if not xcenter or not ycenter then
-        return "TOPLEFT", "BOTTOMLEFT"
+        return "TOPLEFT", frame, "BOTTOMLEFT"
     end
     local hor = (xcenter > UIParent:GetWidth() * 2 / 3) and "RIGHT" or (xcenter < UIParent:GetWidth() / 3) and "LEFT" or ""
     local ver = (ycenter > UIParent:GetHeight() / 2) and "TOP" or "BOTTOM"
@@ -1142,4 +1062,42 @@ function XToLevel.Lib:MigrateAllLegacyLevels(callback)
     end
     processNext()
     return true
+end
+
+function XToLevel.Lib:SanitizeChatString(str)
+    if not str then return "" end
+    str = tostring(str)
+    if self.StripColors then
+        str = self:StripColors(str)
+    end
+    
+    str = str:gsub("|T.-|t", ""):gsub("|A.-|a", ""):gsub("|H.-|h(.-)|h", "%1"):gsub("|n", " ")
+    
+    str = str:gsub("[\r\n\t]+", " ")
+    
+    str = str:gsub("||", "|"):gsub("|", "||")
+    if #str > 254 then
+        local limit = 251
+        
+        while limit > 0 do
+            local nextByte = str:byte(limit + 1)
+            if nextByte and nextByte >= 128 and nextByte <= 191 then
+                limit = limit - 1
+            else
+                break
+            end
+        end
+        
+        local trailingPipes = 0
+        local idx = limit
+        while idx > 0 and str:byte(idx) == 124 do
+            trailingPipes = trailingPipes + 1
+            idx = idx - 1
+        end
+        if (trailingPipes % 2) == 1 then
+            limit = limit - 1
+        end
+        str = string.sub(str, 1, limit) .. "..."
+    end
+    return str
 end

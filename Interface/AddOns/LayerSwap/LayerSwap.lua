@@ -190,6 +190,25 @@ Who.ANYWAY_WAIT, Who.ANYWAY_LATE = 1, 4   -- 1 s from 1.14.27 (Adam, 17 Nov 2026
 -- from 1.14.45 it holds nothing (Adam, 21 Nov 2026, after a player on CurseForge was held 15 minutes without a move:
 -- on build 71037 a refusal cannot be told for sure from a host on our layer) - the panel says what happened, and
 -- Swap layer can try again at once. CAP_UNSURE is kept only to let a hold saved by an older version go.
+-- 1.14.56 (Adam, 24 Nov 2026: "hvis graensen er 16 er den 16"): 16, not 10 - measured that evening on build 71037 with
+-- the count off on his own client: the game moved one character 16 times in 46.5 min (19:53:36-20:40:07), refused every
+-- try after (20:40:20, 20:40:43, 20:54:10, 21:04:13) and moved it again at 21:40:13 - an hour after the 16th move, not
+-- after the first one or the first refusal. So the 16th move holds the next request for CAP_FOR from that move.
+-- 1.14.57 (Adam, 25 Nov 2026: "vi skal bare bygge det rigtige som er praecis og viser til spaerringen"): the game counts
+-- the JOINS of a host's group, not the moves - his log that afternoon on build 71091: 16 joins from 16:28:46 to 17:06:59,
+-- 6 of them on his own layer that moved nothing (accepted on purpose for a test) and 10 moves, and the 17th join
+-- (17:08:46) was refused. On 24 Nov every join had moved him, so 16 joins were 16 moves. A join the game refuses is not
+-- one of them (24 Nov: tries refused at 20:40-21:04, the hold still ran an hour from the 16th move).
+-- 1.14.64 (Adam, 29 Nov 2026: "jeg tror vi aerligt og redligt kan sige det", then "ja" to the count below), measured that
+-- day on build 71139 with the count off on his own client: TEN MOVES A ZONE, each zone with a count of its own.
+-- Stonetalon: ten moves (12:49:00-12:57:22), three joins between them that moved nothing (two hosts on his layer, one
+-- the game moved over), and the next two joins refused. Desolace, ten minutes later: ten moves (13:10:15-13:16:02), then
+-- refused twice. Back in Stonetalon at 13:22, 25 minutes after its tenth: still refused. So it is not the joins that
+-- count (14 before the first refusal, 28 by 13:22), not every layer change (the game's own, on the way between zones,
+-- cost nothing), and not one count for the character. The older days fit: on 24 Nov the 16 moves were 6 on the way and
+-- then exactly ten in Hillsbrad before the refusal; 19 and 20 Nov gave ten. Not measured: when a zone opens again - an
+-- hour from its first move is taken (as 19-20 Nov read), and a refusal past ten known moves sets it to an hour from
+-- the last of them. Nor whether the game takes a city for a zone of its own; the map's zone is taken (zoneOf).
 Who.CAP, Who.CAP_FOR, Who.CAP_UNSURE = 10, 3600, 15 * 60
 -- a refusal is read REFUSE_AFTER s after the join: a move comes 0.6-1.1 s after it (35 of 35 on 19 Nov 2026), and a
 -- player with nothing happening is out of the group by hand within seconds (3.2 and 4.5 s that evening)
@@ -198,21 +217,25 @@ Who.REFUSE_AFTER = 3
 Who.CAP_WARN = 3
 Who.GUILD_WAIT = 3   -- the own guild's turn keeps the 3 s the re-ask had (Who.guildLater)
 -- 1.14.14: an ask for new layers only names up to SEEN_MAX layers seen in the zone after the one it leaves;
--- the guest leaves a LayerSwap host's group LEAVE_AFTER seconds after the move is confirmed. 1.14.16-18 waited
+-- the guest leaves a LayerSwap host's group LEAVE_AFTER seconds after the join (see 1.14.40 below). 1.14.16-18 waited
 -- 30 s (two users on CurseForge, 12 Nov 2026: back on the old layer after LayerSwap left the group); 3 s again
 -- from 1.14.19 (13 Nov 2026: a host reported being moved to its guests' layers, and every swap proven on live
--- left the group within a few seconds). The Auto leave box stays for a guest who wants to stay.
+-- left the group within a few seconds). The Auto leave box went in 1.14.34 (below). The game itself can move a player
+-- when a group ends, also without LayerSwap (24 Nov 2026), so nothing promises that the new layer stays.
 -- 1.14.40 (Adam, 20 Nov 2026: "vi efterlader layer for hurtigt efter group. saa autoleave skal saettes til 4 sek og den
 -- funktion med at leave ligesaasnart man laeser layer skal vaek igen"; "4 sekunder fra gruppen dannes"): the group is left
 -- 4 s after the join, with the layer read or not. Reading the layer never leaves the group by itself: where the 4 s are
 -- over when the move or the reading comes, the group is left a full 4 s after that (Layer.leaveWait).
-Layer.SEEN_MAX, Layer.LEAVE_AFTER = 6, 4   -- 2.5 s in 1.14.38-39 (Adam, 19 Nov 2026: "kan vi lave den til 2.5 sek" - the layer is known a second after the join now); 4 from 1.14.25 (8, then 6, then 4; 3 before)
+Layer.SEEN_MAX, Layer.LEAVE_AFTER = 6, 6   -- 6 s from 2 Dec 2026 (Adam: "set auto leave to 6 sek"); 4 in 1.14.40-1.14.67; 2.5 s in 1.14.38-39 (Adam, 19 Nov 2026: "kan vi lave den til 2.5 sek" - the layer is known a second after the join now); 4 from 1.14.25 (8, then 6, then 4; 3 before)
 -- Auto leave (a user on CurseForge, 12 Nov 2026: back on the old layer seconds after LayerSwap left the
 -- host's group) was a box from 1.14.16 to 1.14.33. 1.14.34 (Adam, 18 Nov 2026: "den skal autoleave obligatorisk efter de
 -- 4 sek man er kommet i gruppen"): no box - the group of a LayerSwap host that answered the request is always left,
 -- Layer.LEAVE_AFTER s after the join, so the host is free for the next player. A box unticked by an older version does
 -- nothing. A host that never answered the request (an invite by hand) is still the player's to leave.
-function Layer.autoLeave() return true end
+-- 1.14.59 (Adam, 26 Nov 2026: "Ja, byg det", after players on CurseForge were moved back to the old layer once the group
+-- was left): the box is back on WoW Forever, on to start; unticked, the group of a host that moved the player is the
+-- player's to leave. Saved under a new key (stayInGroup), so a box unticked by 1.14.16-1.14.33 still does nothing.
+function Layer.autoLeave() return LayerSwapDB == nil or LayerSwapDB.stayInGroup ~= true end
 -- The border probe: the layer read within this long after a zone border is logged with the one
 -- before it (which zones share layers - Westfall and Duskwood may, Elwynn and Westfall did not).
 Who.BORDER_FOR, Who.BORDER_READS, Who.BORDER_QUIET = 60, 3, 15
@@ -244,7 +267,15 @@ local stats = { requests = 0, askers = 0, invites = 0, joined = 0, skipped = 0 }
 -- players see of a host, and players told of Blizzard silences for "spamming group invites"
 -- (CurseForge, 10 Nov 2026). Host.left(now): the seconds the break still lasts, nil while the host may
 -- invite. Elsewhere there is no break.
-local Host = { CAP = 6, WINDOW = 600, sent = {} }
+local Host = { CAP = 6, WINDOW = 600, sent = {}, quiet = {} }
+-- 1.14.50: a name LayerSwap invited, its join or its leave, now: the game's lines about it are LayerSwap's (Host.quietLine);
+-- entries older than 10 min of no guest are let go here
+function Host.hush(name, now)
+  for key, at in pairs(Host.quiet) do
+    if now - at > 600 then Host.quiet[key] = nil end
+  end
+  Host.quiet[name] = now
+end
 function Host.left(now)
   if not (FOREVER and Send.restricted()) then return nil end
   local keep = {}
@@ -652,14 +683,10 @@ end
 -- the zone map with one decimal (a few yards), x then y - so a host that keeps its spot can judge
 -- the distance without a hidden note. Hosts from 1.10 to 1.14.1 read the zone and the layer past
 -- it (the zone is the first number, the layer sits after "not"/"want"); "48.2,42.5" matches no id.
--- 1.14.42 (Adam, 21 Nov 2026, on phasing out the versions without the hour's limit: "hvordan goer vi det mest
--- effektivt ift. det ikke gaar ud over andre med nyere versioner"): a request from 1.14.37 and one from 1.14.41 were
--- the same to the letter, so no host could tell them apart. The tag now carries the generation of rules its sender
--- keeps - "r2": the hour's limit and no request in combat - between the layer and the position, where every host from
--- 1.10 on reads past it ("<LS 1429 not 7088-2 r2 48.2,42.5>"). Step 1 is the mark alone: hosts invite as before, and
--- the host's log line "request" holds the tag, so tools/askers.py counts who sends it. Asking for it (step 2) is a
--- later version's, on Adam's word, once the count says most askers carry it.
-Layer.RULES = 2
+-- 1.14.42: the tag carries the generation of rules its sender keeps ("r2" from 1.14.42, "r3" from 1.14.52), between
+-- the layer and the position, where every host from 1.10 on reads past it ("<LS 1429 not 7088-2 r3 48.2,42.5>"). Hosts
+-- read asks from Layer.RULES_NEEDED on; it is changed only by a release.
+Layer.RULES, Layer.RULES_NEEDED = 3, 3
 local function routeTag(msg)
   if not FOREVER or isSecret(msg) or type(msg) ~= "string" then return nil end
   local body = string.match(msg, "<LS([^<>]*)>")
@@ -714,6 +741,8 @@ local function groupMembers()
     if UnitExists(unit) then
       local name = fullName(unit)
       if not name then return nil end
+      -- 2 Dec 2026: the game's placeholder for a name not loaded yet - the group cannot be read (UNIT_NAME_UPDATE reads it again)
+      if type(UNKNOWNOBJECT) == "string" and (string.match(name, "^([^%-]+)") or name) == UNKNOWNOBJECT then return nil end
       list[#list + 1] = name
     end
   end
@@ -740,6 +769,64 @@ function Host.restText()
 end
 Host.GAPS = { 15, 30, 60, 120, 300 }
 function Host.combatPause() return LayerSwapDB.combatPause ~= false end
+-- where the pause in combat applies: WoW Forever; LayerSwap_Classic.lua turns it on for Classic Era and TBC Anniversary
+-- (1.14.59), with its box on the options page
+Host.combatHere = FOREVER
+-- 1.14.66 (Adam, 30 Nov 2026: "naar man bare bevaeger sig i det fri goer det ikke noget hvis man mister en lille item
+-- den risiko toer jeg godt loebe, det er bare hvis man kaemper en elite eller boss"): on WoW Forever the pause holds only
+-- through a fight with an elite, a rare or a boss - a foe whose loot matters - and Host.COMBAT_REST s after it. An
+-- ordinary fight no longer stops the invites. Adam the same evening: "byg det til alle versioner" - Classic Era and
+-- TBC Anniversary pause in combat too (1.14.59), so there the same.
+-- The foes looked at: the target, the focus, the boss frames and the nameplates, each only while it fights; a foe the
+-- game hides from an addon (a secret value) is not counted. Once one is seen the fight stays big till it is over.
+Host.bigOnly = true
+Host.BIG = { elite = true, rareelite = true, rare = true, worldboss = true }
+function Host.bigFoe()
+  local function yes(f, ...)
+    if type(f) ~= "function" then return nil end
+    local ok, v = pcall(f, ...)
+    if not ok or isSecret(v) then return nil end
+    return v
+  end
+  local function big(u, needFight)
+    if yes(UnitExists, u) ~= true or yes(UnitCanAttack, "player", u) ~= true then return nil end
+    local fights = yes(UnitAffectingCombat, u)
+    if fights == false or (fights == nil and needFight) then return nil end
+    -- Adam the same evening ("hvad med kamp i mod spiller?"): a fight with a player, or a player's pet, pauses too - a
+    -- host that invites in the middle of PvP could pull help onto its layer. Only the target, the focus: an enemy
+    -- player's nameplate fights whoever it fights, not always us
+    if yes(UnitPlayerControlled, u) == true then return (not needFight) and "player" or nil end
+    local c = yes(UnitClassification, u)
+    if type(c) == "string" and Host.BIG[c] then return c end
+    if yes(UnitLevel, u) == -1 then return "boss" end
+    return nil
+  end
+  for _, u in ipairs({ "target", "focus", "boss1", "boss2", "boss3", "boss4", "boss5" }) do
+    local c = big(u, false)
+    if c then return c, u end
+  end
+  for i = 1, 40 do
+    local c = big("nameplate" .. i, true)
+    if c then return c, "nameplate" end
+  end
+  return nil
+end
+-- 1.14.66 (Adam: "vil vi jo stadig sikre os loot ikke gaar til gaesten ... der skal stadig vaere et godt
+-- sikkerhedsnet paa de andre"): an ordinary fight is safe only while Free for All can be set. Should the game block the
+-- loot call (Host.lootBlocked) or not take it in a fight (Host.lootFailed), every fight pauses hosting again for the
+-- rest of the session, as before 1.14.66. Measured: 15 Nov 2026, 16:38:31, a loot call in combat was taken.
+function Host.fullPause() return not Host.bigOnly or Host.lootBlocked == true or Host.lootFailed == true end
+-- in a fight that pauses hosting: one with a big foe, or any fight where the loot cannot be made safe
+function Host.fightingBig() return Host.fighting == true and (Host.fullPause() or Host.bigFight ~= nil) end
+-- the box's name and the pause's words, per version
+Host.BOX = Host.bigOnly and "Pause hosting against elites" or "Pause hosting in combat"
+-- "a player" after a fight with one (Host.bigFight, Host.bigKind), "an elite" for any other big foe
+function Host.foeWord(kind) return kind == "player" and "a player" or "an elite" end
+function Host.fightWord() return (Host.bigOnly and Host.bigFight) and ("fighting " .. Host.foeWord(Host.bigFight)) or "in combat" end
+function Host.restWord()
+  if Host.fullPause() then return "after combat" end
+  return Host.bigKind == "player" and "after a fight with a player" or "after an elite"
+end
 function Host.inCombat()
   if type(InCombatLockdown) ~= "function" then return false end
   local ok, v = pcall(InCombatLockdown)
@@ -758,15 +845,44 @@ function Host.combatWatch(event)
       Host.gaps = Host.gaps or {}
       Host.gaps[slot] = (Host.gaps[slot] or 0) + 1
     end
+    if not Host.fighting then Host.bigFight, Host.probed = nil, nil end   -- 1.14.66: a new fight is ordinary till a big foe shows
+    -- 1.14.66 measurement (Adam: "er du sikker paa den kan maale forskel?"): once a fight, what the game tells an addon
+    -- of the target - its kind, a player or not, in a fight or not ("secret" where it hides it) - so a log shows whether
+    -- the check can see an elite or a player at all
+    if not Host.probed and Host.bigOnly then
+      Host.probed = true
+      local function look(f, ...)
+        if type(f) ~= "function" then return "none" end
+        local ok, v = pcall(f, ...)
+        if not ok then return "error" end
+        if isSecret(v) then return "secret" end
+        return tostring(v)
+      end
+      log("fightProbe", look(UnitClassification, "target"), "player " .. look(UnitPlayerControlled, "target"),
+        "fights " .. look(UnitAffectingCombat, "target") .. ", level " .. look(UnitLevel, "target") .. ", attackable "
+        .. look(UnitCanAttack, "player", "target"))
+    end
+    if Host.bigOnly and not Host.bigFight then
+      local c, u = Host.bigFoe()
+      if c then
+        Host.bigFight = c
+        log("bigFight", c, u)
+      end
+    end
     Host.fighting, Host.foughtAt = true, now
+    if Host.bigFight then Host.bigAt, Host.bigKind = now, Host.bigFight end
   elseif Host.fighting then
     Host.fighting, Host.foughtAt = nil, now
+    if Host.bigFight then Host.bigAt, Host.bigKind = now, Host.bigFight end
   end
 end
 -- the seconds of rest left after the last fight, nil in a fight or once they are over
 function Host.combatRest(now)
-  if Host.fighting or not Host.foughtAt then return nil end
-  local left = Host.COMBAT_REST - ((now or GetTime()) - Host.foughtAt)
+  -- 1.14.66: on Forever the rest follows the last fight with a big foe (Host.bigOnly)
+  local at = Host.foughtAt
+  if not Host.fullPause() then at = Host.bigAt end   -- not "and/or": a nil bigAt must stay nil
+  if Host.fightingBig() or not at then return nil end
+  local left = Host.COMBAT_REST - ((now or GetTime()) - at)
   return left > 0 and left or nil
 end
 function Host.restClock(now)
@@ -778,33 +894,121 @@ end
 function Host.paused()
   Host.combatWatch()
   -- 1.14.42 (Adam, 21 Nov 2026: "Begge"): on WoW Forever only, as the pause in the group finder (Host.listed)
-  if not FOREVER or not Host.combatPause() then return false end
-  return Host.fighting == true or Host.combatRest() ~= nil
+  if not Host.combatHere or not Host.combatPause() then return false end
+  return Host.fightingBig() or Host.combatRest() ~= nil
 end
 
 -- 1.14.25 (Adam, 15 Nov 2026; a user on CurseForge: a guest who joins takes the player off the dungeon list): while the
 -- player is listed in the game's group finder, or queued in its dungeon finder where the client has one, a host invites
 -- nobody and answers no ask as hosting - canInvite says no - and goes on by itself when the listing ends. Host stays on.
-function Host.listed()
-  if not FOREVER then return false end   -- 1.14.42: WoW Forever only (see Host.paused)
+-- 1.14.59 (a user on CurseForge, 26 Nov 2026: taken out of a battleground queue when a guest joined): a battleground queue
+-- pauses the host the same way. Host.queue reads all three on any client; Host.listed is WoW Forever's, and
+-- LayerSwap_Classic.lua gives Classic Era and TBC Anniversary the same. "finder", "battleground" or nil.
+function Host.queue()
   if type(C_LFGList) == "table" and type(C_LFGList.HasActiveEntryInfo) == "function" then
     local ok, v = pcall(C_LFGList.HasActiveEntryInfo)
-    if ok and not isSecret(v) and v == true then return true end
+    if ok and not isSecret(v) and v == true then return "finder" end
   end
   if type(GetLFGMode) == "function" then
     for category = 1, (type(NUM_LE_LFG_CATEGORYS) == "number" and NUM_LE_LFG_CATEGORYS or 0) do
       local ok, mode = pcall(GetLFGMode, category)
-      if ok and not isSecret(mode) and (mode == "queued" or mode == "listed" or mode == "rolecheck" or mode == "proposal") then return true end
+      if ok and not isSecret(mode) and (mode == "queued" or mode == "listed" or mode == "rolecheck" or mode == "proposal") then return "finder" end
     end
   end
-  return false
+  if type(GetBattlefieldStatus) == "function" then
+    local okN, n = pcall(function() return GetMaxBattlefieldID and GetMaxBattlefieldID() end)
+    if not okN or type(n) ~= "number" or isSecret(n) then n = type(MAX_BATTLEFIELD_QUEUES) == "number" and MAX_BATTLEFIELD_QUEUES or 3 end
+    for i = 1, n do
+      local ok, status = pcall(GetBattlefieldStatus, i)
+      if ok and not isSecret(status) and (status == "queued" or status == "confirm") then return "battleground" end
+    end
+  end
+  return nil
+end
+function Host.listed()
+  if not FOREVER then return nil end   -- 1.14.42: WoW Forever's (see Host.paused); Classic's in LayerSwap_Classic.lua
+  return Host.queue()
+end
+-- why a queue pauses the host, for the log, the button's note and the panel's line
+function Host.queueWhy(q, form)
+  if q == "battleground" then
+    return (form == "log" and "queued for a battleground") or (form == "line" and "Host pauses while you are queued for a battleground.")
+      or "in a battleground queue"
+  end
+  return (form == "log" and "listed in the group finder") or (form == "line" and "Host pauses while you are in the group finder.")
+    or "in the group finder"
+end
+
+-- 1.14.57 (a user on CurseForge, 25 Nov 2026: a camp - campfire, fish bowl, bag - gone when a guest joined at that
+-- minute; Adam: "hvis man kan detektere at man sidder camp der skal man ikke kunne swappes eller komme i gruppe med
+-- uventede"): Host pauses at a camp, read off WoW Forever's camp buff on the player: Welcoming Campfire (1229739, 60 s,
+-- Adam's client 25 Nov). Left out: Campfire Nearby (1283391) - any fire near, an inn's or a city's too (Adam: "den skal
+-- ikke begynde ved denne buff") - and Camp Benefits (1229741, 2 h), which outlasts the camp.
+Host.CAMP_AURAS = { [1229739] = true }
+-- 1.14.65 (a user on CurseForge, 29 Nov 2026: swapped away in the middle of the Cozy Sleeping Bag's bonus and lost it;
+-- Adam: "byg det til 4 minutter"): Host also pauses while the bag's Well-Rested (429959, 2 h, three stacks at about one a
+-- minute - Adam's client 29 Nov) builds up: under three stacks and less than Host.BAG_PAUSE seconds since it was put on
+-- or last grew, so a player who got up at one or two stacks hosts again within 4 minutes. At three stacks the bonus is
+-- kept for its 2 hours whatever happens, and Host invites as before.
+Host.BAG_AURA, Host.BAG_FULL, Host.BAG_PAUSE = 429959, 3, 240
+function Host.bagBuilding(a, now)   -- a field, not a local: the main chunk is at its 200 locals
+  local n = a.applications
+  if not isSecret(n) and type(n) == "number" and n >= Host.BAG_FULL then return false end
+  local dur, exp = a.duration, a.expirationTime
+  local since
+  if not isSecret(dur) and not isSecret(exp) and type(dur) == "number" and type(exp) == "number" and dur > 0 and exp > 0 then
+    since = exp - dur
+  else
+    -- no clock on the aura: from when we first saw it under three stacks, again each time its stacks change
+    if Host.bagSeen == nil or Host.bagStacks ~= n then Host.bagSeen, Host.bagStacks = now, n end
+    since = Host.bagSeen
+  end
+  return now - since < Host.BAG_PAUSE
+end
+local function campAura()
+  if not FOREVER or type(C_UnitAuras) ~= "table" or type(C_UnitAuras.GetAuraDataByIndex) ~= "function" then return nil end
+  local bag, bagOn
+  for i = 1, 40 do
+    local ok, a = pcall(C_UnitAuras.GetAuraDataByIndex, "player", i, "HELPFUL")
+    if not ok or type(a) ~= "table" then break end
+    local id = a.spellId
+    if not isSecret(id) and Host.CAMP_AURAS[id] then return id end
+    if not isSecret(id) and id == Host.BAG_AURA then
+      bagOn = true
+      if Host.bagBuilding(a, GetTime()) then bag = id end
+    end
+  end
+  if not bagOn then Host.bagSeen, Host.bagStacks = nil, nil end
+  return bag
+end
+-- the pause's start and end are logged once each (Adam, 25 Nov 2026: a log without them could not tell whether it held)
+function Host.atCamp()
+  local id = campAura()
+  Host.campId = id
+  if (id ~= nil) ~= (Host.campWas == true) then
+    Host.campWas = id ~= nil or nil
+    log("camp", id and "pause" or "over", id and ("buff " .. id) or "no camp buff")
+  end
+  return id ~= nil
 end
 
 local function canInvite()
   if ownAskWaiting() then return false, "our own ask waits for an invite" end
+  -- 2 Dec 2026: the 4 min of Host after a swap are over (Host.onTick): nobody new - Host goes off once the group is clear
+  local o = LayerSwapDB and LayerSwapDB.hostOn
+  if hosting and type(o) == "table" and o.who == fullName("player") and type(o.left) == "number" and o.left <= 0 then
+    return false, "its " .. Host.ON_FOR .. " s after the swap over"
+  end
+  -- 2 Dec 2026 (Adam: "ja"): for Host.AFTER_SWAP s after our own swap moved us the host invites nobody - an asker from
+  -- the layer we just left could have the game move us back to it as the group's leader
+  if FOREVER and Host.swappedAt and GetTime() - Host.swappedAt < Host.AFTER_SWAP then
+    return false, "just swapped - hosting again in " .. math.ceil(Host.AFTER_SWAP - (GetTime() - Host.swappedAt)) .. " s"
+  end
   if IsInInstance() then return false, "in an instance" end
-  if Host.listed() then return false, "listed in the group finder" end
-  if Host.paused() then return false, (Host.fighting and "in combat" or "after combat") .. " (Pause hosting in combat)" end
+  local queued = Host.listed()
+  if queued then return false, Host.queueWhy(queued, "log") end
+  if Host.atCamp() then return false, Host.campId == Host.BAG_AURA and "in a sleeping bag" or "at a camp" end
+  if Host.paused() then return false, (Host.fightingBig() and Host.fightWord() or Host.restWord()) .. " (" .. Host.BOX .. ")" end
   local refreshing = Host.refreshing()
   if refreshing then
     return false, "the world refreshes " .. (refreshing == "soon" and "any moment now" or ("in " .. refreshing))
@@ -840,6 +1044,7 @@ local function invite(name, source)
     return
   end
   lastInviteAt, lastInvite[name], pending[name], hosted[name] = now, now, now, true
+  Host.hush(name, now)   -- 1.14.50: the game's lines about this guest stay out of chat (Host.quietLine)
   if FOREVER and Send.restricted() then Host.sent[#Host.sent + 1] = now end
   watchUntil = now + WATCH_AFTER_INVITE
   stats.invites = stats.invites + 1
@@ -851,7 +1056,9 @@ local function invite(name, source)
   C_Timer.After(0.5, function()
     log("loot", "after an invite", IsInGroup() and "a group" or "no group yet", Host.lootName(Host.lootMethod()))
     local m = groupMembers()
-    if hosting and m and IsInGroup() then Host.lootCheck(m, true) end
+    -- 1.14.50 (Adam's log, 24 Nov 2026, 10:49:08: "Afarcoe Boet is already in a group", and Free for All set 0.25 s
+    -- later on the empty group the invite left - three loot lines for nothing): not for an invite the game has refused
+    if hosting and m and IsInGroup() and (#m > 0 or pendingCount() > 0) then Host.lootCheck(m, true) end
   end)
   -- 1.14.14: no chat line for an invite or a guest who joins - the panel counts them, the log names them
 end
@@ -967,22 +1174,24 @@ local function claimThenInvite(name, where)
     if near then
       -- the asker's position note has had the delay to arrive; a skip here claims nothing, so it
       -- holds back no other host, and the asker is told that this host does not invite it
-      if not Near.check(name, where) then Near.settle(name, false); return end
-      Near.settle(name, true)
+      if not Near.check(name, where) then Near.settle(name, Host.SKIP); return end
     end
     local c = claims[name]
     if c and c.at >= heardAt - 0.5 then
       log("yield", name, c.by, string.format("claimed %.1f s ago", GetTime() - c.at), where)
+      Near.settle(name, Host.SKIP)
       return
     end
     -- a host that cannot invite makes no claim: it would only hold back a host that can (1.10)
-    if pending[name] then return end
+    if pending[name] then Near.settle(name, true); return end
     local ok, why = canInvite()
     if not ok then
       stats.skipped = stats.skipped + 1
       log("skip", name, why, where)
+      Near.settle(name, false)
       return
     end
+    Near.settle(name, true)   -- 1.14.54: "h" goes out with the invite, never before the checks
     sendClaim(name, where)
     invite(name, where)
     refresh()
@@ -1032,12 +1241,22 @@ local function replyHeard(where, sender, tag, host, at)
     heardAt[sender] = at or GetTime()
     local flag = host
     if flag == nil then flag = hosting end
+    -- 1.14.54: Host.SKIP - Host is on, but this ask gets no invite from us; sent as "s", which an asker before 1.14.54
+    -- reads like "-" and a newer one keeps apart from an invite to come
     -- a host that cannot invite now answers like a Host-off user: on its break (Host.left, 1.14.12), and from
     -- 1.14.19 in someone else's group, with its own ask waiting or its group full (canInvite) - askers counted
     -- such hosts and waited for invites that could not come (12 Nov 2026, live: hosts on other layers heard
     -- ask after ask and never invited)
     if flag and not canInvite() then flag = false end
-    local text = "heard " .. sender .. "|" .. (current or "-") .. "|" .. (zoneOf("player") or "-") .. "|" .. (flag and "h" or "-")
+    local mark = flag == Host.SKIP and "s" or flag and "h" or "-"
+    -- 1.14.61 (Adam, 27 Nov 2026: "det skal vi have styr paa at goere det saa retvisende som muligt", after players on
+    -- CurseForge read the panel's count as "40+ people not hosting"; his own client, Host on, 24-27 Nov: 34 "h", 14 "-"
+    -- and 5 "s" in 53 replies): on WoW Forever a host that cannot invite now says so apart from a player with Host
+    -- off - "p" Host on, not now (canInvite: a fight, a group, a finder, its break, its own ask ...), "o" Host off.
+    -- "-" then comes from an older client only. One letter in the fourth field, never a fifth field: an asker up to
+    -- 1.14.60 reads everything but "h" and "s" as "-", and its pattern takes four fields.
+    if FOREVER and mark == "-" then mark = hosting and "p" or "o" end
+    local text = "heard " .. sender .. "|" .. (current or "-") .. "|" .. (zoneOf("player") or "-") .. "|" .. mark
     local res = Send.note(kind, channel, text)
     if res ~= nil then log("heard", sender, text, tostring(res)) end
   end
@@ -1048,9 +1267,11 @@ local function replyHeard(where, sender, tag, host, at)
   end)
 end
 
--- A reply held back in onChat (a host with the box on) goes out once, when the ask is settled:
--- "h" when this host answers it like any other ask, "-" when it skips it. Nothing after the
--- first call sends a second one.
+-- A reply held back in onChat goes out once, when the ask is settled: "h" when this host invites it, "s" (Host.SKIP)
+-- when it skips it, "-" for a host that cannot invite now. Nothing after the first call sends a second one.
+-- 1.14.54 (Adam, 24 Nov 2026: "byg dem"): every host on WoW Forever holds its reply, not only one with Skip askers near
+-- you ticked - an "h" sent at once, before the checks, told the asker a host would invite that then skipped it (hosts
+-- whose layer was unread, live 24 Nov 2026 19:53: two "hosting" replies, four asks, no invite).
 Near.settle = function(sender, host)
   local held = Near.later[sender]
   if not held then return end
@@ -1101,12 +1322,41 @@ local function onChat(where, msg, sender)
   end
   requestedAt[sender] = GetTime()
   log("request", sender, string.sub(msg, 1, 120), where, (not hosting) and "host off" or nil)
+  -- 1.14.52: on WoW Forever a host invites an ask by hidden whisper only when it carries LayerSwap's rules
+  -- (Layer.RULES_NEEDED) and none in words LayerSwap never sends; any other is answered like a Host-off user, so the
+  -- asker waits for no invite. A player's own whisper is not touched.
+  -- 1.14.59: an ask in the guild is read the same way; LayerSwap's own guild line carries the mark (askText). An ask in
+  -- the layer channel never gets here on a realm that refuses addon chat (Send.restricted, above).
+  if not own and FOREVER and (where == "direct" or where == "guild") and hosting then
+    local tag = routeTag(msg)
+    local please = string.find(msg, "^inv layer please") ~= nil
+    if please or not (tag and tag.rules and tag.rules >= Layer.RULES_NEEDED) then
+      stats.skipped = stats.skipped + 1
+      log("skip", sender, please and "an ask LayerSwap does not send" or "no LayerSwap rules in the ask", where)
+      replyHeard(where, sender, tag, false)
+      refresh()
+      return
+    end
+  end
+  -- 1.14.59: the mark of each player's latest ask, for the group log (Host.guestWatch)
+  if not own and FOREVER then
+    local tag = (where == "direct" or where == "guild") and routeTag(msg)
+    Host.askMark[sender] = tag and tag.rules or nil
+  end
+  -- 1.14.59: a player resting from this host (Host.rest) gets no invite until REST_FOR is over
+  if not own and FOREVER and hosting and Host.resting(sender) then
+    stats.skipped = stats.skipped + 1
+    log("skip", sender, "resting", where)
+    if where == "direct" or where == "guild" then replyHeard(where, sender, routeTag(msg), false) end
+    refresh()
+    return
+  end
   if not own and FOREVER and (where == "layer" or where == "guild" or where == "direct") then
-    if hosting and Near.on() then
-      -- the reply waits for the verdict (1.14): the asker reads one reply per user, so it has to
-      -- carry whether this host invites it; a timer settles it in any case
+    if hosting then
+      -- the reply waits for the verdict (1.14, every host from 1.14.54): the asker reads one reply per user, so it has
+      -- to carry whether this host invites it; a timer settles it in any case - a decision not made by then is a skip
       Near.later[sender] = { where = where, tag = routeTag(msg), at = GetTime() }
-      C_Timer.After(CLAIM_WAIT + 1, function() Near.settle(sender, hosting) end)
+      C_Timer.After(Host.SETTLE_AFTER, function() Near.settle(sender, Host.SKIP) end)
     else
       replyHeard(where, sender, routeTag(msg))
     end
@@ -1117,14 +1367,14 @@ local function onChat(where, msg, sender)
   if last and GetTime() - last < PLAYER_COOLDOWN then
     stats.skipped = stats.skipped + 1
     log("skip", sender, "invited less than " .. PLAYER_COOLDOWN .. " s ago", where)
-    Near.settle(sender, hosting)
+    Near.settle(sender, Host.SKIP)
     return
   end
   local movedAt = Host.movedBy[sender]
   if movedAt and GetTime() - movedAt < Host.MOVED_FOR then
     stats.skipped = stats.skipped + 1
     log("skip", sender, "its group moved us " .. math.floor((GetTime() - movedAt) / 60) .. " min ago", where)
-    Near.settle(sender, hosting)
+    Near.settle(sender, Host.SKIP)
     return
   end
   local want, avoid = namedLayer(msg)
@@ -1144,7 +1394,7 @@ end
 function Host.sameSkip(sender, where, zone, note, layer, why)
   stats.skipped = stats.skipped + 1
   log("skip", sender, "already on our layer " .. layer .. (why or ""), where)
-  Near.settle(sender, hosting)
+  Near.settle(sender, Host.SKIP)
   local to = (where == "direct" and Who.from[sender]) or (note and note.from)
   -- 1.14.22: a host that cannot invite now (its break, combat with Pause hosting in combat, someone else's group) sends no
   -- "same", which the asker counts as hosting; its heard reply, "-" with its layer, already says it is on the asker's
@@ -1163,7 +1413,7 @@ function Host.seenSkip(sender, where, avoids, why)
     if Layer.ours(avoids[i]) then
       stats.skipped = stats.skipped + 1
       log("skip", sender, "on a layer the asker has seen " .. avoids[i] .. (why or ""), where)
-      Near.settle(sender, hosting)
+      Near.settle(sender, Host.SKIP)
       return true
     end
   end
@@ -1176,6 +1426,10 @@ end
 -- Now the re-ask still meets the same-layer check: an unread host reads the units around it for up to
 -- Host.REASK_STEP * (Host.REASK_READS + 1) seconds first, and invites as before when it still cannot tell.
 Host.leaves, Host.REASK_FOR, Host.REASK_STEP, Host.REASK_READS = {}, 30, 0.5, 3
+-- 1.14.54: the reply's verdict for a skip ("s"), the time a held reply waits at most (the look of REASK_STEP * (REASK_READS
+-- + 1) and a claim's CLAIM_WAIT fit in it), and the rules mark from which an
+-- asker declines an invite from its own layer by itself (r3 = 1.14.52 on, which has the decline of 1.14.50)
+Host.SKIP, Host.SETTLE_AFTER, Host.BLIND_RULES = "skip", 4, 3
 
 -- The answer to a request that passed the checks: a host is only any use on another layer
 -- than the one the asker is leaving, and only on the layer the asker named.
@@ -1228,13 +1482,13 @@ answer = function(where, msg, sender, scope)
     if not here then
       stats.skipped = stats.skipped + 1
       log("skip", sender, "own zone unknown (the asker is on map " .. zone .. ")", where)
-      Near.settle(sender, hosting)
+      Near.settle(sender, Host.SKIP)
       return
     end
     if tostring(here) ~= zone then
       stats.skipped = stats.skipped + 1
       log("skip", sender, "asks from another zone (map " .. zone .. ", we are on " .. here .. ")", where)
-      Near.settle(sender, hosting)
+      Near.settle(sender, Host.SKIP)
       return
     end
   elseif FOREVER and where ~= "whisper" and where ~= "general" then
@@ -1244,7 +1498,7 @@ answer = function(where, msg, sender, scope)
     -- a whisper asked this host by name.
     stats.skipped = stats.skipped + 1
     log("skip", sender, "no zone in the ask", where)
-    Near.settle(sender, hosting)
+    Near.settle(sender, Host.SKIP)
     return
   end
   if not tag and not (want or avoid) and note and note.at and GetTime() - note.at <= NOTE_TTL then
@@ -1265,16 +1519,42 @@ answer = function(where, msg, sender, scope)
   if want and not Layer.ours(want) then
     stats.skipped = stats.skipped + 1
     log("skip", sender, "wants " .. want .. ", we are on " .. (current or "an unknown layer"), where)
-    Near.settle(sender, hosting)
+    Near.settle(sender, Host.SKIP)
+    return
+  end
+  -- (never a friend or a guild member: the asker does not decline their invite by itself, it stays the player's - 1.14.50)
+  if avoid and not current and FOREVER and where == "direct" and tag and (tag.rules or 0) >= Host.BLIND_RULES
+    and not Host.known(sender, GetTime()) then
+    -- 1.14.54 (Adam, 24 Nov 2026: "byg dem"): the asker leaves a layer this host cannot rule out standing on. An asker
+    -- with r3 (1.14.52 on) declines an invite the game marks as from its own layer by itself (1.14.50), so the host no
+    -- longer stays out: it looks for its layer a moment, as the re-ask does, and invites when it still cannot tell.
+    -- Before, every host with an unread layer skipped every ask on Forever (each names the layer it leaves).
+    local tries = 0
+    local function decide()
+      if not hosting then Near.settle(sender, false); return end
+      if not current and tries < Host.REASK_READS then
+        tries = tries + 1
+        Who.rescan()
+        C_Timer.After(Host.REASK_STEP, decide)
+        return
+      end
+      if current and Layer.ours(avoid) then Host.sameSkip(sender, where, zone, note, avoid); return end
+      if current and Host.seenSkip(sender, where, tag.avoids) then return end
+      if not current then log("blind", sender, "own layer unread: invited all the same, the asker declines one from its own layer", where) end
+      claimThenInvite(sender, where)
+    end
+    Who.rescan()
+    if current then decide() else C_Timer.After(Host.REASK_STEP, decide) end
     return
   end
   if avoid and not current then
     -- the asker leaves a layer this host cannot rule out standing on: an invite from that very
-    -- layer changes nothing, so it waits for an ask a host on another layer answers (1.9)
+    -- layer changes nothing, so it waits for an ask a host on another layer answers (1.9). From 1.14.54 only an asker
+    -- that cannot decline such an invite by itself (no r3, or not by hidden whisper) is skipped here
     stats.skipped = stats.skipped + 1
     log("skip", sender, "own layer unknown (the asker leaves " .. avoid .. ")", where)
     if hosting then Layer.want("a request") end   -- read by the time the asker asks again
-    Near.settle(sender, hosting)
+    Near.settle(sender, Host.SKIP)
     return
   end
   if avoid and Layer.ours(avoid) then
@@ -1305,7 +1585,7 @@ answer = function(where, msg, sender, scope)
           stats.skipped = stats.skipped + 1
           log("skip", sender, "own layer unknown" .. AGAIN, where)
           Layer.want("a request")
-          Near.settle(sender, hosting)
+          Near.settle(sender, Host.SKIP)
         elseif not Host.seenSkip(sender, where, seen, AGAIN) then claimThenInvite(sender, where) end
       end
       C_Timer.After(Host.REASK_STEP, decide)
@@ -1341,7 +1621,7 @@ local function onNote(text, sender)
   if target then
     if target == fullName("player") then
       Who.from[name] = sender   -- the name as the game gives it, for a whisper back (Who.anyway)
-      onHeard(name, layer ~= "-" and layer or nil, zone ~= "-" and zone or nil, host == "h")
+      onHeard(name, layer ~= "-" and layer or nil, zone ~= "-" and zone or nil, host == "h", host == "s", host)
     end
     return
   end
@@ -1406,6 +1686,11 @@ local LATE_ACCEPT = 300
 -- in all three clients, so it is tried in LayerSwap's own host group only, and logged: allowed or not, in combat or
 -- not, the loot before and after; once the game blocks it, no more tries this session.
 Host.LOOT_FFA, Host.LOOT_GROUP = 0, 3
+-- 1.14.46 (Host.lootCheck): an empty group this soon after LayerSwap's invite is that invite's - the game's group came
+-- 0.09-0.59 s after it in all 33 invites logged 15-23 Nov 2026; LOOT_AFTER: how long after one of LayerSwap's groups
+-- ended with Free for All the next group is looked at; LOOT_LOOK: a second look this long after a guest's join or a
+-- call of LayerSwap's, for a loot the game changes a moment later
+Host.LOOT_FRESH, Host.LOOT_AFTER, Host.LOOT_LOOK = 1, 60, 1.2
 Host.LOOT_NAMES = { [0] = "free for all", [1] = "round robin", [2] = "master looter", [3] = "group loot",
                     [4] = "need before greed", [5] = "personal" }
 Host.LOOT_WORDS = { [0] = "freeforall", [1] = "roundrobin", [2] = "master", [3] = "group", [4] = "needbeforegreed" }
@@ -1436,14 +1721,22 @@ function Host.setLoot(m, why)
     log("loot", why, "no loot call on this client")
     return false
   end
-  Host.lootCalling = true
+  Host.lootCalling, Host.lootCallAt = true, GetTime()
   local ok, err = pcall(fn, arg)
   Host.lootCalling = nil
   log("loot", why, ok and "called" or ("error: " .. tostring(err)),
     (InCombatLockdown and InCombatLockdown()) and "in combat" or "out of combat", "now " .. Host.lootName(Host.lootMethod()))
+  local fight = Host.inCombat()
   C_Timer.After(1.5, function()
     local now = Host.lootMethod()
     log("loot", why .. " +1.5 s", Host.lootName(now), now == m and "taken" or "not taken")
+    -- 1.14.66: Free for All asked for in a fight and not taken - the safety net (Host.fullPause) for the session.
+    -- Only while LayerSwap's group stands and its leader is the player: a group gone or handed on is no refusal
+    if fight and m == Host.LOOT_FFA and now ~= nil and now ~= m and not Host.lootFailed and IsInGroup()
+      and UnitIsGroupLeader("player") then
+      Host.lootFailed = true
+      log("loot", "free for all not taken in a fight", "every fight pauses hosting this session")
+    end
   end)
   return ok
 end
@@ -1453,40 +1746,413 @@ end
 -- LayerSwap did not invite, that loot again. Nothing in a group the player made.
 function Host.lootCheck(members, early)
   if not IsInGroup() then
-    -- one of ours ended with Free for All: the next group is looked at, in case the game keeps the loot for it
+    -- one of ours ended with Free for All: the next group is looked at, in case the game keeps the loot for it - for
+    -- LOOT_AFTER s (1.14.46: it never ran out, and a raid later turned party could get Group Loot from it)
     local g = Host.lootGroup
-    if g and g.ffa and not g.back then Host.lootAfter = true end
-    Host.lootGroup, Host.lootSeen = nil, nil
+    if g and g.ffa and not g.back then Host.lootAfter = GetTime() end
+    -- the empty group of an invite counts once: a group made later in its second is the player's (1.14.46)
+    if Host.lootSeen then Host.lootInviteUsed = lastInviteAt end
+    Host.lootGroup, Host.lootSeen, Host.lootKept = nil, nil, nil
     return
   end
   local first = not Host.lootSeen
   Host.lootSeen = true
+  local after = first and Host.lootAfter and GetTime() - Host.lootAfter <= Host.LOOT_AFTER
+  if first then Host.lootAfter = nil end   -- used up by the first look at any next group, led or not
+  -- 1.14.49: LayerSwap's group with Free for All, written down at a /reload (Host.keep): taken up again, with those
+  -- of its guests still in it, so the loot before goes back when someone LayerSwap did not invite joins
+  local k = Host.lootKept
+  if k then
+    Host.lootKept = nil
+    if UnitIsGroupLeader("player") and not Host.lootGroup then   -- no roster change since the /reload: the same group
+      local here, n = {}, 0
+      for _, name in ipairs(members) do here[name] = true end
+      for _, name in ipairs(k.guests) do
+        if here[name] then
+          hosted[name], came[name], n = true, true, n + 1
+          guestSince[name] = guestSince[name] or GetTime()
+        end
+      end
+      Host.lootGroup = { was = k.was, ffa = true, joined = true }
+      log("loot", "kept over a reload", "before: " .. Host.lootName(k.was), n .. " of LayerSwap's guests still in")
+    end
+  end
   if not UnitIsGroupLeader("player") then return end
-  local ours = #members > 0 or early == true
+  -- 1.14.46 (a player on CurseForge, 23 Nov 2026: an item rolled for under Group Loot as a guest was invited; Adam's own
+  -- log that night, 04:46:22: Free for All taken, then the roster update it fired - the guest not in yet, 0 members -
+  -- read as "not LayerSwap's group any more", and Group Loot put back before the guest joined): the group is ours
+  -- while nobody LayerSwap did not invite is in it - also while it holds only the invite on its way: the first roster
+  -- update right after an invite (the game's group with Group Loot, ~0.2 s) counts, so Free for All is asked for
+  -- there - but not an empty group long after one, which may be the player's own (an invite declined, the group
+  -- made by hand within the minute an invite stays pending)
+  local foreign = false
   for _, name in ipairs(members) do
-    if not hosted[name] then ours = false; break end
+    if not hosted[name] then foreign = true; break end
   end
   local g = Host.lootGroup
+  local ours = not foreign and (#members > 0 or early == true or g ~= nil
+    or (pendingCount() > 0 and GetTime() - (lastInviteAt or -1000) <= Host.LOOT_FRESH and lastInviteAt ~= Host.lootInviteUsed))
   if ours and not g and hosting and not Host.lootBlocked then
     local before = Host.lootMethod()
-    Host.lootGroup, Host.lootAfter = { was = before, ffa = true }, nil
-    log("loot", "host group", "before: " .. Host.lootName(before), early and "right after the invite" or "at the join")
-    if before ~= Host.LOOT_FFA then Host.setLoot(Host.LOOT_FFA, "free for all") end
-  elseif g and not ours and not g.back then
+    Host.lootGroup = { was = before, ffa = true, joined = #members > 0 }
+    log("loot", "host group", "before: " .. Host.lootName(before),
+      early and "right after the invite" or (#members == 0 and "the invite's group, nobody in yet" or "at the join"))
+    if before ~= Host.LOOT_FFA then
+      Host.lootGroup.askedAt, Host.lootGroup.asks = GetTime(), 1
+      Host.setLoot(Host.LOOT_FFA, "free for all")
+    end
+    if #members > 0 then Host.lootLook(Host.lootGroup) end
+  elseif g and not g.joined and not g.back and not foreign and #members > 0 then
+    -- the guest is in. Free for All was asked for while the group held only the invite; in 28 such groups in Adam's
+    -- logs (15-23 Nov 2026) LayerSwap itself had put Group Loot back before the join, so whether the game keeps the
+    -- loot of an empty group when it fills was never seen: looked at here, logged, and asked for once more if not -
+    -- at the join it was seen to hold (19 Nov 2026, 18:02:15)
+    g.joined = true
+    local now = Host.lootMethod()
+    local age = g.askedAt and (GetTime() - g.askedAt)
+    log("loot", "the guest is in", Host.lootName(now), now == Host.LOOT_FFA and "kept"
+      or (age and age < 0.6 and string.format("asked %.1f s ago, still on its way", age)) or "not kept")
+    if now ~= Host.LOOT_FFA and hosting and not Host.lootBlocked and not (age and age < 0.6) then
+      g.askedAt, g.asks = GetTime(), (g.asks or 0) + 1
+      Host.setLoot(Host.LOOT_FFA, "free for all again")
+    end
+    Host.lootLook(g)
+  elseif g and foreign and not g.back then
     g.back = true
     if g.was ~= nil and g.was ~= Host.LOOT_FFA and Host.lootMethod() == Host.LOOT_FFA then
       Host.setLoot(g.was, "back to " .. Host.lootName(g.was))
     else
       log("loot", "not LayerSwap's group any more", "left as " .. Host.lootName(Host.lootMethod()))
+      -- a call of ours still on its way may yet turn it to Free for All: looked at once more (1.14.46)
+      if g.was ~= nil and g.was ~= Host.LOOT_FFA and g.askedAt and GetTime() - g.askedAt < Host.LOOT_LOOK then
+        C_Timer.After(Host.LOOT_LOOK, function()
+          if Host.lootGroup == g and IsInGroup() and UnitIsGroupLeader("player") and Host.lootMethod() == Host.LOOT_FFA then
+            Host.setLoot(g.was, "back to " .. Host.lootName(g.was) .. ", late")
+          end
+        end)
+      end
     end
-  elseif not g and not ours and first and Host.lootAfter and pendingCount() == 0 then
+  elseif not g and not ours and after and pendingCount() == 0 then
     -- a group LayerSwap did not make, right after one of ours had Free for All (no invite of ours out): should the
     -- game have kept the loot for it, the game's own Group Loot again
-    Host.lootAfter = nil
     local now = Host.lootMethod()
     log("loot", "a new group after one with free for all", "starts with " .. Host.lootName(now))
     if now == Host.LOOT_FFA then Host.setLoot(Host.LOOT_GROUP, "a new group, group loot again") end
   end
+end
+
+-- 1.14.49 (a review of 23 Nov 2026): a host's breaks outlive a /reload and a relog - up to 1.14.48 they lived only in
+-- memory, so a host on its break (Host.CAP invites in Host.WINDOW s) could send six more right after a /reload. At the
+-- logout the invites of the last WINDOW s, the players invited in the last PLAYER_COOLDOWN s and the guests that moved
+-- the host (Host.MOVED_FOR) are written down by their age and the clock, and read back at the login (Host.unkeep),
+-- for the same character. With them LayerSwap's group with Free for All, its loot before and its guests, taken up
+-- again by Host.lootCheck if the login comes within LOOT_KEPT s (a /reload) and the player still leads a group.
+Host.LOOT_KEPT = 120
+function Host.keep()
+  local now = GetTime()
+  local k = { who = fullName("player"), at = time(), sent = {}, invited = {}, movedBy = {} }
+  for _, t in ipairs(Host.sent) do
+    if now - t < Host.WINDOW then k.sent[#k.sent + 1] = now - t end
+  end
+  for name, t in pairs(lastInvite) do
+    if now - t < PLAYER_COOLDOWN then k.invited[name] = now - t end
+  end
+  for name, t in pairs(Host.movedBy) do
+    if now - t < Host.MOVED_FOR then k.movedBy[name] = now - t end
+  end
+  local g = Host.lootGroup
+  if g and g.ffa and not g.back and IsInGroup() then
+    local guests = {}
+    for name in pairs(guestSince) do guests[#guests + 1] = name end
+    k.loot = { was = g.was, guests = guests }
+  end
+  LayerSwapDB.hostKept = k
+end
+function Host.unkeep()
+  local k = LayerSwapDB.hostKept
+  LayerSwapDB.hostKept = nil
+  if type(k) ~= "table" or k.who ~= fullName("player") or type(k.at) ~= "number" then return end
+  local now, gone = GetTime(), time() - k.at
+  if gone < 0 then return end
+  local n = 0
+  for _, age in ipairs(type(k.sent) == "table" and k.sent or {}) do
+    if type(age) == "number" and age + gone < Host.WINDOW then
+      Host.sent[#Host.sent + 1] = now - age - gone
+      n = n + 1
+    end
+  end
+  table.sort(Host.sent)
+  for name, age in pairs(type(k.invited) == "table" and k.invited or {}) do
+    if type(age) == "number" and age + gone < PLAYER_COOLDOWN then lastInvite[name] = now - age - gone end
+  end
+  for name, age in pairs(type(k.movedBy) == "table" and k.movedBy or {}) do
+    if type(age) == "number" and age + gone < Host.MOVED_FOR then Host.movedBy[name] = now - age - gone end
+  end
+  local l = k.loot
+  if type(l) == "table" and type(l.guests) == "table" and gone <= Host.LOOT_KEPT then
+    Host.lootKept = { was = l.was, guests = l.guests }
+  end
+  log("hostKept", n .. " invites in the last " .. Host.WINDOW / 60 .. " min", Host.left(now) and "on a break" or "may invite",
+    Host.lootKept and "free for all group kept" or nil)
+end
+
+-- 1.14.46: a second look LOOT_LOOK s after a guest came in - should the game change the loot of LayerSwap's group a
+-- moment after the join, Free for All is asked for once more (at most three asks a group)
+function Host.lootLook(g)
+  C_Timer.After(Host.LOOT_LOOK, function()
+    if Host.lootGroup ~= g or g.back or not IsInGroup() or not UnitIsGroupLeader("player") then return end
+    local now = Host.lootMethod()
+    if now == Host.LOOT_FFA or now == nil then return end
+    log("loot", "a look after the join", Host.lootName(now))
+    if hosting and not Host.lootBlocked and (g.asks or 0) < 3 then
+      g.askedAt, g.asks = GetTime(), (g.asks or 0) + 1
+      Host.setLoot(Host.LOOT_FFA, "free for all, a moment after the join")
+    end
+  end)
+end
+
+-- One of the game's yes/no answers about a unit: true or false, nil where it cannot be read (no such function, an
+-- error, a secret value).
+function Host.unitFlag(fn, unit)
+  if type(fn) ~= "function" then return nil end
+  local ok, v = pcall(fn, unit)
+  if not ok or isSecret(v) then return nil end
+  return v and true or false
+end
+
+-- 1.14.54, logged only: the guest's state as it joins - dead, a ghost, or in a fight. Read STATE_AFTER s after the
+-- join: the game's data on a new member is in by then. Dead or a ghost reads from anywhere; a fight only in view.
+Host.STATE_AFTER = 1.5
+function Host.guestState(name, joinedAt)
+  C_Timer.After(Host.STATE_AFTER, function()
+    local unit
+    for i = 1, PARTY_MAX - 1 do
+      if UnitExists("party" .. i) and fullName("party" .. i) == name then unit = "party" .. i; break end
+    end
+    if not unit then log("guestState", name, "left before the read"); return end
+    local dead, ghost = Host.unitFlag(UnitIsDeadOrGhost, unit), Host.unitFlag(UnitIsGhost, unit)
+    local inView, fight = Host.unitFlag(UnitIsVisible, unit), nil
+    if inView then fight = Host.unitFlag(UnitAffectingCombat, unit) end
+    local state = ghost and "ghost" or dead and "dead" or (dead == false and "alive" or "unread")
+    local combat = "unread"
+    if inView == false then combat = "out of view"
+    elseif fight == true then combat = "in a fight"
+    elseif fight == false then combat = "no fight" end
+    log("guestState", name, state, combat, string.format("%.1f s after the join", GetTime() - joinedAt))
+  end)
+end
+
+Host.askMark = {}   -- [name] = the mark of the player's latest ask
+
+-- 1.14.59: a guest this host's LayerSwap invited (however it asked) that joins under one of the short harmful effects
+-- (Host.WATCH_SHORT), read as it joins and once or twice in the half second after (the member's data may come a
+-- moment after the roster),
+-- rests from this host for REST_FOR: no invite from it, answered like a Host-off user. Kept on this host only.
+-- An effect counts only when it was on before the join: where the game gives its duration and end, from when it began
+-- (REST_MARGIN before the join at the latest); where it does not, only at the first look, made as the join is seen.
+Host.REST_FOR, Host.REST_LOOKS, Host.REST_MARGIN = 24 * 3600, { 0.25, 0.5 }, 0.3
+-- 2 Dec 2026: at login the rests that are over go (the list only grew)
+function Host.pruneRest()
+  local list = LayerSwapDB and LayerSwapDB.rest
+  if type(list) ~= "table" then return end
+  for name, e in pairs(list) do
+    if type(e) ~= "table" or type(e.at) ~= "number" or time() - e.at >= Host.REST_FOR or time() < e.at then list[name] = nil end
+  end
+end
+function Host.shortOn(u, joinedAt, first)
+  for _, a in ipairs(Host.harmful(u)) do
+    if a.id and Host.WATCH_SHORT[a.id] then
+      if a.dur and a.exp and a.dur > 0 then
+        if a.exp - a.dur <= joinedAt - Host.REST_MARGIN then return tostring(a.id) end
+      elseif first then
+        return tostring(a.id)
+      end
+    end
+  end
+end
+function Host.rest(name, id)
+  if type(LayerSwapDB.rest) ~= "table" then LayerSwapDB.rest = {} end
+  if LayerSwapDB.rest[name] and time() - (LayerSwapDB.rest[name].at or 0) < Host.REST_FOR then return end
+  LayerSwapDB.rest[name] = { at = time(), id = id }
+  log("guestRest", name, id)
+end
+function Host.resting(name)
+  local list = LayerSwapDB and LayerSwapDB.rest
+  local e = type(list) == "table" and list[name]
+  if type(e) ~= "table" then return false end
+  if type(e.at) ~= "number" or time() - e.at >= Host.REST_FOR or time() < e.at then list[name] = nil; return false end
+  return true
+end
+function Host.guestCheck(name, joinedAt, invitedAgo)
+  if not FOREVER or type(invitedAgo) ~= "number" or invitedAgo > PENDING_TTL then return end
+  local done
+  local function look(first)
+    if done then return end
+    local u = Host.watchUnit(name)
+    if not u then done = true; return end
+    local ok, id = pcall(Host.shortOn, u, joinedAt, first)
+    if not ok then done = true; return end
+    if id then done = true; Host.rest(name, id) end
+  end
+  look(true)
+  for _, after in ipairs(Host.REST_LOOKS) do C_Timer.After(after, look) end
+end
+
+-- 1.14.59: the group log - a member's health, auras and phase for a few seconds after it joins, one log line each.
+-- Off unless turned on with /ls watch (LayerSwapDB.groupWatch); nothing said, nothing changed.
+-- (2 Dec 2026: its own name - it overwrote Host.WATCH_FOR, the 20 s of Host.watchMove, with 6)
+Host.GWATCH_FOR, Host.WATCH_MAX = 6, 30
+Host.WATCH_EVENTS = { "UNIT_HEALTH", "UNIT_HEALTH_FREQUENT", "UNIT_MAXHEALTH", "UNIT_AURA", "UNIT_PHASE" }
+-- harmful effects the group log names on their own, by spell id: SHORT lasts up to about 6 s, LONG longer
+Host.WATCH_SHORT, Host.WATCH_LONG = {}, {}
+for _, id in ipairs({ 1833, 408, 8643, 1776, 1777, 8629, 11285, 11286, 853, 5588, 5589, 10308, 7922, 20253, 20614, 20615,
+  12809, 5116, 1604, 20549, 5211, 6798, 8983, 9005, 9823, 9827, 5530, 12355, 18425, 18469, 23694, 12798, 15269, 20170 }) do
+  Host.WATCH_SHORT[id] = true
+end
+for _, id in ipairs({ 1715, 7372, 7373, 2974, 14267, 14268, 122, 865, 6131, 10230, 120, 8492, 10159, 10160, 10161,
+  116, 205, 837, 7322, 8406, 8407, 8408, 10179, 10180, 10181, 3409, 11201, 1978, 13549, 13550, 13551, 13552, 13553, 13554,
+  13555, 25295, 172, 6222, 6223, 7648, 11671, 11672, 25311, 5782, 6213, 6215, 8122, 8124, 10888, 10890, 5246, 2094,
+  589, 594, 970, 992, 2767, 10892, 10893, 10894, 772, 6546, 6547, 6548, 11572, 11573, 11574, 12721 }) do
+  Host.WATCH_LONG[id] = true
+end
+Host.watching = {}   -- [name] = the readings of a guest being watched
+function Host.watchUnit(name)
+  for i = 1, PARTY_MAX - 1 do
+    local u = "party" .. i
+    if UnitExists(u) and fullName(u) == name then return u end
+  end
+end
+-- the health in percent, or "?" and why it could not be read: s a secret value, n no number, 0 no maximum, e an error;
+-- UnitHealthPercent where the game has it and UnitHealth gives nothing readable
+function Host.watchHealth(u)
+  local ok, h = pcall(UnitHealth, u)
+  local ok2, m = pcall(UnitHealthMax, u)
+  local why
+  if not (ok and ok2) then why = "e"
+  elseif isSecret(h) or isSecret(m) then why = "s"
+  elseif type(h) ~= "number" or type(m) ~= "number" then why = "n"
+  elseif m <= 0 then why = "0"
+  else return tostring(math.floor(h / m * 100 + 0.5)) end
+  if type(UnitHealthPercent) == "function" then
+    local okP, pc = pcall(UnitHealthPercent, u)
+    if okP and type(pc) == "number" and not isSecret(pc) then
+      return tostring(math.floor((pc <= 1 and pc * 100 or pc) + 0.5)) .. "p"
+    end
+    why = why .. (okP and (isSecret(pc) and "/ps" or "/pn") or "/pe")
+  end
+  return "?" .. why
+end
+-- a plain number read from a value the game may keep secret, or nil
+function Host.plainNumber(v)
+  if v == nil or isSecret(v) or type(v) ~= "number" then return nil end
+  return v
+end
+-- the harmful auras on a unit: { id =, dur =, exp = } each, or { mark = "?s" / "?n" / "?e" } for one that cannot be
+-- read. Never compares a secret value (that is an error on Forever).
+function Host.harmful(u)
+  local out = {}
+  for i = 1, 40 do
+    if type(C_UnitAuras) == "table" and type(C_UnitAuras.GetAuraDataByIndex) == "function" then
+      local ok, a = pcall(C_UnitAuras.GetAuraDataByIndex, u, i, "HARMFUL")
+      if not ok then out[#out + 1] = { mark = "?e" }; break end
+      if isSecret(a) then out[#out + 1] = { mark = "?s" }; break end
+      if a == nil then break end
+      if type(a) ~= "table" then out[#out + 1] = { mark = "?n" }; break end
+      local okId, sid, dur, exp = pcall(function() return a.spellId, a.duration, a.expirationTime end)
+      if not okId then out[#out + 1] = { mark = "?e" }
+      elseif isSecret(sid) then out[#out + 1] = { mark = "?s" }
+      elseif type(sid) ~= "number" then out[#out + 1] = { mark = "?n" }
+      else out[#out + 1] = { id = sid, dur = Host.plainNumber(dur), exp = Host.plainNumber(exp) } end
+    elseif type(UnitAura) == "function" then
+      local ok, auraName, _, _, _, dur, exp, _, _, _, sid = pcall(UnitAura, u, i, "HARMFUL")
+      if not ok then out[#out + 1] = { mark = "?e" }; break end
+      if isSecret(auraName) then out[#out + 1] = { mark = "?s" }; break end
+      if auraName == nil then break end
+      if isSecret(sid) then out[#out + 1] = { mark = "?s" }
+      elseif type(sid) ~= "number" then out[#out + 1] = { mark = "?n" }
+      else out[#out + 1] = { id = sid, dur = Host.plainNumber(dur), exp = Host.plainNumber(exp) } end
+    else
+      break
+    end
+  end
+  return out
+end
+-- the harmful auras' spell ids, comma separated, for the group log; one that cannot be read shows as its mark
+function Host.watchHarmful(u)
+  local ids = {}
+  for _, a in ipairs(Host.harmful(u)) do ids[#ids + 1] = a.mark or tostring(a.id) end
+  return table.concat(ids, ",")
+end
+function Host.watchPhase(u)
+  if type(UnitPhaseReason) ~= "function" then return "?" end
+  local ok, r = pcall(UnitPhaseReason, u)
+  if not ok or isSecret(r) then return "?" end
+  return r == nil and "same" or ("apart" .. tostring(r))
+end
+function Host.watchSample(w, kind)
+  local u = Host.watchUnit(w.name)
+  if not u then return false end
+  if w.n >= Host.WATCH_MAX then return true end
+  w.n = w.n + 1
+  local t = GetTime() - w.at
+  if kind ~= "aura" then
+    local p = Host.watchHealth(u)
+    if w.lastHp ~= p then
+      w.lastHp = p
+      w.hp[#w.hp + 1] = string.format("%s@%.1f", p, t)
+    end
+  end
+  if kind ~= "hp" then
+    local a = Host.watchHarmful(u)
+    if w.lastAura ~= a then
+      w.lastAura = a
+      w.auras[#w.auras + 1] = string.format("%s@%.1f", a == "" and "-" or a, t)
+      for id in string.gmatch(a, "%d+") do
+        local n = tonumber(id)
+        if not w.named[id] and (Host.WATCH_SHORT[n] or Host.WATCH_LONG[n]) then
+          w.named[id] = true
+          local list = Host.WATCH_SHORT[n] and w.short or w.long
+          list[#list + 1] = string.format("%s@%.1f", id, t)
+        end
+      end
+    end
+  end
+  local ph = Host.watchPhase(u)
+  if ph ~= w.lastPhase then
+    w.lastPhase = ph
+    w.phases[#w.phases + 1] = string.format("%s@%.1f", ph, t)
+  end
+  return true
+end
+function Host.watchEnd(name, why)
+  local w = Host.watching[name]
+  if not w then return end
+  Host.watching[name] = nil
+  local mark = Host.askMark[name]
+  log("guestWatch", name, string.sub("hp " .. table.concat(w.hp, " "), 1, 240),
+    string.sub("auras " .. table.concat(w.auras, " "), 1, 240),
+    string.sub("phase " .. table.concat(w.phases, " ") .. " | " .. why .. " | " .. (mark and ("r" .. mark) or "no mark")
+      .. (#w.short > 0 and (" | short " .. table.concat(w.short, " ")) or "")
+      .. (#w.long > 0 and (" | long " .. table.concat(w.long, " ")) or ""), 1, 240))
+  if next(Host.watching) == nil and Host.watchFrame then pcall(Host.watchFrame.UnregisterAllEvents, Host.watchFrame) end
+end
+function Host.guestWatch(name, joinedAt)
+  if not FOREVER or Host.watching[name] or not (LayerSwapDB and LayerSwapDB.groupWatch == true) then return end
+  local w = { name = name, at = joinedAt, n = 0, hp = {}, auras = {}, phases = {}, short = {}, long = {}, named = {} }
+  Host.watching[name] = w
+  if not Host.watchFrame then
+    Host.watchFrame = CreateFrame("Frame")
+    Host.watchFrame:SetScript("OnEvent", function(_, ev, unit)
+      if type(unit) ~= "string" or isSecret(unit) or not string.find(unit, "^party%d") then return end
+      local who = fullName(unit)
+      local ww = who and Host.watching[who]
+      if not ww then return end
+      if not Host.watchSample(ww, ev == "UNIT_AURA" and "aura" or "hp") then Host.watchEnd(who, "left") end
+    end)
+  end
+  for _, e in ipairs(Host.WATCH_EVENTS) do pcall(Host.watchFrame.RegisterEvent, Host.watchFrame, e) end
+  if not Host.watchSample(w, "all") then Host.watchEnd(name, "left"); return end
+  C_Timer.After(Host.GWATCH_FOR, function() if Host.watching[name] == w then Host.watchEnd(name, "end") end end)
 end
 
 local function onRoster()
@@ -1496,18 +2162,31 @@ local function onRoster()
   for _, name in ipairs(members) do
     names[#names + 1] = name
     present[name] = true
+    -- 1.14.47: LayerSwap's invite to this player is long gone (declined or expired, and the player invited by hand
+    -- now): the player's own guest, not LayerSwap's - no Free for All, no hosting into the group, no kick at Host off
+    if hosted[name] and not came[name] and not (lastInvite[name] and now - lastInvite[name] <= LATE_ACCEPT) then
+      hosted[name], pending[name] = nil, nil
+      log("guestForgot", name, "LayerSwap's invite is long gone: the player's own guest")
+    end
     if not hosting and hosted[name] and not came[name] and lastInvite[name] and now - lastInvite[name] <= LATE_ACCEPT
        and UnitIsGroupLeader("player") then
       pending[name], hosted[name] = nil, nil
       local ok, err = pcall((C_PartyInfo and C_PartyInfo.UninviteUnit) or UninviteUnit, name)
       log("kick", name, ok and "called" or tostring(err), "accepted with Host off")
       say(name .. " accepted an invite from before Host was turned off - removed from the group.")
-    elseif pending[name] then
+    elseif hosted[name] and not came[name] then   -- pending, or accepted after PENDING_TTL but within LATE_ACCEPT
       pending[name], came[name] = nil, true
       stats.joined = stats.joined + 1
+      Host.helpedAdd()   -- 2 Dec 2026: kept across sessions (Forever)
       guestSince[name] = now
+      Host.hush(name, now)
       Host.joinedOn[name] = current
       log("joined", name, string.format("%.1f s after the invite", now - (lastInvite[name] or now)))
+      if FOREVER then
+        Host.guestState(name, now)
+        Host.guestWatch(name, now)
+        Host.guestCheck(name, now, now - (lastInvite[name] or now))
+      end
       Who.phase("guest")
       Who.phaseSoon("guest")
     end
@@ -1515,9 +2194,25 @@ local function onRoster()
   for name, since in pairs(guestSince) do
     if not present[name] then
       guestSince[name] = nil
+      -- 1.14.47: a guest who left is forgotten - the player may invite the same player by hand later in the session,
+      -- and that group is the player's own (up to 1.14.46 it got Free for All, Host invited into it, Host off kicked)
+      hosted[name], came[name], pending[name] = nil, nil, nil
+      if Host.quiet[name] then Host.hush(name, now) end   -- the game's "leaves the party" may come after this update
       Host.lastLeft = { name = name, at = now }
       log("guestLeft", name, string.format("%d s after joining", math.floor(now - since + 0.5)))
     end
+  end
+  -- 1.14.50: whether the group holds only LayerSwap's guests (or only its invite on the way), for the game's line at
+  -- the group's end (Host.quietLine)
+  if IsInGroup() then
+    -- (an empty group right after LayerSwap's invite is that invite's, also once the game refused it)
+    local only = #members > 0 or pendingCount() > 0 or now - (lastInviteAt or -1000) <= Host.QUIET_FOR
+    for _, name in ipairs(members) do
+      if not hosted[name] then only = false; break end
+    end
+    Host.onlyOurs = only or nil
+  elseif Host.onlyOurs then
+    Host.onlyOurs, Host.quietEnd = nil, now
   end
   Host.lootCheck(members, false)
   log("roster", table.concat(names, ", "), #members)
@@ -1558,13 +2253,15 @@ end
 -- man slukker for host skal det ikke kunne taendes igen paa anden vis. foerst hvis man selv slaar det til eller man
 -- relogger ind", "host skal kunne slukkes helt uden tvunget til"): the player's off holds - no ask turns Host on, no
 -- swap holds it on, and off is never refused. A login turns it on, as before. Host.LOCK is the switch of the old rule.
-local HOST_OFF_LINE = "Host off until you log out. Host on helps LayerSwap players change layer."
+-- 1.14.62 (Adam, 28 Nov 2026): a swap turns Host on for Host.ON_FOR s again, and Host off still works at any time
+local HOST_OFF_LINE = "Host off. A swap turns it on for 4 min; a new login turns it on."
 local function setHosting(on)
   on = false   -- local edit: hosting permanently off (button, /ls host|on, options, reset)
   -- not off while the player's own ask runs, nor in the 4 min after a swap (Host.refuseOff)
   if not on and hosting and Host.refuseOff and Host.refuseOff() then return false end
   Host.refusal = nil   -- a refusal said before no longer holds
   LayerSwapDB.hostForced, LayerSwapDB.hostForcedSwap = nil, nil   -- the player's own on or off: nothing for Host.release to undo
+  LayerSwapDB.hostOn = nil   -- 1.14.62: and nothing for the minutes after a swap to turn off again (Host.onTick)
   hosting = on
   LayerSwapDB.hosting = on and true or false
   log("hosting", hosting and "on" or "off")
@@ -1608,8 +2305,9 @@ local swap                      -- the running request: { at, from, inviter, joi
 local swapGroup = false         -- true while in a group that was joined through a request
 local leftInfo                  -- { at, layer }: set when such a group is left, until the next layer reading
 -- In the beta, leaving the host's group undid the swap (19 and 24 Sep 2026). On live Forever the new
--- layer stays (9 Nov 2026 10:55 and 11:48, 10 Nov 13:10), so from 1.14.14 LayerSwap leaves the group of a
--- LayerSwap host by itself Layer.LEAVE_AFTER seconds after the move is confirmed, and the host is free for
+-- layer mostly stays (9 Nov 2026 10:55 and 11:48, 10 Nov 13:10; the game can still move a player when a group
+-- ends, 24 Nov), so from 1.14.14 LayerSwap leaves the group of a LayerSwap host by itself (Layer.LEAVE_AFTER s
+-- after the join since 1.14.40), and the host is free for
 -- the next player. A group joined on an invite sent by hand (no reply to our ask) is left to the player.
 local notice, noticeUntil       -- one line for the panel, kept a little while
 local held                      -- { host, from, to } after a swap, while in the host's group
@@ -1621,6 +2319,17 @@ local function layerLabel(id)
   if not l then return "Unknown layer" end
   if l.nwb and not FOREVER then return "Layer " .. l.nwb end
   return "Layer " .. l.letter
+end
+
+-- 1.14.54 (Adam, 24 Nov 2026: "hvorfor staar der tal der", the panel read "Layer 57"): where the numbers are private
+-- (Layer.private) the letter is only the count of layers read in the last hour and means nothing to anyone, so the
+-- panel, the mini bar and the minimap tooltip name the layer by how it came: "New layer" when a host's move gave it,
+-- else "Current layer" (1.14.56, Adam: "layer read ? nej"). Everything else keeps the letter.
+function Layer.title(id)
+  if Layer.private() and id and current and Layer.same(id, current) then
+    return Layer.taken and "New layer" or "Current layer"
+  end
+  return layerLabel(id)
 end
 
 -- A layer we have stood on for a while takes NWB's number: NWB itself records nothing for
@@ -1741,19 +2450,47 @@ function Layer.leaveSoon(h, now, joinedAt)
   end)
 end
 
+-- 2 Dec 2026: a /reload or a relog while Auto leave waits to leave the host's group of a swap: the wait is lost with the
+-- session, and the player sat on in that group. The host is kept at the logout, and after the login, still in a group of
+-- two led by it, the group is left
+Layer.LEAVE_KEPT = 60
+function Layer.keepLeave()
+  LayerSwapDB.leaveKept = nil
+  if not (FOREVER and IsInGroup() and swapGroup and Layer.autoLeave()) then return end
+  local host = (held and held.auto and held.host) or (swap and swap.joinedAt and swap.inviter)
+  if type(host) == "string" then LayerSwapDB.leaveKept = { who = fullName("player"), host = host, at = time() } end
+end
+function Layer.leaveKeptCheck()
+  local k = LayerSwapDB.leaveKept
+  LayerSwapDB.leaveKept = nil
+  if type(k) ~= "table" or k.who ~= fullName("player") or type(k.at) ~= "number" or time() - k.at > Layer.LEAVE_KEPT
+     or type(k.host) ~= "string" or not Layer.autoLeave() then return end
+  C_Timer.After(3, function()
+    if not IsInGroup() or swapGroup or GetNumGroupMembers() ~= 2 or not UnitIsGroupLeader("party1") then return end
+    local lead = fullName("party1")
+    local base = function(n) return string.match(n, "^([^%-]+)") or n end
+    if not lead or base(lead) ~= base(k.host) then return end
+    log("autoLeave", k.host, "after the reload", "the host's group of the swap")
+    pcall(leaveParty)
+  end)
+end
+
 -- 1.14.27: the game moved us (SHARD_TRANSFER in the host's group) but the new layer is not read by Layer.LEAVE_AFTER
 -- after the join: the group of a LayerSwap host is left all the same (Auto leave), and the verdict follows on the
 -- layer read after the group ended (Layer.keep). A verdict that came first has its own wait (Layer.leaveSoon).
 function Layer.leaveAfterTransfer()
   local s = swap
-  if not (FOREVER and Send.restricted() and Layer.autoLeave() and s and s.joinedAt and s.inviter and s.replies and s.replies[s.inviter]) then return end
-  -- 1.14.40: 4 s after the join, as the wait for a layer that was read; a move that comes later than that is left a
-  -- full 4 s after it, never at once
+  if not (FOREVER and Send.restricted() and Layer.autoLeave() and s and s.joinedAt and s.inviter and Who.wasHost(s.inviter)) then return end
+  -- 1.14.40: Layer.LEAVE_AFTER after the join (6 s from 2 Dec 2026), as the wait for a layer that was read; a move that
+  -- comes later than that is left a full Layer.LEAVE_AFTER after it, never at once
   local at = GetTime()
+  -- 2 Dec 2026: a border crossed before the transfer is noted now - one crossed back before the wait is over (6 s since
+  -- then) would put its later time in Who.borderAt and hide it
+  local before = Who.borderAt and Who.borderAt >= s.joinedAt - 1 and Who.borderAt <= at + 1
   C_Timer.After(Layer.leaveWait(at, s.joinedAt), function()
     -- not when this transfer was a zone border crossed in the group (it fires the transfer too, and is no move); a border
     -- crossed after the move does not keep the player in the host's group
-    local border = Who.borderAt and Who.borderAt >= s.joinedAt - 1 and Who.borderAt <= at + 1
+    local border = before or Who.borderAt and Who.borderAt >= s.joinedAt - 1 and Who.borderAt <= at + 1
     if swap == s and swapGroup and IsInGroup() and not border then
       s.leftEarly = true
       log("autoLeave", s.inviter, "unread", string.format("%.1f s after joining, the new layer not read yet", GetTime() - s.joinedAt))
@@ -1769,13 +2506,18 @@ function Layer.worked(id, now, copy)
   -- the copy line names the whole ids read, so a second such move does not read "from 7086-7 to 7086-7"
   log("swapped", copy and swap.rawFrom or swap.from, copy or id, string.format("%.1f s after joining%s%s", now - swap.joinedAt,
     swap.want and (", asked for " .. swap.want) or "", copy and ", same number" or ""))
+  -- 1.14.57: a host the game marked same shard moved us - the mark cannot be trusted on this build (Who.SAME_DECLINE_MAX)
+  if FOREVER and swap.inviter and swap.sameShardFrom and swap.sameShardFrom[swap.inviter] and Who.shardTrusted then
+    Who.shardTrusted = false
+    log("sameShardWrong", swap.inviter, "marked same shard and moved us", "no invite declined for it this session")
+  end
   Host.lockAfterSwap(swap.from)
   -- not for a move within the number (copy): our layer and the one left look the same, so "its layer" tells nothing
   if not copy then Who.avoidHost(swap.inviter, id, Who.MOVER_FOR) end
   -- "did not move you" may have been said moments before (creatures that disagreed): the host did move us
   if swap.sameLogged and swap.inviter then Layer.forgive(swap.inviter) end
   -- the host answered our ask as a LayerSwap user: its group is left by itself (see above)
-  local byHost = FOREVER and Send.restricted() and swap.inviter ~= nil and swap.replies ~= nil and swap.replies[swap.inviter] ~= nil
+  local byHost = FOREVER and Send.restricted() and swap.inviter ~= nil and Who.wasHost(swap.inviter)
   -- Auto leave off (the options page): the group is the player's to leave, and the lines say why it is not left
   local auto = byHost and Layer.autoLeave()
   local manual = byHost and not auto
@@ -1785,9 +2527,9 @@ function Layer.worked(id, now, copy)
   if copy then
     -- a layer asked for by name was not reached: the entry asked from never is the one wanted
     local missed = swap.want and not Layer.same(swap.want, id)
-    say("the game moved you to another layer that LayerSwap cannot tell from the one you left, so the panel still says " .. layerLabel(id)
+    if missed or not FOREVER then say("the game moved you to another layer that LayerSwap cannot tell from the one you left, so the panel still says " .. layerLabel(id)
       .. (missed and (" - it is not the " .. layerLabel(swap.want) .. " you asked for") or "")
-      .. tail)
+      .. tail) end   -- 1.14.55: on Forever only when the layer asked for was missed
     notice = nil
     if missed then setNotice("Moved to another " .. layerLabel(id) .. ", not " .. layerLabel(swap.want) .. ".", 60) end
   elseif swap.want and not Layer.same(swap.want, id) then
@@ -1795,8 +2537,9 @@ function Layer.worked(id, now, copy)
     say("you are now on " .. layerLabel(id) .. " - not the " .. layerLabel(swap.want) .. " you asked for.")
     setNotice("You are on " .. layerLabel(id) .. ", not " .. layerLabel(swap.want) .. ".", 60)
   elseif FOREVER then
-    say("you are now on " .. layerLabel(id) .. tail)
-    notice = nil   -- a warning about an earlier invite must not hide the line that says the swap worked
+    -- 1.14.55 (Adam, 24 Nov 2026: "denne tekst skal vaek", the chat read "you are now on Layer 62 - the layer stays"):
+    -- no chat line for a swap on WoW Forever - the event box says "You were moved" and the panel "New layer"
+    notice = nil   -- a warning about an earlier invite must not hide the box that says the swap worked
   else
     -- Classic keeps the new layer after the group is left; AutoLayer asks its guests to leave
     say("you are now on " .. layerLabel(id) .. " - you can leave the group.")
@@ -1805,10 +2548,17 @@ function Layer.worked(id, now, copy)
   -- 1.14.42: the event box says it, with the hour's swaps (game build 71037 only - Layer.note)
   if FOREVER and not copy then
     Layer.note({ icon = "ev_ok", col = "ok", head = "You were moved", tag = string.format("%.1f s", now - swap.joinedAt),
-      body = (swap.inviter or "The host") .. "'s group moved you to another layer.", leaving = auto and true or false, used = true })
+      -- no player's name in the event box (Adam, 23 Nov 2026: "der skal ikke staa spillers navn herpaa. brug player")
+      body = "A player moved you to another layer.", leaving = auto and true or false, used = true, zone = Who.capZone() })
   end
   local joinedAt = swap.joinedAt
   if FOREVER then held = { host = swap.inviter, from = swap.from, to = id, auto = auto or nil, manual = manual or nil, copy = copy and true or nil } end
+  -- 2 Dec 2026: the ask that moved us, for the late invites of its other hosts (Who.lateInvite), and the time of the
+  -- move, for the host's own pause after it (canInvite, Host.AFTER_SWAP)
+  if FOREVER then
+    Who.done = { at = now, host = swap.inviter, replies = swap.replies, since = time() - (GetTime() - swap.at) - 2 }
+    Host.swappedAt = now
+  end
   swap = nil
   if auto then
     log("autoLeave", held.host, copy or id, "moved")
@@ -1853,7 +2603,7 @@ function Layer.keep()
   -- not after 'did not move you' was said on the readings since the refresh (s.refreshed): that verdict stands
   if FOREVER and s and s.joinedAt and s.transferAt and s.rawFrom and not s.refreshed then
     Layer.pending = { rawFrom = s.rawFrom, from = s.from, zoneFrom = s.zoneFrom, transferAt = s.transferAt, joinedAt = s.joinedAt, want = s.want,
-      inviter = s.inviter, leftEarly = s.leftEarly }
+      inviter = s.inviter, leftEarly = s.leftEarly, replies = s.replies, at = s.at }
   end
 end
 function Layer.copiedAfter(raw)
@@ -1868,7 +2618,7 @@ function Layer.copiedAfter(raw)
     if p.leftEarly then
       -- 1.14.27: the group was left at the transfer (Layer.leaveAfterTransfer), and the game had not moved us after all
       log("sameLayer", p.inviter, current, "left at the transfer, same layer")
-      setNotice((p.inviter or "The host") .. " did not move you. Click Swap layer to ask again.", 30, "Not moved")
+      setNotice("The player did not move you. Click Swap layer to ask again.", 30, "Not moved")
       refresh()
     end
     return
@@ -1879,8 +2629,11 @@ function Layer.copiedAfter(raw)
   log("swapped", p.rawFrom, raw, string.format("%.1f s after joining%s, same number, read after the group ended", GetTime() - p.joinedAt,
     p.want and (", asked for " .. p.want) or ""))
   Host.lockAfterSwap(p.from)
-  say("the game moved you to another layer that LayerSwap cannot tell from the one you left, so the panel still says " .. layerLabel(current)
-    .. (missed and (" - it is not the " .. layerLabel(p.want) .. " you asked for") or "") .. " - the layer stays.")
+  Who.doneAfter(p, GetTime())
+  if missed or not FOREVER then   -- 1.14.55: no chat line for a swap on Forever, unless the layer asked for was missed
+    say("the game moved you to another layer that LayerSwap cannot tell from the one you left, so the panel still says " .. layerLabel(current)
+      .. (missed and (" - it is not the " .. layerLabel(p.want) .. " you asked for") or "") .. " - the layer stays.")
+  end
   -- the panel's line stays with a request that waits in the chat box and with a warning about the host inviting
   if not (Send.pending or (swap and swap.inviterSeen)) then
     setNotice(missed and ("Moved to another " .. layerLabel(current) .. ", not " .. layerLabel(p.want) .. ".")
@@ -1947,7 +2700,7 @@ local function setCurrent(id)
     l = { id = id, n = layerCount, letter = letterFor(layerCount), first = time() }
     layers[id] = l
   end
-  l.last, l.zone = time(), Layer.zone()
+  l.last, l.zone, l.realm = time(), Layer.zone(), Send.realmKey()   -- 2 Dec 2026: the realm, for a login on another
   local from = current
   current, currentSince = id, now
   -- 1.14.27: what read it, and how long after the last transfer, zone border or login
@@ -1986,8 +2739,11 @@ local function setCurrent(id)
     log("swapped", kept.from, id, string.format("%.1f s after joining%s, read after the group ended", now - kept.joinedAt,
       kept.want and (", asked for " .. kept.want) or ""))
     Host.lockAfterSwap(kept.from)
+    Who.doneAfter(kept, now)
     Who.avoidHost(kept.inviter, id, Who.MOVER_FOR)
-    say("you are now on " .. layerLabel(id) .. (missed and (" - not the " .. layerLabel(kept.want) .. " you asked for.") or " - the layer stays."))
+    if missed or not FOREVER then   -- 1.14.55: no chat line for a swap on Forever, unless the layer asked for was missed
+      say("you are now on " .. layerLabel(id) .. (missed and (" - not the " .. layerLabel(kept.want) .. " you asked for.") or " - the layer stays."))
+    end
   end
   if leftInfo then
     -- what did leaving the host's group do to the layer?
@@ -2151,8 +2907,18 @@ local SWAP_TTL = 120            -- seconds a request waits for an invite
 -- the request's all the same (the PARTY_INVITE_REQUEST handler keeps SWAP_TTL). Classic Era and TBC, the layer
 -- channel and /ls guild keep the two minutes: there people answer a line in chat.
 Who.INVITE_WAIT = 8
+-- 2 Dec 2026: the wait counts from the last whisper, and the ask waits while its burst still whispers - a burst the
+-- client holds back can run on long after the first one, and a click in between dropped the ask: the burst's later
+-- hosts invited into an ask no longer kept (no count, no Auto leave, the button off in their group)
 function Who.ttl()
-  if FOREVER and swap and swap.where == "direct" and not swap.inviter then return Who.INVITE_WAIT end
+  if FOREVER and swap and swap.where == "direct" and not swap.inviter then
+    local p = swap.who
+    if type(p) == "table" then
+      if Who.pending == p then return SWAP_TTL end
+      if type(p.lastSent) == "number" and p.lastSent > swap.at then return Who.INVITE_WAIT + (p.lastSent - swap.at) end
+    end
+    return Who.INVITE_WAIT
+  end
   return SWAP_TTL
 end
 -- The Swap button turns into Stop asking while a request waits; for the first second it does
@@ -2332,9 +3098,31 @@ function Who.hostMark(name)
   end
   return nil
 end
-function Who.capRecord()
+-- 1.14.64: LayerSwapDB.limit = { who, zones = { [zone] = { start, moves, hold, ... } }, others }. The count is the
+-- zone's (Who.CAP): every function below reads the record of the zone the player stands in. A record of an older
+-- version - one count for the character, joins and all - is let go: it says nothing of a zone.
+function Who.capTop(make)
+  local me = fullName("player")
   local c = LayerSwapDB.limit
-  if type(c) ~= "table" or c.who ~= fullName("player") or type(c.start) ~= "number" or type(c.moves) ~= "table" then return nil end
+  if type(c) == "table" and c.who == me and type(c.zones) == "table" then return c end
+  if not (make and me) then return nil end
+  c = { who = me, zones = {}, others = (type(c) == "table" and c.who == me and type(c.others) == "table") and c.others or nil }
+  LayerSwapDB.limit = c
+  return c
+end
+function Who.capZone()
+  return tostring(zoneOf("player") or "?")
+end
+function Who.capRecord(make)
+  local top = Who.capTop(make)
+  if not top then return nil end
+  local key = Who.capZone()
+  local c = top.zones[key]
+  if type(c) ~= "table" or type(c.start) ~= "number" or type(c.moves) ~= "table" then
+    if not make then return nil end
+    c = { start = time(), moves = {} }
+    top.zones[key] = c
+  end
   return c
 end
 -- the hour that runs now: its start, and the moves made in it. 1.14.41: an hour opens with the first move after the
@@ -2354,7 +3142,7 @@ function Who.capHour(c, now)
   end
   return c.start, n
 end
--- seconds until the game moves this character again; 0 when it does now
+-- seconds until the game moves this character again in the zone it stands in; 0 when it does now
 function Who.capLeft()
   do return 0 end   -- local edit: never hold requests for the hourly limit (moves are still counted)
   if not FOREVER then return 0 end
@@ -2365,49 +3153,77 @@ function Who.capLeft()
   if n >= Who.CAP then return from + Who.CAP_FOR - now end
   return 0
 end
+-- 1.14.64: a join of a host's group is no longer one of the zone's CAP - only the move it brings is (Who.capMoved). The
+-- join is kept for what follows it: a move though LayerSwap held, or the game's refusal
+function Who.capJoined()
+  if not FOREVER then return end
+  local held = Who.capLeft()
+  local c = Who.capRecord(true)
+  if not c then return end
+  c.lastJoin, c.joinHeld = time(), held > 0 or nil
+end
+-- the join moved us: one of the zone's CAP. Made while LayerSwap held: the game's hour was over before ours - the
+-- zone's hours start anew with it
 function Who.capMoved()
   if not FOREVER then return end
-  local c, now = Who.capRecord(), time()
-  if not c then
-    c = { who = fullName("player"), start = now, moves = {} }
-    LayerSwapDB.limit = c
+  local c, now = Who.capRecord(true), time()
+  if not c then return end
+  if c.joinHeld and c.lastJoin and now - c.lastJoin < 30 then
+    log("limit", "moved past the limit", "the join came while LayerSwap held", nil, Who.capZone())
+    c.start, c.moves, c.hold, c.unsure, c.full, c.maybe = now, {}, nil, nil, nil, nil
   end
-  local held = Who.capLeft()
-  if held > 0 then
-    -- moved although we held: the game's hour was over before ours - the hours start anew with this move
-    log("limit", "moved past the limit", string.format("%.0f s before we would have asked", held))
-    c.start, c.moves, c.hold, c.unsure = now, {}, nil, nil
-  end
-  if now - c.start >= Who.CAP_FOR then c.start = now end   -- 1.14.41: the first move after an hour has closed opens one
+  c.joinHeld = nil
+  -- 1.14.41: the first move after an hour has closed opens one - and so does the first move of all (the record may
+  -- be a second older: it is made at the join)
+  local _, before = Who.capHour(c, now)
+  if before == 0 then c.start = now end
   c.moves[#c.moves + 1] = now
   while c.moves[1] and now - c.moves[1] > 2 * Who.CAP_FOR do table.remove(c.moves, 1) end
+  -- a hold a refusal set, run out or overtaken by this move, is gone: the count of the hour that runs holds from here
+  if type(c.hold) == "number" then c.hold, c.unsure, c.full, c.maybe = nil, nil, nil, nil end
   local from, n = Who.capHour(c, now)
-  log("limit", "move", n .. " of " .. Who.CAP, string.format("%.0f min into the hour", (now - from) / 60))
+  log("limit", "move", n .. " of " .. Who.CAP, string.format("%.0f min into the hour", (now - from) / 60), Who.capZone())
 end
+-- The game refused to move us here (hostOnOurLayer: no move, and its own mark shows the host on another layer): this
+-- zone's moves are used up, whatever LayerSwap has counted, and every further try may cost a host its layer. The zone
+-- is shut, and only the zone:
+--   CAP moves known, the last of them within the hour - our guess of the hour's start was early: an hour from the
+--   last of them (the other reading of 24 Nov 2026);
+--   fewer known, one or more in the hour that runs - moves LayerSwap did not see: the hour began with the first one
+--   known at the latest, so until that one is CAP_FOR old;
+--   none known - CAP_UNSURE s, and then a click may try again.
 function Who.capRefused(host, said, over)
   if not FOREVER then return end
-  local c, now, why = Who.capRecord(), time(), nil
-  local tenth = c and c.moves[#c.moves - Who.CAP + 1]
-  if tenth and now - tenth < Who.CAP_FOR then
-    -- the last ten moves lie within an hour: the game's hour began with the first of them at the latest
-    c.start, c.hold, c.unsure = tenth, tenth + Who.CAP_FOR, nil
-    why = "the hour counted from the first of the last " .. Who.CAP .. " moves"
+  local c, now, why = Who.capRecord(true), time(), nil
+  if not c then return end
+  local last, tenth = c.moves[#c.moves], c.moves[#c.moves - Who.CAP + 1]
+  local from, n = Who.capHour(c, now)
+  if tenth and now - last < Who.CAP_FOR and last - tenth < Who.CAP_FOR then
+    c.start, c.hold = tenth, last + Who.CAP_FOR
+    why = "an hour from the last of " .. Who.CAP .. " moves"
+    c.maybe = nil
+  elseif n > 0 then
+    -- 2 Dec 2026 (Adam: "ja", a player on CurseForge: "layer did not move you" and then a 50 minute wait): with fewer
+    -- than CAP moves known a refusal is not sure to be the limit - a player the game pulls back to its guild's layer,
+    -- or a move slower than REFUSE_AFTER, reads the same. It holds CAP_UNSURE from the refusal, no longer until an hour
+    -- from the first move known (one move ten minutes before held 50 minutes)
+    c.hold = now + Who.CAP_UNSURE
+    why = n .. " moves known this hour, so maybe not the limit"
+    c.maybe = true   -- 2 Dec 2026: said as a short wait, not as the zone used up (Who.capLine, Layer.eventNow)
   else
-    if not c then
-      c = { who = fullName("player"), start = now, moves = {} }
-      LayerSwapDB.limit = c
-    end
-    -- 1.14.45: fewer than ten known - nothing is held; the next click may try again
-    c.hold, c.unsure = nil, true
-    why = #c.moves .. " moves known"
+    c.start, c.hold = now, now + Who.CAP_UNSURE
+    why = "no move known"
+    c.maybe = true
   end
-  c.refused = now
-  local others = {}
-  for _, o in ipairs(type(c.others) == "table" and c.others or {}) do
+  c.unsure, c.full, c.lastJoin, c.joinHeld, c.refused = nil, nil, nil, nil, now
+  local top, others = Who.capTop(), {}
+  for _, o in ipairs(top and type(top.others) == "table" and top.others or {}) do
     if now - o.at < Who.CAP_FOR then others[#others + 1] = o.kind end
   end
-  log("limit", "refused", host, (over and "the game moved the host over from " or "the host stands on ") .. tostring(said) .. ", " .. why,
-    c.hold and string.format("no request for %.0f min", (c.hold - now) / 60) or "nothing held", #others > 0 and ("other moves this hour: " .. table.concat(others, "; ")) or nil)
+  log("limit", "refused", host, (over and "the game moved the host over from " or "the host stands on ") .. tostring(said) .. ", " .. why
+      .. ", zone " .. Who.capZone(),
+    string.format("no request here for %.0f min", (c.hold - now) / 60)
+      .. (#others > 0 and ("; other moves this hour: " .. table.concat(others, "; ")) or ""))
 end
 -- a login starts clean; a /reload keeps the moves
 -- For the count's sake: every move the game makes, with what it was. Only the first move in a host's group as a
@@ -2427,7 +3243,7 @@ function Who.capSeen(announced)
     kind = announced and "a world refresh" or "alone"
   end
   log("limit", "seen", kind, "not counted")
-  local c = Who.capRecord()
+  local c = Who.capTop()   -- 1.14.64: kept with the character, not with a zone - such a move often is the way to the next one
   if not c then return end
   c.others = type(c.others) == "table" and c.others or {}
   c.others[#c.others + 1] = { at = time(), kind = kind }
@@ -2440,16 +3256,28 @@ function Who.capLogin()
   local all = type(LayerSwapDB.limits) == "table" and LayerSwapDB.limits or {}
   local old = LayerSwapDB.limit
   if type(old) == "table" and type(old.who) == "string" then all[old.who] = old end
+  local known = 0
   for who, c in pairs(all) do
-    local last = type(c) == "table" and type(c.moves) == "table" and c.moves[#c.moves]
-    local holds = type(c) == "table" and type(c.hold) == "number" and now < c.hold
-    if not (holds or (type(last) == "number" and now - last < Who.CAP_FOR)) then all[who] = nil end
+    -- 1.14.64: a zone is kept while it holds or has a move of the last hour; a record with no such zone is let go,
+    -- and so is one of an older version (no zones: one count of joins for the character)
+    local zones, n = type(c) == "table" and type(c.zones) == "table" and c.zones or {}, 0
+    for key, z in pairs(zones) do
+      local last = type(z) == "table" and type(z.moves) == "table" and z.moves[#z.moves]
+      local holds = type(z) == "table" and type(z.hold) == "number" and now < z.hold
+      if holds or (type(last) == "number" and now - last < Who.CAP_FOR) then
+        n = n + 1
+        if who == me then known = known + #z.moves end
+      else
+        zones[key] = nil
+      end
+    end
+    if n == 0 then all[who] = nil end
   end
   local mine = me and all[me]
   if me then all[me] = nil end
   LayerSwapDB.limits = next(all) and all or nil
   LayerSwapDB.limit = mine
-  if mine then log("limit", "kept", "at login", #mine.moves .. " moves known") end
+  if mine then log("limit", "kept", "at login", known .. " moves known") end
 end
 
 -- In the host's group, and the game did not move us: the host is on our layer - or, when the
@@ -2487,6 +3315,15 @@ local function hostOnOurLayer(now)
       yes, swap.refused, swap.hostOver = true, other or "another layer", mark == "here"
     elseif private and mark == "here" and zoneNow and zoneHost and zoneHost == zoneNow then
       yes, swap.sameMark = true, true
+      -- 1.14.61 (Adam, 27 Nov 2026: "Byg det"; his logs of 23-27 Nov: 5 of 51 joins after an invite the game itself had
+      -- marked another shard ended here): the loss named above, told apart by the invite's own mark, kept with the ask
+      -- (swap.shards). That host did not stand on our layer - the game moved it over to us instead of moving us. Said
+      -- as that, and its number, which is of the layer it came from, is not taken for ours (autoLeave). Nothing is
+      -- held, and from 1.14.64 nothing is counted: a join that moves nobody is none of the zone's (Who.CAP, measured
+      -- 29 Nov 2026). Not where the mark was found wrong (Who.shardTrusted). The mark is
+      -- looked up by the name without a realm, as it is kept: the inviter may be corrected to the group's leader.
+      local who = type(swap.inviter) == "string" and not isSecret(swap.inviter) and (string.match(swap.inviter, "^([^%-]+)") or swap.inviter)
+      swap.pulled = (Who.shardTrusted and swap.shards and who and swap.shards[who] == "other") or nil
     end
   end
   -- 1.14.14: the game refreshed the world after the join, and the layer read since is the one we asked from.
@@ -2510,7 +3347,8 @@ local function hostOnOurLayer(now)
     else
       log("sameLayer", swap.inviter, current,
         swap.refreshed and "world refreshed, same layer"
-          or swap.sameMark and ("no transfer " .. Who.REFUSE_AFTER .. " s after joining, the game shows the host with us")
+          or swap.sameMark and ("no transfer " .. Who.REFUSE_AFTER .. " s after joining, the game shows the host with us"
+            .. (swap.pulled and ", its invite came from another shard" or ""))
           or ("no transfer " .. SAME_LAYER_AFTER .. " s after joining"),
         onlyLayerHere() and "the only layer seen in this zone" or nil)
       if swap.inviter and current then sameHosts[swap.inviter] = { at = now, layer = current }; Who.avoidHost(swap.inviter, current) end
@@ -2581,7 +3419,16 @@ local function readChannelCount(why)
   log("channelCount", why, i or "not listed", count or "no count", members or "no member count")
   channelCount = count or members or channelCount
   -- asks the server for the channel's roster; the answer comes as CHANNEL_COUNT_UPDATE
-  if i and type(SetSelectedDisplayChannel) == "function" then pcall(SetSelectedDisplayChannel, i) end
+  if i and type(SetSelectedDisplayChannel) == "function" then
+    -- 2 Dec 2026: the player's own selection back after it, as Layer.census does
+    local was
+    if type(GetSelectedDisplayChannel) == "function" then
+      local okS, sel = pcall(GetSelectedDisplayChannel)
+      if okS and not isSecret(sel) and type(sel) == "number" and sel > 0 and sel ~= i then was = sel end
+    end
+    pcall(SetSelectedDisplayChannel, i)
+    if was then C_Timer.After(Layer.CENSUS_GAP, function() pcall(SetSelectedDisplayChannel, was) end) end
+  end
 end
 
 local function onChannelCount(ev, index, count)
@@ -2753,7 +3600,7 @@ end
 -- The place a request goes, in the panel's words.
 function Send.placeName(where)
   if where == "hub" then return "LayerSwap's channel" end
-  if where == "direct" then return "players across the realm, by hidden whisper" end
+  if where == "direct" then return "players in and around your zone, by hidden whisper" end
   if where == "general" then return "General" end
   if where == "guild" then return "your guild" end
   if where == "layer" then return "the layer channel" end
@@ -2880,7 +3727,13 @@ end
 function Send.joins()
   Send.leaveHub()
   if Send.restricted() then Send.joinHub(); return end
-  if hosting and GetChannelName(LAYER_CHANNEL) == 0 then pcall(JoinChannelByName, LAYER_CHANNEL) end
+  if hosting and GetChannelName(LAYER_CHANNEL) == 0 then Send.joinLayer("host") end
+end
+-- The join of the layer channel itself; true when the caller may say it is joined. On Classic Era and TBC Anniversary
+-- LayerSwap_Classic.lua says so itself, once the game has let the player in - on WoW Forever this one stays as it is.
+function Send.joinLayer(why)
+  pcall(JoinChannelByName, LAYER_CHANNEL)
+  return true
 end
 
 -- 1.14.4: an ask nobody answered is not sent again to the same place from the same zone within
@@ -2956,7 +3809,14 @@ function Send.filterLine(_, _, msg, author, _, _, _, _, _, _, base)
   -- our tag's own shape: "<LS>", or a zone number, "want" or "not" first ("<LSD>" or "<LS Raiders>"
   -- closing a line is somebody's guild)
   local body = string.match(msg, "<LS([^<>]*)>%s*$")
-  if not body or not (body == "" or string.find(body, "^ %d") or string.find(body, "^ want %d") or string.find(body, "^ not %d")) then return false end
+  if not body or not (body == "" or string.find(body, "^ %d") or string.find(body, "^ want %d") or string.find(body, "^ not %d")) then
+    -- 2 Dec 2026 (Adam: "goer det en wow spiller ville have"): on Classic Era and TBC a request is the plain line every
+    -- layer addon sends ("inv layer 1,3", "<AL2V1_9_7Z1946> inv layer 2") - other players' such lines in the layer
+    -- channel stay out of the chat windows too; a line with any other words in it shows
+    if FOREVER or isSecret(base) or type(base) ~= "string" or string.lower(base) ~= LAYER_CHANNEL then return false end
+    local plain = string.lower(strtrim((string.gsub(msg, "^%s*<AL[^>]*>", ""))))
+    if not string.find(plain, "^inv layer[%d%s,%-]*$") then return false end
+  end
   if isSecret(author) or type(author) ~= "string" or author == "" then return true end
   return withRealm(author) ~= fullName("player")
 end
@@ -3408,13 +4268,135 @@ end
 -- label is what the log shows); the zone by name where the map is unknown or the client refused it.
 -- The zone's name goes along in the text, as the group finder's own list lets a player type one: a
 -- server that ignored the map would still narrow the answer to the zone, as before the map.
+-- 2 Dec 2026 (Adam: "proev at byg en jeg kan teste"): the game ignores the class filter - whoRows that evening, a
+-- search for one class answered 8 classes, the same players in the same order as the zone's - and it does take a level
+-- band in the search text (19:38: "1-19" answered 24 players, levels 1-19). Adam: "men hvad hvis du er et pretty much
+-- lvl 50-60 zone ... og vores addon leder efter 20-30?" - so the zone picks its own bands: the zone's search (the
+-- first click, again every Who.PIC_FOR s or when the bands are done) shows which levels stand there; when it filled
+-- its 50 rows, the next clicks take the MAP_BANDS with players in it, the fullest first. A band the game answered in
+-- full (under 50) or empty is left out for Who.BAND_SKIP s - everyone in it was asked; one that filled its 50 again is
+-- split in two, the halves next. Each zone keeps its own picture (Who.zoneLv, by map). No more searches than before.
+-- 2 Dec 2026 (Adam: "byg", after the measurement that evening: a class written in the search text narrows it - c-"Warrior"
+-- answered 49 warriors, only 4 of them in the zone search a moment before - and the game sends its rows in no order),
+-- the critics' rules: the zone search at most every PIC_FOR s while bands are left; the bands with no player in the zone
+-- search are kept, last; a full band of one level (60) is asked one class at a time, the classes of its answer first; a
+-- band is done (left out for BAND_SKIP s) only once every player it found was asked - one whose burst an invite or a
+-- stop cut short is asked again, and the players already asked are left out of it (Who.fresh).
+Who.MAP_BANDS = { { 1, 19 }, { 20, 29 }, { 30, 39 }, { 40, 49 }, { 50, 59 }, { 60, 60 } }
+Who.PIC_FOR, Who.BAND_SKIP, Who.zoneLv = 15 * 60, 15 * 60, {}
+Who.CLASSES = { "WARRIOR", "PALADIN", "SHAMAN", "HUNTER", "ROGUE", "PRIEST", "MAGE", "WARLOCK", "DRUID" }
+-- the classes of the player's side (Paladin for the Alliance, Shaman for the Horde), the answer's own first
+function Who.classSlices(lo, hi, counts)
+  local okF, side = pcall(UnitFactionGroup, "player")
+  local skip = (okF and side == "Horde") and "PALADIN" or (okF and side == "Alliance") and "SHAMAN" or nil
+  local list = {}
+  for i, c in ipairs(Who.CLASSES) do
+    if c ~= skip then list[#list + 1] = { lo, hi, cls = c, n = type(counts) == "table" and counts[c] or 0, i = i } end
+  end
+  table.sort(list, function(a, b) return a.n > b.n or (a.n == b.n and a.i < b.i) end)
+  return list
+end
+-- a class written in the search text, in the client's language (as the game's own who list takes it)
+function Who.classTerm(cls)
+  local names = LOCALIZED_CLASS_NAMES_MALE
+  local name = type(names) == "table" and names[cls] or nil
+  if isSecret(name) or type(name) ~= "string" or name == "" then name = cls:sub(1, 1) .. cls:sub(2):lower() end
+  local tag = WHO_TAG_CLASS
+  if isSecret(tag) or type(tag) ~= "string" or tag == "" then tag = "c-" end
+  return tag .. '"' .. name .. '"'
+end
+function Who.bandKey(b) return b[1] .. "-" .. b[2] .. (b.cls and (" " .. b.cls) or "") end
+-- the zone search's levels -> the MAP_BANDS with players in them, the fullest first
+function Who.bandsFrom(levels)
+  local count = {}
+  for _, lv in ipairs(levels or {}) do
+    for i, b in ipairs(Who.MAP_BANDS) do
+      if lv >= b[1] and lv <= b[2] then count[i] = (count[i] or 0) + 1 end
+    end
+  end
+  local list = {}
+  for i, b in ipairs(Who.MAP_BANDS) do list[#list + 1] = { b[1], b[2], n = count[i] or 0 } end
+  table.sort(list, function(a, b) return a.n > b.n or (a.n == b.n and a[1] > b[1]) end)
+  return list
+end
+-- the zone's next band not done lately, or nil; it stays in the queue until its search is answered (Who.bandResult)
+function Who.nextBand(z, now)
+  while type(z.queue) == "table" and #z.queue > 0 do
+    local b = z.queue[1]
+    local seen = z.seen[Who.bandKey(b)]
+    if not (seen and now - seen < Who.BAND_SKIP) then return b end
+    table.remove(z.queue, 1)
+  end
+  return nil
+end
+-- whether another click has a band to ask here
+function Who.bandsLeft()
+  local lb = Who.lastBand
+  local z = lb and Who.zoneLv[lb.map]
+  if type(z) ~= "table" or type(z.queue) ~= "table" then return false end
+  local now = GetTime()
+  if not z.at or now - z.at >= Who.PIC_FOR then return false end   -- the next click asks the zone again
+  for _, b in ipairs(z.queue) do
+    local seen = z.seen[Who.bandKey(b)]
+    if not (seen and now - seen < Who.BAND_SKIP) then return true end
+  end
+  return false
+end
+-- what a search answered (rows, their levels and classes), for the zone's picture and its bands; p is the ask
+function Who.bandResult(n, probe, p)
+  local lb = Who.lastBand
+  local z = lb and Who.zoneLv[lb.map]
+  if type(z) ~= "table" or type(n) ~= "number" then return end
+  local now = GetTime()
+  local levels = probe and probe.lv
+  if not lb.lo then
+    z.at = now
+    z.queue = n >= Who.LIST_CAP and Who.bandsFrom(levels) or {}
+    if #z.queue > 0 then
+      local parts = {}
+      for i, b in ipairs(z.queue) do parts[i] = b[1] .. "-" .. b[2] .. " (" .. b.n .. ")" end
+      log("whoBands", lb.map, table.concat(parts, ", "))
+    end
+    return
+  end
+  local split
+  if n >= Who.LIST_CAP and lb.hi > lb.lo then
+    local mid = math.floor((lb.lo + lb.hi) / 2)
+    split = { { lb.lo, mid }, { mid + 1, lb.hi } }
+  elseif n >= Who.LIST_CAP and not lb.cls then
+    split = Who.classSlices(lb.lo, lb.hi, probe and probe.cl)
+  end
+  if split then
+    for i, q in ipairs(z.queue) do if q == lb.b then table.remove(z.queue, i); break end end
+    for i = #split, 1, -1 do table.insert(z.queue, 1, split[i]) end
+    log("whoBands", lb.map, Who.bandKey(lb.b) .. " full", "split in " .. #split)
+  elseif type(p) == "table" and type(p.queue) == "table" and #p.queue > 0 then
+    p.band = { z = z, key = Who.bandKey(lb.b) }   -- done once its burst asked them all (Who.bandDone)
+  else
+    z.seen[Who.bandKey(lb.b)] = now   -- nobody new to ask in it
+  end
+end
+-- the burst of a band's search asked every player it found: the band is done for BAND_SKIP s
+function Who.bandDone(p)
+  local d = type(p) == "table" and p.band
+  if type(d) == "table" and type(p.queue) == "table" and #p.queue == 0 then d.z.seen[d.key] = GetTime() end
+end
 function Who.query(zone, map)
   if map and not Who.noMap then
-    Who.round = ((Who.round or -1) + 1) % (#Who.CLASSES + 1)
-    local cls = Who.round > 0 and Who.CLASSES[Who.round] or nil
-    return zone and Who.zoneTerm(zone) or "", { classIDs = cls and { cls } or {}, raceIDs = {}, uiMapIDs = { map } },
-      "map " .. map .. (cls and (" class " .. cls) or "")
+    local now = GetTime()
+    local z = Who.zoneLv[map] or { seen = {} }
+    Who.zoneLv[map] = z
+    local b = (z.at and now - z.at < Who.PIC_FOR) and Who.nextBand(z, now) or nil
+    Who.round = b and 1 or 0
+    Who.lastBand = { map = map, lo = b and b[1], hi = b and b[2], cls = b and b.cls, b = b }
+    local band = b and (b[1] .. "-" .. b[2]) or nil
+    local text = zone and Who.zoneTerm(zone) or ""
+    if band then text = (text ~= "" and (text .. " ") or "") .. band end
+    if b and b.cls then text = text .. " " .. Who.classTerm(b.cls) end
+    return text, { classIDs = {}, raceIDs = {}, uiMapIDs = { map } },
+      "map " .. map .. (band and (" levels " .. band) or "") .. (b and b.cls and (" " .. b.cls) or "")
   end
+  Who.lastBand = nil
   local f = Who.filter(zone)
   return f, nil, f
 end
@@ -3592,7 +4574,7 @@ function Layer.flashOn(now)
   -- Adam, 17 Nov 2026: "samme i instance som dun pvp, Group finder, osv når layerswap bliver irrelevant" - an instance is
   -- out already (Layer.poll); so is a listing in the group finder, and a group that is neither a swap's nor our own
   -- host group: there no swap is asked for and none is hosted, so the layer can wait for what comes into view
-  if Host.listed() then return Layer.skip("listed in the group finder") end
+  if Host.listed() then return Layer.skip(Host.queueWhy(Host.listed(), "log")) end
   -- not on a flight path: it crosses zone borders all the way, and each would blink the plates below
   if type(UnitOnTaxi) == "function" then
     local okT, taxi = pcall(UnitOnTaxi, "player")
@@ -3717,6 +4699,7 @@ function Layer.want(why)
 end
 function Layer.poll()
   Host.combatWatch()
+  Host.onTick()   -- 1.14.62: the minutes of Host after a swap
   Layer.flightWatch(GetTime())
   Layer.plates(GetTime())
   Layer.diag(GetTime())
@@ -3799,7 +4782,7 @@ end
 -- band of a zone whose whole list was full.
 function Who.more(p)
   if type(p) ~= "table" then return false end
-  return p.full == true or (p.slice ~= nil and p.slice ~= 0 and Who.zoneFull[p.zone or "?"] == true)
+  return p.full == true or (p.slice ~= nil and p.slice ~= 0 and Who.zoneFull[p.zone or "?"] == true) or Who.bandsLeft()
 end
 
 -- 1.14.24 (Adam, 15 Nov 2026; a user on CurseForge "kept getting bounced between the same two guildies" - a guildmate that
@@ -3833,20 +4816,85 @@ Who.AVOID_FOR, Who.avoid = 20, {}
 -- re-ask without the layer): the host that just moved us stands on our layer - left out for Who.MOVER_FOR seconds,
 -- "a period, not for good", and only while we stand on that layer; a swap, a zone border or a refresh ends it.
 Who.MOVER_FOR = 600
+Who.SAME_SHARD_FOR = 300   -- 1.14.53: a host whose invite the game marked same shard, while we stand on that layer
+-- 1.14.57 (Adam, 25 Nov 2026: "gaa i gang med det der skal laves"; game build 71091 came on 24 Nov without notes, and the
+-- first ask on it, in Stormwind, met six invites in six seconds, every one marked same shard): the game's mark is trusted
+-- for SAME_DECLINE_MAX declines in one ask; any after them is left to the player, with the warning. Should a host the
+-- game marked same shard move us all the same, the mark is wrong on this build: Who.shardTrusted goes false and nothing
+-- more is declined this session (logged as sameShardWrong)
+Who.SAME_DECLINE_MAX, Who.shardTrusted = 5, true
+-- 1.14.57 (Adam, 25 Nov 2026: "kan vi vaere meget sikre ret hurtigt om der kun findes 1 layer her", in Stormwind; his
+-- logs of 23-25 Nov: in Stormwind 24 of 27 invites came from his own layer, from 22 hosts, in Hillsbrad 0 of 20): hosts
+-- whose invites the game marked same shard, in a row, in this zone and on this layer. From SAME_RUN_SAY on the notice
+-- says that most players here share the layer, so the player tries another zone instead of clicking on. An invite
+-- marked another shard, a move or a zone border ends the run; so does SAME_RUN_FOR without one.
+Who.SAME_RUN_SAY, Who.SAME_RUN_FOR, Who.sameRun = 3, 15 * 60, nil
+function Who.sameRunAdd(name, now)
+  local map, r = zoneOf("player"), Who.sameRun
+  if not (r and map and r.map == map and current and r.layer and Layer.same(r.layer, current) and now - r.at <= Who.SAME_RUN_FOR) then
+    r = { map = map, layer = current, hosts = {}, n = 0 }
+    Who.sameRun = r
+  end
+  r.at = now
+  if name and not r.hosts[name] then r.hosts[name], r.n = true, r.n + 1 end
+  return r.n
+end
+function Who.sameRunBreak() Who.sameRun = nil end
 function Who.avoidHost(name, layer, secs)
   if isSecret(name) or type(name) ~= "string" or not layer then return end
   local key, now = string.match(name, "^([^%-]+)") or name, GetTime()
   local untilAt, e = now + (secs or Who.AVOID_FOR), Who.avoid[key]
   if e and Layer.same(e.layer, layer) and e.untilAt > untilAt then untilAt = e.untilAt end
-  Who.avoid[key] = { at = now, untilAt = untilAt, layer = layer }
+  -- 1.14.50: a host that moved us keeps that mark for its MOVER_FOR, whatever is noted of it later (Who.avoided)
+  local moverUntil = (secs == Who.MOVER_FOR) and untilAt or (e and e.moverUntil and e.moverUntil > now and e.moverUntil) or nil
+  Who.avoid[key] = { at = now, untilAt = math.max(untilAt, moverUntil or 0), layer = layer, moverUntil = moverUntil }
 end
+-- 1.14.50 (a player on CurseForge, 24 Nov 2026: moved back and forth between the same two hosts three times, each a
+-- swap of the hour; Adam: "byg fixet"): where the numbers are private (Layer.private) a host that moved us within
+-- MOVER_FOR is left out whatever layer we stand on - it stands on ours, or on one we just left and would move us
+-- back to. The old guard (Only new layers, the layers seen named in the ask) went on 18 Nov and cannot work with
+-- private numbers. Elsewhere, as before: only while we stand on its layer.
 function Who.avoided(name)
   if isSecret(name) or type(name) ~= "string" then return false end
   local key = string.match(name, "^([^%-]+)") or name
   local e = Who.avoid[key]
   if not e then return false end
-  if GetTime() > e.untilAt then Who.avoid[key] = nil; return false end
+  local now = GetTime()
+  if now > e.untilAt then Who.avoid[key] = nil; return false end
+  if e.moverUntil and now <= e.moverUntil and Layer.private() then return true end
   return current ~= nil and Layer.same(e.layer, current)
+end
+-- 1.14.61 (Adam, 27 Nov 2026: "Byg det"; his logs of 21-27 Nov: every move back to the layer just left came in a new
+-- session, from the host that had moved us minutes before - the list lived in memory only): on WoW Forever the hosts
+-- that moved us are written down at the logout, each by the time it has left, and read back at the login for the same
+-- character, as a host's breaks are (Host.keep). Only the movers, and the hosts left out as long as one (a host the
+-- game moved over to us, a same-layer host whose number we did not take): every other entry holds while we stand on
+-- its layer.
+function Who.keep()
+  LayerSwapDB.moversKept = nil
+  if not FOREVER then return end
+  local now, k, n = GetTime(), { who = fullName("player"), at = time(), movers = {} }, 0
+  for key, e in pairs(Who.avoid) do
+    if e.moverUntil and e.moverUntil > now and e.layer ~= nil then
+      k.movers[key], n = { left = e.moverUntil - now, layer = e.layer }, n + 1
+    end
+  end
+  if n > 0 then LayerSwapDB.moversKept = k end
+end
+function Who.unkeep()
+  local k = LayerSwapDB.moversKept
+  LayerSwapDB.moversKept = nil
+  if not FOREVER or type(k) ~= "table" or k.who ~= fullName("player") or type(k.at) ~= "number" or type(k.movers) ~= "table" then return end
+  local now, gone, n = GetTime(), time() - k.at, 0
+  if gone < 0 then return end
+  for key, m in pairs(k.movers) do
+    local left = type(m) == "table" and type(m.left) == "number" and (math.min(m.left, Who.MOVER_FOR) - gone) or 0
+    if type(key) == "string" and left > 0 and m.layer ~= nil and not Who.avoid[key] then
+      Who.avoid[key] = { at = now, untilAt = now + left, layer = m.layer, moverUntil = now + left }
+      n = n + 1
+    end
+  end
+  if n > 0 then log("moversKept", n .. (n == 1 and " host" or " hosts") .. " that moved us", "left out as before the logout") end
 end
 -- whether the guild a who row names is the player's own: the same name, or the name with a realm behind it
 function Who.sameGuild(theirs, own)
@@ -3869,8 +4917,10 @@ function Who.results()
   local own, mates, named = Who.ownGuild(), 0, 0   -- 1.14.24: the player's own guild, the rows of it, the rows naming a guild
   local matesHere, matesFar = {}, {}               -- 1.14.25: the own guild's players, asked last
   local avoided = 0                                -- 1.14.25: hosts that just invited from our own layer (Who.avoided)
+  local probe = { lv = {}, cl = {}, nm = {} }       -- 2 Dec 2026, measured only: the rows' levels, classes and names, in order
   for i = 1, (mine and math.min(n, Who.MAX) or 0) do
     local ok, info = pcall(C_FriendList.GetWhoInfo, i)
+    if ok and type(info) == "table" and not isSecret(info) then Who.probeRow(probe, info) end
     local name = (ok and type(info) == "table" and not isSecret(info)) and info.fullName or nil
     if isSecret(name) or type(name) ~= "string" or name == "" then unread = unread + 1 end
     if not isSecret(name) and type(name) == "string" and name ~= "" and not seen[name] then
@@ -3929,6 +4979,8 @@ function Who.results()
       "rows " .. n .. ", unreadable " .. unread .. ", in your zone " .. here .. (before > 0 and (", asked before " .. before) or "")
       .. (avoided > 0 and (", on your layer left out " .. avoided) or "")
       .. (mates > 0 and ((guildNow and ", own guild only " or (Who.guildFallback() and ", own guild last " or ", own guild left out ")) .. mates) or ""))
+  Who.probeLog(probe, p.filter)
+  Who.bandResult(n, probe, p)   -- 2 Dec 2026: the zone's picture and bands
   -- where the rows stand, the biggest first: whether the filter holds on this client
   local list = {}
   for area, k in pairs(areas) do list[#list + 1] = { area, k } end
@@ -3959,6 +5011,86 @@ function Who.results()
   Who.send(p)
 end
 
+-- 2 Dec 2026 (Adam: "vis vaerten hvad den udretter" - "kun forever"): the players LayerSwap's own invites brought into
+-- the group (stats.joined: an invite LayerSwap sent for a request, never a player invited by hand or a group of the
+-- player's own) are kept across sessions - today's and all of them - and the host line says so. A host cannot see
+-- whether its guest was moved, so it counts the join.
+function Host.helpedAdd()
+  if not FOREVER or type(LayerSwapDB) ~= "table" then return end
+  local h = type(LayerSwapDB.helped) == "table" and LayerSwapDB.helped or {}
+  local day = date("%Y-%m-%d")
+  if h.day ~= day then h.day, h.today = day, 0 end
+  h.today, h.total = (h.today or 0) + 1, (h.total or 0) + 1
+  LayerSwapDB.helped = h
+end
+-- Adam, 2 Dec 2026: "tallet hjulpet swaps ialt skal vaere et klikke tal ... see all tekst der kan klikkes derved vises det
+-- fulde tal": today's count, and a See all link in the line that shows them all until the panel closes
+Host.HELPED_LINK = "layerswap:helped"
+function Host.helpedText()
+  local h = FOREVER and type(LayerSwapDB) == "table" and LayerSwapDB.helped
+  if type(h) ~= "table" or type(h.total) ~= "number" or h.total <= 0 then return "" end
+  local today = (h.day == date("%Y-%m-%d") and type(h.today) == "number") and h.today or 0
+  if Host.helpedAll then return string.format(" You helped %d today, %d in all.", today, h.total) end
+  return string.format(" You helped %d today. |H%s|h|cff71d5ff[See all]|r|h", today, Host.HELPED_LINK)
+end
+
+-- 2 Dec 2026, measured only (Adam, on choosing the next search: "kan du kigge i loggen hvad der ville vaere mest smart"):
+-- every search fills all 50 rows, and a search for one class finds half the players asked a moment before. Logged once
+-- a search as whoRows: whether the game sends the rows in an order (by level, by name), which levels and classes they
+-- hold, and so whether the class filter holds - what the choice of the next search can be built on. Nothing changes.
+function Who.probeRow(probe, info)
+  local lv, cl, nm = info.level, info.filename, info.fullName
+  if not isSecret(lv) and type(lv) == "number" then probe.lv[#probe.lv + 1] = lv end
+  if not isSecret(cl) and type(cl) == "string" then probe.cl[cl] = (probe.cl[cl] or 0) + 1 end
+  if not isSecret(nm) and type(nm) == "string" then probe.nm[#probe.nm + 1] = nm end
+end
+function Who.probeLog(probe, label)
+  local lv, up, down = probe.lv, true, true
+  for i = 2, #lv do
+    if lv[i] < lv[i - 1] then up = false end
+    if lv[i] > lv[i - 1] then down = false end
+  end
+  local az = true
+  for i = 2, #probe.nm do if probe.nm[i] < probe.nm[i - 1] then az = false end end
+  local lo, hi = math.huge, -math.huge
+  for _, v in ipairs(lv) do lo, hi = math.min(lo, v), math.max(hi, v) end
+  local first = {}
+  for i = 1, math.min(#lv, 8) do first[i] = lv[i] end
+  local cls = {}
+  for c, k in pairs(probe.cl) do cls[#cls + 1] = { c, k } end
+  table.sort(cls, function(a, b) return a[2] > b[2] or (a[2] == b[2] and a[1] < b[1]) end)
+  local cp = {}
+  for i = 1, math.min(#cls, 3) do cp[i] = cls[i][1] .. " " .. cls[i][2] end
+  log("whoRows", label, #lv > 0 and (string.format("levels %d-%d, first %s, ", lo, hi, table.concat(first, " "))
+      .. ((up and down) and "all one level" or (down and "high to low" or (up and "low to high" or "no order")))) or "no levels",
+    #cls .. " classes: " .. table.concat(cp, ", "), #probe.nm > 1 and (az and "names A-Z" or "names not A-Z") or nil)
+end
+
+-- 2 Dec 2026 (Adam: "ja"): an invite from a host our ask reached comes after that ask has moved us (Who.done) - the
+-- other hosts that heard it may still invite, and such a host may stand on the layer we left. Within Who.LATE_FOR s it
+-- is declined for the player, as an invite for a running ask from a host on our layer is; never a friend's or the
+-- guild's (Host.known)
+Who.LATE_FOR = 60
+Who.LATE_DECLINE = "A late invite from another host was declined - you already swapped."
+-- 2 Dec 2026: a swap read after the host's group ended is the ask's that moved us all the same (Who.lateInvite)
+function Who.doneAfter(k, now)
+  if not FOREVER or type(k) ~= "table" then return end
+  Who.done = { at = now, host = k.inviter, replies = k.replies, since = time() - (GetTime() - (k.at or now)) - 2 }
+end
+function Who.lateInvite(name, now)
+  local d = Who.done
+  if type(d) ~= "table" or now - d.at > Who.LATE_FOR or isSecret(name) or type(name) ~= "string" then return false end
+  local base = string.match(name, "^([^%-]+)") or name
+  if d.host and (string.match(d.host, "^([^%-]+)") or d.host) == base then return false end
+  for key in pairs(d.replies or {}) do
+    if (string.match(key, "^([^%-]+)") or key) == base then return true end
+  end
+  for key, at in pairs(type(LayerSwapDB.asked) == "table" and LayerSwapDB.asked or {}) do
+    if type(at) == "number" and at >= d.since and (string.match(key, "^([^%-]+)") or key) == base then return true end
+  end
+  return false
+end
+
 -- The book: a LayerSwap user who answered an ask of ours, by name without the realm.
 function Who.remember(name, layer, zone, host)
   if not FOREVER or isSecret(name) or type(name) ~= "string" or name == "" then return end
@@ -3969,6 +5101,18 @@ function Who.remember(name, layer, zone, host)
   e.layer, e.zone, e.at, e.gone = layer or e.layer, zone or e.zone, time(), nil
   if host ~= nil then e.host = host and true or nil end
   book[key] = e
+end
+
+-- 2 Dec 2026 (Adam's log, 2 Dec 22:59:19: a host invited a second ask 8 s after it had answered the first - a host
+-- answers one player once in 10 s, HEARD_COOLDOWN - and Auto leave, which waited for its answer to this ask, left nothing):
+-- a LayerSwap host is one that answered this ask, or answered one of ours as hosting within Who.HOST_SEEN s (the book)
+Who.HOST_SEEN = 60
+function Who.wasHost(name)
+  if isSecret(name) or type(name) ~= "string" then return false end
+  if swap and swap.replies and swap.replies[name] then return true end
+  local book = type(LayerSwapDB.book) == "table" and LayerSwapDB.book or nil
+  local e = book and book[string.match(name, "^([^%-]+)") or name]
+  return type(e) == "table" and e.host == true and type(e.at) == "number" and time() - e.at <= Who.HOST_SEEN
 end
 
 -- At login: entries older than BOOK_TTL go, and the newest BOOK_MAX stay.
@@ -4022,20 +5166,54 @@ function Who.mark(name)
   if type(LayerSwapDB.asked) ~= "table" then LayerSwapDB.asked = {} end
   LayerSwapDB.asked[name] = time()
 end
+-- 1.14.50 (Adam, 24 Nov 2026: "kommer dette til at have betydning for groups udenfor layerswap"): whether our ask
+-- reached this player - whispered by this ask's search, or answered it. Only such an invite is ever declined: a
+-- stranger on our layer who invites for a quest or a dungeon while we ask is never touched
+function Who.reached(name)
+  if isSecret(name) or type(name) ~= "string" or not swap then return false end
+  local base = string.match(name, "^([^%-]+)") or name
+  for key in pairs(swap.replies or {}) do
+    if (string.match(key, "^([^%-]+)") or key) == base then return true end
+  end
+  local since = time() - (GetTime() - swap.at) - 2
+  for key, at in pairs(type(LayerSwapDB.asked) == "table" and LayerSwapDB.asked or {}) do
+    if type(at) == "number" and at >= since and (string.match(key, "^([^%-]+)") or key) == base then return true end
+  end
+  return false
+end
 
--- The search's names with the hosts from the book first, the rest in their order.
+-- 2 Dec 2026 (Adam: "kommer sidst i koeen de naeste 3 der svare busy og 6 der har off"): a LayerSwap user whose last
+-- answer was busy (p) goes last in the queue of our next BUSY_LAST asks that find it, one with Host off (o) in the next
+-- OFF_LAST; never left out, so a zone with few hosts still asks them. An answer as a host (h, s) ends it at once.
+Who.BUSY_LAST, Who.OFF_LAST = 3, 6
+function Who.lastFor(name, mark)
+  local book = type(LayerSwapDB.book) == "table" and LayerSwapDB.book or nil
+  local e = book and type(name) == "string" and book[string.match(name, "^([^%-]+)") or name]
+  if type(e) ~= "table" then return end
+  if mark == "p" then e.last = Who.BUSY_LAST
+  elseif mark == "o" then e.last = Who.OFF_LAST
+  elseif mark == "h" or mark == "s" then e.last = nil end
+end
+-- The search's names with the hosts from the book first, the rest in their order, and the ones answering busy or Host
+-- off lately at the end (Who.lastFor) - each such ask counts one off their turns.
 function Who.known(names)
   local book = type(LayerSwapDB.book) == "table" and LayerSwapDB.book or nil
   if not book then return names end
-  local first, rest = {}, {}
+  local first, rest, last = {}, {}, {}
   for _, name in ipairs(names) do
     local e = book[string.match(name, "^([^%-]+)") or name]
-    if e and e.host and not (type(e.gone) == "number" and time() - e.gone < Who.GONE_FOR) then first[#first + 1] = name
+    if e and type(e.last) == "number" and e.last > 0 then
+      last[#last + 1] = name
+      e.last = e.last - 1
+      if e.last <= 0 then e.last = nil end
+    elseif e and e.host and not (type(e.gone) == "number" and time() - e.gone < Who.GONE_FOR) then first[#first + 1] = name
     else rest[#rest + 1] = name end
   end
-  if #first == 0 then return names end
-  log("who", "known hosts first", #first)
+  if #first == 0 and #last == 0 then return names end
+  if #first > 0 then log("who", "known hosts first", #first) end
+  if #last > 0 then log("who", "busy or Host off last", #last) end
   for _, name in ipairs(rest) do first[#first + 1] = name end
+  for _, name in ipairs(last) do first[#first + 1] = name end
   return first
 end
 
@@ -4090,9 +5268,10 @@ function Who.send(p)
     table.remove(p.queue, 1)
     n = n + 1
     if ok and not isSecret(res) and res == 0 then
-      p.sent = p.sent + 1
+      p.sent, p.lastSent = p.sent + 1, GetTime()
       Who.mark(name)
       Who.sentTo[name] = GetTime()
+      Host.asked(name)   -- 1.14.50: its invite lines are this ask's (Host.quietLine)
       if not p.out then Who.out(p) end
     else
       p.failed = (p.failed or 0) + 1
@@ -4107,6 +5286,7 @@ function Who.send(p)
   end
   Who.pending = nil
   Who.pruneAsked()
+  Who.bandDone(p)   -- 2 Dec 2026: a band's search asked them all
   log("who", "whispered " .. p.sent .. " of " .. #p.names, p.why and ("refused " .. p.failed .. ": " .. p.why) or nil,
       #p.queue > 0 and (#p.queue .. " left after " .. p.rounds .. " rounds") or nil)
   p.doneAt = GetTime()
@@ -4142,6 +5322,7 @@ function Who.out(p)
   else swap = { at = now, from = p.from, want = p.want, channel = true } end
   swap.where, swap.zone, swap.who, swap.reach = "direct", p.zone, p, p.sent
   log("ask", "sent", current, p.want, (p.via or "?") .. " direct")
+  Host.muteForAsk()   -- 1.14.57
   notice = nil
   refresh()
 end
@@ -4172,17 +5353,11 @@ function Who.moved(line)
   refresh()
 end
 
--- 1.14.42 (Adam, 20 Nov 2026, on players leaving a fight by a swap - out of PvP, or away from the creatures that
--- would have killed a hardcore character: "jeg vil have vi bygger en maade hvorpaa layerswap ikke kan ske mens man er
--- i pvp"; built and taken out that evening, and asked for again on 21 Nov: "vi skal ogsaa have en timer paa 6 sek laas
--- i combat saa den heller ikke kan udnyttes derved eks vis i pvp"): no request goes out in a fight or within Who.COMBAT_REST s of its end, by any way - the button, the mini
--- bar, the key, /ls swap, a layer in the list, Ask your guild. Every fight, not only one with a player: the game does
--- not let an addon see who it fights (the combat log is restricted on Forever), and on a PvP realm every character
--- is flagged. The fights are followed by Host.combatWatch, as for the host's pause. Not a setting: a rule against
--- misuse that could be unticked would stop nobody. A request already out when the fight starts runs its few seconds
--- - its group is left by itself as ever - but nobody new is asked (Who.fightStart).
--- On WoW Forever only (Adam, 21 Nov 2026: "Den skal kun gaelde til forever versionen"): Classic Era and TBC
--- Anniversary ask in a fight as they always did.
+-- 1.14.42: no request goes out in a fight or within Who.COMBAT_REST s of its end, by any way - the button, the mini
+-- bar, the key, /ls swap, a layer in the list, Ask your guild. Every fight: the game does not let an addon see who it
+-- fights (the combat log is restricted on Forever). The fights are followed by Host.combatWatch, as for the host's
+-- pause. Not a setting. A request already out when the fight starts runs on, but nobody new is asked (Who.fightStart).
+-- On WoW Forever only: Classic Era and TBC Anniversary ask in a fight as they always did.
 Who.COMBAT_REST = 6   -- Adam, 21 Nov 2026: 6 s (8 on 20 Nov)
 Who.FIGHT_LINE = "No swap in combat - ask again after the fight."
 -- true in a fight, the seconds of rest left after it, nil when a request may go out
@@ -4203,6 +5378,62 @@ function Who.dead()
   if not FOREVER or type(UnitIsDeadOrGhost) ~= "function" then return false end
   local ok, v = pcall(UnitIsDeadOrGhost, "player")
   return ok and not isSecret(v) and v == true
+end
+
+-- 1.14.59: a host's invite for our ask that comes while the player fights or is dead or a ghost is declined, and so
+-- is one whose window is still open when the fight starts or the player dies. The ask was calm; the swap would not be.
+-- WoW Forever only, as the rules it follows.
+Who.FIGHT_DECLINE = "Invite declined - you are in combat. Ask again after the fight."
+Who.DEAD_DECLINE = "Invite declined - no swap while you are dead."
+Who.LIVE_INVITE_FOR = 60   -- how long the game keeps an invite's window open
+-- "dead", "in combat" or nil
+function Who.unfit()
+  if not FOREVER then return nil end
+  if Who.dead() then return "dead" end
+  if Who.fightLeft(GetTime()) then return "in combat" end   -- the fight, or the rest after it (as for an ask)
+  return nil
+end
+-- decline the invite on offer and close its window - also once more in the next frame, where the game's own handler
+-- may show it after ours ran (1.14.53), unless another invite has come in meanwhile (that one is the player's to see)
+function Who.closeInvite()
+  Who.liveInvite = nil
+  pcall(DeclineGroup)
+  if type(StaticPopup_Hide) == "function" then
+    pcall(StaticPopup_Hide, "PARTY_INVITE")
+    local token = {}
+    Who.declineToken = token
+    C_Timer.After(0, function()
+      if Who.declineToken == token then pcall(StaticPopup_Hide, "PARTY_INVITE") end
+    end)
+  end
+end
+-- the fight starts or the player dies with a host's invite for our ask still on offer (Who.liveInvite)
+function Who.fightInvite(why)
+  do return end   -- local edit: combat/death no longer declines an open invite (new in 1.14.59)
+  local live = Who.liveInvite
+  Who.liveInvite = nil
+  if not FOREVER or not live or GetTime() - live.at > Who.LIVE_INVITE_FOR or type(DeclineGroup) ~= "function" then return end
+  if IsInGroup and IsInGroup() then return end
+  if Host.popupUp() == false then return end   -- answered or gone already
+  Who.closeInvite()
+  if swap and not swap.joinedAt then swap.inviter, swap.inviterSeen, swap.unfitDeclined = nil, true, true end   -- the ask waits on; the panel says why
+  log("fightInvite", live.name, why, "declined, the window was open")
+  setNotice(why == "dead" and Who.DEAD_DECLINE or Who.FIGHT_DECLINE, 15, why == "dead" and "Dead" or "In combat")
+end
+
+-- 1.14.64: the border into a zone LayerSwap holds is crossed with a host's invite for our ask still on offer
+Who.ZONE_DECLINE = "Invite declined - this zone's swaps are used up."
+function Who.zoneInvite()
+  local live = Who.liveInvite
+  if not FOREVER or not live or Who.capLeft() <= 0 then return end
+  Who.liveInvite = nil
+  if GetTime() - live.at > Who.LIVE_INVITE_FOR or type(DeclineGroup) ~= "function" then return end
+  if IsInGroup and IsInGroup() then return end
+  if Host.popupUp() == false then return end   -- answered or gone already
+  Who.closeInvite()
+  if swap and not swap.joinedAt then swap.inviter, swap.inviterSeen = nil, true end
+  log("zoneInvite", live.name, Who.capZone(), "declined, the window was open")
+  setNotice(Who.ZONE_DECLINE, 15)
 end
 
 -- a fight starts (or the player dies): the search is dropped, the line waiting in the chat box too, and the burst
@@ -4244,7 +5475,7 @@ end
 -- For /ls status.
 function Who.state()
   if Who.refused then return "refused by the game this session (" .. tostring(Who.refused) .. ") - /ls guild asks your guild" end
-  if Who.can() then return "ready: Swap layer searches players across the realm and asks each of them out of sight" end
+  if Who.can() then return "ready: Swap layer searches the players in your zone and asks each of them out of sight" end
   if not (FOREVER and Send.restricted()) then return "not needed on this realm" end
   return "no player search in this client - requests go to General"
 end
@@ -4263,7 +5494,7 @@ local function requestSwap(target, via, leaving, wantNumber)
     return "held"
   end
   if IsInGroup() and not leaving then
-    setNotice("You are in a group. Leave it to swap layers.", 10)
+    setNotice("You are in a group. Leave it to swap layers.", 10, "In a group")
   elseif (swap and now - swap.at < SWAP_COOLDOWN) or now - stopped.at < SWAP_COOLDOWN then
     return
   elseif (target and Layer.same(target, current)) or (wantNumber and wantNumber == nwbLayer()) then
@@ -4338,8 +5569,7 @@ local function requestSwap(target, via, leaving, wantNumber)
   else
     local channel = GetChannelName(LAYER_CHANNEL)
     if channel == 0 then
-      pcall(JoinChannelByName, LAYER_CHANNEL)
-      setNotice("Joined the layer channel. Click again to ask.", 15, "Click to ask")
+      if Send.joinLayer("ask") then setNotice("Joined the layer channel. Click again to ask.", 15, "Click to ask") end
     else
       -- everyone reads "inv layer"; the note tells a LayerSwap host which layer: the one named,
       -- or any but the current one, so a host on this very layer does not answer
@@ -4363,6 +5593,7 @@ local function requestSwap(target, via, leaving, wantNumber)
       local res = sendNote(ping, "CHANNEL", channel)
       readChannelCount("ask")
       log("ask", "sent", current, target, via)
+      Host.muteForAsk()   -- 1.14.57
       -- a guild ask already waiting keeps waiting: both are out now
       if swap and not swap.joinedAt and swap.guildAt then swap.at, swap.channel = now, true
       else swap = { at = now, from = current, want = target, channel = true } end
@@ -4383,6 +5614,11 @@ end
 -- A request that is still waiting for its invite (asked, not yet in a group, within its time).
 local function waitingAsk(now)
   return swap ~= nil and not swap.joinedAt and now - swap.at <= Who.ttl()
+end
+-- 2 Dec 2026: a reply that comes after the wait belongs to the ask all the same while its invite would (SWAP_TTL): the
+-- host replies just before it invites, and the move's verdict and Auto leave read the reply of the host that moved us
+function Who.replyKept(now)
+  return swap ~= nil and not swap.joinedAt and now - swap.at <= SWAP_TTL
 end
 ownAskWaiting = function() return waitingAsk(GetTime()) end
 
@@ -4407,9 +5643,68 @@ function Host.lockLeft()
   local left = untilAt - time()
   return left > 0 and left or 0
 end
+-- 1.14.62 (Adam, 28 Nov 2026: "et skift bør tænde host i 4 minutter. de 4 minutter bliver paused i tilfælde host
+-- normalvis bliver men timeren stopper og fortsætter igen når det er muligt"; then "vi starter blødt så man har stadig
+-- muligheden for at slukke i de 4 minutter"): a swap that worked turns Host on for Host.ON_FOR s if it was off - on WoW
+-- Forever from 1.14.62, on Classic Era and TBC Anniversary too from 1.14.63 (Adam, 28 Nov 2026: "giv også classic de 4
+-- minutter"). The time runs only while the host can invite (canInvite): a fight, a queue, a camp, a group of the player's,
+-- the player's own ask - every pause of a host holds the clock, and it goes on after. Host off works at any time and
+-- ends it, as does the player's own Host on. When the time has run, Host goes off again by itself, once no group and no
+-- invite of ours is out (Host off would remove the guests). A swap within the time does not add to it. Kept across a
+-- /reload; a login turns Host on anyway and ends it. The old rule of 1.14.25 (Host.LOCK, off refused) stays off.
+Host.ON_FOR = 4 * 60
+Host.AFTER_SWAP = 20    -- 2 Dec 2026: no invites of ours for a moment after our own swap moved us (canInvite); 120 s at
+-- first, 20 s from 2 Dec 2026 (Adam: "saet den til 20 sek" - his logs: 57 guests joined him as a host, none moved him;
+-- every swapper off the hosts for 2 min cost more than it guarded against)
+-- seconds left of it, or nil
+function Host.afterSwapLeft()
+  if not (FOREVER and Host.swappedAt) then return nil end
+  local left = Host.AFTER_SWAP - (GetTime() - Host.swappedAt)
+  return left > 0 and left or nil
+end
+function Host.afterSwapClock()
+  local left = Host.afterSwapLeft()
+  if not left then return nil end
+  left = math.ceil(left)
+  return string.format("%d:%02d", math.floor(left / 60), left % 60)
+end
+function Host.onLeft()
+  local o = LayerSwapDB and LayerSwapDB.hostOn
+  if not hosting or type(o) ~= "table" or o.who ~= fullName("player") or type(o.left) ~= "number" then return 0 end
+  return math.max(0, math.min(o.left, Host.ON_FOR))
+end
+function Host.onAfterSwap()
+  do return end   -- local edit: a swap no longer turns Host on for 4 min (new in 1.14.62)
+  if hosting then return end
+  -- not through setHosting: that one joins a channel, which only a click may do
+  hosting, LayerSwapDB.hosting = true, true
+  LayerSwapDB.hostOn = { who = fullName("player"), left = Host.ON_FOR }
+  Host.onTickAt = nil
+  log("hosting", "on", "after the swap, for " .. Host.ON_FOR .. " s of hosting")
+  refresh()
+end
+-- every second (Layer.poll): the time runs while the host can invite; at its end Host is off again
+function Host.onTick()
+  local o = LayerSwapDB and LayerSwapDB.hostOn
+  if type(o) ~= "table" then return end
+  local now, last = GetTime(), Host.onTickAt
+  Host.onTickAt = now
+  if o.who ~= fullName("player") or type(o.left) ~= "number" then return end
+  if not hosting then LayerSwapDB.hostOn = nil; return end
+  if o.left > Host.ON_FOR then o.left = Host.ON_FOR end
+  if last and o.left > 0 and canInvite() then o.left = o.left - math.min(now - last, 5) end
+  if o.left > 0 then return end
+  if IsInGroup() or pendingCount() > 0 or Host.askBusy() then return end   -- later: Host off would remove the guests
+  hosting, LayerSwapDB.hosting, LayerSwapDB.hostOn = false, false, nil
+  log("hosting", "off", "its " .. Host.ON_FOR .. " s after the swap over")
+  setNotice("Host is off again, as before your swap.", 10)
+  refresh()
+end
 function Host.lockAfterSwap(from)
+  if FOREVER and from then Host.swappedAt = GetTime() end   -- 2 Dec 2026: every swap that worked, read in the group or after it
   local z = type(from) == "string" and layers[from] and layers[from].zone
   if type(from) == "string" and from ~= "unknown" then Host.fromLayer = { layer = from, at = GetTime(), zone = z } end
+  Host.onAfterSwap()
   if not Host.LOCK or Host.lockLeft() > 0 then return end
   LayerSwapDB.hostLockUntil, LayerSwapDB.hostLockWho = time() + Host.LOCK_FOR, fullName("player")
   if LayerSwapDB.hostForced == fullName("player") then LayerSwapDB.hostForcedSwap = true end
@@ -4420,7 +5715,8 @@ end
 -- why. Not while the player's own request runs or the player stands in the host's group of a swap: that is the swap's time.
 function Host.pauseWhy()
   if not hosting or Host.askBusy() or swapGroup or held then return nil end
-  if Host.listed() then return "in the group finder" end
+  if Host.listed() then return Host.queueWhy(Host.listed()) end
+  if Host.atCamp() then return Host.campId == Host.BAG_AURA and "in your sleeping bag" or "at your camp" end
   if IsInInstance() then return "in an instance" end
   local members = groupMembers()
   if not members then return "in a group" end
@@ -4428,9 +5724,10 @@ function Host.pauseWhy()
     if not hosted[name] then return "in a group" end
   end
   if #members > 0 and not UnitIsGroupLeader("player") then return "in a group" end
-  if Host.paused() then return Host.fighting and "in combat" or "after combat" end
+  if Host.paused() then return Host.fightingBig() and Host.fightWord() or Host.restWord() end
   if Host.refreshing and Host.refreshing() then return "for the world refresh" end
   if Host.left(GetTime()) then return "for a break" end
+  if Host.afterSwapLeft() then return "after your swap" end   -- 2 Dec 2026: the last of the reasons, any other said first
   return nil
 end
 -- the Host button grey (the game's own disabled look) while paused - it stays clickable; Up again after
@@ -4446,7 +5743,7 @@ end
 -- the time left of the lock as m:ss while Host is held on by it, for the Host button, the panel and the mini bar - live,
 -- as long as it lasts (Adam, 15 Nov 2026)
 function Host.lockClock()
-  local left = hosting and math.ceil(Host.lockLeft()) or 0
+  local left = hosting and math.ceil(math.max(Host.lockLeft(), Host.onLeft())) or 0
   if left <= 0 then return nil end
   return string.format("%d:%02d", math.floor(left / 60), left % 60)
 end
@@ -4525,20 +5822,30 @@ end
 
 onSame = function(name)
   Who.remember(name, current, zoneOf("player") and tostring(zoneOf("player")) or nil, true)
-  if not waitingAsk(GetTime()) then return end
+  local now = GetTime()
+  if not Who.replyKept(now) then return end
   local r = replyFrom(name)
   if r.same then return end
   r.same, r.host = true, true
-  log("sameReply", name, current)
+  log("sameReply", name, current, not waitingAsk(now) and "late" or nil)
   refresh()
 end
 
-onHeard = function(name, layer, zone, host)
-  Who.remember(name, layer, zone, host == true)
-  if not waitingAsk(GetTime()) then return end
+onHeard = function(name, layer, zone, host, skips, mark)
+  -- 1.14.54: "s" - a host that skips this ask: kept in the book as a host (it may invite the next one), not counted as
+  -- one that will invite now
+  Who.remember(name, layer, zone, host == true or skips == true)
+  Who.lastFor(name, mark)   -- 2 Dec 2026: busy or Host off, last in the next asks
+  local now = GetTime()
+  if not Who.replyKept(now) then return end
   local r = replyFrom(name)
   r.layer, r.zone, r.host = layer, zone, host or r.host
-  log("heardReply", name, layer or "?", zone or "?", host and "hosting" or nil)
+  r.mark = mark   -- 1.14.61: the reply's own letter, for the panel's count (heardCounts)
+  if not waitingAsk(now) then   -- late: kept for the verdict and Auto leave, nothing else done with it
+    log("heardReply", name, layer or "?", zone or "?", "late")
+    return
+  end
+  log("heardReply", name, layer or "?", zone or "?", host and "hosting" or (mark ~= "-" and mark or nil))
   if host and not layer then Who.anyway() end   -- a late reply from a host that has not read its layer
   Who.seenWarn(name)                            -- a reply that comes after its sender's invite
   refresh()
@@ -4583,28 +5890,60 @@ end
 
 -- The replies counted: all, hosting, on another layer in our zone, on our own layer. A layer id
 -- belongs to one zone, so only replies from our zone are compared with our layer.
+-- 1.14.61: and, each reply in one of them only - inviting (a host that is not on our layer), busy (Host on, not now or
+-- not this ask: "p", "s"), off (Host off: "o") and old (a client before 1.14.61, which does not say which: "-").
+-- A letter this version does not know counts as busy, not as old (Adam, 27 Nov 2026: "Byg det"): it comes from a newer
+-- client, never from an older one, so the reply can get another letter later without this version calling its sender
+-- not updated.
 local function heardCounts()
   local n, h, o, s, v = 0, 0, 0, 0, 0
+  local inviting, busy, off, old = 0, 0, 0, 0
   local here = zoneOf("player")
   here = here and tostring(here)
   for _, r in pairs(swap.replies or {}) do
     -- only a host in our zone moves us (8 Nov 2026 23:21); a layer id belongs to one zone
     local sameZone = here ~= nil and r.zone == here
+    local ours = r.same or (sameZone and r.layer and current and Layer.same(r.layer, current))
     n = n + 1
     if r.host then h = h + 1 end
-    if r.same or (sameZone and r.layer and current and Layer.same(r.layer, current)) then s = s + 1
+    if ours then s = s + 1
     elseif r.host and sameZone and r.layer and current then
       o = o + 1
     end
+    if ours then                                         -- counted as "on yours"
+    elseif r.host then inviting = inviting + 1
+    elseif r.mark == "o" then off = off + 1
+    elseif r.mark == nil or r.mark == "-" or r.mark == "" then old = old + 1
+    else busy = busy + 1 end   -- "p", "s", and any letter a later version sends
   end
-  return n, h, o, s, v
+  return n, h, o, s, v, inviting, busy, off, old
+end
+
+-- 1.14.61: the replies that bring no invite, by why: "4 busy, 3 Host off, 1 not updated"; nil with none
+function Who.heardRest(busy, off, old)
+  local parts = {}
+  if busy > 0 then parts[#parts + 1] = busy .. " busy" end
+  if off > 0 then parts[#parts + 1] = off .. " Host off" end
+  if old > 0 then parts[#parts + 1] = old .. " not updated" end
+  return parts[1] and table.concat(parts, ", ") or nil
 end
 
 -- One line on what LayerSwap users said, for the status line while the ask waits; "" until the
 -- first reply.
 local function heardLine()
-  local n, h, o, s, v = heardCounts()
+  local n, h, o, s, v, inviting, busy, off, old = heardCounts()
   if n == 0 then return "" end
+  if FOREVER then
+    -- 1.14.61: what each of them said, so a host that is busy is not read as a player with Host off. No "can move
+    -- you": where the layers' numbers are private another number tells nothing (Layer.private).
+    -- Two lines of their own (Adam, 27 Nov 2026: "teksten skal kunne laeses ... ikke staa tilfaeldigt"): who can move
+    -- us on the first, why the others cannot on the second. Left to the game, the line broke between a number and its
+    -- word ("15 / busy"); drawn with the game's font each line is 269 of the panel's 283 px at the most (3-digit counts)
+    local top = n .. " heard you: " .. (inviting > 0 and ("|cff40ff40" .. inviting .. " inviting|r") or "none inviting")
+    if s > 0 then top = top .. ", " .. s .. " on yours" end
+    local rest = Who.heardRest(busy, off, old)
+    return top .. "." .. (rest and ("\n" .. rest .. ".") or "")
+  end
   local parts = { h > 0 and (h .. " hosting") or "none hosting" }
   if o > 0 then parts[#parts + 1] = o .. " can move you" end
   if s > 0 then parts[#parts + 1] = s .. " on yours" end
@@ -4652,7 +5991,7 @@ local function requestGuild(via)
     refresh()
     return "held"
   elseif IsInGroup() then
-    setNotice("You are in a group. Leave it to swap layers.", 10)
+    setNotice("You are in a group. Leave it to swap layers.", 10, "In a group")
   elseif (swap and swap.guildAt and now - swap.guildAt < SWAP_COOLDOWN) or now - stopped.guildAt < SWAP_COOLDOWN then
     return
   elseif FOREVER and not current and not (swap and not swap.joinedAt and swap.want) then
@@ -4698,12 +6037,17 @@ local function leaveAndAskAgain(via)
   if IsInGroup() then pcall(leaveParty) end
   log("left", current, "to ask again")
   leftInfo = { at = GetTime(), layer = current }
-  swapGroup, swap = false, nil
+  swapGroup, swap, Host.leftSwapAt = false, nil, GetTime()   -- (1.14.50: the game's "You leave the group" comes after)
   return requestSwap(want, via, true)
 end
 
 local function leaveSwapGroup()
-  if swapGroup and IsInGroup() then pcall(leaveParty) end
+  -- 2 Dec 2026: logged - a group left by the player's click reads as Auto leave's in the log otherwise
+  if swapGroup and IsInGroup() then
+    log("leftByClick", held and held.host or (swap and swap.inviter) or "?",
+      swap and swap.joinedAt and string.format("%.1f s after joining", GetTime() - swap.joinedAt) or nil)
+    pcall(leaveParty)
+  end
   Layer.keep()
   swap = nil
   refresh()
@@ -4728,7 +6072,14 @@ end
 -- both transfer to a third layer" - unmeasured; each ask skipped is logged with it). Automatic, no box: Host stays on
 -- and hosts again by itself after the refresh, two minutes past the count-down without one, or when the game drops it.
 -- Forever only - the Classic clients have no count-down. The time left, or "soon", while it pauses.
-function Host.refreshing(now) return refreshIn(now or GetTime()) end
+-- Adam, 29 Nov 2026 ("det er spild tid"): the pause starts Host.REFRESH_PAUSE seconds before the count-down ends, not
+-- at its start - long enough for an invite, the join and the guest's leave 4 s after it to be over before the refresh.
+Host.REFRESH_PAUSE = 30
+function Host.refreshing(now)
+  now = now or GetTime()
+  if evictAt and evictAt - now > Host.REFRESH_PAUSE then return nil end
+  return refreshIn(now)
+end
 
 -- 1.14.13: a host in our zone that heard the ask but has not read its own layer ("?" in its reply) skips an ask
 -- that names the layer we leave - it cannot rule out standing on it (10 Nov 2026: two of three LayerSwap users in
@@ -4752,7 +6103,7 @@ function Who.seenWarn(name)
     swap.warned[name] = true
     log("sameLayerInvite", name, r.layer, current)
     Who.avoidHost(name, current)
-    setNotice(name .. " is on your layer - decline and wait.", 30)
+    setNotice("This player is on your layer - decline and wait.", 30)
     refresh()
     return
   end
@@ -4794,10 +6145,11 @@ end
 -- 1.14.38: what holds the next request, for the panel's line (Who.capMoved)
 function Who.capLine(left)
   local c = Who.capRecord()
-  if c and type(c.hold) == "number" and time() < c.hold and not c.unsure then
-    return "The game did not move you - it limits layer changes. Try again in " .. clock(left) .. "."
+  if c and type(c.hold) == "number" and time() < c.hold and not c.unsure and not c.full then
+    if c.maybe then return "The game did not move you here. Try again in " .. clock(left) .. "." end
+    return "The game did not move you - this zone is used up. Try again in " .. clock(left) .. "."
   end
-  return "No swaps left this hour - the game allows " .. Who.CAP .. ". Refresh in " .. clock(left) .. "."
+  return "No swaps left in this zone - the game allows " .. Who.CAP .. ". Refresh in " .. clock(left) .. "."
 end
 
 -- 1.14.38 (Adam, 19 Nov 2026: "hvordan fortaeller vi brugeren at det er en timer som laaser - vi skal helst kunne
@@ -4807,6 +6159,7 @@ function Who.capHand()
   if not FOREVER then return nil end
   local c, now = Who.capRecord(), time()
   if not c then return nil end
+  if Who.capLeft() > 0 then return nil end   -- 1.14.64: a zone a refusal shut has none in hand, whatever is counted
   local from, n = Who.capHour(c, now)
   if n == 0 or n >= Who.CAP then return nil end
   return Who.CAP - n, n, from + Who.CAP_FOR
@@ -4818,10 +6171,10 @@ function Who.capNote(warn)
   local left, used, ends = Who.capHand()
   if not left then return nil end
   local refresh = " Refresh in " .. clock(ends - time()) .. "."
-  if left == 1 then return "Last swap this hour - the game allows " .. Who.CAP .. "." .. refresh end
-  if left <= Who.CAP_WARN then return left .. " swaps left this hour - the game allows " .. Who.CAP .. "." .. refresh end
+  if left == 1 then return "Last swap in this zone - the game allows " .. Who.CAP .. "." .. refresh end
+  if left <= Who.CAP_WARN then return left .. " swaps left in this zone - the game allows " .. Who.CAP .. "." .. refresh end
   if warn then return nil end
-  return used .. " of " .. Who.CAP .. " swaps used this hour." .. refresh
+  return used .. " of " .. Who.CAP .. " swaps used in this zone." .. refresh
 end
 
 -- 1.14.25: every ask - the button, the list, the menu, /ls swap, Ask your guild, /ls guild - turns Host on while it runs
@@ -4861,8 +6214,9 @@ do
     refresh()
     return false
   end
-  requestSwap = function(...) if not grounded() or not calm() or not allowed() then return end local r = swapAsk(...); Host.afterAsk(); return r end
-  requestGuild = function(...) if not grounded() or not calm() or not allowed() then return end local r = guildAsk(...); Host.afterAsk(); return r end
+  -- 1.14.50: the ask's time, for the game's invite lines of its hosts (Host.asking)
+  requestSwap = function(...) if not grounded() or not calm() or not allowed() then return end local r = swapAsk(...); if swap or Send.pending or Who.pending then Host.askAt = GetTime() end Host.afterAsk(); return r end
+  requestGuild = function(...) if not grounded() or not calm() or not allowed() then return end local r = guildAsk(...); if swap or Send.pending or Who.pending then Host.askAt = GetTime() end Host.afterAsk(); return r end
 end
 
 -- The one status line under the buttons.
@@ -4886,13 +6240,14 @@ local function statusLine()
   if Who.pending and not Who.pending.out then return "Searching for players..." end
   if swap then
     if swap.joinedAt then
-      local host = swap.inviter or "a host"
+      -- no player's name in the panel's lines (Adam, 23 Nov 2026: "ogsaa status linjen, lad chatten er ok")
+      local host = "the player"
       if hostOnOurLayer(now) then
-        if swap.elsewhere then return host .. " in " .. swap.elsewhere .. " did not move you." end
-        if swap.refreshed then return host .. " did not move you. Leave and ask again." end
+        if swap.elsewhere then return "The player in " .. swap.elsewhere .. " did not move you." end
+        if swap.refreshed then return "The player did not move you. Leave and ask again." end
         -- two lines in the panel: the chat line names the zone
         if onlyLayerHere() then return "Host on your layer - the only one seen here. Try a busier zone." end
-        return host .. " is on your layer. Leave and ask again."
+        return "The player is on your layer. Leave and ask again."
       end
       if not current then return "In " .. host .. "'s group. Mouse over an NPC to read the layer." end
       if not swap.transferAt and now - swap.joinedAt >= SAME_LAYER_AFTER and (swap.fresh or 0) < Who.FRESH then
@@ -4902,16 +6257,17 @@ local function statusLine()
       end
       return "In " .. host .. "'s group, still on " .. layerLabel(current) .. ". (" .. clock(now - swap.joinedAt) .. ")"
     elseif swap.inviter and not swap.inviterSeen then
-      if swap.fromGuild then return "Only your guild could: " .. swap.inviter .. " invited you. Accept to swap." end
-      return swap.inviter .. " invited you. Accept to swap."
-    elseif swap.inviterSeen and notice and now < (noticeUntil or 0) then
+      if swap.fromGuild then return "Only your guild could: a guild member invited you. Accept to swap." end
+      return "A player invited you. Accept to swap."
+    elseif swap.inviterSeen and notice and now < (noticeUntil or 0)
+       and not (notice == swap.waitNotice and now - swap.at > Who.ttl()) then   -- "still asking" ends with the ask
       -- a host that did not move us before: the warning, not "accept"; after it the ask waits on
       return notice
     elseif now - swap.at > Who.ttl() then
       -- 1.14.22: Host turned off after the ask ran out - the panel says Host is off, not the old ask's verdict
       if not hosting then return (notice and now < (noticeUntil or 0)) and notice or HOST_OFF_LINE end
       if swap.want then return "No host on " .. layerLabel(swap.want) .. " answered. Swap layer asks for any other." end
-      local n, h, other, same, known = heardCounts()
+      local n, h, other, same, known, _, busy, off, old = heardCounts()
       -- 1.14.20: the search's list was full - the zone holds players it did not show, and a click asks them (13 Nov
       -- 2026, live: the fourth click found a host none of the three before had listed); else everyone here was asked
       local more = swap.where == "direct" and Who.more(swap.who)
@@ -4919,6 +6275,16 @@ local function statusLine()
       if same > 0 then
         if more then return "No host on another layer yet; " .. same .. " here " .. (same == 1 and "is" or "are") .. " on yours. Click again to ask more." end
         return "No host on another layer answered; " .. same .. " here " .. (same == 1 and "is" or "are") .. " on yours. Try a busier zone."
+      end
+      if FOREVER and n > 0 and h == 0 then
+        -- 1.14.61: why none of them invites, and what helps - a busy host is free in a moment, Host off is not
+        -- two lines, as heardLine: what to do on the first, the reasons on the second
+        local rest = Who.heardRest(busy, off, old) or ""
+        -- an older client says "-" for a busy host as for Host off (14 of 53 replies of a Host-on client, 24-27 Nov
+        -- 2026), so it counts as one that may be free in a moment: only Host off with all of them means another zone
+        local todo = more and "Click again." or (busy > 0 or old > 0) and "Try again soon." or "Try another zone."
+        if n == 1 then return "1 heard you and cannot invite.\n" .. rest .. ". " .. todo end
+        return "None of " .. n .. " can invite. " .. todo .. "\n" .. rest .. "."
       end
       if n > 0 and h == 0 then
         if more then return n .. (n == 1 and " LayerSwap user" or " LayerSwap users") .. " heard you, none hosts. Click again to ask more players." end
@@ -4959,17 +6325,17 @@ local function statusLine()
   end
   if notice and now < (noticeUntil or 0) then return notice end
   if held and swapGroup then
-    -- on live the new layer stays after the group is left (9 Nov 2026, 10:55 and 11:48)
+    -- on live the new layer mostly stays after the group is left (9 Nov 2026, 10:55 and 11:48; not always, 24 Nov)
     if held.copy then
       -- 1.14.15: moved to another layer that carries the same number - the letter cannot tell them apart
       return "Moved to another " .. layerLabel(current or held.to) .. ". " ..
-        (held.auto and ("Leaving " .. (held.host or "the host") .. "'s group in " .. Layer.leaveIn(now) .. " s.")
+        (held.auto and ("Leaving the player's group in " .. Layer.leaveIn(now) .. " s.")
           or held.manual and "Auto leave is off - the group is yours to leave." or "You can leave - it stays.")
     end
     if held.auto then
-      return "On " .. layerLabel(current or held.to) .. " - leaving " .. (held.host or "the host") .. "'s group in " .. Layer.leaveIn(now) .. " s."
+      return "On " .. layerLabel(current or held.to) .. " - leaving the player's group in " .. Layer.leaveIn(now) .. " s."
     end
-    return "On " .. layerLabel(current or held.to) .. " in " .. (held.host or "the host") ..
+    return "On " .. layerLabel(current or held.to) .. " in the player" ..
       (held.manual and "'s group. Auto leave is off - the group is yours to leave." or "'s group. You can leave - it stays.")
   end
   -- Host off: the reason it is on stands here until it is on again (Adam, 8 Nov 2026)
@@ -4977,8 +6343,8 @@ local function statusLine()
   local lock = Host.lockClock()
   if lock then
     local why = Host.pauseWhy()
-    if why then return "Paused " .. why .. " - Host stays on " .. lock .. " more after your swap." end
-    return "Host stays on " .. lock .. " more after your swap."
+    if why then return "Paused " .. why .. " - Host on " .. lock .. " more after your swap." end
+    return "Host on " .. lock .. " more after your swap. Click Host to turn it off."
   end
   local pause = Host.left(now)
   if pause then
@@ -4988,10 +6354,19 @@ local function statusLine()
   if Who.capNote(true) then return Who.capNote(true) end   -- few moves left this hour: said ahead of the host's lines
   if Host.paused() then
     local rest = Host.restClock(now)
-    if rest then return "Host pauses after combat - it invites again in " .. rest .. "." end
+    if rest then return "Host pauses " .. Host.restWord() .. " - it invites again in " .. rest .. "." end
+    if Host.bigOnly and Host.bigFight then
+      return "Host pauses against " .. Host.foeWord(Host.bigFight) .. " - it invites again " .. Host.restText() .. " after the fight."
+    end
     return "Host pauses in combat - it invites again " .. Host.restText() .. " after the fight."
   end
-  if Host.listed() then return "Host pauses while you are in the group finder." end
+  if Host.listed() then return Host.queueWhy(Host.listed(), "line") end
+  if Host.atCamp() then
+    if Host.campId == Host.BAG_AURA then
+      return "Host pauses while your sleeping bag's bonus builds up."
+    end
+    return "Host pauses at your camp. It invites again once you leave the fire."
+  end
   if Host.refreshing(now) then return "Host pauses for the world refresh - it invites again after it." end
   if Layer.flying() then return current and Layer.FLIGHT_SWAP or "On a flight path - your layer is read when you land." end
   if FOREVER and not current then return "Swap layer asks once your layer is read, so a host on it skips you." end
@@ -5059,7 +6434,7 @@ local function sayStatus()
     say((notice and now < (noticeUntil or 0)) and notice or "your request is in the chat box - press Enter to send it, Escape to drop it.")
     return
   end
-  say(askWaiting(now) and askLine(now) or statusLine())
+  say(askWaiting(now) and askLine(now) or (string.gsub(statusLine(), "\n", " ")))   -- one line in chat
 end
 
 -- ---------------------------------------------------------------------------------------
@@ -5107,14 +6482,26 @@ end
 local function buildPanel()
   local p = CreateFrame("Frame", "LayerSwapPanel", UIParent)
   p:SetWidth(PANEL_W)
-  p:SetPoint("CENTER", UIParent, "CENTER", 320, 120)
+  -- 1.14.59 (a user on CurseForge, 25 Nov 2026: "can we make the panel save its position?"): where it was dragged to,
+  -- kept in LayerSwapDB.panel as the mini bar keeps its own; Reset to defaults leaves it, as it leaves the mini bar's
+  -- by its top left corner, as Layer.fit re-anchors it when its height changes, so the top stays where it was put
+  local pos = LayerSwapDB.panel
+  if type(pos) == "table" and type(pos.left) == "number" and type(pos.top) == "number" then
+    p:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", pos.left, pos.top)
+  else
+    p:SetPoint("CENTER", UIParent, "CENTER", 320, 120)
+  end
   p:SetFrameStrata("MEDIUM")
   p:SetClampedToScreen(true)
   p:SetMovable(true)
   p:EnableMouse(true)
   p:RegisterForDrag("LeftButton")
   p:SetScript("OnDragStart", p.StartMoving)
-  p:SetScript("OnDragStop", p.StopMovingOrSizing)
+  p:SetScript("OnDragStop", function(self)
+    self:StopMovingOrSizing()
+    local l, t = self:GetLeft(), self:GetTop()
+    if type(l) == "number" and type(t) == "number" then LayerSwapDB.panel = { left = l, top = t } end
+  end)
 
   local bg = p:CreateTexture(nil, "BACKGROUND")
   bg:SetAllPoints(p)
@@ -5231,7 +6618,7 @@ local function buildPanel()
       local d = f:CreateTexture(nil, "ARTWORK")
       d:SetTexture(Layer.MEDIA .. "ev_dot")
       d:SetSize(5, 5)
-      d:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 18 + (i - 1) * 7.5, 2)
+      d:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 18 + (i - 1) * 6, 2)   -- placed again for each text (Layer.pipPitch)
       f.pips[i] = d
     end
     f.foot = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
@@ -5252,12 +6639,13 @@ local function buildPanel()
     if not (FOREVER and GameTooltip) then return end
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
     GameTooltip:SetText("Swap layer")
-    GameTooltip:AddLine("The game moves a character to another layer " .. Who.CAP .. " times an hour. LayerSwap counts your swaps and waits when the hour is used up.", 1, 1, 1, true)
-    local left, used, ends = Who.capHand()
-    if left then
-      GameTooltip:AddLine(used .. " of " .. Who.CAP .. " used. Refresh in " .. clock(ends - time()) .. ".", 1, 0.82, 0, true)
-    elseif Who.capLeft() > 0 then
-      GameTooltip:AddLine("Used up. Refresh in " .. clock(Who.capLeft()) .. ".", 1, 0.82, 0, true)
+    GameTooltip:AddLine("The game allows " .. Who.CAP .. " swaps an hour in each zone, and every zone has its own. Only a swap that moves you counts. LayerSwap counts them and waits when this zone is used up.", 1, 1, 1, true)
+    local held = Who.capLeft()
+    if held > 0 then
+      GameTooltip:AddLine(Who.capLine(held), 1, 0.82, 0, true)   -- the zone's ten used, or the game's refusal: as the panel says it
+    else
+      local left, used, ends = Who.capHand()
+      if left then GameTooltip:AddLine(used .. " of " .. Who.CAP .. " used. Refresh in " .. clock(ends - time()) .. ".", 1, 0.82, 0, true) end
     end
     GameTooltip:Show()
   end)
@@ -5393,7 +6781,13 @@ local function buildPanel()
     refresh()
     self.ticker = self.ticker or C_Timer.NewTicker(1, refresh)
   end)
+  -- the host line's See all (Host.helpedText)
+  if p.SetHyperlinksEnabled then p:SetHyperlinksEnabled(true) end
+  p:SetScript("OnHyperlinkClick", function(_, link)
+    if link == Host.HELPED_LINK then Host.helpedAll = true; refresh() end
+  end)
   p:SetScript("OnHide", function(self)
+    Host.helpedAll = nil   -- See all again at the next opening
     if self.ticker then self.ticker:Cancel(); self.ticker = nil end
     if self.raised then self.raised = nil; self:SetFrameStrata("MEDIUM") end   -- opened from the options page
   end)
@@ -5477,13 +6871,18 @@ function Layer.eventNow(now)
   local left = Who.capLeft()
   if left > 0 then
     local c, tag = Who.capRecord(), clock(left)
-    if c and type(c.hold) == "number" and time() < c.hold and not c.unsure then
+    if c and type(c.hold) == "number" and time() < c.hold and not c.unsure and not c.full and c.maybe then
+      return { icon = "ev_wait", col = "warn", head = "The game did not move you", tag = tag, foot = "Back in " .. tag,
+        body = "A host on another layer invited you, and the game did not move you. LayerSwap waits a short while here"
+          .. " before it asks again. Another zone may work now." }
+    end
+    if c and type(c.hold) == "number" and time() < c.hold and not c.unsure and not c.full then
       return { icon = "ev_wait", col = "warn", head = "The game did not move you", tag = tag, foot = "Back in " .. tag,
         body = "A host on another layer invited you, and the game did not move you: it allows " .. Who.CAP
-          .. " swaps an hour, and LayerSwap had not counted them all." }
+          .. " swaps an hour in a zone, and this zone's are used. Another zone has its own." }
     end
-    return { icon = "ev_wait", col = "warn", head = "No swaps left for now", tag = tag, foot = "Back in " .. tag, used = "full",
-      body = "The game moves a character " .. Who.CAP .. " times an hour, and yours are used. LayerSwap waits, so no host invites you for nothing." }
+    return { icon = "ev_wait", col = "warn", head = "No swaps left in this zone", tag = tag, foot = "Back in " .. tag, used = "full",
+      body = "The game allows " .. Who.CAP .. " swaps an hour in a zone, and this zone's are used. LayerSwap waits here, so no host invites you for nothing. Another zone has its own." }
   end
   if swapGroup or (swap and swap.joinedAt) then return nil end
   local text = swapState(now, true)
@@ -5496,6 +6895,11 @@ function Layer.eventNow(now)
   elseif text == "Dead" then
     return { icon = "ev_info", col = "warn", head = "Why Swap layer is off",
       body = "LayerSwap asks for no swap while you are dead or a ghost - a swap is no way around players waiting at your corpse. Swap layer works again once you are alive." }
+  elseif text == Layer.READING then
+    -- 1.14.59 (a user on CurseForge, 25 Nov 2026: why read the layer first?): the number from a creature near you is
+    -- what tells a host on your own layer apart, so none is asked for nothing
+    return { icon = "ev_info", col = "warn", head = "Why Swap layer is off",
+      body = "LayerSwap first reads your layer from a creature near you, so no host on your own layer is asked. It takes a few seconds - target or mouse over any NPC to speed it up." }
   elseif Who.fightLeft(now) then
     local left = Who.fightLeft(now)
     return { icon = "ev_info", col = "warn", head = "Why Swap layer is off", tag = left ~= true and clock(math.ceil(left)) or nil,
@@ -5505,12 +6909,34 @@ function Layer.eventNow(now)
   if e then return e end   -- a happening past its first minute, with nothing above to say
   if swap and not swap.joinedAt and not swap.inviter and not swap.want
      and now - swap.at > Who.ttl() and now - swap.at <= Who.ttl() + Layer.EVENT_FOR then
+    -- 1.14.64 (a user on CurseForge, 29 Nov 2026: invites declined without saying why): when the hosts that invited
+    -- were all ones the game marked as on our layer, the box says that, not "no host answered"
+    -- (not after a host's invite declined for a fight or a death: that host may have stood on another layer)
+    local n = swap.sameDeclined or 0
+    if n > 0 and not swap.unfitDeclined then
+      local run = Who.sameRun and Who.sameRun.n >= Who.SAME_RUN_SAY
+      local todo = run and "Most players here seem to share your layer - try another zone."
+        or (swap.where == "direct" and Who.more(swap.who)) and "Try another zone, or click Swap layer to ask other hosts here."
+        or "Try another zone, or try again later."
+      return { icon = "ev_same", col = "warn", head = n == 1 and "A host was on your layer" or "Hosts were on your layer",
+        body = "LayerSwap declined " .. (n == 1 and "an invite from a host" or (n .. " invites from hosts"))
+          .. " the game marked as on your layer, and no host on another layer answered. " .. todo }
+    end
     return { icon = "ev_info", col = "info", head = "No host answered",
       body = "Nobody who could move you answered. Hosts are players with LayerSwap and Host on - a busier zone has more of them." }
   end
   return nil
 end
 
+-- the room a dot may take beside the foot's text: the box is the panel less its edges, the dots start 18 in, and
+-- PIP_GAP stays clear before the text. From PIP_MAX (a 5 px dot) down to PIP_MIN (a 3 px one); less is no row of dots
+Layer.PIP_MAX, Layer.PIP_MIN, Layer.PIP_GAP = 6, 4, 8
+function Layer.pipPitch(f)
+  local ok, tw = pcall(f.foot.GetStringWidth, f.foot)
+  if not ok or isSecret(tw) or type(tw) ~= "number" then tw = 0 end
+  local room = (PANEL_W - PAD * 2) - 18 - tw - Layer.PIP_GAP
+  return math.max(0, math.min(Layer.PIP_MAX, math.floor(room / #f.pips)))
+end
 function Layer.paintEvent(p, e)
   local f = p.ev
   if not e then f:Hide(); return end
@@ -5522,18 +6948,39 @@ function Layer.paintEvent(p, e)
   f.tag:SetTextColor(r, g, b)
   local body = e.body
   if e.leaving ~= nil then
-    body = body .. (not e.leaving and " You can leave the group - the layer stays."
+    body = body .. (not e.leaving and ((swapGroup or IsInGroup()) and " You can leave the group - the layer stays." or " The layer stays.")
       or swapGroup and " LayerSwap leaves the group for you." or " LayerSwap left the group - the layer stays.")
   end
   f.body:SetText(body)
-  local n = (e.used == "full" and Who.CAP) or (e.used and Who.capUsed()) or nil
+  -- 1.14.64: the count is the zone's, and a note stands for minutes: one about another zone (e.zone, set where the
+  -- note is made) shows no count here - the dots and the foot would be this zone's, under that zone's news
+  local here = e.zone == nil or e.zone == Who.capZone()
+  local n = (e.used == "full" and Who.CAP) or (e.used and here and Who.capUsed()) or nil
   if n == 0 then n = nil end
+  -- 1.14.64 (Adam, 29 Nov 2026, a picture of "Swap 16 of 16 this hour" lying over the last dots: "ret saa tekst ikke
+  -- flettes med andet ... men der stadig er plads indenfor rammerne"): the dots take the room the foot's text leaves,
+  -- measured as it is drawn in the player's font. Where the long text leaves too little, the short one stands; where
+  -- even that does, the text stands alone. Nothing lies over anything, and nothing leaves the box.
+  local long = e.foot or (n and e.used == true and ("Swap " .. n .. " of " .. Who.CAP .. " in this zone"))
+    or (n and e.used == "same" and (n .. " of " .. Who.CAP .. " used in this zone")) or ""
+  local short = e.foot or (n and e.used == true and ("Swap " .. n .. " of " .. Who.CAP))
+    or (n and e.used == "same" and (n .. " of " .. Who.CAP .. " used")) or ""
+  f.foot:SetText(long)
+  local pitch = Layer.pipPitch(f)
+  if n and pitch < Layer.PIP_MIN and short ~= long then
+    f.foot:SetText(short)
+    pitch = Layer.pipPitch(f)
+  end
+  local fits = pitch >= Layer.PIP_MIN
   for i, d in ipairs(f.pips) do
-    d:SetShown(n ~= nil)
+    d:SetShown(n ~= nil and fits)
+    if fits then
+      d:SetSize(pitch - 1, pitch - 1)
+      d:ClearAllPoints()
+      d:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 18 + (i - 1) * pitch, 2)
+    end
     if n and i <= n then d:SetVertexColor(r, g, b); d:SetAlpha(0.95) else d:SetVertexColor(1, 1, 1); d:SetAlpha(0.18) end
   end
-  f.foot:SetText(e.foot or (n and e.used == true and ("Swap " .. n .. " of " .. Who.CAP .. " this hour"))
-    or (n and e.used == "same" and (n .. " of " .. Who.CAP .. " used this hour")) or "")
   f:Show()
 end
 
@@ -5612,7 +7059,7 @@ refresh = function()
     p.layer:SetText(inst)
     p.detail:SetText("Dungeons and raids have no layers.")
   elseif current then
-    p.layer:SetText(layerLabel(current))
+    p.layer:SetText(Layer.title(current))
     p.detail:SetText(current .. "  -  " .. zone)
   else
     local flying = Layer.flying()
@@ -5668,9 +7115,9 @@ refresh = function()
   if askWaiting(now) then
     p.hostLine:SetText(askLine(now))
   elseif hosting then
-    p.hostLine:SetText(string.format("|cff40ff40Hosting|r: %s asked for inv, %d invited, %d joined.", who, stats.invites, stats.joined))
+    p.hostLine:SetText(string.format("|cff40ff40Hosting|r: %s asked for inv, %d invited, %d joined.%s", who, stats.invites, stats.joined, Host.helpedText()))
   else
-    p.hostLine:SetText(string.format("|cff40ff40Asked for inv|r: %s, %d invited, %d joined.", who, stats.invites, stats.joined))
+    p.hostLine:SetText(string.format("|cff40ff40Asked for inv|r: %s, %d invited, %d joined.%s", who, stats.invites, stats.joined, Host.helpedText()))
   end
   Layer.fit(p)
 end
@@ -5766,11 +7213,11 @@ local function menuItem(i)
   b.age:SetWordWrap(false)
   b:SetScript("OnClick", function(self)
     if not self.enabled then return end
-    -- nil = any layer but this one; the panel may be closed, so the status goes to chat.
-    -- The ask goes out before the menu closes: nothing runs between the click and the send.
-    local result = requestSwap(self.id, "menu")
+    -- nil = any layer but this one. The ask goes out before the menu closes: nothing runs between the click and the
+    -- send. 1.14.49 (Adam, 23 Nov 2026: status in the panel, not chat): the menu opens from the mini bar, which shows
+    -- the ask and a refusal (Dead, In combat, In flight, Next swap) - nothing is said in chat
+    requestSwap(self.id, "menu")
     closeMenu()
-    if result ~= "held" then sayStatus() end
   end)
   menu.items[i] = b
   return b
@@ -5785,7 +7232,7 @@ local function openMenu(anchor)
     rows[#rows + 1] = { text = layerLabel(l.id) .. "  -  " .. l.id, age = agoText(time() - l.last), id = l.id, enabled = true }
   end
   if #seen == 0 and not Layer.private() then rows[#rows + 1] = { text = "Layers you have stood on appear here.", enabled = false } end
-  if current then rows[#rows + 1] = { text = layerLabel(current) .. "  -  you are here", enabled = false } end
+  if current then rows[#rows + 1] = { text = Layer.title(current) .. "  -  you are here", enabled = false } end   -- 1.14.54: no count on private builds
   for i, r in ipairs(rows) do
     local b = menuItem(i)
     b.id, b.enabled = r.id, r.enabled
@@ -5876,7 +7323,7 @@ local function miniStatus(now)
     if r then line = MINI_AMBER .. "Refresh " .. (r == "soon" and "soon" or ("in " .. r)) .. "|r" end
   end
   if not line and Host.pauseWhy() then
-    local lock = Host.lockClock() or Host.restClock()
+    local lock = (Host.pauseWhy() == "after your swap" and Host.afterSwapClock()) or Host.lockClock() or Host.restClock()
     line = MINI_AMBER .. "Paused" .. (lock and (" " .. lock) or "") .. "|r"
   end
   if not line then
@@ -5960,7 +7407,7 @@ end
 refreshMini = function()
   if not mini or not mini:IsShown() then return end
   local state, line = miniStatus(GetTime())
-  local name = Layer.instance() or (current and layerLabel(current)) or (Layer.flying() and Layer.FLIGHT) or "Detecting..."
+  local name = Layer.instance() or (current and Layer.title(current)) or (Layer.flying() and Layer.FLIGHT) or "Detecting..."
   local one = miniOneLine()
   mini.text:SetText(one and (name .. "   " .. line) or name)
   mini.status:SetText(one and "" or line)
@@ -6363,18 +7810,22 @@ do
       if not stay then y = y - 48 - noteHeight end
     end
     -- Host: the same switch as the panel's Host button and /ls host; off lasts until the logout (1.14.7)
-    check("Host", "Host", "Invites players who ask for a layer, while you are alone. Off lasts until you log out.",
+    check("Host", "Host", "Invites players who ask for a layer, while you are alone. Off lasts until you log out; a swap turns it on for 4 min.",
       function() return hosting end,
       function(on) if on ~= hosting then setHosting(on) end end)
-    if FOREVER then
+    if Host.combatHere then
       -- Pause hosting in combat (1.14.22; on to start and 5 min after the fight from 1.14.33): see Host.paused.
-      -- 1.14.42: WoW Forever only, so on its page only
-      check("CombatPause", "Pause hosting in combat", "No invites while you are in combat and for " .. Host.restText() .. " after.",
+      -- 1.14.42: WoW Forever only, so on its page only; 1.14.59: Classic Era and TBC Anniversary too (Host.combatHere)
+      check("CombatPause", Host.BOX, Host.bigOnly
+          and ("No invites while you fight an elite, a rare, a boss or a player, and for " .. Host.restText() .. " after.")
+          or ("No invites while you are in combat and for " .. Host.restText() .. " after."),
         Host.combatPause,
         function(on)
           LayerSwapDB.combatPause = on and true or false
           log("combatPause", on and "on" or "off")
         end, true)
+    end
+    if FOREVER then
       -- Skip askers near you (1.14; a user on CurseForge, 23 Oct 2026, farming a spot with Host
       -- on). Off to start. The notes say what gets past it: another host in the zone, a whisper (invited before the
       -- box is read, claimThenInvite), and that an ask without a position is skipped too (see Near.check).
@@ -6396,13 +7847,28 @@ do
         end,
         function(v) return v .. " yards" end)
       y = y - 8   -- hosting above, swapping below
-      -- Your guild last (1.14.25; Adam, 15 Nov 2026): on to start; see Who.guildFallback
-      check("GuildLast", "Your guild last", "For Swap layer only: your guild is asked last, when no one else invites.",
+      -- Your guild last (1.14.25; Adam, 15 Nov 2026): on to start; see Who.guildFallback. 1.14.59: a short note, as
+      -- Auto leave stands beside it
+      check("GuildLast", "Your guild last", "Asked last, when no one else invites.",
         Who.guildFallback,
         function(on)
           if on then LayerSwapDB.guildLast = nil else LayerSwapDB.guildLast = false end
           log("guildLast", on and "on" or "off")
         end, true)
+      -- Auto leave (1.14.59, see Layer.autoLeave): on to start, beside Your guild last, so the page is no longer
+      check("AutoLeave", "Auto leave", "Leaves the host's group 6 s after a swap.",
+        Layer.autoLeave,
+        function(on)
+          LayerSwapDB.stayInGroup = (not on) or nil
+          log("autoLeaveOption", on and "on" or "off")
+          -- unticked while a host's group waits to be left: that group is the player's to leave too; ticked again
+          -- while the player stays in such a group, it is left as after a move (1.14.22)
+          if not on and held and held.auto then held.auto, held.manual = nil, true
+          elseif on and held and held.manual and swapGroup then
+            log("autoLeave", held.host, held.to, "ticked")
+            Layer.leaveSoon(held, GetTime())
+          end
+        end, true, 344)
     end
     y = y - 8   -- the looks below
     check("MiniBar", "Mini bar", "The small bar with your layer. Click it to open the panel.",
@@ -6432,6 +7898,13 @@ do
       end, true)
     check("Minimap", "Minimap button", "Left-click opens the panel, right-click a menu.",
       minimapShown, function(on) if on ~= minimapShown() then toggleMinimap() end end, true)
+    -- 1.14.50: the game's group lines of a swap in chat (Host.quietLine), off to start
+    check("SwapLines", "Swap lines in chat", "The game's invite and group lines of a swap.",
+      Host.swapLines,
+      function(on)
+        LayerSwapDB.swapLines = on and true or nil
+        log("swapLines", on and "on" or "off")
+      end, true, 344)
     -- Panel edges (1.14.22; Adam, 14 Nov 2026): the thin line around the panel, shown to start
     check("PanelEdges", "Panel edges", "The thin line around the panel.",
       Layer.panelEdges,
@@ -6531,6 +8004,7 @@ do
       end
       self.armed = nil
       LayerSwapDB.hostForced, LayerSwapDB.hostForcedSwap = nil, nil   -- Host on as a new install has it: the player's (1.14.25)
+      LayerSwapDB.hostOn = nil   -- 2 Dec 2026: nor the 4 min of Host after a swap - it stays on
       if not hosting then setHosting(true) end
       if Near.on() then log("near", "off") end
       if not Host.combatPause() then log("combatPause", "on") end
@@ -6539,6 +8013,13 @@ do
       LayerSwapDB.guildLast = nil
       LayerSwapDB.newOnly, LayerSwapDB.skipNear, LayerSwapDB.skipNearYards, LayerSwapDB.miniBackground = nil, nil, nil, nil
       LayerSwapDB.autoLeave = nil
+      if not Layer.autoLeave() then log("autoLeaveOption", "on") end
+      LayerSwapDB.stayInGroup = nil
+      -- Auto leave on again while the player stays in a host's group it kept: left as after a move (1.14.22)
+      if held and held.manual and swapGroup then
+        log("autoLeave", held.host, held.to, "reset")
+        Layer.leaveSoon(held, GetTime())
+      end
       if not Layer.selfRead() then log("selfRead", "on") end
       LayerSwapDB.selfRead = nil
       if miniOneLine() then log("miniOneLine", "off") end
@@ -6547,6 +8028,8 @@ do
       LayerSwapDB.miniSwap = nil
       if Layer.miniTurned() then log("miniTurned", "off") end
       LayerSwapDB.miniTurned = nil
+      if Host.swapLines() then log("swapLines", "off") end
+      LayerSwapDB.swapLines = nil
       if mini then layoutMini(mini) end
       applyMiniBackground()
       LayerSwapDB.panelBackground = nil
@@ -6599,7 +8082,7 @@ local function setupMinimap()
     end,
     OnTooltipShow = function(tt)
       tt:AddLine("LayerSwap")
-      tt:AddLine((current and layerLabel(current) or (Layer.flying() and Layer.FLIGHT) or "Detecting...") .. (hosting and "   |cff40ff40Host on|r" or ""), 1, 1, 1)
+      tt:AddLine((current and Layer.title(current) or (Layer.flying() and Layer.FLIGHT) or "Detecting...") .. (hosting and "   |cff40ff40Host on|r" or ""), 1, 1, 1)
       tt:AddLine("Left-click: the panel.  Right-click: settings.", 0.7, 0.7, 0.7)
     end,
   })
@@ -6625,12 +8108,12 @@ local function autoLeave(joined)
       -- 1.14.45: nothing held - said once, and Swap layer is ready again
       Layer.note({ icon = "ev_wait", col = "warn", head = "The game did not move you",
         body = "A host invited you, and the game did not move you. It allows " .. Who.CAP
-          .. " swaps an hour - if yours are used, it moves you again once the hour is over. Click Swap layer to try again." })
+          .. " swaps an hour in a zone - if this zone's are used, another zone has its own. Click Swap layer to try again." })
       setNotice("The game did not move you. Click Swap layer to try again.", 60)
     end
     if IsInGroup() then pcall(leaveParty) end
     leftInfo = { at = GetTime(), layer = current }
-    swapGroup, swap = false, nil
+    swapGroup, swap, Host.leftSwapAt = false, nil, GetTime()   -- (1.14.50: the game's "You leave the group" comes after)
     C_Timer.After(2, function() log("leftCheck", IsInGroup() and "still in a group" or "out") end)
     panel = panel or buildPanel()
     if not panel:IsShown() then panel:Show() end
@@ -6643,10 +8126,11 @@ local function autoLeave(joined)
   end
   local only = not joined.elsewhere and onlyLayerHere()
   log("autoLeave", joined.inviter, current,
-    joined.elsewhere and ("in " .. joined.elsewhere) or (joined.refreshed and "world refreshed, same layer") or "on our layer",
+    joined.elsewhere and ("in " .. joined.elsewhere) or (joined.refreshed and "world refreshed, same layer")
+      or (joined.pulled and "the game moved the host to us") or "on our layer",
     only and "the only layer seen in this zone" or nil)
   if IsInGroup() then pcall(leaveParty) end
-  swapGroup, swap = false, nil
+  swapGroup, swap, Host.leftSwapAt = false, nil, GetTime()   -- (1.14.50: the game's "You leave the group" comes after)
   C_Timer.After(2, function() log("leftCheck", IsInGroup() and "still in a group" or "out") end)
   -- 1.14.41: the game showed this host with us (swap.sameMark), so the number it answered with is our layer's too.
   -- Where ours is one read off a creature - nobody else holds it - the host's is taken once the request is over (it
@@ -6658,7 +8142,13 @@ local function autoLeave(joined)
   -- host that moved us (Who.MOVER_FOR), and its invite is named as one from our layer (sameHosts, above).
   local said = joined.sameMark and joined.inviter and joined.replies and joined.replies[joined.inviter]
   local zoneNow = zoneOf("player")
-  if said and said.layer and zoneNow and said.zone == tostring(zoneNow) and not Layer.same(said.layer, current) then
+  if joined.pulled then
+    -- 1.14.61: the game moved this host over to us (swap.pulled). The number it answered with is of the layer it came
+    -- from: taking it for ours would name that layer in our requests, and keep out the very hosts that can move us.
+    -- Ours stays, and the host is left out as long as one that moved us - it stands with us now. Also with our own
+    -- layer unread (after a zone border): where the numbers are private a mover is left out whatever its layer.
+    if joined.inviter then Who.avoidHost(joined.inviter, current or "unread", Who.MOVER_FOR) end
+  elseif said and said.layer and zoneNow and said.zone == tostring(zoneNow) and not Layer.same(said.layer, current) then
     if Layer.taken and Layer.same(Layer.taken, current) then
       Who.avoidHost(joined.inviter, current, Who.MOVER_FOR)
       log("numberKept", joined.inviter, current, said.layer)
@@ -6683,29 +8173,48 @@ local function autoLeave(joined)
   leftInfo = { at = GetTime(), layer = current }   -- after the number is settled: the group LayerSwap is leaving now
   local line, chat
   if joined.elsewhere then
-    line = host .. " was in " .. joined.elsewhere .. ". Click Swap layer again."
+    line = "The player was in " .. joined.elsewhere .. ". Click Swap layer again."
     chat = host .. " was in " .. joined.elsewhere .. " and did not move you. LayerSwap left the group - click Swap layer in the panel to ask again."
   elseif joined.refreshed then
-    line = host .. " did not move you. Click Swap layer to ask again."
-    chat = host .. " did not move you: the game refreshed the world, and you are on the same layer. LayerSwap left the group - click Swap layer in the panel to ask again."
+    line = "The player did not move you. Click Swap layer to ask again."
+    chat = host .. " did not move you: the game refreshed the world, and you are on the same layer. LayerSwap left the group"
+      .. ((FOREVER and Who.capLeft() > 0) and "." or " - click Swap layer in the panel to ask again.")   -- not with the zone used up
+  elseif joined.pulled then
+    line = "The game moved the player to you instead. Click Swap layer to ask again."
+    chat = host .. " came from another layer, but the game moved " .. host .. " to yours instead of moving you. LayerSwap left the group"
+      .. ((FOREVER and Who.capLeft() > 0) and "." or " - click Swap layer in the panel to ask again.")   -- not with the hour used up
   elseif only then
-    line = host .. " was on your layer, the only one seen here."
+    line = "The player was on your layer, the only one seen here. Try a busier zone."
     chat = host .. " was on your layer, so nothing changed. Only one layer has been seen in " .. only
       .. " - it may have just one right now, so try a busier zone. LayerSwap left the group."
   else
-    line = host .. " was on your layer. Click Swap layer to ask again."
+    line = "The player was on your layer. Click Swap layer to ask again."
     chat = host .. " was on your layer, so nothing changed. LayerSwap left the group - click Swap layer in the panel to ask again."
   end
   -- 1.14.42: the event box (game build 71037 only - Layer.note)
   if joined.elsewhere then
-    Layer.note({ icon = "ev_info", col = "info", head = "Host in another zone", used = "same",
-      body = host .. " was in " .. joined.elsewhere .. ", so the game did not move you and no swap was used. Click Swap layer to ask again." })
+    Layer.note({ icon = "ev_info", col = "info", head = "Host in another zone", used = "same", zone = Who.capZone(),
+      body = "The player was in " .. joined.elsewhere .. ", so the game did not move you. It cost you no swap. Click Swap layer to ask again." })
+  elseif joined.refreshed then
+    -- the game moved us and the layer read since is the one asked from: the move is one of the zone's (Who.capMoved)
+    Layer.note({ icon = "ev_same", col = "warn", head = "Still on the same layer", used = "same", zone = Who.capZone(),
+      body = "The game refreshed the world, and you are on the same layer as before."
+        .. ((FOREVER and Who.capLeft() > 0) and "" or " Click Swap layer to ask another host.") })
+  elseif joined.pulled then
+    -- the game does this when it will not move the guest - with the zone's swaps used up in 8 of the 10 joins the
+    -- logs hold (29 Nov 2026: 4 of 5) - so the box names the limit as the refusal's does, and asks for a click only
+    -- while none is held. It is no proof: nothing is held on it, and it costs no swap
+    Layer.note({ icon = "ev_same", col = "warn", head = "The game moved the host", used = "same", zone = Who.capZone(),
+      body = "The player came from another layer, but the game moved them to you instead. It allows " .. Who.CAP
+        .. " swaps an hour in a zone - if this zone's are used, another zone has its own."
+        .. ((FOREVER and Who.capLeft() > 0) and "" or " Click Swap layer to try again.") })
   else
-    Layer.note({ icon = "ev_same", col = "warn", head = "The host was on your layer", used = "same",
-      body = host .. " stood on your layer, so the game had nothing to move and no swap was used. Click Swap layer to ask another host." })
+    Layer.note({ icon = "ev_same", col = "warn", head = "The host was on your layer", used = "same", zone = Who.capZone(),
+      body = "The player stood on your layer, so the game had nothing to move. It cost you no swap. Click Swap layer to ask another host." })
   end
-  setNotice(line, 60)
-  say(chat)
+  -- where the zone is held the panel shows the wait, not "ask again"
+  if not (FOREVER and Who.capLeft() > 0) then setNotice(line, 60) end
+  if not FOREVER then say(chat) end   -- 2 Dec 2026: Forever says it in the panel and the event box, as every other verdict
   panel = panel or buildPanel()
   if not panel:IsShown() then panel:Show() end
   refresh()
@@ -6718,7 +8227,7 @@ local function warnInvite(name, seen, ago)
   local where = seen.elsewhere and ("was in " .. seen.elsewhere) or "was on your layer"
   log("sameHostAgain", name, current, seen.elsewhere or "same layer", ago)
   say(name .. " " .. where .. " " .. ago .. " - decline and wait for another host.")
-  setNotice(name .. " " .. where .. " " .. ago .. ". Decline and wait for another host.", 30)
+  setNotice("This player " .. where .. " " .. ago .. ". Decline and wait for another host.", 30)
   refresh()
 end
 
@@ -6754,6 +8263,108 @@ end
 
 local onEnterWorld   -- below the handler: login or reload, and the login line
 
+-- 24 Nov 2026, measured only (Adam: the invite's window comes a moment after its sound): how long LayerSwap's own work on
+-- an invite takes, whether the game's window was already up when it ran, and how long until the next frame (the work of
+-- every addon in that frame). Logged as inviteFrame; nothing said, nothing changed.
+function Host.popupUp()
+  if type(StaticPopup_Visible) ~= "function" then return nil end
+  local ok, v = pcall(StaticPopup_Visible, "PARTY_INVITE")
+  if not ok then return nil end
+  return v and true or false
+end
+-- 2 Dec 2026: the invite of our ask's host, declined by the player or run out - its window is gone and no group came:
+-- the ask is told so (inviter cleared, as for an invite LayerSwap declined), so the panel no longer says "Accept to
+-- swap" and the button no longer Stop asking for two minutes
+Who.INVITE_GONE = 3
+function Who.watchInvite(name)
+  if not C_Timer.NewTicker then return end
+  local s, gone, t = swap, 0, nil
+  t = C_Timer.NewTicker(1, function()
+    if swap ~= s or s.joinedAt or s.inviter ~= name or s.inviterSeen or (IsInGroup and IsInGroup()) then t:Cancel(); return end
+    if Host.popupUp() == false then gone = gone + 1 else gone = 0 end
+    if gone >= Who.INVITE_GONE then
+      t:Cancel()
+      s.inviter, s.inviterSeen = nil, true
+      log("invited", name, "declined by the player or run out")
+      refresh()
+    end
+  end, SWAP_TTL)
+end
+function Host.inviteFrame(name, t0, upBefore, quiet)
+  if not t0 then log("inviteFrame", name or "?", "no clock"); return end
+  local ours = debugprofilestop() - t0
+  local before = upBefore == nil and "window unread" or (upBefore and "window up before us" or "window not up before us")
+  if quiet then before = before .. " (quiet)" end   -- 1.14.67: its sound was off
+  C_Timer.After(0, function()
+    local up = Host.popupUp()
+    log("inviteFrame", name or "?", string.format("ours %.1f ms, next frame %.0f ms", ours, debugprofilestop() - t0),
+      before .. ", " .. (up == nil and "unread" or (up and "up" or "not up")) .. " the next frame")
+  end)
+end
+
+-- 1.14.57 (Adam, 25 Nov 2026: "kan vi goere afvisninger mere smooth" - an invite LayerSwap declines still sounded): the
+-- game's own handler plays the invite's sound and opens its window before LayerSwap hears of the invite, and it cannot
+-- be put behind LayerSwap (25 Nov: two frames without a name take the event; registered again they kept their place).
+-- 1.14.67 (Adam, 30 Nov - 1 Dec 2026: "der kommer stadig de der decline lyde ... men stadig ikke leje for meget i
+-- spillerens settings", then "det var stille det virker"): what still sounded was the click of the game's windows -
+-- SoundKit 850 as the invite's window opened and 851 as LayerSwap closed it (GameDialogMixin:OnShow/OnHide,
+-- Blizzard_StaticPopup_Game GameDialog.lua, forever branch 1.60.1.71139). While our ask waits for an invite:
+-- - the invite window's own sound is taken away (StaticPopup_Show plays StaticPopupDialogs.PARTY_INVITE.sound as it
+--   opens the window, and nothing after that read writes anything, so the change taints no window), in place of
+--   1.14.57's mute of its file;
+-- - the two click files are muted. That quiets every window's click for those seconds, nothing else.
+-- An invite LayerSwap keeps gets its sound from LayerSwap, right after; a declined one makes no sound. No setting is
+-- touched. The ask over (a join, or SWAP_TTL), all is the game's again; the clicks' mute is kept in the saved variables
+-- while on, so a login after a crash mid-ask lifts it, and a /reload gives the game its own table back.
+Host.INVITE_SOUND = 567451   -- the file 1.14.57-1.14.66 muted: a mute they left is lifted at login
+function Host.askOpen(now)
+  return FOREVER and swap ~= nil and not swap.joinedAt and now - swap.at <= SWAP_TTL
+end
+function Host.inviteInfo()
+  local d = type(StaticPopupDialogs) == "table" and StaticPopupDialogs.PARTY_INVITE
+  return type(d) == "table" and d or nil
+end
+Host.CLICK_FILES = { 567490, 567464 }   -- SoundKit 850 IG_MAINMENU_OPEN, 851 IG_MAINMENU_CLOSE (wago.tools, 1.60.1.71139)
+function Host.muteClicks(on)
+  local fn = on and MuteSoundFile or UnmuteSoundFile
+  if type(fn) ~= "function" then return end
+  for _, id in ipairs(Host.CLICK_FILES) do pcall(fn, id) end
+  if type(LayerSwapDB) == "table" then LayerSwapDB.clicksMuted = on and true or nil end
+end
+-- the window's sound off (on) or back. Host.inviteKit holds what the window had: nil when another addon had already
+-- silenced it, and a change another addon makes meanwhile is left as it is
+function Host.setMute(on)
+  if (on and true or false) == (Host.muted == true) then return end
+  local d = Host.inviteInfo()
+  if not d then return end
+  if on then
+    Host.inviteKit = d.sound
+    d.sound = nil
+    Host.muted = true
+    Host.muteClicks(true)
+  else
+    if d.sound == nil then d.sound = Host.inviteKit end
+    Host.muted, Host.inviteKit = nil, nil
+    Host.muteClicks(false)
+  end
+end
+function Host.muteForAsk()
+  if not FOREVER or not Host.inviteInfo() then return end
+  Host.setMute(true)
+  if Host.muteTicking then return end
+  Host.muteTicking = true
+  local function tick()
+    if not Host.askOpen(GetTime()) then Host.setMute(false); Host.muteTicking = nil; return end
+    C_Timer.After(0.5, tick)
+  end
+  C_Timer.After(0.5, tick)
+end
+-- an invite LayerSwap keeps while the window is quiet: its sound, as the game would have played it
+function Host.keptInvite()
+  if not Host.muted or Host.inviteKit == nil or type(PlaySound) ~= "function" then return end
+  pcall(PlaySound, Host.inviteKit)
+end
+
 local f = CreateFrame("Frame")
 for _, ev in ipairs({ "PLAYER_LOGIN", "PLAYER_LOGOUT", "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA",
                       "CHAT_MSG_CHANNEL", "CHAT_MSG_WHISPER", "CHAT_MSG_GUILD", "CHAT_MSG_SYSTEM", "UI_ERROR_MESSAGE",
@@ -6767,7 +8378,7 @@ for _, ev in ipairs({ "PLAYER_LOGIN", "PLAYER_LOGOUT", "PLAYER_ENTERING_WORLD", 
                       "CHANNEL_COUNT_UPDATE", "CHANNEL_ROSTER_UPDATE", "WHO_LIST_UPDATE",
                       "CHAT_MSG_CHANNEL_NOTICE", "CHAT_MSG_CHANNEL_NOTICE_USER", "CHANNEL_PASSWORD_REQUEST",
                       "LOADING_SCREEN_DISABLED", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED",
-                      "PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do
+                      "PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST", "UNIT_NAME_UPDATE" }) do
   local ok = pcall(f.RegisterEvent, f, ev)
   if ev == "LOADING_SCREEN_DISABLED" then Layer.loadEvent = ok end   -- a client without it: the login counts as before
 end
@@ -6776,6 +8387,165 @@ if C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then pcall(C_ChatInfo.Re
 if type(EventRegistry) == "table" and type(EventRegistry.RegisterCallback) == "function" then
   pcall(EventRegistry.RegisterCallback, EventRegistry, "ChatFrame.OnEditBoxPreSendText", function(_, box) Send.preSend(box) end, ADDON)
 end
+-- 1.14.50 (a player on CurseForge, 24 Nov 2026: "constant random invite msg spam in chat", the addon deleted; Adam's
+-- screenshot the same day: as a guest five lines of hosts' invites for one swap - "det er faktisk som gaest chat
+-- spammes"; "en samlet loesning", "Ja, byg det"): one rule for both sides - the game's own group lines that a swap of
+-- LayerSwap's brings stay out of the chat windows while the swap lasts and a moment after, unless the box Swap lines
+-- in chat is on (LayerSwapDB.swapLines). Hidden:
+--   as a guest: "X has invited you", "X invited you ... already in a group" (the other hosts of the same ask) - on
+--   Forever for the names the ask whispered, on Classic from the ask until QUIET_ASK s after it (Host.QUIET_NAME); in
+--   the host's group and QUIET_LEFT s after leaving it: "You leave the group", its joins, leaves and loot;
+--   as a host: a name LayerSwap invited, its join or leave within QUIET_FOR s, or a guest still in (invited, joins,
+--   leaves, declines, already in a group), the loot LayerSwap set (its call within QUIET_LEFT s, or while its Free
+--   for All group stands), and the end of a group that held only LayerSwap's guests.
+-- Never hidden: a name on the friends list or in the guild (Host.known), and anything outside a swap - the loot the
+-- player sets in a group of its own too. The panel still says who invited and the host line counts. The game's own
+-- words are read from the client (its language); a line the client words otherwise is shown.
+-- 1.14.50 (Adam, 24 Nov 2026: "kunne man goere samme maade som vi loeser decline same layer"): on WoW Forever an ask
+-- goes as a hidden whisper to named players, and a LayerSwap host invites only one it reached - so a host's invite
+-- line is hidden only for a name this ask whispered (Host.askNames, QUIET_NAME s), never by the time alone: a friend
+-- or a stranger the ask never reached shows, mid-swap too. On Classic Era and TBC the ask goes to the layer channel,
+-- where anyone may answer: there the time alone, QUIET_ASK s from the ask (the latest host's invite in Adam's logs came
+-- 23 s after it), or while the request runs and its group lasts.
+Host.QUIET_FOR, Host.QUIET_LEFT, Host.QUIET_ASK, Host.QUIET_NAME = 30, 3, 30, 150
+Host.askNames = {}
+function Host.asked(name)
+  local now = GetTime()
+  for key, at in pairs(Host.askNames) do
+    if now - at > Host.QUIET_NAME then Host.askNames[key] = nil end
+  end
+  Host.askNames[name] = now
+end
+function Host.wasAsked(name, now)
+  local full, base = Host.lineName(name)
+  for key, at in pairs(Host.askNames) do
+    if now - at <= Host.QUIET_NAME and (key == full or (string.match(key, "^([^%-]+)") or key) == full or base == key) then return true end
+  end
+  return false
+end
+Host.QUIET_NAMED = { "ERR_INVITE_PLAYER_S", "ERR_JOINED_GROUP_S", "ERR_LEFT_GROUP_S", "ERR_DECLINE_GROUP_S", "ERR_ALREADY_IN_GROUP_S" }
+Host.QUIET_INVITED = { "ERR_INVITED_TO_GROUP_SS", "ERR_INVITED_TO_GROUP_S", "ERR_INVITED_ALREADY_IN_GROUP_SS", "ERR_INVITED_ALREADY_IN_GROUP_S" }
+Host.QUIET_LOOTS = { "ERR_SET_LOOT_GROUP", "ERR_SET_LOOT_FREEFORALL", "ERR_SET_LOOT_MASTER", "ERR_SET_LOOT_NBG",
+                     "ERR_SET_LOOT_PERSONAL", "ERR_SET_LOOT_ROUNDROBIN", "ERR_SET_LOOT_THRESHOLD_S" }
+function Host.swapLines() return LayerSwapDB.swapLines == true end
+-- a chat line without its links, colours and icons: a link keeps its text ("[Name]")
+function Host.plain(t)
+  t = string.gsub(t, "|H.-|h(.-)|h", "%1")
+  t = string.gsub(t, "|c%x%x%x%x%x%x%x%x", "")
+  t = string.gsub(t, "|r", "")
+  t = string.gsub(t, "|T.-|t", "")
+  t = string.gsub(t, "|A.-|a", "")
+  return (string.gsub(t, "^%s+", ""))
+end
+-- the client's own string as a whole-line pattern: %s is the name (or the loot's word), the full stop may be missing
+Host.patterns = {}
+function Host.pattern(key)
+  local g = _G[key]
+  if isSecret(g) or type(g) ~= "string" or g == "" then return nil end
+  local c = Host.patterns[key]
+  if c and c.from == g then return c.p end
+  local t = string.gsub(Host.plain(g), "%.$", "")
+  t = string.gsub(t, "[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0")
+  t = string.gsub(t, "%%%%s", "(.-)")
+  t = "^" .. t .. "%.?$"
+  Host.patterns[key] = { from = g, p = t }
+  return t
+end
+-- the name as the line has it: no brackets, and its first part (Classic writes no realm for one's own)
+function Host.lineName(name)
+  name = string.gsub(name, "^%[(.*)%]$", "%1")
+  return name, string.match(name, "^([^%-]+)") or name
+end
+-- a friend or a guild member: never hidden (the guild's names read at most once a minute)
+function Host.known(name, now)
+  local full, base = Host.lineName(name)
+  if type(C_FriendList) == "table" and type(C_FriendList.GetFriendInfo) == "function" then
+    for _, n in ipairs({ full, base }) do
+      local ok, info = pcall(C_FriendList.GetFriendInfo, n)
+      if ok and info ~= nil and not isSecret(info) then return true end
+    end
+  end
+  if type(IsInGuild) == "function" and IsInGuild() and type(GetNumGuildMembers) == "function" and type(GetGuildRosterInfo) == "function" then
+    if not Host.guildAt or now - Host.guildAt > 60 then
+      Host.guild, Host.guildAt = {}, now
+      local okN, n = pcall(GetNumGuildMembers)
+      for i = 1, (okN and type(n) == "number" and not isSecret(n)) and n or 0 do
+        local ok, g = pcall(GetGuildRosterInfo, i)
+        if ok and type(g) == "string" and not isSecret(g) then
+          Host.guild[g] = true
+          Host.guild[string.match(g, "^([^%-]+)") or g] = true
+        end
+      end
+    end
+    if Host.guild[full] or Host.guild[base] then return true end
+  end
+  return false
+end
+-- a name LayerSwap invited as a host, now or a moment ago
+function Host.quietFor(name, now)
+  local full, base = Host.lineName(name)
+  for key, at in pairs(Host.quiet) do
+    if key == full or (string.match(key, "^([^%-]+)") or key) == full or base == key then
+      if guestSince[key] or now - at <= Host.QUIET_FOR then return true end
+    end
+  end
+  return false
+end
+-- the player's own swap: an ask out or a moment ago (its late invites), and in the host's group or just out of it
+function Host.asking(now)
+  -- (a request left behind by one that ran out or an invite declined is no ask: only SWAP_TTL s from its start)
+  return (swap ~= nil and (swap.joinedAt ~= nil or now - swap.at <= SWAP_TTL)) or Host.inSwapGroup(now)
+    or (Host.askAt ~= nil and now - Host.askAt <= Host.QUIET_ASK)
+end
+-- 2 Dec 2026: the host's group of a swap for QUIET_SWAP s from the join at most, and never once the player keeps it
+-- (Auto leave off): its joins, leaves and loot are the player's group's then
+Host.QUIET_SWAP = 30
+function Host.inSwapGroup(now)
+  return (swapGroup == true and now - joinedGroupAt <= Host.QUIET_SWAP and not (held and held.manual)) or (Layer.swapLeftAt ~= nil and now - Layer.swapLeftAt <= Host.QUIET_LEFT)
+    or (Host.leftSwapAt ~= nil and now - Host.leftSwapAt <= Host.QUIET_LEFT)
+end
+function Host.quietLine(text)
+  if Host.swapLines() or isSecret(text) or type(text) ~= "string" then return false end
+  local t, now = Host.plain(text), GetTime()
+  for _, key in ipairs(Host.QUIET_INVITED) do
+    local p = Host.pattern(key)
+    local name = p and string.match(t, p)
+    if name then
+      if Host.known(name, now) then return false end
+      if FOREVER then return Host.wasAsked(name, now) end
+      return Host.asking(now)
+    end
+  end
+  for _, key in ipairs(Host.QUIET_NAMED) do
+    local p = Host.pattern(key)
+    local name = p and string.match(t, p)
+    if name then
+      return (Host.quietFor(name, now) or Host.inSwapGroup(now)) and not Host.known(name, now)
+    end
+  end
+  for _, key in ipairs(Host.QUIET_LOOTS) do
+    local p = Host.pattern(key)
+    if p and string.match(t, p) then
+      local g = Host.lootGroup
+      -- also the game's own loot lines for the group its invite makes (Group Loot and the threshold, right after it)
+      return (Host.lootCallAt ~= nil and now - Host.lootCallAt <= Host.QUIET_LEFT) or (g ~= nil and not g.back) or Host.inSwapGroup(now)
+        or now - (lastInviteAt or -1000) <= Host.QUIET_LEFT
+    end
+  end
+  local p = Host.pattern("ERR_LEFT_GROUP_YOU")
+  if p and string.match(t, p) then return Host.inSwapGroup(now) end
+  p = Host.pattern("ERR_GROUP_DISBANDED")
+  if p and string.match(t, p) then
+    return Host.onlyOurs == true or (Host.quietEnd ~= nil and now - Host.quietEnd <= Host.QUIET_LEFT) or Host.inSwapGroup(now)
+  end
+  return false
+end
+-- the chat windows' filter: never an error into the chat (a line is shown when anything is off)
+function Host.filterSystem(_, _, text)
+  local ok, hide = pcall(Host.quietLine, text)
+  return ok and hide == true
+end
+
 -- 1.14.4: other players' requests and LayerSwap's channel stay out of the chat windows (Send.filterLine)
 -- 1.14.34 (a user on CurseForge, 18 Nov 2026: "Option to disable chat notifications (e.g: [inv] layer <LS ...>)"; Adam's
 -- list): the requests of other players stay out of the chat windows on Classic Era and TBC too - only lines that end
@@ -6784,6 +8554,7 @@ do
   local add = (ChatFrameUtil and ChatFrameUtil.AddMessageEventFilter) or ChatFrame_AddMessageEventFilter
   if type(add) == "function" then
     pcall(add, "CHAT_MSG_CHANNEL", Send.filterLine)
+    pcall(add, "CHAT_MSG_SYSTEM", Host.filterSystem)   -- 1.14.50: the game's group lines of a swap, both sides
     if FOREVER then
       pcall(add, "CHAT_MSG_CHANNEL_NOTICE", Send.filterNotice)
       pcall(add, "CHAT_MSG_CHANNEL_NOTICE_USER", Send.filterNotice)
@@ -6792,16 +8563,19 @@ do
   end
 end
 
-f:SetScript("OnEvent", function(_, ev, a1, a2, a3, a4, _, _, zoneChannelID, a8, channelBaseName, _, _, a12)
+f:SetScript("OnEvent", function(_, ev, a1, a2, a3, a4, _, a6, zoneChannelID, a8, channelBaseName, _, _, a12)
   if ev == "LOADING_SCREEN_DISABLED" then
     Layer.world(GetTime())
   elseif ev == "PLAYER_REGEN_DISABLED" or ev == "PLAYER_REGEN_ENABLED" then
     Host.combatWatch(ev)
-    if ev == "PLAYER_REGEN_DISABLED" then Who.fightStart() end   -- 1.14.42: nobody new is asked from here on
+    if ev == "PLAYER_REGEN_DISABLED" then
+      Who.fightStart()               -- 1.14.42: nobody new is asked from here on
+      Who.fightInvite("in combat")   -- 1.14.59: nor is a host's invite still on offer taken
+    end
     refresh(); refreshMini()
   elseif ev == "PLAYER_DEAD" or ev == "PLAYER_ALIVE" or ev == "PLAYER_UNGHOST" then
     -- Adam, 21 Nov 2026: dead or a ghost, nobody new is asked (Who.dead); back alive, the button opens again
-    if ev == "PLAYER_DEAD" then Who.fightStart("dead", Who.DEAD_LINE) end
+    if ev == "PLAYER_DEAD" then Who.fightStart("dead", Who.DEAD_LINE); Who.fightInvite("dead") end
     refresh(); refreshMini()
   elseif ev == "NAME_PLATE_UNIT_ADDED" then
     -- measured only (Adam's log of 18 Nov 2026, 11:33: a fresh start, two showings and 0 nameplates of any kind in
@@ -6872,37 +8646,147 @@ f:SetScript("OnEvent", function(_, ev, a1, a2, a3, a4, _, _, zoneChannelID, a8, 
       local why = refusal(text)
       if why then
         for name in pairs(pending) do
-          if string.find(text, name, 1, true) then
+          -- (1.14.50: on Classic the key carries the realm and the game's line names a player of our realm without it)
+          local base = string.match(name, "^([^%-]+)") or name
+          if string.find(text, name, 1, true) or (base ~= name and string.find(text, base .. " ", 1, true) == 1) then
             pending[name], lastInvite[name] = nil, nil
             log("freed", name, why)
+          end
+        end
+      elseif saysGlobal(text, "ERR_DECLINE_GROUP_S") then
+        -- 2 Dec 2026: declined - no longer counted toward a full group; the 60 s before the next invite to it stay
+        for name in pairs(pending) do
+          local base = string.match(name, "^([^%-]+)") or name
+          if string.find(text, name, 1, true) or (base ~= name and string.find(text, base .. " ", 1, true) == 1) then
+            pending[name] = nil
+            log("freed", name, "declined")
           end
         end
       end
     end
   elseif ev == "CHANNEL_COUNT_UPDATE" or ev == "CHANNEL_ROSTER_UPDATE" then
     onChannelCount(ev, a1, a2)
+  elseif ev == "UNIT_NAME_UPDATE" then
+    -- 2 Dec 2026: a party member's name came in - a roster read while it was "Unknown" is read again
+    if not isSecret(a1) and type(a1) == "string" and string.find(a1, "^party%d") and IsInGroup() then onRoster() end
   elseif ev == "GROUP_ROSTER_UPDATE" then
     onRoster()
   elseif ev == "PARTY_LOOT_METHOD_CHANGED" then
     log("loot", "the group's loot is now", Host.lootName(Host.lootMethod()))
   elseif ev == "PARTY_INVITE_REQUEST" then
     local now = GetTime()
+    local t0 = FOREVER and type(debugprofilestop) == "function" and debugprofilestop() or nil
+    local upBefore = FOREVER and Host.popupUp()
+    local quiet = FOREVER and Host.muted == true   -- 1.14.67: the window opened without its sound
+    Who.declineToken = nil   -- 1.14.53: a window closed a frame late is only ever the declined invite's
     local name = not isSecret(a1) and type(a1) == "string" and a1 or nil
+    -- 23 Nov 2026, logged only (Adam: "Lets do it"): the invite's 6th field, the game's own "another shard", measured
+    -- again on the build after the 20 Nov update, against what followed (read_log.py shards()). One reading on 13 Nov
+    -- (build 70938) said "same shard" and still moved us; ten or so swaps here tell whether it can be trusted now.
+    if FOREVER then
+      log("inviteShard", name or "?", isSecret(a6) and "secret" or (a6 == true and "another shard")
+        or (a6 == false and "same shard") or "no field")
+      -- 1.14.61: the mark of an invite for our ask is kept with it, by the inviter's name, for the verdict after the
+      -- join (swap.pulled)
+      if name and swap and not swap.joinedAt and now - swap.at <= SWAP_TTL and not isSecret(a6) and type(a6) == "boolean" then
+        swap.shards = swap.shards or {}
+        swap.shards[string.match(name, "^([^%-]+)") or name] = a6 and "other" or "same"
+      end
+    end
     local seen = name and sameHosts[name]
     if seen and not (current and Layer.same(seen.layer, current) and now - seen.at <= SAME_HOST_TTL) then seen = nil end
     local mins = seen and math.floor((now - seen.at) / 60)
     local ago = mins and (mins < 1 and "a moment ago" or (mins .. " min ago"))
     if seen then warnInvite(name, seen, ago) end
-    if name and swap and not swap.joinedAt and now - swap.at <= SWAP_TTL then   -- 1.14.38: also after the wait of Who.INVITE_WAIT ended
+    -- 1.14.49 (Adam, 23 Nov 2026: "2" - the time saver now, on 9 of 9 readings of the field on build 71037): an
+    -- invite the game itself marks "same shard" during our ask counts as one from a host on our layer - named in the
+    -- panel, never declined (the invite is the player's, 1.10), not asked again for a while, and the search goes on for
+    -- a host on another layer instead of stopping at it
+    local sameShard = FOREVER and not seen and name ~= nil and not isSecret(a6) and a6 == false
+      and swap ~= nil and not swap.joinedAt and now - swap.at <= SWAP_TTL
+    local declined
+    -- 1.14.57: an invite marked another shard shows that this zone has another layer: the run of same-shard hosts ends
+    if FOREVER and not isSecret(a6) and a6 == true then Who.sameRunBreak() end
+    local run = sameShard and Who.sameRunAdd(name, now) or 0
+    local zoneNow = run >= Who.SAME_RUN_SAY and (Layer.zone() or "this zone") or nil
+    if sameShard then
+      log("sameShardInvite", name, current)
+      -- 1.14.53 (Adam, 24 Nov 2026: "ja byg det"): such a host is left out for SAME_SHARD_FOR, not AVOID_FOR's 20 s - at
+      -- the next click it would only invite from our layer again
+      if current then Who.avoidHost(name, current, Who.SAME_SHARD_FOR) end
+      -- 1.14.50 (Adam, 24 Nov 2026: "ja byg det", on 12 of 12 readings, 4 of 4 "same shard"): such an invite is
+      -- declined for the player - the one exception to the rule of 1.10 that the invite is the player's. Never a
+      -- friend or a guild member (Host.known): theirs stays the player's, with the warning
+      local trust = Who.shardTrusted and (swap.sameDeclined or 0) < Who.SAME_DECLINE_MAX
+      if not trust then
+        log("sameShardInvite", name, "left to the player", Who.shardTrusted and (Who.SAME_DECLINE_MAX .. " declined in this ask")
+          or "the mark moved us before this session")
+      end
+      swap.sameShardFrom = swap.sameShardFrom or {}
+      swap.sameShardFrom[name] = true
+      if trust and Who.reached(name) and not Host.known(name, now) and type(DeclineGroup) == "function" then
+        swap.sameDeclined = (swap.sameDeclined or 0) + 1
+        Who.closeInvite()   -- 1.14.53: the window closed once more in the next frame
+        declined, swap.inviterSeen = true, true   -- the status line shows the notice while the ask waits on
+        log("sameShardInvite", name, "declined")
+        -- 1.14.53: what goes on now, as it is - the search still whispering, or only the hosts already asked left
+        local asking = Who.pending and Who.pending.out
+        if zoneNow then
+          log("sameRun", zoneNow, run .. " hosts in a row on our layer")
+          -- Adam, 25 Nov 2026: "det skulle maaske have vaeret forklaret bedre mere simpelt"
+          setNotice("Everyone here seems to be on your layer. Try another zone.", 30)
+        else
+          swap.waitNotice = "A host on your layer invited you - declined. "
+            .. (asking and "Still asking other hosts." or "Waiting for the other hosts that were asked.")
+          setNotice(swap.waitNotice, 30)
+        end
+      else
+        setNotice("This player is on your layer - decline and wait for another host.", 30)
+      end
+    end
+    -- 1.14.59: a host's invite for our ask, in a fight or dead or a ghost - declined (Who.unfit). Only a player our
+    -- ask reached (whispered, or answered it): any other invite stays the player's, as every invite did up to 1.14.50.
+    local forAsk = FOREVER and name ~= nil and swap ~= nil and not swap.joinedAt and now - swap.at <= SWAP_TTL
+      and Who.reached(name)
+    local unfit = forAsk and not declined and Who.unfit()
+    if unfit and type(DeclineGroup) == "function" then
+      Who.closeInvite()
+      declined, swap.inviterSeen, swap.unfitDeclined = true, true, true   -- the status line shows why while the ask waits on, as for a same-shard host
+      log("fightInvite", name, unfit, "declined")
+      setNotice(unfit == "dead" and Who.DEAD_DECLINE or Who.FIGHT_DECLINE, 15, unfit == "dead" and "Dead" or "In combat")
+    end
+    -- 1.14.64: nor is one taken in a zone LayerSwap holds - an ask made next door, and the border crossed while it
+    -- ran. The game would refuse the join, and may move that host over instead (Who.capRefused)
+    if forAsk and not declined and Who.capLeft() > 0 and type(DeclineGroup) == "function" then
+      Who.closeInvite()
+      declined, swap.inviterSeen = true, true
+      log("zoneInvite", name, Who.capZone(), "declined")
+      setNotice(Who.ZONE_DECLINE, 15)
+    end
+    -- 2 Dec 2026: an invite for an ask that already moved us (Who.lateInvite)
+    if FOREVER and not declined and not forAsk and name and Who.lateInvite(name, now) and not Host.known(name, now)
+       and type(DeclineGroup) == "function" and not (IsInGroup and IsInGroup()) then
+      Who.closeInvite()
+      declined = true
+      log("lateInvite", name, "declined", string.format("the swap moved us %.0f s ago", now - Who.done.at))
+      setNotice(Who.LATE_DECLINE, 15)
+    end
+    -- the invite on offer now, if it is our ask's: every new invite replaces the record of the one before (the game
+    -- offers one at a time), so a fight or a death later declines this one and never another player's
+    if FOREVER then Who.liveInvite = (forAsk and not declined) and { name = name, at = now } or nil end
+    if FOREVER and not declined then Host.keptInvite() end   -- 1.14.57: the sound of an invite that stays; a declined one has none
+    if declined then refresh()
+    elseif name and swap and not swap.joinedAt and now - swap.at <= SWAP_TTL then   -- 1.14.38: also after the wait of Who.INVITE_WAIT ended
       -- several hosts may answer one ask (1.14.2: no claims where the notes do not travel): the
       -- first keeps the name, the others are only logged, and the group's leader corrects it
       -- a host known to stand on our layer (seen) keeps the name only until another host invites,
       -- and counts as no answer below: the hub's wait and Ask in General go on (1.14.5)
-      if swap.inviter and not (swap.inviterSeen and not seen) then
+      if swap.inviter and not (swap.inviterSeen and not (seen or sameShard)) then
         log("invited", name, "also", string.format("%.1f s after asking", now - swap.at))
       else
-        swap.inviter, swap.inviterSeen = name, seen and true or nil
-        log("invited", name, string.format("%.1f s after asking", now - swap.at), seen and "known same-layer host" or nil)
+        swap.inviter, swap.inviterSeen = name, (seen or sameShard) and true or nil
+        log("invited", name, string.format("%.1f s after asking", now - swap.at), seen and "known same-layer host" or sameShard and "same shard" or nil)
+        if FOREVER and not swap.inviterSeen then Who.watchInvite(name) end
         -- 1.14.25: a guildmate the search asked for want of anyone else - said why, once
         swap.fromGuild = Who.fromGuild(name)
         if swap.fromGuild then
@@ -6912,7 +8796,7 @@ f:SetScript("OnEvent", function(_, ev, a1, a2, a3, a4, _, _, zoneChannelID, a8, 
             .. ", so your guild was asked - " .. name .. " is one of them. The box Your guild last in the options turns this off.")
         end
       end
-      if not seen then
+      if not (seen or sameShard) then
         -- answered: a new ask may go at once from the place that answered (Send.repeatLeft)
         local l = swap.where and Send.lastAt[swap.where]
         if l then l.invited = true end
@@ -6926,8 +8810,10 @@ f:SetScript("OnEvent", function(_, ev, a1, a2, a3, a4, _, _, zoneChannelID, a8, 
       Who.seenWarn(name)
       refresh()
     end
+    if FOREVER then Host.inviteFrame(name, t0, upBefore, quiet) end
   elseif ev == "GROUP_JOINED" then
     joinedGroupAt = GetTime()
+    Who.liveInvite = nil   -- 1.14.59: the invite on offer was taken
     Who.phase("join")
     Who.phaseSoon("join")
     if not FOREVER then forgetSightings() end   -- no transfer event on Classic to do it
@@ -6937,6 +8823,7 @@ f:SetScript("OnEvent", function(_, ev, a1, a2, a3, a4, _, _, zoneChannelID, a8, 
       swap.joinedAt, swapGroup = GetTime(), true
       watchUntil = GetTime() + 20               -- "Party converted to Raid", who else joins ...
       log("joinedHost", swap.inviter, current)
+      Who.capJoined()   -- 1.14.64: kept for the move or the refusal that follows; the move is what counts (Who.CAP)
       Layer.pending = nil   -- 1.14.15: the next host's group ends the wait of the one before (Layer.copiedAfter)
       -- 1.14.15: the whole id read before the join (Layer.copied) - only where we still stand on the layer
       -- asked from; an ask made in one zone and joined in the next has nothing to compare
@@ -7017,15 +8904,19 @@ f:SetScript("OnEvent", function(_, ev, a1, a2, a3, a4, _, _, zoneChannelID, a8, 
       if held then
         held = nil
         -- (the line that asked a Host-off player to host after a swap is gone since 1.14.22)
-        setNotice("You left the group - you stay on your new layer.", 30)
+        setNotice("You left the group. If the game moves you back, swap again.", 30)
       end
       refresh()
       Layer.swapLeftAt = GetTime()
       if C_Timer and C_Timer.After then C_Timer.After(Layer.SWAP_BLINK, function() Layer.want("the swap") end) end
     end
   elseif ev == "PLAYER_LOGOUT" then
+    Host.setMute(false)   -- 1.14.57: the window's sound back before the logout
     Host.atLogout()
+    Host.keep()       -- 1.14.49: the host's breaks and its Free for All group, for a /reload or a relog
+    Who.keep()        -- 1.14.61: the hosts that moved us, for a /reload or a relog
     Layer.keepOwn()   -- 1.14.41: the number we stand on, for a /reload
+    Layer.keepLeave() -- 2 Dec 2026: the host's group Auto leave was to leave
     if Host.gaps then   -- the session's fights: how many began under 15, 30, 60, 120, 300 s after the one before
       local parts = {}
       for _, s in ipairs(Host.GAPS) do parts[#parts + 1] = "under " .. s .. " s: " .. (Host.gaps["under " .. s] or 0) end
@@ -7048,10 +8939,20 @@ f:SetScript("OnEvent", function(_, ev, a1, a2, a3, a4, _, _, zoneChannelID, a8, 
     log("shard", ev, left and math.floor(left + 0.5) or nil, IsInGroup() and "in a group" or "alone")
     refresh()
   elseif ev == "SHARD_TRANSFER" or ev == "ZONE_CHANGED_NEW_AREA" or ev == "PLAYER_ENTERING_WORLD" then
-    if ev == "PLAYER_ENTERING_WORLD" then Layer.logEviction("entering the world") end
+    if ev == "PLAYER_ENTERING_WORLD" then
+      Layer.logEviction("entering the world")
+      -- 2 Dec 2026: a /reload in a count-down keeps it (the panel's clock and the host's pause, Host.refreshing)
+      if FOREVER and a2 == true and not evictAt and type(GetEvictionTimeRemaining) == "function" then
+        local ok, left = pcall(GetEvictionTimeRemaining)
+        if ok and not isSecret(left) and type(left) == "number" and left > 0 then evictAt = GetTime() + left end
+      end
+    end
     -- the world around the player may be another one now: believe nothing until two
     -- creatures have been seen again
     Layer.pending = nil   -- 1.14.15: after a host's group ended (Layer.keep) - nothing to compare any more
+    -- 1.14.61: an invite's mark was the game's word on the layer and the zone we stood in then: after a move of the
+    -- game's or a zone border it says nothing of a join to come (swap.pulled)
+    if swap and not swap.joinedAt then swap.shards = nil end
     -- 1.14.41: the number kept across a /reload (Layer.restore) ends with a move of the game's, and is no login's
     if ev == "SHARD_TRANSFER" then Layer.dropKept("a move of the game's")
     elseif ev == "PLAYER_ENTERING_WORLD" and a2 ~= true then Layer.dropKept("a login")
@@ -7081,7 +8982,10 @@ f:SetScript("OnEvent", function(_, ev, a1, a2, a3, a4, _, _, zoneChannelID, a8, 
       if swap and swap.joinedAt and not swap.transferAt then
         swap.transferAt = GetTime()
         log("transfer", string.format("%.1f s after joining", swap.transferAt - swap.joinedAt))
-        Who.capMoved()   -- 1.14.38: one of the moves the game allows in the hour
+        -- 1.14.64: the join moved us - one of the zone's (Who.CAP). Not with a zone border crossed since the join: the
+        -- border fires this event too and is no move (Layer.leaveAfterTransfer). A real move at such a border goes
+        -- uncounted - at most one refused request, which sets the count right (Who.capRefused)
+        if not (Who.borderAt and Who.borderAt >= swap.joinedAt - 1) then Who.capMoved() end
         -- a move after the 'same layer' verdict: the verdict was wrong, so it is forgotten (1.10)
         if swap.sameLogged and swap.inviter then sameHosts[swap.inviter] = nil end
         Layer.leaveAfterTransfer()
@@ -7110,6 +9014,7 @@ f:SetScript("OnEvent", function(_, ev, a1, a2, a3, a4, _, _, zoneChannelID, a8, 
         -- A transfer stays out: that is the moment the game itself loads the layer, and the one players felt as stutter
         Layer.wanted = { why = "the zone", at = Who.borderAt }
       end
+      Who.zoneInvite()   -- 1.14.64: no invite is taken into a zone LayerSwap holds
       Host.watch = nil   -- 1.14.27: a border crossed - the next zone's layer proves nothing about a guest
       -- 1.14.15: a zone border crossed in the host's group - the next zone's creatures carry ids of their own,
       -- so the whole id of the join proves nothing any more (the verdicts of 1.14.14 stand there)
@@ -7155,20 +9060,25 @@ f:SetScript("OnEvent", function(_, ev, a1, a2, a3, a4, _, _, zoneChannelID, a8, 
       end
     end
   elseif ev == "PLAYER_LOGIN" then
+    if FOREVER and LayerSwapDB.inviteMuted and type(UnmuteSoundFile) == "function" then pcall(UnmuteSoundFile, Host.INVITE_SOUND) end   -- 1.14.57-1.14.66's own mute, left by a /reload mid-ask
+    LayerSwapDB.inviteMuted = nil
+    if FOREVER and LayerSwapDB.clicksMuted then Host.muteClicks(false) end   -- 1 Dec 2026: the clicks' mute, left by a crash mid-ask
+    LayerSwapDB.clicksMuted = nil
     -- One session per log. The log is read from disk after a /reload, so the session that
     -- was just written is kept one more round instead of being wiped by this login.
     LayerSwapDB.previous = { session = LayerSwapDB.session, log = LayerSwapDB.log }
     LayerSwapDB.log = {}
     -- 1.14.41: the game's build and the file's state as well, so a log tells which it came from (Layer.DEV: until a release)
     local okB, _, gameBuild = pcall(function() return GetBuildInfo() end)
-    LayerSwapDB.session = { started = date("%Y-%m-%d %H:%M:%S"), version = "1.14.45", me = fullName("player"), toc = TOC, restricted = Send.restricted(),
+    LayerSwapDB.session = { started = date("%Y-%m-%d %H:%M:%S"), version = "1.14.69", me = fullName("player"), toc = TOC, restricted = Send.restricted(),
                             build = okB and gameBuild or nil, dev = Layer.DEV,
                             search = Who.can() }
     -- The layers seen survive a /reload and a relog; an hour without a sighting drops one.
     local saved = type(LayerSwapDB.layers) == "table" and LayerSwapDB.layers or {}
     layers, layerCount = {}, 0
     for id, l in pairs(saved) do
-      if type(l) == "table" and type(l.last) == "number" and type(l.n) == "number" and time() - l.last <= LAYER_TTL then
+      if type(l) == "table" and type(l.last) == "number" and type(l.n) == "number" and time() - l.last <= LAYER_TTL
+         and (l.realm == nil or l.realm == Send.realmKey()) then   -- 2 Dec 2026: not another realm's layers
         layers[id] = l
         if l.n > layerCount then layerCount = l.n end
       end
@@ -7187,6 +9097,7 @@ f:SetScript("OnEvent", function(_, ev, a1, a2, a3, a4, _, _, zoneChannelID, a8, 
     LayerSwapDB.layers = layers
     Who.prune()
     Who.pruneAsked()
+    Host.pruneRest()
     Layer.startCensus()
     -- Host is ON from the first login (Adam, 8 Oct 2026: the layer channel held 56 players and 11
     -- asks in 7 minutes, and he was the only host). The saved switch is read here for a /reload;
@@ -7196,6 +9107,8 @@ f:SetScript("OnEvent", function(_, ev, a1, a2, a3, a4, _, _, zoneChannelID, a8, 
     LayerSwapDB.hostAtLogin = nil
     if LayerSwapDB.hostForced then C_Timer.After(5, Host.release) end
     Layer.loginAt = GetTime()
+    Host.unkeep()     -- 1.14.49: the breaks written down at the logout
+    Who.unkeep()      -- 1.14.61: and the hosts that moved us
     -- 1.14.41: the number written down at the logout, should this be a /reload (the handler above knows; Layer.restore)
     local own = LayerSwapDB.own
     LayerSwapDB.own = nil
@@ -7224,7 +9137,11 @@ local entered = false
 onEnterWorld = function(isLogin, isReload)
   if entered then return end
   entered = true
-  if isLogin then LayerSwapDB.hostForced = nil end   -- a real login turns Host on anyway: nothing to undo (1.14.25)
+  if isLogin then LayerSwapDB.hostForced, LayerSwapDB.hostOn = nil, nil end   -- a real login turns Host on anyway: nothing to undo (1.14.25, 1.14.62)
+  -- 1.14.49: LayerSwap's Free for All group kept over the /reload is taken up at once, not at the next roster change
+  -- (so Host off removes its guests as before the /reload)
+  if Host.lootKept then C_Timer.After(2, onRoster) end
+  Layer.leaveKeptCheck()
   if false and isLogin and not hosting then   -- local edit: a login no longer turns Host on
     hosting, LayerSwapDB.hosting = true, true
     log("hosting", "on", "new login")
@@ -7243,6 +9160,12 @@ onEnterWorld = function(isLogin, isReload)
     -- realm that refuses addon chat that is LayerSwap's own channel, never the layer channel.
     C_Timer.After(10, function()
       if not hosting then return end
+      -- 2 Dec 2026: said once for a character - a join the game refuses (ten channels) brought it back at every /reload
+      LayerSwapDB.chanSaid = type(LayerSwapDB.chanSaid) == "table" and LayerSwapDB.chanSaid or {}
+      local me = fullName("player") or "?"
+      if LayerSwapDB.chanSaid[me] then return end
+      local said = say
+      local say = function(text) LayerSwapDB.chanSaid[me] = true; said(text) end
       if Send.restricted() then
         if Send.HUB_ASKS and GetChannelName(Send.HUB) == 0 and not Send.left() and not Send.realmRefused() then
           say("hosting hears General, guild chat and whispers - open the panel (/ls) once to hear LayerSwap's own channel too, where requests go now.")
@@ -7266,7 +9189,10 @@ local function status()
     local ok, why = canInvite()
     say(ok and "ready to invite." or ("not inviting right now: " .. why .. "."))
     if Near.on() then say("skipping askers within " .. Near.yards() .. " yards of you.") end
-    if FOREVER and Host.combatPause() then say("pausing while you are in combat and " .. Host.restText() .. " after (Pause hosting in combat).") end
+    if Host.combatHere and Host.combatPause() then
+      say("pausing while you " .. (Host.bigOnly and "fight an elite, a rare, a boss or a player" or "are in combat") .. " and "
+        .. Host.restText() .. " after (" .. Host.BOX .. ").")
+    end
     if not Send.restricted() and GetChannelName(LAYER_CHANNEL) == 0 then say("you are not in the '" .. LAYER_CHANNEL .. "' channel - type /join " .. LAYER_CHANNEL) end
   end
   if FOREVER then
@@ -7369,6 +9295,9 @@ SlashCmdList["LAYERSWAP"] = function(msg)
   elseif msg == "phase" and FOREVER then
     local line = Who.phase("slash")
     say(line and ("phase: " .. line .. " | you: party shard " .. Who.shard("player")) or "not in a group - nothing to read.")
+  elseif msg == "watch" and FOREVER then
+    LayerSwapDB.groupWatch = not LayerSwapDB.groupWatch or nil
+    say("group log " .. (LayerSwapDB.groupWatch and "on" or "off") .. ".")
   elseif msg == "spot" and FOREVER then
     -- where the game says you stand, logged raw (1.14): the reading behind Skip askers near you
     local room = #(LayerSwapDB.log or {}) < LOG_MAX
@@ -7381,8 +9310,18 @@ SlashCmdList["LAYERSWAP"] = function(msg)
         .. (room and "Logged; /reload saves it to disk." or "Not logged: the log is full."))
     end
   else
-    say("/ls - open the panel   |   /ls mini - show or hide the small line   |   /ls minimap - show or hide the minimap button   |   /ls swap - ask for any other layer   |   /ls swap B - ask for Layer B"
+    say("/ls - open the panel   |   /ls mini - show or hide the small line   |   /ls minimap - show or hide the minimap button   |   /ls swap - ask for any other layer" .. (Layer.private() and "" or "   |   /ls swap B - ask for Layer B")
       .. "   |   /ls guild - ask your guild   |   /ls stop - stop asking   |   /ls host - start or stop hosting   |   /ls kick - remove the players LayerSwap invited"
       .. (FOREVER and "   |   /ls spot - log where you stand" or "") .. "   |   /ls status")
   end
 end
+
+-- What LayerSwap_Classic.lua builds on: Classic Era and TBC Anniversary load it after this file (LayerSwap_Classic.toc).
+-- Inside a function: this file's main chunk holds as many locals as Lua 5.1 allows.
+;(function(ns)
+  if type(ns) ~= "table" then return end
+  ns.FOREVER, ns.LAYER_CHANNEL, ns.Send, ns.log, ns.setNotice = FOREVER, LAYER_CHANNEL, Send, log, setNotice
+  ns.Host = Host
+  ns.notice = function() return notice end   -- the panel's line as it stands
+  ns.refresh = function() refresh() end
+end)(select(2, ...))

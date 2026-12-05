@@ -1,6 +1,6 @@
 ## Interface: 30404
 ## Author: Okrah, Lag
-## Version: 12987
+## Version: 13046
 ## SavedVariables: AtlasLootDB
 ## OptionalDeps: Ace3, LibSharedMedia-3.0, AceGUI-3.0-SharedMediaWidgets, LibDBIcon-1.0, LibDataBroker-1.1
 ## DefaultState: Enabled
@@ -39,6 +39,8 @@ Loader.lua
 
 Core\SlashCommands.lua
 Core\Changelog.lua
+Core\NewMarkers.lua
+Core\Caches.lua
 Core\ClickHandler.lua
 Core\Tooltip.lua
 Core\ItemInfo.lua
@@ -89,8 +91,10 @@ GUI\ItemFrame.lua
 GUI\ModelFrame.lua
 GUI\SoundFrame.lua
 GUI\NavTheme.lua
+GUI\NavChrome.lua
 GUI\Themes\AtlasNav.lua
 GUI\Themes\ForeverBronze.lua
+GUI\NavKit.lua
 GUI\NavSearch.lua
 GUI\Nav.lua
 GUI\NavChangelog.lua

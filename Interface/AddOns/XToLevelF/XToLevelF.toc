@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: |ce5cc80ffXToLevel Forever
 ## Author: Creis based on Atli Þór (R4d1o4ct1v3_) work
-## Version: Forever 1.16
+## Version: Forever 1.18
 ## Notes: Shows mobs, quests, dungeons, and battles needed until you or your pet reach the next level. Also tracks leveling session progress and warns about dangerous spots.
 ## Category: Quest
 ## X-Category: Quest
@@ -38,7 +38,6 @@ libs\LibGraph-2.0\LibGraph-2.0\LibGraph-2.0.lua
 libs\HereBeDragons\HereBeDragons-2.0.lua
 libs\HereBeDragons\HereBeDragons-Pins-2.0.lua
 
-
 # Localization
 Locale.lua
 locale\enUS.lua
@@ -53,7 +52,8 @@ locale\ruRU.lua
 locale\zhCN.lua
 locale\zhTW.lua
 
-# Main script
+# Compatibility & Main script
+Compat.lua
 Main.lua
 
 # Own libraries
@@ -65,12 +65,19 @@ Config.lua
 
 # Control objects
 objects\Messages.lua
+objects\PerfMonitor.lua
 objects\LDB.lua
 objects\Tooltip.lua
 objects\Average.lua
 objects\Player.lua
+objects\Player_Timer.lua
+objects\Player_History.lua
+objects\Player_Instances.lua
 objects\Pet.lua
 objects\Visualizer.lua
+objects\Visualizer_Chat.lua
+objects\Visualizer_Curve.lua
+objects\Visualizer_Tabs.lua
 objects\GhostRace.lua
 objects\DeathMarks.lua
 objects\BuffReminder.lua

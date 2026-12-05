@@ -187,6 +187,20 @@ function ttStyle:RemoveUnwantedLinesFromTip(tip, unitRecord)
 	local hideSpecializationAndClassText = (cfg.hideSpecializationAndClassText) and (unitRecord.isPlayer) and (LibFroznFunctions.hasWoWFlavor.specializationAndClassTextInPlayerUnitTip or TT_IsForever) and (unitRecord.className); -- WoW: Forever's own player tip has the class on a separate line, which would repeat the class TipTac puts into the level line
 	local hideRightClickForFrameSettingsTextInUnitTip = (cfg.hideRightClickForFrameSettingsTextInUnitTip) and (LibFroznFunctions.hasWoWFlavor.rightClickForFrameSettingsTextInUnitTip) and (UNIT_POPUP_RIGHT_CLICK);
 	
+	-- like TipTac Reborn: hide the creature type line of the game (e.g. "Humanoid") for creatures without a family. TipTac shows the creature type in the level line instead.
+	local hideCreatureTypeIfNoCreatureFamily = false;
+	local creatureTypeToHide;
+	
+	if (cfg.hideGameCreatureTypeLine) and (not cfg.showCreatureTypeOnSeparateLine) and ((not unitRecord.isPlayer) or (unitRecord.isWildBattlePet)) then
+		local creatureFamily = UnitCreatureFamily(unitRecord.id);
+		local creatureType = UnitCreatureType(unitRecord.id);
+		
+		if (not LibFroznFunctions:IsSecretValue(creatureFamily)) and (not creatureFamily) and (not LibFroznFunctions:IsSecretValue(creatureType)) and (creatureType) then
+			hideCreatureTypeIfNoCreatureFamily = true;
+			creatureTypeToHide = creatureType;
+		end
+	end
+	
 	local specNames = LibFroznFunctions:CreatePushArray();
 	
 	if (hideSpecializationAndClassText) and (C_SpecializationInfo) and (C_SpecializationInfo.GetNumSpecializationsForClassID) and (GetSpecializationInfoForClassID) then
@@ -212,6 +226,7 @@ function ttStyle:RemoveUnwantedLinesFromTip(tip, unitRecord)
 			if (isGttLineTextUnitPopupRightClick) or
 					((gttLineText == FACTION_ALLIANCE) or (gttLineText == FACTION_HORDE) or (gttLineText == FACTION_NEUTRAL)) or
 					(cfg.hidePvpText) and (gttLineText == PVP_ENABLED) or
+					(hideCreatureTypeIfNoCreatureFamily) and (gttLineText == creatureTypeToHide) or
 					(hideSpecializationAndClassText) and ((gttLineText == unitRecord.className) or (specNames:Contains(gttLineText:match("^(.+) " .. unitRecord.className .. "$")))) then
 				
 				gttLine:SetText(nil);
@@ -610,13 +625,44 @@ function ttStyle:GenerateNpcLines(tip, currentDisplayParams, unitRecord, first)
 
 	-- race
 	local creatureFamily = UnitCreatureFamily(unitRecord.id);
-	local creatureType = UnitCreatureType(unitRecord.id);
+	local creatureType, creatureTypeID = UnitCreatureType(unitRecord.id);
 	local race = creatureFamily or creatureType or TT_Unknown;
 	local addRaceToLevelLine = true;
 	
+	-- option: show "Type (Family)" instead of just "Family" (e.g. "Beast (Wolf)"). not used if the creature type is shown on a separate line.
+	local typeWithFamily = (cfg.showCreatureTypeWithFamily) and (not cfg.showCreatureTypeOnSeparateLine);
+	
+	if (typeWithFamily) and (creatureFamily) and (creatureType) and (not LibFroznFunctions:IsSecretValue(creatureType)) and (not LibFroznFunctions:IsSecretValue(creatureFamily)) then
+		race = format("%s (%s)", creatureType, creatureFamily);
+	end
+	
+	-- option: hide creature type "Not specified" (creature type id 10)
+	local hideCreatureType = false;
+	
+	if (cfg.hideCreatureTypeNotSpecified) and (not creatureFamily) and (creatureType) and (not LibFroznFunctions:IsSecretValue(creatureType)) then
+		local notSpecifiedText = _G.CREATURE_TYPE_NOT_SPECIFIED or "Not specified";
+		
+		if (creatureTypeID == 10) or (creatureType == notSpecifiedText) then
+			hideCreatureType = true;
+			addRaceToLevelLine = false;
+			
+			-- also empty the game's own creature type line, if it shows one
+			for i = lineLevel.Index + 1, math.min(lineLevel.Index + 2, tip:NumLines()) do
+				local gttLine = _G["GameTooltipTextLeft" .. i];
+				local gttLineText = gttLine and gttLine:GetText();
+				
+				if (type(gttLineText) == "string") and (not LibFroznFunctions:IsSecretValue(gttLineText)) and (gttLineText:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") == creatureType) then
+					gttLine:SetText(nil);
+					
+					break;
+				end
+			end
+		end
+	end
+	
 	-- if the game shows the creature type on its own line (e.g. "Humanoid" for hostile npcs), leave that line alone. blanking it prevents the game from adding quest lines later.
 	-- if the game doesn't show such a line (e.g. friendly npcs), add the creature type to the level line.
-	if (not creatureFamily) and (creatureType) and (not LibFroznFunctions:IsSecretValue(creatureType)) then
+	if (not hideCreatureType) and (not cfg.hideGameCreatureTypeLine) and (not creatureFamily) and (creatureType) and (not LibFroznFunctions:IsSecretValue(creatureType)) then
 		for i = lineLevel.Index + 1, math.min(lineLevel.Index + 2, tip:NumLines()) do
 			local gttLine = _G["GameTooltipTextLeft" .. i];
 			local gttLineText = gttLine and gttLine:GetText();
@@ -629,21 +675,77 @@ function ttStyle:GenerateNpcLines(tip, currentDisplayParams, unitRecord, first)
 		end
 	end
 	
+	-- option: show the creature type on a separate line (like the player's class). the level line only gets the family, if any. if the game already shows the creature
+	-- type on its own line (e.g. "Humanoid" for hostile npcs), that line is used and left alone, otherwise TipTac adds it.
+	local addCreatureTypeOnSeparateLine = false;
+	
+	if (cfg.showCreatureTypeOnSeparateLine) and (not unitRecord.isPet) and (not hideCreatureType) and (creatureType) and (not LibFroznFunctions:IsSecretValue(creatureType)) then
+		local gameShowsCreatureTypeLine = false;
+		
+		for i = lineLevel.Index + 1, math.min(lineLevel.Index + 2, tip:NumLines()) do
+			local gttLine = _G["GameTooltipTextLeft" .. i];
+			local gttLineText = gttLine and gttLine:GetText();
+			
+			if (type(gttLineText) == "string") and (not LibFroznFunctions:IsSecretValue(gttLineText)) and (gttLineText:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") == creatureType) then
+				gameShowsCreatureTypeLine = true;
+				
+				break;
+			end
+		end
+		
+		addRaceToLevelLine = (creatureFamily ~= nil) and (not LibFroznFunctions:IsSecretValue(creatureFamily));
+		addCreatureTypeOnSeparateLine = (not gameShowsCreatureTypeLine);
+	end
+	
 	if (addRaceToLevelLine) then
 		lineLevel:Push(" ");
 		lineLevel:Push(CreateColor(unpack(cfg.colorRace)):WrapTextInColorCode(race));
 	end
 	
-	-- creature type
-	if (unitRecord.isPet) and (creatureFamily) and (creatureType) then
+	if (addCreatureTypeOnSeparateLine) then
 		lineLevel:Push("\n");
 		lineLevel:Push(HIGHLIGHT_FONT_COLOR:WrapTextInColorCode(creatureType));
+	end
+	
+	-- creature type of pets, or of creatures with a family if the type is part of the level line ("Beast (Wolf)"). TipTac shows it itself, so empty the game's own
+	-- creature type line to avoid showing it twice. a "Corpse" line of dead creatures isn't affected.
+	if ((unitRecord.isPet) or (typeWithFamily)) and (creatureFamily) and (creatureType) and (not LibFroznFunctions:IsSecretValue(creatureType)) then
+		for i = lineLevel.Index + 1, math.min(lineLevel.Index + 2, tip:NumLines()) do
+			local gttLine = _G["GameTooltipTextLeft" .. i];
+			local gttLineText = gttLine and gttLine:GetText();
+			
+			if (type(gttLineText) == "string") and (not LibFroznFunctions:IsSecretValue(gttLineText)) and (gttLineText:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") == creatureType) then
+				gttLine:SetText(nil);
+				
+				break;
+			end
+		end
+		
+		-- pets: don't add the creature type on its own line if it's already part of the level line ("Beast (Wolf)")
+		if (unitRecord.isPet) and (not typeWithFamily) then
+			lineLevel:Push("\n");
+			lineLevel:Push(HIGHLIGHT_FONT_COLOR:WrapTextInColorCode(creatureType));
+		end
 	end
 end
 
 -- Modify Tooltip Lines (name + info)
 local mapChallengeModeIDToDungeonIndexLookup = {};
 local npcIDToEnemyIdxLookup = {};
+
+-- empties every line (except the one at keepIndex) holding exactly the given text. safety net against a copy of a line added by an earlier styling that lost track of its line.
+local function TT_EmptyDuplicateLines(keepIndex, text)
+	for i = 2, GameTooltip:NumLines() do
+		if (i ~= keepIndex) then
+			local gttLine = _G["GameTooltipTextLeft" .. i];
+			local gttLineText = gttLine and gttLine:GetText();
+			
+			if (type(gttLineText) == "string") and (not LibFroznFunctions:IsSecretValue(gttLineText)) and (gttLineText == text) then
+				gttLine:SetText(nil);
+			end
+		end
+	end
+end
 
 function ttStyle:ModifyUnitTooltip(tip, currentDisplayParams, unitRecord, first)
 	-- start with empty line buffers. leftovers from an earlier styling that was interrupted would otherwise be added a second time (e.g. doubled zone and target lines).
@@ -1082,6 +1184,10 @@ function ttStyle:ModifyUnitTooltip(tip, currentDisplayParams, unitRecord, first)
 	if (lineMount:GetCount() > 0) then
 		local tipLineMountText = lineMount:Concat();
 		
+		if (currentDisplayParams.tipLineMountIndex) and (currentDisplayParams.tipLineMountIndex > GameTooltip:NumLines()) then
+			currentDisplayParams.tipLineMountIndex = nil;
+		end
+		
 		if (currentDisplayParams.tipLineMountIndex) then
 			_G["GameTooltipTextLeft" .. currentDisplayParams.tipLineMountIndex]:SetText(tipLineMountText);
 		else
@@ -1089,6 +1195,7 @@ function ttStyle:ModifyUnitTooltip(tip, currentDisplayParams, unitRecord, first)
 			currentDisplayParams.tipLineMountIndex = GameTooltip:NumLines();
 		end
 		
+		TT_EmptyDuplicateLines(currentDisplayParams.tipLineMountIndex, tipLineMountText);
 		lineMount:Clear();
 	elseif (currentDisplayParams.tipLineMountIndex) then
 		_G["GameTooltipTextLeft" .. currentDisplayParams.tipLineMountIndex]:SetText(nil);
@@ -1098,6 +1205,10 @@ function ttStyle:ModifyUnitTooltip(tip, currentDisplayParams, unitRecord, first)
 	if (lineMountLore:GetCount() > 0) then
 		local tipLineMountLoreText = lineMountLore:Concat();
 		
+		if (currentDisplayParams.tipLineMountLoreIndex) and (currentDisplayParams.tipLineMountLoreIndex > GameTooltip:NumLines()) then
+			currentDisplayParams.tipLineMountLoreIndex = nil;
+		end
+		
 		if (currentDisplayParams.tipLineMountLoreIndex) then
 			_G["GameTooltipTextLeft" .. currentDisplayParams.tipLineMountLoreIndex]:SetText(tipLineMountLoreText);
 		else
@@ -1105,6 +1216,7 @@ function ttStyle:ModifyUnitTooltip(tip, currentDisplayParams, unitRecord, first)
 			currentDisplayParams.tipLineMountLoreIndex = GameTooltip:NumLines();
 		end
 		
+		TT_EmptyDuplicateLines(currentDisplayParams.tipLineMountLoreIndex, tipLineMountLoreText);
 		lineMountLore:Clear();
 	elseif (currentDisplayParams.tipLineMountLoreIndex) then
 		_G["GameTooltipTextLeft" .. currentDisplayParams.tipLineMountLoreIndex]:SetText(nil);

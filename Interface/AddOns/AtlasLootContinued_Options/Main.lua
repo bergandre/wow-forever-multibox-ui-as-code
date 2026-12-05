@@ -60,6 +60,15 @@ Options.config.args.atlasloot = {
 			set = function(_, value) AtlasLoot.GUI.Nav.SetRowSize(value) end,
 			disabled = function() return not AtlasLoot.GUI.Nav.RowSizeApplies() end,
 		},
+		classFilter = {
+			order = 3.5,
+			type = "toggle",
+			width = "full",
+			name = AL["Grey out loot my class can't use."],
+			desc = AL["Dims the items on the loot pages that your class can not use (armor and weapon types, class restrictions and the stats chosen in the Class Filter tab). They stay in the list, and you can still point at them for their tooltip."],
+			get = function() return AtlasLoot.db.GUI.classFilter end,
+			set = function(_, value) AtlasLoot.GUI.SetClassFilter(value) end,
+		},
 		showDropRate = {
 			order = 4,
 			type = "toggle",

@@ -1,10 +1,10 @@
--- "Looking For Group" eye on the dungeon page header, next to the Show
--- Location button. Click opens the game's Looking For Group window and tries
--- to pick this dungeon in it. The eye is the game's own animated LFG eye.
+
+
+
 local FDJ = _G.ForeverDungeonJournal_NS
 if not FDJ then return end
 
-local EYE = "Interface\\LFGFrame\\LFG-Eye" -- 512x256 sheet, 64x64 frames, 29 frames
+local EYE = "Interface\\LFGFrame\\LFG-Eye"
 
 local TIP = {
     enUS = "Find a group for %s", deDE = "Gruppe suchen für %s",
@@ -20,9 +20,9 @@ local TITLE = {
 }
 local function Lang() return FDJ.GetLanguage and FDJ.GetLanguage() or "enUS" end
 
--- ---------------------------------------------------------------- opening
--- Forever's Looking For Group window (LFGParentFrame, with the Browse tab
--- LFGBrowseFrame) is opened with LFGVanilla_ToggleFrame / ToggleGroupFinderFrame.
+
+
+
 local function IsLFGShown()
     local f = _G.LFGParentFrame
     return f and f.IsVisible and f:IsVisible() or false
@@ -40,15 +40,15 @@ local function OpenLFG()
     for _, try in ipairs(tries) do
         local ok, err = pcall(try)
         if not ok then FDJ.lfgLastError = tostring(err) end
-        -- Stop as soon as it is open, so a later toggle can't close it again.
+
         if IsLFGShown() then return true end
     end
     return IsLFGShown()
 end
 
--- ------------------------------------------------- picking the dungeon
--- Activity IDs in Forever's list (category 2 = Dungeons). Journal names that
--- differ from the list are mapped here; the rest are matched by name.
+
+
+
 local ACTIVITY_IDS = {
     ["Ragefire Chasm"] = 798, ["Wailing Caverns"] = 796, ["The Deadmines"] = 799,
     ["Shadowfang Keep"] = 800, ["Blackfathom Deeps"] = 801, ["Gnomeregan"] = 803,
@@ -81,8 +81,8 @@ local function FindActivity(dungeonName)
                     return aid, i
                 end
             end
-            -- Names that differ a little ("The Stockade" / "Stormwind
-            -- Stockades"): one contains the other, plural "s" ignored.
+
+
             local stem = wanted:gsub("s$", "")
             if #stem >= 5 then
                 for _, aid in ipairs(ids) do
@@ -100,9 +100,9 @@ local function FindActivity(dungeonName)
     return id, info
 end
 
--- Forever: LFGBrowseFrame:ShowSearchForActivities(activityIDs) selects the
--- activities and starts the search itself. It must run straight from the
--- click (searching needs a real key/mouse press), never from a timer.
+
+
+
 local function SelectActivity(activityID)
     local browse = _G.LFGBrowseFrame
     if not browse or not activityID or not browse.ShowSearchForActivities then return false end
@@ -118,16 +118,16 @@ local function OpenFor(dungeonName)
         ForeverDungeonJournalDB.lfgClick = { shown = opened, err = FDJ.lfgLastError }
     end
     if not opened then
-        print("|cffffd200Dungeon Journal:|r couldn't open the Looking For Group window"
+        FDJ.ChatLine("|cffffd200Dungeon Journal:|r couldn't open the Looking For Group window"
             .. (FDJ.lfgLastError and (" (" .. FDJ.lfgLastError .. ")") or "") .. ".")
         return
     end
-    -- The journal sits above normal game windows: close it so the Looking
-    -- For Group window isn't hidden behind it.
+
+
     local journal = _G.ForeverDungeonJournalFrame
     if journal and journal:IsShown() then journal:Hide() end
-    -- Picking the dungeon from addon code taints the window (see the overlay
-    -- below), so the window is only opened.
+
+
     do return end
     local id = FindActivity(dungeonName)
     if not id then return end
@@ -139,12 +139,12 @@ local function OpenFor(dungeonName)
     end
 end
 
--- ------------------------------------------------------ direct search
--- Asks the server for this dungeon's groups ourselves (C_LFGList.Search, the
--- same call the window's own search makes) instead of calling the window's
--- code. The results arrive as a game event that the window handles with its
--- own untouched code, so nothing in it gets tainted. Only the drop-down
--- labels are relabelled (plain text on the font strings) to match.
+
+
+
+
+
+
 local function SetLabel(dropdown, text)
     if not dropdown or not text then return end
     local fs = dropdown.Text
@@ -175,10 +175,10 @@ function FDJ.SearchDungeonDirect(dungeonName)
     end)
 end
 
--- ---------------------------------------------------------- browse hint
--- The Browse tab only reacts to a real mouse click, so when the window
--- opened on another page a note with a red arrow, fading in and out, points
--- at the Group Browser tab until you switch (or close the window).
+
+
+
+
 local HINT = {
     enUS = "Switch to Group Browser", deDE = "Zum Gruppenbrowser wechseln",
     frFR = "Passer au navigateur de groupes", esES = "Cambiar al buscador de grupos",
@@ -216,7 +216,7 @@ function FDJ.ShowBrowseHint()
         h.text:SetShadowOffset(1, -1)
         h:SetScript("OnUpdate", function(self, elapsed)
             self.t = (self.t or 0) + elapsed
-            -- Fade in and out, and nudge the arrow toward the tab.
+
             self:SetAlpha(0.55 + 0.45 * math.sin(self.t * 4))
             self.arrow:SetPoint("LEFT", 6 - 3 * math.abs(math.sin(self.t * 4)), 0)
             if (LFGBrowseFrame and LFGBrowseFrame:IsVisible()) or not IsLFGShown() then self:Hide() end
@@ -231,13 +231,13 @@ function FDJ.ShowBrowseHint()
     h:Show()
 end
 
--- ------------------------------------------------------- secure overlay
--- Searching for groups is locked to the game's own code: if addon code opens
--- the window or picks a dungeon, every search afterwards fails ("Searching..."
--- forever, until /reload). So an invisible secure button lies on top of the
--- eye and simply presses the game's own Group Finder micro button. It sits
--- on UIParent (not inside the journal), so the journal can still open and
--- close in combat; in combat the overlay is hidden and the eye does nothing.
+
+
+
+
+
+
+
 function FDJ.CreateLFGOverlay(eye)
     local micro = _G.LFDMicroButton or _G.LFGMicroButton
     if not micro or eye.fdjOverlay then return end
@@ -245,14 +245,14 @@ function FDJ.CreateLFGOverlay(eye)
     eye.fdjOverlay = o
     o:SetFrameStrata("FULLSCREEN")
     o:RegisterForClicks("AnyUp", "AnyDown")
-    -- Everything here goes through secure clicks only. Addon code must never
-    -- call into the Looking For Group window: that "taints" it, and the game
-    -- then refuses to show the group list (secret values) until /reload.
-    -- Step 1: press the game's Group Finder button. Step 2: press the Browse
-    -- (magnifying glass) tab through a second secure button.
-    -- The Browse tab may not exist yet at login (the game loads its LFG
-    -- window on first use), so the proxy is always created and pointed at
-    -- the tab as soon as the tab exists (before each click, out of combat).
+
+
+
+
+
+
+
+
     local proxy = CreateFrame("Button", "ForeverDungeonJournalLFGBrowseTab", UIParent, "SecureActionButtonTemplate")
     proxy:SetAttribute("type", "click")
     proxy:RegisterForClicks("AnyUp", "AnyDown")
@@ -267,32 +267,32 @@ function FDJ.CreateLFGOverlay(eye)
     loader:RegisterEvent("PLAYER_ENTERING_WORLD")
     loader:SetScript("OnEvent", function() PointProxy() end)
     o.fdjPointProxy = PointProxy
-    -- (The Browse tab is a plain frame that only reacts to a real mouse
-    -- click, so it can't be pressed from here; the window opens on the page
-    -- it was last left on.)
+
+
+
     local macro = "/click " .. micro:GetName()
     o:SetAttribute("type", "macro")
     o:SetAttribute("macrotext", macro)
-    -- Right-click: no game action, just the small Disable menu (PostClick).
+
     o:SetAttribute("type2", "fdjmenu")
     o:Hide()
     o:SetScript("OnEnter", function() local f = eye:GetScript("OnEnter"); if f then f(eye) end; eye:LockHighlight() end)
     o:SetScript("OnLeave", function() GameTooltip:Hide(); eye:UnlockHighlight() end)
     o:SetScript("PreClick", function(_, button)
         PointProxy()
-        -- Window already open: don't press the game's button again (it would
-        -- toggle the window shut); the click then only searches the dungeon.
+
+
         if button ~= "RightButton" and not (InCombatLockdown and InCombatLockdown()) then
             o:SetAttribute("type", IsLFGShown() and "fdjnone" or "macro")
         end
     end)
     o:SetScript("PostClick", function(_, button, down)
-        PointProxy() -- first ever click: the window was only just loaded
+        PointProxy()
         if button == "RightButton" then
             if not down then FDJ.ShowLFGMenu(eye) end
             return
         end
-        -- (Down and up both arrive here; act once per press.)
+
         local now = GetTime and GetTime() or 0
         if o.fdjLast and now - o.fdjLast < 0.5 then return end
         o.fdjLast = now
@@ -312,8 +312,8 @@ function FDJ.CreateLFGOverlay(eye)
                 end)
             end
         end
-        -- The journal stays open; lift the Looking For Group window above it.
-        -- (Only frame layering is changed, none of the window's code is run.)
+
+
         if IsLFGShown() and not (InCombatLockdown and InCombatLockdown()) then
             pcall(function()
                 local journal = _G.ForeverDungeonJournalFrame
@@ -343,10 +343,10 @@ function FDJ.CreateLFGOverlay(eye)
     end)
     local ev = CreateFrame("Frame")
     ev:RegisterEvent("PLAYER_REGEN_DISABLED")
-    ev:SetScript("OnEvent", function() o:Hide() end) -- fires just before combat lockdown
+    ev:SetScript("OnEvent", function() o:Hide() end)
 end
 
--- ------------------------------------------------------------ portrait
+
 local function PortraitSource()
     local candidates = {
         LFGBrowseFrame and LFGBrowseFrame.PortraitContainer and LFGBrowseFrame.PortraitContainer.portrait,
@@ -382,7 +382,7 @@ function FDJ.ApplyLFGPortrait(b)
             b.icon:SetTexture(file)
             b.icon:SetTexCoord(src:GetTexCoord())
         end
-        -- Round it off like the window's portrait.
+
         if not b.fdjMask and b.CreateMaskTexture then
             local mask = b:CreateMaskTexture()
             mask:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
@@ -406,7 +406,7 @@ function FDJ.ApplyLFGPortrait(b)
     end)
 end
 
--- ------------------------------------------------- hide / show option
+
 local DISABLE = {
     enUS = "Disable", deDE = "Deaktivieren", frFR = "Désactiver", esES = "Desactivar",
     itIT = "Disattiva", ptBR = "Desativar", ruRU = "Отключить", koKR = "비활성화",
@@ -438,14 +438,14 @@ function FDJ.SetLFGButtonHidden(hidden)
     local b = frame and frame.lfgButton
     if b then
         if hidden then b:Hide() elseif b.fdjDungeon then b:Show() end
-        -- Without the eye the Route button moves next to Show Location.
+
         if frame.dungeonRouteButton then
             frame.dungeonRouteButton:ClearAllPoints()
             frame.dungeonRouteButton:SetPoint("LEFT", hidden and frame.dungeonLocationButton or b, "RIGHT", 3, 0)
         end
     end
     if FDJ.lfgMenu then FDJ.lfgMenu:Hide() end
-    -- Keep the Options checkbox in step when this was changed by right-click.
+
     local settings = _G.ForeverDungeonJournalSettings
     if settings and settings:IsShown() then
         local onShow = settings:GetScript("OnShow")
@@ -463,11 +463,11 @@ function FDJ.LFGToggleTip()
     return PANEL_TIP[Lang()] or PANEL_TIP.enUS
 end
 
--- Small right-click menu with a single "Disable" entry.
--- ------------------------------------------------------- quick listing
--- Lists you straight away for this dungeon (C_LFGList.CreateListing, the
--- same call the window's "List Self" button makes), with the roles you last
--- picked in the Looking For Group window. Run from a real click on the menu.
+
+
+
+
+
 local LIST_ME = {
     enUS = "List me for this dungeon", deDE = "Mich für diesen Dungeon eintragen",
     frFR = "M'inscrire pour ce donjon", esES = "Apuntarme para esta mazmorra",
@@ -483,7 +483,7 @@ local MSG = {
     blocked = "the game doesn't allow addons to list you. Use the Looking For Group window instead.",
     failed = "couldn't list you (%s).",
 }
-local function Say(text) print("|cffffd200Dungeon Journal:|r " .. text) end
+local function Say(text) FDJ.ChatLine("|cffffd200Dungeon Journal:|r " .. text) end
 
 local pendingList
 local listWatch = CreateFrame("Frame")
@@ -532,7 +532,7 @@ function FDJ.ListForDungeon(dungeonName)
     end
 end
 
--- Small right-click menu: "List me for this dungeon" and "Disable".
+
 function FDJ.ShowLFGMenu(anchor)
     local m = FDJ.lfgMenu
     if not m then
@@ -562,14 +562,14 @@ function FDJ.ShowLFGMenu(anchor)
             end)
             return item
         end
-        -- (A "List me for this dungeon" entry was tried: the game does not
-        -- let addons create listings, so it was removed.)
-        -- 2.0.4: Disable opens Options at its line (highlighted); the player
-        -- ticks it there, so they know where to undo it.
+
+
+
+
         m.disable = Item(1, function()
             if FDJ.OpenSettingsAt then FDJ.OpenSettingsAt("OPT_HIDE_LFG") else FDJ.SetLFGButtonHidden(true) end
         end)
-        -- Closes on its own once the mouse has been away for a moment.
+
         m:SetScript("OnUpdate", function(self, elapsed)
             if self:IsMouseOver() or (self.fdjAnchor and self.fdjAnchor:IsMouseOver()) then
                 self.fdjAway = 0
@@ -590,14 +590,14 @@ function FDJ.ShowLFGMenu(anchor)
     if GameTooltip then GameTooltip:Hide() end
 end
 
--- ---------------------------------------------------------------- button
+
 function FDJ.CreateLFGButton(frame, header, anchor)
     local b = CreateFrame("Button", nil, header)
     frame.lfgButton = b
     b:SetSize(38, 38)
     b:SetPoint("LEFT", anchor, "RIGHT", 2, 0)
     b:SetFrameLevel(header:GetFrameLevel() + 4)
-    -- Soft golden glow behind the eye, like the Show Location icon has.
+
     b.glow = b:CreateTexture(nil, "BACKGROUND")
     b.glow:SetTexture("Interface\\AddOns\\ForeverDungeonJournal\\Media\\TickGlow")
     b.glow:SetBlendMode("ADD")
@@ -623,14 +623,14 @@ function FDJ.CreateLFGButton(frame, header, anchor)
     local hl = b:GetHighlightTexture()
     if hl then hl:ClearAllPoints(); hl:SetPoint("TOPLEFT", 5, -5); hl:SetPoint("BOTTOMRIGHT", -5, 5) end
 
-    -- Static icon: the same picture as the game's Group Finder menu button.
+
     pcall(function()
         local micro = _G.LFDMicroButton or _G.LFGMicroButton
         local nt = micro and micro.GetNormalTexture and micro:GetNormalTexture()
         if not nt then return end
         local atlas = nt.GetAtlas and nt:GetAtlas()
-        -- Drawn larger than the button (the menu art has empty space around
-        -- the eye), keeping the menu button's proportions.
+
+
         local mw, mh = nt:GetSize()
         local w = 42
         local h = (mw and mw > 0 and mh and mh > 0) and (w * mh / mw) or w
@@ -646,9 +646,9 @@ function FDJ.CreateLFGButton(frame, header, anchor)
         end
     end)
 
-    -- Preferred look: the eye portrait from the Looking For Group window
-    -- itself (round green eye), with a thin gold ring. Copied from the
-    -- game's frame once it has one; until then the menu-button eye stays.
+
+
+
     FDJ.ApplyLFGPortrait(b)
     b:HookScript("OnShow", function(self) FDJ.ApplyLFGPortrait(self) end)
     if LFGParentFrame and LFGParentFrame.HookScript then
@@ -665,8 +665,8 @@ function FDJ.CreateLFGButton(frame, header, anchor)
     b:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     b:SetScript("OnClick", function(self, button)
         if button == "RightButton" then FDJ.ShowLFGMenu(self) return end
-        -- Normally the secure overlay on top takes the click. The eye itself
-        -- only gets it in combat (overlay hidden) or without a micro button.
+
+
         if self.fdjOverlay then
             if UIErrorsFrame then UIErrorsFrame:AddMessage(ERR_NOT_IN_COMBAT or "Can't do that while in combat", 1, 0.1, 0.1) end
             return
@@ -691,9 +691,9 @@ function FDJ.UpdateLFGButton(frame, dungeonName, dungeon)
     end
 end
 
--- /dj lfgdebug: records what the Looking For Group window offers on this
--- client into the saved variables (ForeverDungeonJournalDB.lfgDebug), so the
--- dungeon pre-selection can be matched to it.
+
+
+
 local function Describe(obj, depth)
     local out = {}
     if type(obj) ~= "table" then return out end
@@ -787,7 +787,7 @@ function FDJ.LFGDebug()
     FDJ.ShowCopyBox(FDJ.SerializeDebug(dump))
 end
 
--- Turns the debug table into plain text.
+
 function FDJ.SerializeDebug(t, indent)
     indent = indent or ""
     local lines = {}
@@ -806,7 +806,7 @@ function FDJ.SerializeDebug(t, indent)
     return table.concat(lines, "\n")
 end
 
--- A popup with a text box: the text is selected, so Ctrl+C copies it all.
+
 function FDJ.ShowCopyBox(text)
     local box = FDJ.copyBox
     if not box then
@@ -843,7 +843,7 @@ function FDJ.ShowCopyBox(text)
         edit:SetWidth(500)
         edit:SetScript("OnEscapePressed", function() box:Hide() end)
         edit:SetScript("OnTextChanged", function(self, user)
-            -- Read-only: typing puts the original text back.
+
             if user then self:SetText(box.fdjText or ""); self:HighlightText() end
         end)
         scroll:SetScrollChild(edit)
@@ -855,4 +855,557 @@ function FDJ.ShowCopyBox(text)
     box:Show()
     box.edit:SetFocus()
     box.edit:HighlightText()
+end
+
+
+
+
+
+
+
+
+
+
+do
+    local strings = {
+        enUS = { POST_QUESTS = "Post the quests in chat", POST_QUESTS_TIP = "Links this dungeon's quests in your group's chat.",
+            POST_QUESTS_SOLO = "You're not in a group: they show in your own chat window only.",
+            OPT_HIDE_POST_QUESTS = "Hide the Post quests in chat button", OPT_HIDE_POST_QUESTS_TIP = "Hides the chat bubble next to Quests on dungeon pages, which links the dungeon's quests in your group's chat." },
+        deDE = { POST_QUESTS = "Quests im Chat posten", POST_QUESTS_TIP = "Verlinkt die Quests dieses Dungeons im Chat deiner Gruppe.",
+            POST_QUESTS_SOLO = "Du bist in keiner Gruppe: Sie erscheinen nur in deinem eigenen Chatfenster.",
+            OPT_HIDE_POST_QUESTS = "Schaltfläche „Quests im Chat posten“ ausblenden", OPT_HIDE_POST_QUESTS_TIP = "Blendet die Sprechblase neben „Quests“ auf Dungeonseiten aus, die die Quests des Dungeons im Chat deiner Gruppe verlinkt." },
+        frFR = { POST_QUESTS = "Publier les quêtes dans la discussion", POST_QUESTS_TIP = "Met les liens des quêtes de ce donjon dans la discussion de votre groupe.",
+            POST_QUESTS_SOLO = "Vous n'êtes pas en groupe : elles s'affichent seulement dans votre propre fenêtre de discussion.",
+            OPT_HIDE_POST_QUESTS = "Masquer le bouton Publier les quêtes", OPT_HIDE_POST_QUESTS_TIP = "Masque la bulle à côté de Quêtes sur les pages des donjons, qui met les liens des quêtes du donjon dans la discussion de votre groupe." },
+        esES = { POST_QUESTS = "Publicar las misiones en el chat", POST_QUESTS_TIP = "Enlaza las misiones de esta mazmorra en el chat de tu grupo.",
+            POST_QUESTS_SOLO = "No estás en un grupo: solo aparecen en tu propia ventana de chat.",
+            OPT_HIDE_POST_QUESTS = "Ocultar el botón Publicar las misiones", OPT_HIDE_POST_QUESTS_TIP = "Oculta el bocadillo junto a Misiones en las páginas de las mazmorras, que enlaza las misiones de la mazmorra en el chat de tu grupo." },
+        itIT = { POST_QUESTS = "Pubblica le missioni in chat", POST_QUESTS_TIP = "Collega le missioni di questa spedizione nella chat del tuo gruppo.",
+            POST_QUESTS_SOLO = "Non sei in un gruppo: compaiono solo nella tua finestra di chat.",
+            OPT_HIDE_POST_QUESTS = "Nascondi il pulsante Pubblica le missioni", OPT_HIDE_POST_QUESTS_TIP = "Nasconde il fumetto accanto a Missioni nelle pagine delle spedizioni, che collega le missioni della spedizione nella chat del tuo gruppo." },
+        ptBR = { POST_QUESTS = "Publicar as missões no bate-papo", POST_QUESTS_TIP = "Coloca os links das missões desta masmorra no bate-papo do seu grupo.",
+            POST_QUESTS_SOLO = "Você não está em um grupo: elas aparecem só na sua própria janela de bate-papo.",
+            OPT_HIDE_POST_QUESTS = "Ocultar o botão Publicar as missões", OPT_HIDE_POST_QUESTS_TIP = "Oculta o balão ao lado de Missões nas páginas das masmorras, que coloca os links das missões da masmorra no bate-papo do seu grupo." },
+        ruRU = { POST_QUESTS = "Отправить задания в чат", POST_QUESTS_TIP = "Даёт ссылки на задания этого подземелья в чат вашей группы.",
+            POST_QUESTS_SOLO = "Вы не в группе: они появятся только в вашем собственном окне чата.",
+            OPT_HIDE_POST_QUESTS = "Скрыть кнопку «Отправить задания в чат»", OPT_HIDE_POST_QUESTS_TIP = "Скрывает облачко рядом с «Заданиями» на страницах подземелий, которое даёт ссылки на задания подземелья в чат вашей группы." },
+        koKR = { POST_QUESTS = "퀘스트를 대화창에 올리기", POST_QUESTS_TIP = "이 던전의 퀘스트를 파티 대화창에 링크합니다.",
+            POST_QUESTS_SOLO = "파티에 속해 있지 않습니다: 내 대화창에만 표시됩니다.",
+            OPT_HIDE_POST_QUESTS = "퀘스트 대화창에 올리기 버튼 숨기기", OPT_HIDE_POST_QUESTS_TIP = "던전 페이지의 퀘스트 옆에 있는 말풍선을 숨깁니다. 이 버튼은 던전의 퀘스트를 파티 대화창에 링크합니다." },
+        zhCN = { POST_QUESTS = "将任务发到聊天", POST_QUESTS_TIP = "在队伍聊天中发送这个地下城的任务链接。",
+            POST_QUESTS_SOLO = "你不在队伍中：只会显示在你自己的聊天窗口里。",
+            OPT_HIDE_POST_QUESTS = "隐藏“将任务发到聊天”按钮", OPT_HIDE_POST_QUESTS_TIP = "隐藏地下城页面上“任务”旁边的对话气泡，它会在队伍聊天中发送地下城的任务链接。" },
+        zhTW = { POST_QUESTS = "將任務發到聊天", POST_QUESTS_TIP = "在隊伍聊天中發送這個地城的任務連結。",
+            POST_QUESTS_SOLO = "你不在隊伍中：只會顯示在你自己的聊天視窗裡。",
+            OPT_HIDE_POST_QUESTS = "隱藏「將任務發到聊天」按鈕", OPT_HIDE_POST_QUESTS_TIP = "隱藏地城頁面上「任務」旁邊的對話氣泡，它會在隊伍聊天中發送地城的任務連結。" },
+    }
+
+
+
+    local share = {
+        enUS = { SHARE_QUESTS = "Share the quests", SHARE_QUESTS_TIP = "Shares this dungeon's quests in your quest log with your group, one by one.", SHARE_QUESTS_SOLO = "You're not in a group.", SHARE_QUESTS_NONE = "None of this dungeon's quests in your quest log can be shared.",
+            OPT_HIDE_POST_QUESTS = "Hide the Share the quests button", OPT_HIDE_POST_QUESTS_TIP = "Hides the button next to Quests on dungeon pages, which shares the dungeon's quests in your quest log with your group." },
+        deDE = { SHARE_QUESTS = "Quests teilen", SHARE_QUESTS_TIP = "Teilt die Quests dieses Dungeons aus deinem Questlog nacheinander mit deiner Gruppe.", SHARE_QUESTS_SOLO = "Du bist in keiner Gruppe.", SHARE_QUESTS_NONE = "Keine Quest dieses Dungeons in deinem Questlog kann geteilt werden.",
+            OPT_HIDE_POST_QUESTS = "Schaltfläche „Quests teilen“ ausblenden", OPT_HIDE_POST_QUESTS_TIP = "Blendet die Schaltfläche neben „Quests“ auf Dungeonseiten aus, die die Quests des Dungeons aus deinem Questlog mit deiner Gruppe teilt." },
+        frFR = { SHARE_QUESTS = "Partager les quêtes", SHARE_QUESTS_TIP = "Partage une par une avec votre groupe les quêtes de ce donjon qui sont dans votre journal.", SHARE_QUESTS_SOLO = "Vous n'êtes pas en groupe.", SHARE_QUESTS_NONE = "Aucune quête de ce donjon dans votre journal ne peut être partagée.",
+            OPT_HIDE_POST_QUESTS = "Masquer le bouton Partager les quêtes", OPT_HIDE_POST_QUESTS_TIP = "Masque le bouton à côté de Quêtes sur les pages des donjons, qui partage avec votre groupe les quêtes du donjon qui sont dans votre journal." },
+        esES = { SHARE_QUESTS = "Compartir las misiones", SHARE_QUESTS_TIP = "Comparte con tu grupo, una a una, las misiones de esta mazmorra que tienes en tu registro.", SHARE_QUESTS_SOLO = "No estás en un grupo.", SHARE_QUESTS_NONE = "Ninguna misión de esta mazmorra en tu registro se puede compartir.",
+            OPT_HIDE_POST_QUESTS = "Ocultar el botón Compartir las misiones", OPT_HIDE_POST_QUESTS_TIP = "Oculta el botón junto a Misiones en las páginas de las mazmorras, que comparte con tu grupo las misiones de la mazmorra que tienes en tu registro." },
+        itIT = { SHARE_QUESTS = "Condividi le missioni", SHARE_QUESTS_TIP = "Condivide con il tuo gruppo, una alla volta, le missioni di questa spedizione nel tuo registro.", SHARE_QUESTS_SOLO = "Non sei in un gruppo.", SHARE_QUESTS_NONE = "Nessuna missione di questa spedizione nel tuo registro si può condividere.",
+            OPT_HIDE_POST_QUESTS = "Nascondi il pulsante Condividi le missioni", OPT_HIDE_POST_QUESTS_TIP = "Nasconde il pulsante accanto a Missioni nelle pagine delle spedizioni, che condivide con il tuo gruppo le missioni della spedizione nel tuo registro." },
+        ptBR = { SHARE_QUESTS = "Compartilhar as missões", SHARE_QUESTS_TIP = "Compartilha com o seu grupo, uma por uma, as missões desta masmorra que estão no seu registro.", SHARE_QUESTS_SOLO = "Você não está em um grupo.", SHARE_QUESTS_NONE = "Nenhuma missão desta masmorra no seu registro pode ser compartilhada.",
+            OPT_HIDE_POST_QUESTS = "Ocultar o botão Compartilhar as missões", OPT_HIDE_POST_QUESTS_TIP = "Oculta o botão ao lado de Missões nas páginas das masmorras, que compartilha com o seu grupo as missões da masmorra que estão no seu registro." },
+        ruRU = { SHARE_QUESTS = "Поделиться заданиями", SHARE_QUESTS_TIP = "По одному делится с группой заданиями этого подземелья из вашего журнала.", SHARE_QUESTS_SOLO = "Вы не в группе.", SHARE_QUESTS_NONE = "Ни одним заданием этого подземелья из вашего журнала нельзя поделиться.",
+            OPT_HIDE_POST_QUESTS = "Скрыть кнопку «Поделиться заданиями»", OPT_HIDE_POST_QUESTS_TIP = "Скрывает кнопку рядом с «Заданиями» на страницах подземелий, которая делится с группой заданиями подземелья из вашего журнала." },
+        koKR = { SHARE_QUESTS = "퀘스트 공유", SHARE_QUESTS_TIP = "퀘스트 목록에 있는 이 던전의 퀘스트를 하나씩 파티와 공유합니다.", SHARE_QUESTS_SOLO = "파티에 속해 있지 않습니다.", SHARE_QUESTS_NONE = "퀘스트 목록에 있는 이 던전의 퀘스트 중 공유할 수 있는 것이 없습니다.",
+            OPT_HIDE_POST_QUESTS = "퀘스트 공유 버튼 숨기기", OPT_HIDE_POST_QUESTS_TIP = "던전 페이지의 퀘스트 옆에 있는 버튼을 숨깁니다. 이 버튼은 퀘스트 목록에 있는 던전의 퀘스트를 파티와 공유합니다." },
+        zhCN = { SHARE_QUESTS = "共享任务", SHARE_QUESTS_TIP = "将任务日志中这个地下城的任务逐个共享给你的队伍。", SHARE_QUESTS_SOLO = "你不在队伍中。", SHARE_QUESTS_NONE = "任务日志中没有这个地下城可以共享的任务。",
+            OPT_HIDE_POST_QUESTS = "隐藏“共享任务”按钮", OPT_HIDE_POST_QUESTS_TIP = "隐藏地下城页面上“任务”旁边的按钮，它会将任务日志中地下城的任务共享给你的队伍。" },
+        zhTW = { SHARE_QUESTS = "共享任務", SHARE_QUESTS_TIP = "將任務日誌中這個地城的任務逐一共享給你的隊伍。", SHARE_QUESTS_SOLO = "你不在隊伍中。", SHARE_QUESTS_NONE = "任務日誌中沒有這個地城可以共享的任務。",
+            OPT_HIDE_POST_QUESTS = "隱藏「共享任務」按鈕", OPT_HIDE_POST_QUESTS_TIP = "隱藏地城頁面上「任務」旁邊的按鈕，它會將任務日誌中地城的任務共享給你的隊伍。" },
+    }
+    for locale, values in pairs(share) do
+        local into = strings[locale]
+        if into then
+            for key, value in pairs(values) do into[key] = value end
+        end
+    end
+    strings.esMX = strings.esES
+    for locale, values in pairs(strings) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t then
+            for key, value in pairs(values) do
+                if t[key] == nil then t[key] = value end
+            end
+        end
+    end
+    local function T(key) return (FDJ.L and FDJ.L(key)) or key end
+
+    function FDJ.IsQuestPostHidden()
+        return type(ForeverDungeonJournalDB) == "table" and ForeverDungeonJournalDB.hideQuestPost == true or false
+    end
+    function FDJ.SetQuestPostHidden(hidden)
+        ForeverDungeonJournalDB = ForeverDungeonJournalDB or {}
+        ForeverDungeonJournalDB.hideQuestPost = hidden and true or nil
+        local frame = _G.ForeverDungeonJournalFrame
+        local b = frame and frame.questPostButton
+        if b then b:SetShown(not hidden and b.fdjCount ~= nil and b.fdjCount > 0) end
+    end
+
+
+    local function GroupChannel()
+        local instance = type(LE_PARTY_CATEGORY_INSTANCE) == "number" and LE_PARTY_CATEGORY_INSTANCE or nil
+        if type(IsInGroup) == "function" then
+            if instance and IsInGroup(instance) then return "INSTANCE_CHAT" end
+            if type(IsInRaid) == "function" and IsInRaid() then return "RAID" end
+            if IsInGroup() then return "PARTY" end
+            return nil
+        end
+        if type(GetNumRaidMembers) == "function" and (GetNumRaidMembers() or 0) > 0 then return "RAID" end
+        if type(GetNumPartyMembers) == "function" and (GetNumPartyMembers() or 0) > 0 then return "PARTY" end
+        return nil
+    end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    local LIMIT = 255
+    local ICON = "|TInterface\\Icons\\INV_Misc_Book_09:0|t "
+    local function Secret(v) return type(issecretvalue) == "function" and issecretvalue(v) or false end
+
+
+
+    local index
+    local function Index()
+        if index then return index end
+        index = {}
+        local function Add(name, id, level, entry)
+            if type(name) ~= "string" or name == "" or type(id) ~= "number" then return end
+            local key = string.lower(name)
+            local list = index[key]
+            if not list then list = {} index[key] = list end
+            for _, hit in ipairs(list) do if hit.id == id then return end end
+            list[#list + 1] = { id = id, level = tonumber(level), entry = entry }
+        end
+        local details = FDJ.QUEST_PREREQ_DETAILS or {}
+        local function Names(id, name, level, entry)
+            Add(name, id, level, entry)
+            for _, content in pairs(FDJ.ContentLocales or {}) do
+                local q = type(content) == "table" and content.quests and content.quests[id]
+                if type(q) == "table" then Add(q.name, id, level, entry) end
+            end
+        end
+        for _, dungeon in pairs(FDJ.DB or {}) do
+            for _, quest in ipairs((type(dungeon) == "table" and dungeon.quests) or {}) do
+                if type(quest) == "table" and type(quest.id) == "number" then
+                    Names(quest.id, quest.name, quest.level, quest)
+                end
+            end
+        end
+        for _, chain in pairs(FDJ.QUEST_PREREQ_CHAINS or {}) do
+            for _, step in ipairs(type(chain) == "table" and chain or {}) do
+                if type(step) == "table" and type(step.id) == "number" then
+                    local d = details[step.id]
+                    Names(step.id, step.name, d and d.level, nil)
+                end
+            end
+        end
+        return index
+    end
+
+
+    local function Lookup(name)
+        local list = Index()[string.lower(name)]
+        if not list then return nil end
+        local inLog = FDJ.IsQuestInLog
+        for _, hit in ipairs(list) do
+            if inLog and inLog(hit.id) then return hit end
+        end
+        local faction = UnitFactionGroup and select(1, UnitFactionGroup("player")) or nil
+        if faction and FDJ.QuestMatchesFaction then
+            for _, hit in ipairs(list) do
+                if hit.entry and FDJ.QuestMatchesFaction(hit.entry, faction) then return hit end
+            end
+        end
+        return list[1]
+    end
+    local function Linked(text)
+        return (text:gsub("%[([^%]|]+)%]", function(name)
+            local hit = Lookup(name)
+            if not hit then return nil end
+            return "|cffffff00|Hquest:" .. hit.id .. ":" .. tostring(hit.level or -1) .. "|h[" .. name .. "]|h|r"
+        end))
+    end
+
+    local function LinkedOutside(text)
+        local saved = {}
+        local masked = text:gsub("|H.-|h.-|h", function(link)
+            saved[#saved + 1] = link
+            return "\001" .. #saved .. "\002"
+        end)
+        masked = Linked(masked)
+        return (masked:gsub("\001(%d+)\002", function(i) return saved[tonumber(i)] or "" end))
+    end
+
+
+
+
+    local function GameLink(id)
+        if type(GetQuestLink) ~= "function" then return nil end
+        local function Ask(arg)
+            local ok, link = pcall(GetQuestLink, arg)
+            if ok and type(link) == "string" and not Secret(link)
+                and link:find("|Hquest:" .. tostring(id) .. ":", 1, true) then
+                return link
+            end
+            return nil
+        end
+        local link = Ask(id)
+        if link then return link end
+        if C_QuestLog and type(C_QuestLog.GetLogIndexForQuestID) == "function" then
+            local ok, i = pcall(C_QuestLog.GetLogIndexForQuestID, id)
+            if ok and type(i) == "number" and i > 0 then return Ask(i) end
+        end
+        return nil
+    end
+
+    local function Difficulty(level)
+        level = tonumber(level)
+        if not level or type(GetQuestDifficultyColor) ~= "function" then return nil end
+        local ok, c = pcall(GetQuestDifficultyColor, level)
+        if not ok or type(c) ~= "table" or type(c.r) ~= "number" then return nil end
+        local function B(v) return math.max(0, math.min(255, math.floor((tonumber(v) or 0) * 255 + 0.5))) end
+        return string.format("ff%02x%02x%02x", B(c.r), B(c.g), B(c.b))
+    end
+
+    local function LogQuests()
+        local out = {}
+        if C_QuestLog and type(C_QuestLog.GetNumQuestLogEntries) == "function" and type(C_QuestLog.GetInfo) == "function" then
+            local okN, n = pcall(C_QuestLog.GetNumQuestLogEntries)
+            for i = 1, (okN and tonumber(n)) or 0 do
+                local ok, info = pcall(C_QuestLog.GetInfo, i)
+                if ok and type(info) == "table" and not info.isHeader and type(info.questID) == "number" and info.questID > 0 then
+                    out[#out + 1] = { id = info.questID, level = info.level }
+                    if #out >= 25 then break end
+                end
+            end
+        elseif type(GetNumQuestLogEntries) == "function" and type(GetQuestLogTitle) == "function" then
+            local okN, n = pcall(GetNumQuestLogEntries)
+            for i = 1, (okN and tonumber(n)) or 0 do
+                local ok, _, level, _, isHeader, _, _, _, id = pcall(GetQuestLogTitle, i)
+                if ok and not isHeader and type(id) == "number" and id > 0 then
+                    out[#out + 1] = { id = id, level = level }
+                    if #out >= 25 then break end
+                end
+            end
+        end
+        return out
+    end
+
+
+    local function Colours()
+        local seen, yellow, byDifficulty = 0, true, {}
+        for _, q in ipairs(LogQuests()) do
+            local link = GameLink(q.id)
+            local hex = link and link:match("^|c(%x%x%x%x%x%x%x%x)|H")
+            if hex then
+                seen = seen + 1
+                hex = string.lower(hex)
+                if hex ~= "ffffff00" then yellow = false end
+                local d = Difficulty(tonumber(link:match("|Hquest:%d+:(%-?%d+)")) or q.level)
+                if d then byDifficulty[d] = hex end
+            end
+        end
+        if seen == 0 or yellow then return function() return "ffffff00" end end
+        return function(level)
+            local d = Difficulty(level)
+            return (d and (byDifficulty[d] or d)) or "ffffff00"
+        end
+    end
+
+    local function Title(id, fallback)
+        if C_QuestLog and type(C_QuestLog.GetQuestInfo) == "function" then
+            local ok, t = pcall(C_QuestLog.GetQuestInfo, id)
+            if ok and type(t) == "string" and t ~= "" and not Secret(t) then return t end
+        end
+        if C_QuestLog and type(C_QuestLog.GetTitleForQuestID) == "function" then
+            local ok, t = pcall(C_QuestLog.GetTitleForQuestID, id)
+            if ok and type(t) == "string" and t ~= "" and not Secret(t) then return t end
+        end
+        return fallback
+    end
+
+    local function Prefetch()
+        if not (C_QuestLog and type(C_QuestLog.RequestLoadQuestByID) == "function") then return end
+        for _, quest in ipairs(FDJ.ShownQuestsForChat and FDJ.ShownQuestsForChat() or {}) do
+            if type(HaveQuestData) ~= "function" or not HaveQuestData(quest.id) then
+                pcall(C_QuestLog.RequestLoadQuestByID, quest.id)
+            end
+        end
+    end
+
+
+    local function Entries(quests)
+        local colour = Colours()
+        local inLog = FDJ.IsQuestInLog
+        local out = {}
+        for _, quest in ipairs(quests) do
+            local name = tostring(quest.name or ("Quest " .. tostring(quest.id)))
+            local e = { name = name }
+            local link = GameLink(quest.id)
+            if link and inLog and inLog(quest.id) then
+                e.game = link
+            elseif link then
+                e.made = link
+            else
+                local level = tonumber(quest.level)
+                if level and level > 0 then
+                    e.made = "|c" .. colour(level) .. "|Hquest:" .. tostring(quest.id) .. ":" .. tostring(level)
+                        .. "|h[" .. Title(quest.id, name) .. "]|h|r"
+                end
+            end
+            out[#out + 1] = e
+        end
+        return out
+    end
+
+    local function Piece(e, m)
+        if m <= 2 and e.game then return e.game end
+        if m <= 1 and e.made then return e.made end
+        return "[" .. e.name .. "]"
+    end
+    local function Render(line, m)
+        local parts = {}
+        if line.head then parts[1] = line.head end
+        for _, e in ipairs(line) do parts[#parts + 1] = Piece(e, m) end
+        return table.concat(parts, " ")
+    end
+
+    local function Pack(entries, m)
+        local lines = {}
+        local line = { head = T("DUNGEON_JOURNAL") .. ":" }
+        local size = #line.head
+        for _, e in ipairs(entries) do
+            local piece = Piece(e, m)
+            if size > 0 and size + 1 + #piece > LIMIT then
+                lines[#lines + 1] = line
+                line, size = {}, 0
+            end
+            size = size + ((size > 0) and 1 or 0) + #piece
+            line[#line + 1] = e
+        end
+        lines[#lines + 1] = line
+        return lines
+    end
+
+    local mode, blind = 1, false
+    local queue, waiting
+    local function After(t, f)
+        if C_Timer and C_Timer.After then C_Timer.After(t, f) else f() end
+    end
+    local function Flat(text)
+        text = tostring(text or "")
+        text = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|H.-|h(.-)|h", "%1")
+        return text
+    end
+    local Next, Try, Missed
+    Missed = function(line, m)
+        local text = Render(line, m)
+        for nm = m + 1, 3 do
+            if Render(line, nm) ~= text then Try(line, nm) return end
+        end
+
+
+        blind, mode = true, 3
+        After(0.4, Next)
+    end
+    Try = function(line, m)
+        local channel = queue and queue.channel
+        if not channel then return end
+        local text = Render(line, m)
+        local sent = pcall(SendChatMessage, text, channel)
+        if blind or not (C_Timer and C_Timer.After) then After(0.4, Next) return end
+        if not sent then Missed(line, m) return end
+        local token = {}
+        waiting = { mode = m, flat = Flat(text), token = token }
+        C_Timer.After(2, function()
+            if waiting and waiting.token == token then
+                waiting = nil
+                Missed(line, m)
+            end
+        end)
+    end
+    Next = function()
+        waiting = nil
+        if not queue then return end
+        local line = table.remove(queue, 1)
+        if not line then queue = nil return end
+        Try(line, mode)
+    end
+    local echo = CreateFrame("Frame")
+    for _, event in ipairs({ "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_RAID", "CHAT_MSG_RAID_LEADER",
+        "CHAT_MSG_INSTANCE_CHAT", "CHAT_MSG_INSTANCE_CHAT_LEADER" }) do
+        pcall(echo.RegisterEvent, echo, event)
+    end
+    echo:SetScript("OnEvent", function(_, _, msg, sender, ...)
+        local w = waiting
+        if not w then return end
+        if Secret(msg) or Secret(sender) then
+
+            waiting = nil
+            After(0.4, Next)
+            return
+        end
+        if type(msg) ~= "string" then return end
+        local me = UnitName and UnitName("player")
+        local guid = select(10, ...)
+        local mine = type(guid) == "string" and not Secret(guid) and UnitGUID and guid == UnitGUID("player") or false
+        if not mine and type(sender) == "string" and me then
+            local who = (Ambiguate and Ambiguate(sender, "short")) or sender
+            mine = who == me or sender == me or sender:match("^[^-]+") == me
+        end
+        if not mine then return end
+        local flat = Flat(msg)
+        if flat ~= w.flat and flat:sub(1, 24) ~= w.flat:sub(1, 24) then return end
+        waiting = nil
+        if w.mode > mode then mode = w.mode end
+        After(0.4, Next)
+    end)
+
+    function FDJ.PostQuestsToChat()
+        local quests = FDJ.ShownQuestsForChat and FDJ.ShownQuestsForChat() or {}
+        if #quests == 0 then return end
+        local entries = Entries(quests)
+        local channel = GroupChannel()
+        if not (channel and type(SendChatMessage) == "function") then
+            for i, line in ipairs(Pack(entries, 1)) do
+                if DEFAULT_CHAT_FRAME then
+                    local okL, text = pcall(LinkedOutside, Render(line, 1))
+                    DEFAULT_CHAT_FRAME:AddMessage(((i == 1) and ICON or "") .. ((okL and text) or Render(line, 1)))
+                end
+            end
+            return
+        end
+        local now = (GetTime and GetTime()) or 0
+        if queue and queue.started and now - queue.started < 30 then return end
+        queue = { channel = channel, started = now }
+        for _, line in ipairs(Pack(entries, mode)) do queue[#queue + 1] = line end
+        Next()
+    end
+
+
+
+
+
+
+
+
+    local recent = {}
+    local function Decorate(_, _, msg, sender, ...)
+        if type(msg) ~= "string" then return false end
+        if Secret(msg) or Secret(sender) then return false end
+        if msg:find("INV_Misc_Book_09", 1, true) then return false end
+        local who = type(sender) == "string" and sender or ""
+        local now = (GetTime and GetTime()) or 0
+        local heads = { "Dungeon Journal:" }
+        for _, t in pairs(FDJ.Locales or {}) do
+            if type(t) == "table" and type(t.DUNGEON_JOURNAL) == "string" then heads[#heads + 1] = t.DUNGEON_JOURNAL .. ":" end
+        end
+        for _, head in ipairs(heads) do
+            if msg:sub(1, #head) == head then
+                recent[who] = now
+                local okL, linked = pcall(LinkedOutside, msg)
+                return false, ICON .. ((okL and linked) or msg), sender, ...
+            end
+        end
+        if recent[who] and now - recent[who] <= 10
+            and (msg:sub(1, 1) == "[" or msg:find("^|c%x%x%x%x%x%x%x%x|H") or msg:sub(1, 2) == "|H") then
+            recent[who] = now
+            local okL, linked = pcall(LinkedOutside, msg)
+            if okL and linked and linked ~= msg then return false, linked, sender, ... end
+        end
+        return false
+    end
+    if type(ChatFrame_AddMessageEventFilter) == "function" then
+        for _, event in ipairs({ "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_RAID", "CHAT_MSG_RAID_LEADER",
+            "CHAT_MSG_INSTANCE_CHAT", "CHAT_MSG_INSTANCE_CHAT_LEADER", "CHAT_MSG_GUILD", "CHAT_MSG_WHISPER",
+            "CHAT_MSG_WHISPER_INFORM", "CHAT_MSG_SAY" }) do
+            pcall(ChatFrame_AddMessageEventFilter, event, Decorate)
+        end
+    end
+    FDJ.PrefetchPostedQuests = Prefetch
+
+
+
+
+
+    local sharing = false
+    function FDJ.ShareQuestsWithGroup()
+        if sharing then return end
+        if not GroupChannel() then
+            if FDJ.ChatLine then FDJ.ChatLine(T("SHARE_QUESTS_SOLO")) end
+            return
+        end
+        local list = {}
+        for _, quest in ipairs(FDJ.ShownQuestsForChat and FDJ.ShownQuestsForChat() or {}) do
+            if FDJ.IsQuestShareableNow and FDJ.IsQuestShareableNow(quest.id) then list[#list + 1] = quest.id end
+        end
+        if #list == 0 then
+            if FDJ.ChatLine then FDJ.ChatLine(T("SHARE_QUESTS_NONE")) end
+            return
+        end
+        sharing = true
+        local i = 0
+        local function Step()
+            i = i + 1
+            local id = list[i]
+            if not id or not GroupChannel() then sharing = false return end
+            if FDJ.IsQuestShareableNow(id) and FDJ.ShareQuestByID then pcall(FDJ.ShareQuestByID, id) end
+            if C_Timer and C_Timer.After then C_Timer.After(2, Step) else sharing = false end
+        end
+        Step()
+    end
+
+    function FDJ.CreateQuestPostButton(journal, questLeft)
+        if not journal or not questLeft or journal.questPostButton then return end
+        local b = CreateFrame("Button", nil, questLeft)
+        journal.questPostButton = b
+        b:SetSize(22, 22)
+        b:SetNormalTexture("Interface\\ChatFrame\\UI-ChatIcon-Chat-Up")
+        b:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIcon-Chat-Down")
+        b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+        b:SetScript("OnClick", function() FDJ.ShareQuestsWithGroup() end)
+        b:SetScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_TOP")
+            GameTooltip:SetText(T("SHARE_QUESTS"), 1, 0.82, 0)
+            GameTooltip:AddLine(T("SHARE_QUESTS_TIP"), 1, 1, 1, true)
+            if not GroupChannel() then GameTooltip:AddLine(T("SHARE_QUESTS_SOLO"), 0.75, 0.75, 0.75, true) end
+            GameTooltip:Show()
+        end)
+        b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        b:Hide()
+    end
+
+
+    function FDJ.UpdateQuestPostButton(count)
+        local journal = _G.ForeverDungeonJournalFrame
+        local b = journal and journal.questPostButton
+        if not b then return end
+        b.fdjCount = tonumber(count) or 0
+        if journal.questListTitle then
+            b:ClearAllPoints()
+            b:SetPoint("LEFT", journal.questListTitle, "RIGHT", 6, 0)
+        end
+        b:SetShown(b.fdjCount > 0 and not FDJ.IsQuestPostHidden())
+    end
 end

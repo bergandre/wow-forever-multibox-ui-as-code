@@ -260,7 +260,7 @@ function DatabaseTable:UpdateRow(uuid, updates, value)
 			self:_IndexListRemove(updates, uuid)
 		end
 		if self._trigramIndexField == updates then
-			self:_TrigramIndexRemove(uuid, prevValue)
+			self:_TrigramIndexRemove(uuid)
 		end
 		if self:_IsListField(updates) then
 			assert(value)
@@ -359,8 +359,7 @@ function DatabaseTable:DeleteRow(uuids)
 			self:_IndexListRemove(indexField, uuids)
 		end
 		if self._trigramIndexField then
-			local prevTrigramValue = private.TrigramValueFunc(uuids, self, self._trigramIndexField)
-			self:_TrigramIndexRemove(uuids, prevTrigramValue)
+			self:_TrigramIndexRemove(uuids)
 		end
 		for field, uniqueValues in pairs(self._uniques) do
 			uniqueValues[self:_GetRowField(uuids, field)] = nil
@@ -1206,13 +1205,11 @@ function DatabaseTable.__private:_TrigramIndexInsert(uuid)
 	Table.WipeAndDeallocate(private.usedTrigramSubStrTemp)
 end
 
-function DatabaseTable.__private:_TrigramIndexRemove(uuid, prevValue)
-	if #prevValue <= 3 then
-		return
-	end
+function DatabaseTable.__private:_TrigramIndexRemove(uuid)
+	local indexValue = private.TrigramValueFunc(uuid, self, self._trigramIndexField)
 	-- Get all the previous sub-strings to remove from
 	assert(not next(private.usedTrigramSubStrTemp))
-	for word in String.SplitIterator(prevValue, " ") do
+	for word in String.SplitIterator(indexValue, " ") do
 		for i = 1, #word - 2 do
 			local subStr = strsub(word, i, i + 2)
 			private.usedTrigramSubStrTemp[subStr] = true
@@ -1242,7 +1239,10 @@ function DatabaseTable.__private:_UpdateFields(uuid, changeContext)
 			prevUniqueValue[field] = self:_GetRowField(uuid, field)
 		end
 	end
-	local prevTrigramValue = self._trigramIndexField and changeContext[self._trigramIndexField] and private.TrigramValueFunc(uuid, self, self._trigramIndexField)
+	local trigramChanged = self._trigramIndexField and changeContext[self._trigramIndexField] ~= nil
+	if trigramChanged then
+		self:_TrigramIndexRemove(uuid)
+	end
 	local index = self._uuidToDataOffsetLookup[uuid]
 	assert(index)
 	for i = 1, self._numStoredFields do
@@ -1277,8 +1277,7 @@ function DatabaseTable.__private:_UpdateFields(uuid, changeContext)
 		end
 	end
 	Table.WipeAndDeallocate(oldIndexMinIndex)
-	if self._trigramIndexField and changeContext[self._trigramIndexField] ~= nil then
-		self:_TrigramIndexRemove(uuid, prevTrigramValue)
+	if trigramChanged then
 		self:_TrigramIndexInsert(uuid)
 	end
 	for field, uniqueValues in pairs(self._uniques) do

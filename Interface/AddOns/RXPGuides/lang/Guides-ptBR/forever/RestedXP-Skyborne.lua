@@ -12,7 +12,7 @@ RXPGuides.RegisterGuide([[
 #subgroup Guia Speedrun 1-20 << Alliance
 #subgroup Guia Speedrun 1-22 << Horde
 #next 9-13 Ilha de Zefras
-#defaultfor Skyborne
+#internal
 
 step
     .goto 2521,42.82,23.41
@@ -3247,7 +3247,7 @@ RXPGuides.RegisterGuide([[
 #next 14-16 Costa Negra << Alliance Hunter
 #next 12-14 Floresta de Pinhaprata << Horde !Hunter
 #next 12-17 Sertões << Horde Hunter
-#defaultfor Skyborne
+#internal
 
 step
     #optional
@@ -6933,10 +6933,10 @@ step << Alliance
     -- .turnin -94946 >>Turn in The Magical City of Dalaran
     .accept 94947 >>Aceite Boas-Vindas a Azeroth
 step << Alliance Druid
-    .goto 1416/0,385.700,385.400
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Arquimago Ansirem Tecerrunas::2543|r.
+    .goto 1416/0,455.400,444.700
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tFale com |cRXP_FRIENDLY_Alfina Nightgaze|r.
     .accept 94912 >>Aceite Cria da natureza
-    .target Archmage Ansirem Runeweaver::2543
+    .target Alfina Nightgaze
 step << Alliance
     .goto 1416/0,445.93,450.00
     >>|TInterface/cursor/crosshair/interact.blp:20|tClique no |cRXP_PICK_Portal|r

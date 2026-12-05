@@ -2,7 +2,7 @@
 ## Title: Lib: LibSerialize
 ## Notes: LibSerialize is a Lua library for efficiently serializing/deserializing arbitrary values
 ## Author: Ross Nichols
-## Version: @project-version@
+## Version: 11.22.26
 ## X-Category: Library
 ## X-License: MIT
 

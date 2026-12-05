@@ -143,19 +143,7 @@ end
 -- ----------------------------------------------------------------------------
 -- Small pieces
 -- ----------------------------------------------------------------------------
-local function Button(parent, w, h)
-	local b = CreateFrame("Button", nil, parent)
-	b:SetSize(w, h)
-	return b
-end
-
-local function Field(parent, w, h)
-	local b = Button(parent, w, h)
-	b.box = Box(b, { r = 8, fill = C.field, edge = C.edge })
-	b:SetScript("OnEnter", function(self) self.box:SetFill(C.fieldHover[1], C.fieldHover[2], C.fieldHover[3], 1) end)
-	b:SetScript("OnLeave", function(self) self.box:SetFill(C.field[1], C.field[2], C.field[3], 1) end)
-	return b
-end
+local Button, Field = Kit.Button, Kit.Field
 
 -- entries: { { key =, text = }, ... }. The popup list is the one of the kit, below the owner with the right edges aligned;
 -- it is kept in SN.dropdown so that closing the window can close it.
@@ -807,11 +795,21 @@ function SN:DrawGroup(group, options, path, y, level)
 			local selected = self.sel[key]
 			local found
 			for i = 1, #children do if children[i].key == selected then found = true end end
-			if not found then selected = children[1].key end
+			if not found then
+				-- a group can say which child opens first (group.arg.defaultChild; Options > Upgrades: the profile the player uses)
+				local default = type(group.arg) == "table" and group.arg.defaultChild
+				if type(default) == "function" then default = default() end
+				selected = children[1].key
+				for i = 1, #children do
+					if children[i].key == default then selected = default end
+				end
+			end
 			self.sel[key] = selected
 			local function Choose(value)
 				self.sel[key] = value
 				self.dirty = true
+				-- a group can act on the choice (Options > Upgrades: the tab is the profile in use)
+				if type(group.arg) == "table" and type(group.arg.onSelectChild) == "function" then group.arg.onSelectChild(value) end
 			end
 			local names = {}
 			for i = 1, #children do

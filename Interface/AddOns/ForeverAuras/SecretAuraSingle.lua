@@ -693,6 +693,7 @@ local function ApplyIconSource(region, missing, data, source)
   local cooldown = native.cooldown
   local state = source and region.states and region.states[source]
   if not (type(state) == "table" and state.show) then
+    native.faInverseSource = nil -- (dev.8) no source drawn: an Inverse condition is the aura rule again
     if missing.following then
       missing.following = nil
       native.icon:SetTexture(Display.SingleIcon(data))
@@ -716,13 +717,30 @@ local function ApplyIconSource(region, missing, data, source)
     end
   end
   if not ok then
+    native.faInverseSource = nil -- (dev.8) no timer drawn from the source
     cooldown:Clear(); cooldown:Hide()
     CountdownElement(native, data, false)
     return
   end
   cooldown:SetDrawSwipe(data.cooldown ~= false and data.cooldownSwipe ~= false)
   cooldown:SetDrawEdge(data.cooldown ~= false and data.cooldownEdge == true)
-  cooldown:SetReverse(data.inverse == true)
+  -- ForeverAuras (1.4.7-dev.5): Inverse as on every other icon: off is the usual aura swipe (the client's
+  -- reverse flag set), on turns it over. Saved icons were converted (Modernize.lua, 93).
+  -- (1.4.7-dev.7, Astra's review, Inverse 3) this icon draws another trigger's state, which can be an
+  -- inverted progress or a Cooldown Manager spell cooldown: the Icon display's own rule decides, with
+  -- that state, so both draw the same way for the same Inverse setting.
+  -- (1.4.7-dev.8, Astra's dev.7 review) Two more things for that to hold through conditions:
+  -- the Inverse setting in force is an active condition's value when there is one (false included),
+  -- else the saved one, so a timer update does not undo a condition that is still on; and the state
+  -- being drawn is kept on the sample (faInverseSource, the state table itself, no timer value) so
+  -- that a condition set or reset afterwards (SecretAuraConditions.lua, ApplyProperty) turns the
+  -- swipe for this source and not as for a live aura. It is dropped above when no source or no timer
+  -- is drawn, and where the sample goes back to its own look (ApplyMissing).
+  local inverse = data.inverse == true
+  local override = region.secretAuraConditionValues and region.secretAuraConditionValues.inverse
+  if override ~= nil then inverse = override == true end
+  native.faInverseSource = state
+  cooldown:SetReverse(Private.IconEffectiveReverse(inverse, state.inverse, state))
   local countdown = CountdownElement(native, data, true)
   if countdown then
     cooldown:SetHideCountdownNumbers(false)
@@ -852,9 +870,44 @@ Display.ClearSingleWarning = function(data) Warn(data) end
 -- display starts: one icon further on while the aura is missing
 -- (SecretAuraFlow.lua). It follows the Missing container's unit.
 local PRESENCE_GROUP = "FAPresence"
+local function SoloMissingOnUnitFrames(group, data)
+  local children = group and group.blizzardFlowFrames == "UNITFRAME" and group.controlledChildren
+  return children and children[1] == data.id and children[2] == nil
+    and Display.ShowOn(Display.GetTrigger(data)) == "showOnMissing" or false
+end
+
+local function ParkUnitPresence(presence)
+  -- This helper draws nothing. A newly prepared, disabled frame needs no
+  -- Hide or other frame write, even on a reload under combat restrictions.
+  return presence.faEnabled == false or (not Locked(presence) and pcall(presence.SetEnabled, presence, false))
+end
+
+local function RefreshFollower(missing, key, unit, shown, force)
+  local follower = missing[key]
+  if Locked(follower) then
+    Display.RequestBoundAuraRefresh(follower, missing[key .. "BoundUnit"], unit, shown, force)
+    return false
+  end
+  if unit and missing[key .. "BoundUnit"] ~= unit then
+    follower:SetEnabled(false)
+    follower:SetUnit(unit)
+    missing[key .. "BoundUnit"] = unit
+  end
+  if follower:IsShown() ~= shown then follower:SetShown(shown) end
+  local enable = follower.faEnabled ~= shown
+  if enable then follower:SetEnabled(shown) end
+  if shown and (enable or force) then
+    Private.HitchOp("list refresh asked", follower.faOwnerId, follower.faRole)
+    follower:UpdateAllAuras()
+    Private.HitchOp("list refresh returned", follower.faOwnerId, follower.faRole)
+  end
+  return true
+end
+
 local function EnsurePresence(missing, region, data, filter, candidates, perUnit)
   missing.presenceActive = false
-  if not Display.FlowGroup(data) then
+  local group = Display.FlowGroup(data)
+  if not group then
     if missing.presence then missing.presence:SetEnabled(false); missing.presence:Hide() end
     return
   end
@@ -894,7 +947,17 @@ local function EnsurePresence(missing, region, data, filter, candidates, perUnit
   end
   missing.presenceBoundUnit = nil
   if perUnit then
-    missing.presenceActive = true
+    -- Keep the configured helper available for a second child added during
+    -- play. A single child has no following icon to place on its unit frame.
+    local solo = SoloMissingOnUnitFrames(group, data)
+    local parked = solo and ParkUnitPresence(presence)
+    missing.presenceActive = not parked
+    missing.presenceChangePending = solo and not parked or nil
+    local native = region.blizzardAuraDisplay
+    if native and (group.blizzardFlowFrames == "UNITFRAME" or native.soloUnitFrame ~= nil)
+      and (native.soloUnitFrame ~= solo or missing.presenceChangePending) then
+      native.soloUnitFrame = "pending"
+    end
     return
   end
   if not Display.AnchorFlowPresence(region, data, presence) then
@@ -903,7 +966,41 @@ local function EnsurePresence(missing, region, data, filter, candidates, perUnit
     Warn(data, L["Blizzard refused the Modern Aura Group spacing; this display keeps a fixed space."])
     return
   end
-  missing.presenceActive = true
+  -- Screen-row Always owns a fixed spot. A configured, disabled presence
+  -- follower can stay idle. Unit-frame and nameplate instances returned above.
+  missing.presenceActive = Display.ShowOn(Display.GetTrigger(data)) ~= "showAlways"
+    or presence.faEnabled ~= false or presence.faPending ~= nil
+end
+
+-- Reconcile a parent-only edit against the existing Missing binding. This
+-- uses the same visibility and unit as the native list, including in preview.
+local function ChangeUnitPresence(missing, solo)
+  if solo then return ParkUnitPresence(missing.presence) end
+  if Locked(missing.presence) or Locked(missing.container) then return false end
+  local unit = missing.boundUnit
+  local shown = unit ~= nil and missing.container:IsShown()
+  return RefreshFollower(missing, "presence", unit, shown, true)
+end
+
+function Display.SyncUnitGroupPresence(region, group)
+  local native = region.blizzardAuraDisplay
+  local solo = SoloMissingOnUnitFrames(group, native.data)
+  if native.soloUnitFrame == solo or Display.FlowGroup(native.data) ~= group then return true end
+  local complete = true
+  for _, instance in ipairs(native.instances) do
+    local missing = instance.single and instance.single.missing
+    if missing and missing.perUnit and missing.active and missing.presence
+      and (missing.presenceChangePending or missing.presenceActive == solo) then
+      local ok, accepted = pcall(ChangeUnitPresence, missing, solo)
+      if ok and accepted then
+        missing.presenceActive, missing.presenceChangePending = not solo, nil
+      else
+        missing.presenceChangePending, complete = true, false
+      end
+    end
+  end
+  if complete then native.soloUnitFrame = solo else native.soloUnitFrame = "pending" end
+  return complete
 end
 
 -- Erased Missing look. Where the client can render a frame's subtree into a
@@ -1120,6 +1217,10 @@ local function EnsureMissing(single, region, data, trigger, instance)
   end
   EnsurePresence(missing, region, data, filter, candidates, perUnit)
   missing.container:SetFrameLevel(region:GetFrameLevel() + 1)
+  -- (1.4.7-dev.11, Astra's dev.8 review, P2) the sample's own look: no followed source. Dropped before
+  -- the styling below, which applies an active Inverse condition and would otherwise turn the swipe
+  -- for the source the sample followed before.
+  if missing.native then missing.native.faInverseSource = nil end
   StyleMissing(missing, region, data)
   missing.active = true
   -- A plain list timer runs the look's countdown; otherwise it has none.
@@ -1130,6 +1231,23 @@ local function EnsureMissing(single, region, data, trigger, instance)
   Display.SetMissingVisible(missing.native, 1)
   local source = Display.MissingSource(data, trigger)
   if source or missing.foundMode then ApplyMissingSource(region, missing, data, source) end
+end
+
+-- A Found list may still be under the Always stage until RefreshUnits
+-- reparents it. Only hide that stage once it has no visible live list.
+function Display.HideUnusedSingleStage(instance)
+  local single = instance.single
+  local stage = single.stage
+  local list = instance.container
+  local ok, parent = pcall(list.GetParent, list)
+  if not ok or (issecretvalue and issecretvalue(parent)) then return false end
+  if parent == stage then
+    local read, shown = pcall(list.IsShown, list)
+    if not read or (issecretvalue and issecretvalue(shown)) or shown then return false end
+  end
+  if not pcall(stage.Hide, stage) then return false end
+  single.hideUnusedStage = nil
+  return true
 end
 
 local function DisableMissing(single)
@@ -1149,6 +1267,7 @@ local function DisableMissing(single)
   pcall(missing.container.SetAuraGroupEnabled, missing.container, MISSING_GROUP, false)
   missing.clip:Hide()
   missing.boundUnit = nil
+  if single.stage then single.hideUnusedStage = true end
 end
 
 -- A Step colour curve over the remaining duration: the colour inside the
@@ -1170,13 +1289,16 @@ local function Units(value) return math.floor((tonumber(value) or 0) * TEXCOORD_
 -- vertex colour. Opacity comes from the duration text's colour curve; its RGB
 -- never tints inline textures, so the colour is written into the markup.
 -- Markup wants the path without its extension, which SetTexture accepts.
-local function TextureMarkup(texture, width, height, left, right, top, bottom, color)
+local function TextureMarkup(texture, width, height, left, right, top, bottom, color, atlasName)
   local path = tostring(texture):gsub("%.[tT][gG][aA]$", ""):gsub("%.[bB][lL][pP]$", "")
   local r, g, b = 255, 255, 255
   if type(color) == "table" then
     r = math.floor(math.max(0, math.min(1, color[1] or 1)) * 255 + 0.5)
     g = math.floor(math.max(0, math.min(1, color[2] or 1)) * 255 + 0.5)
     b = math.floor(math.max(0, math.min(1, color[3] or 1)) * 255 + 0.5)
+  end
+  if atlasName then
+    return ("|A:%s:%d:%d:0:0:%d:%d:%d|a"):format(atlasName, height, width, r, g, b)
   end
   return ("|T%s:%d:%d:0:0:%d:%d:%d:%d:%d:%d:%d:%d:%d|t"):format(path, height, width,
     TEXCOORD_UNITS, TEXCOORD_UNITS, Units(left), Units(right), Units(top), Units(bottom), r, g, b)
@@ -1294,7 +1416,7 @@ end
 -- with the font), so the markup is chosen by measuring: the sizes whose
 -- rendered width and height, in a plain invisible copy of the text, come
 -- closest to the pixels wanted. Returns the markup and its rendered height.
-local function FitMarkup(slot, frame, texture, w, h, left, right, top, bottom, color)
+local function FitMarkup(slot, frame, texture, w, h, left, right, top, bottom, color, atlasName)
   slot.probe = slot.probe or frame:CreateFontString(nil, "ARTWORK")
   slot.probe:SetAlpha(0)
   local probe = slot.probe
@@ -1305,7 +1427,7 @@ local function FitMarkup(slot, frame, texture, w, h, left, right, top, bottom, c
   probe:ClearAllPoints()
   probe:SetPoint("TOPLEFT", frame, "TOPLEFT")
   local function Measure(n, m)
-    probe:SetText(TextureMarkup(texture, n, m, left, right, top, bottom, color))
+    probe:SetText(TextureMarkup(texture, n, m, left, right, top, bottom, color, atlasName))
     local pw, ph = probe:GetStringWidth(), probe:GetStringHeight()
     if type(pw) ~= "number" or type(ph) ~= "number" or issecretvalue(pw) or issecretvalue(ph) then return end
     return pw, ph
@@ -1321,7 +1443,7 @@ local function FitMarkup(slot, frame, texture, w, h, left, right, top, bottom, c
   end
   local _, renderedH = Measure(bestW, bestH)
   probe:SetText("")
-  return TextureMarkup(texture, bestW, bestH, left, right, top, bottom, color), renderedH or h
+  return TextureMarkup(texture, bestW, bestH, left, right, top, bottom, color, atlasName), renderedH or h
 end
 
 -- The text's line is taller than a thin texture and centres the texture in
@@ -1613,7 +1735,11 @@ local function EnsureRemaining(single, instance, region, data, trigger, op, x)
     if data.cooldown ~= false then
       cooldown:SetDrawSwipe(data.cooldownSwipe ~= false)
       cooldown:SetDrawEdge(data.cooldownEdge == true)
-      cooldown:SetReverse(data.inverse == true)
+      -- (1.4.7-dev.5, reworded in dev.7) Blizzard fills this swipe from the aura, a source that is not
+      -- inverted. For such a source the shared rule (Private.IconEffectiveReverse, RegionTypes/Icon.lua)
+      -- is exactly "reverse unless Inverse is on", written out here because this slot code is also
+      -- run on its own by the source-level harnesses; inverse7_test.lua checks the two are equal.
+      cooldown:SetReverse(data.inverse ~= true)
       cooldown:SetSwipeColor(unpack(data.blizzardAuraDisplay and data.blizzardAuraDisplay.swipeColor or {0, 0, 0, 0.8}))
       cooldown:Show()
     else
@@ -1687,7 +1813,19 @@ local function EnsureRemaining(single, instance, region, data, trigger, op, x)
   end
   -- One piece of artwork drawn by Blizzard's timer like the icon: a texture
   -- element, or one edge of a Border element.
-  local function Artwork(key, index, texture, w, h, point, relative, ox, oy, tint, alpha, below)
+  local function Artwork(key, index, element, w, h, point, relative, ox, oy, below)
+    local texture = element.textureTexture
+    local tint, alpha = element.textureColor or {1, 1, 1, 1}, element.texture_alpha or 1
+    local atlas = Display.ElementAtlasInfo and Display.ElementAtlasInfo(texture)
+    local atlasName, left, right, top, bottom = nil, 0, 1, 0, 1
+    if atlas then
+      if element.textureMirror and (atlas.file or atlas.filename) then
+        texture = atlas.file or atlas.filename
+        left, right, top, bottom = atlas.rightTexCoord, atlas.leftTexCoord, atlas.topTexCoord, atlas.bottomTexCoord
+      else
+        atlasName = texture
+      end
+    end
     -- The slot button is placed in units; the artwork inside it in pixels,
     -- from the corner the button is anchored by (a corner of the display's
     -- box, which is on the pixel grid), or the top-left one. The pixel size
@@ -1705,7 +1843,7 @@ local function EnsureRemaining(single, instance, region, data, trigger, op, x)
       me.text = me.text or frame:CreateFontString(nil, "ARTWORK")
       me.text:SetWordWrap(false)
       me.text:SetFont(STANDARD_TEXT_FONT, 12, "")
-      markup = FitMarkup(me, frame, texture, w, h, 0, 1, 0, 1, tint)
+      markup = FitMarkup(me, frame, texture, w, h, left, right, top, bottom, tint, atlasName)
       AnchorArtwork(me.text, frame, corner, w, h)
       me.text:Show()
     end)
@@ -1736,8 +1874,7 @@ local function EnsureRemaining(single, instance, region, data, trigger, op, x)
         w, h = width + (element.xOffset or 0), height + (element.yOffset or 0)
         point, relative, ox, oy = "CENTER", "CENTER", 0, 0
       end
-      Artwork(SLOT_TEXTURE .. index, index, element.textureTexture, w, h, point, relative, ox, oy,
-        element.textureColor or {1, 1, 1, 1}, element.texture_alpha or 1, backgroundIndex and index < backgroundIndex)
+      Artwork(SLOT_TEXTURE .. index, index, element, w, h, point, relative, ox, oy, backgroundIndex and index < backgroundIndex)
     end
   end
   -- ForeverAuras: hardcoded Text elements ("Leyline"). The list button has
@@ -2101,7 +2238,6 @@ function Display.StyleRemainingList(native, data)
   native.button:ClearDurationCooldown(); native.cooldown:Hide()
   if native.countdownTextHolder then native.countdownTextHolder:Hide(); native.countdownDefaultNumbers = nil end
   native.button:ClearApplicationCount(); native.button:ClearSpellName()
-  native.border:Hide()
   for index, element in ipairs(data.subRegions or {}) do
     -- ForeverAuras: a hardcoded text is drawn by a slot of its own
     -- (EnsureRemaining). A button has one duration-text binding, and the
@@ -3182,6 +3318,7 @@ function Display.ConfigureSingle(instance, region, data, index)
   for _, slot in pairs(single.slots or {}) do slot.used = false end
   single.foundMode = foundFollow
   if (isSingle and NeedsMissing(trigger)) or foundFollow then
+    single.hideUnusedStage = nil
     EnsureMissing(single, region, data, trigger, perUnit and instance or nil)
   else
     DisableMissing(single)
@@ -3349,7 +3486,7 @@ function Display.RefreshSingleStatus(instance)
   local missing = instance.single and instance.single.missing
   if not missing or not missing.active or not missing.clip then return end
   local ok, applied = pcall(WriteMissingAlpha, instance, missing)
-  missing.statusAlphaPending = not (ok and applied) or nil
+  Display.SetStatusAlphaPending(missing, not (ok and applied) or nil)
 end
 
 local function RetryMissingAlpha()
@@ -3440,12 +3577,20 @@ end
 -- container is enabled and refreshed again even when it stayed enabled.
 function Display.RefreshSingle(instance, unit, shown, force)
   local single = instance.single
-  -- Enabling the container must not bring back a list the settings turned off.
+  -- The native setter requests a full rebuild even if the group or slot is
+  -- already off. A Missing reminder still reasserts the setting when the
+  -- client cannot confirm it, or when enabling the container brought it back.
   if shown and single and single.listDisabled then
+    local container = instance.container
+    local getEnabled, setEnabled
     if instance.slotMain then
-      pcall(instance.container.SetAuraSlotEnabled, instance.container, "Auras", false)
+      getEnabled, setEnabled = container.IsAuraSlotEnabled, container.SetAuraSlotEnabled
     else
-      pcall(instance.container.SetAuraGroupEnabled, instance.container, "Auras", false)
+      getEnabled, setEnabled = container.IsAuraGroupEnabled, container.SetAuraGroupEnabled
+    end
+    local ok, enabled = pcall(getEnabled, container, "Auras")
+    if not ok or issecretvalue(enabled) or enabled ~= false then
+      pcall(setEnabled, container, "Auras", false)
     end
   end
   local missing = instance.single and instance.single.missing
@@ -3479,19 +3624,7 @@ function Display.RefreshSingle(instance, unit, shown, force)
   -- The Modern Aura Group spacing and centring shadow follow the same unit.
   local deferred = false
   for _, key in ipairs({"presence", "flowShadow"}) do
-    local follower = missing[key]
-    if follower and missing[key .. "Active"] and not Locked(follower) then
-      if unit and missing[key .. "BoundUnit"] ~= unit then
-        follower:SetEnabled(false)
-        follower:SetUnit(unit)
-        missing[key .. "BoundUnit"] = unit
-      end
-      if follower:IsShown() ~= shown then follower:SetShown(shown) end
-      local followerEnable = follower.faEnabled ~= shown
-      if followerEnable then follower:SetEnabled(shown) end
-      if shown and (followerEnable or force) then Private.HitchOp("list refresh asked", follower.faOwnerId, follower.faRole); follower:UpdateAllAuras(); Private.HitchOp("list refresh returned", follower.faOwnerId, follower.faRole) end
-    elseif follower and missing[key .. "Active"] then
-      Display.RequestBoundAuraRefresh(follower, missing[key .. "BoundUnit"], unit, shown, force)
+    if missing[key] and missing[key .. "Active"] and not RefreshFollower(missing, key, unit, shown, force) then
       deferred = true
     end
   end
@@ -3501,7 +3634,27 @@ function Display.RefreshSingle(instance, unit, shown, force)
     local strata, level = instance.drawStrata, instance.drawLevel
     if not strata then strata = instance.container:GetFrameStrata() end
     if not level then level = instance.container:GetFrameLevel() end
-    if not issecretvalue(strata) and not issecretvalue(level) then RaiseMissing(missing, strata, level + 1) end
+    if not issecretvalue(strata) and not issecretvalue(level) then
+      -- ForeverAuras (1.4.7, Dan: Aura(s) Missing drawn behind the unit frame while Aura(s) Found is
+      -- fine): the Missing look's clip is raised by as many extra levels as the sample's icon
+      -- holder sits above the sample button, so the look sits higher above the unit frame than
+      -- container + 1. Confirmed by Dan in game on Ellesmere party frames (Frame Strata Inherited);
+      -- other unit frames not checked. Why the lower place was covered is not established.
+      -- The two levels are read from the look's own frames, guarded. (Astra's dev.32 review) When
+      -- they cannot be read this time, the lift last read for this look is used again, so a
+      -- placement already made is not moved back down; with none read yet it is container + 1.
+      -- RaiseMissing does the writes as before and its errors are not swallowed.
+      local target = level + 1
+      local native = missing.native
+      local holder = native and native.elementFrames and native.elementFrames.sharedBase
+      local sample = native and native.button
+      if holder and sample then
+        local okLift, lift = pcall(function() return holder:GetFrameLevel() - sample:GetFrameLevel() end)
+        if okLift and not issecretvalue(lift) and type(lift) == "number" and lift > 0 and lift <= 20 then missing.clipLift = lift end
+      end
+      if missing.clipLift then target = target + missing.clipLift end
+      RaiseMissing(missing, strata, target)
+    end
   end
   -- No unit (no target, focus or pet): nothing is missing. The display itself
   -- stays shown, since its frames may be protected in combat; only the Missing
@@ -3528,7 +3681,11 @@ function Display.PrintDebug(id)
     return tostring(value)
   end
   local function Read(ok, value) if not ok then return "unreadable" end return Fmt(value) end
-  local function Say(...) print("|cff88ccffFA modern|r " .. table.concat({...}, " ")) end
+  -- (1.4.7-dev.28, Dan: "so many prints it gets cut off") An instance with no unit (a Smart Group
+  -- display keeps one per possible member, forty in all) prints nothing; they are counted in one
+  -- line at the end. A Missing look's presence children are one line, not one each.
+  local muted, idle = false, 0
+  local function Say(...) if muted then return end print("|cff88ccffFA modern|r " .. table.concat({...}, " ")) end
   local function Present(value)
     if issecretvalue(value) then return "<secret>" end
     return Fmt(value ~= nil)
@@ -3580,9 +3737,21 @@ function Display.PrintDebug(id)
   Say("ids used", table.concat(Display.GetSpellIDs(trigger, true), ","), "icon", Read(pcall(Display.SingleIcon, data)))
   local okNative, native = Field(region, "blizzardAuraDisplay")
   if not okNative or issecretvalue(native) then Say("native display unreadable"); return end
-  if not native then Say("no native display"); return end
+  if not native then
+    Say("no native display")
+    -- For an inspected region, report who currently owns its unfinished build.
+    if region and Display.DescribeMissingBuild then
+      local request, drain = Display.DescribeMissingBuild(region, data)
+      Say("build request", request)
+      Say("build drain", drain)
+      if Display.DescribeBuildDispatch then Say("build dispatch", Display.DescribeBuildDispatch()) end
+    end
+    return
+  end
   Say("native active", Fmt(native.active), "instances", Fmt(native.instances and #native.instances))
   for index, instance in ipairs(native.instances or {}) do
+    muted = not issecretvalue(instance.boundUnit) and instance.boundUnit == nil
+    if muted then idle = idle + 1 end
     local single = instance.single
     local missing = single and single.missing
     local c = instance.container
@@ -3594,6 +3763,115 @@ function Display.PrintDebug(id)
     elseif okP then parentName = "<secret>" end
     Say(" container unit", Fmt(instance.boundUnit), "enabled", Read(Field(c, "faEnabled")), "parent", parentName, "visible", R(c, "IsVisible"), "alpha", R(c, "GetAlpha"), "left", R(c, "GetLeft"), "top", R(c, "GetTop"), "list disabled", Fmt(single and single.listDisabled), "alpha pending", Fmt(alphaPending[instance]), "instance visible", Fmt(instance.visible), "anchored", Fmt(instance.anchored))
     if single and single.stage then Say(" missing stage visible", R(single.stage, "IsVisible"), "alpha", R(single.stage, "GetAlpha")) end
+    -- ForeverAuras (1.4.7-dev.27, Astra's dev.26 review, item 3; Dan: Aura(s) Missing drawn behind the
+    -- unit frame): the layers. For the unit frame the display sits on and for each frame of this
+    -- instance: its strata, its frame level, and what its parent is. Then the layer the binding
+    -- pass last worked out (draw), the one it last wrote (applied) and the level the Missing look
+    -- was last lifted to (raised). Read once, when the command is typed; a value the client hides
+    -- or refuses is printed as <secret> or unreadable, never guessed.
+    do
+      local known = {}
+      local function Know(frame, label) if not issecretvalue(frame) and frame ~= nil then known[frame] = label end end
+      local unitFrame
+      local unit = instance.boundUnit
+      if type(unit) == "string" and not issecretvalue(unit) then
+        local okU, found = pcall(WeakAuras.GetUnitFrame, unit)
+        if okU and not issecretvalue(found) then unitFrame = found end
+      end
+      local slot = missing and missing.slot
+      local sample = missing and missing.native and missing.native.button
+      local sampleCooldown = missing and missing.native and missing.native.cooldown
+      Know(region, "region"); Know(unitFrame, "unit frame"); Know(instance.anchoredTo, "anchor"); Know(c, "container")
+      Know(single and single.stage, "missing stage"); Know(missing and missing.clip, "missing clip"); Know(missing and missing.container, "presence container")
+      Know(slot, "missing slot"); Know(sample, "missing sample"); Know(UIParent, "UIParent"); Know(WeakAuras.HiddenFrames, "hidden frames")
+      Know(unitFrame, "unit frame")
+      local function Layer(label, frame)
+        if not issecretvalue(frame) and frame == nil then return end
+        local okP, up = Get(frame, "GetParent")
+        local parentText = "unreadable"
+        if okP and issecretvalue(up) then parentText = "<secret>"
+        elseif okP and up == nil then parentText = "none"
+        elseif okP then parentText = known[up] or ("other (" .. R(up, "GetName") .. ")") end
+        Say("  layer", label, "strata", R(frame, "GetFrameStrata"), "level", R(frame, "GetFrameLevel"), "parent", parentText, "visible", R(frame, "IsVisible"))
+      end
+      Layer("unit frame (" .. Fmt(unit) .. ", " .. R(unitFrame, "GetName") .. ")", unitFrame)
+      -- Sample child layers without interpreting unreadable visibility or comparing different strata.
+      if unitFrame then
+        local count, unreadable, capped = 0, 0, false
+        local strata = {}
+        local function Walk(frame, depth)
+          if count >= 300 or depth > 6 then capped = true; return end
+          local kids = Objects(frame, "GetChildren")
+          if not kids then unreadable = unreadable + 1; return end
+          for n = 2, kids.n do
+            if count >= 300 then capped = true; break end
+            local child = kids[n]
+            if issecretvalue(child) then
+              count, unreadable = count + 1, unreadable + 1
+            elseif child ~= nil and child ~= c then
+              count = count + 1
+              local okV, visible = Get(child, "IsVisible")
+              if not okV or issecretvalue(visible) or type(visible) ~= "boolean" then
+                unreadable = unreadable + 1
+              elseif visible then
+                local okS, stratum = Get(child, "GetFrameStrata")
+                local okL, level = Get(child, "GetFrameLevel")
+                if okS and okL and not issecretvalue(stratum) and not issecretvalue(level) and type(stratum) == "string" and type(level) == "number" then
+                  local bucket = strata[stratum] or {count = 0}
+                  strata[stratum] = bucket
+                  bucket.count = bucket.count + 1
+                  if not bucket.highest or level > bucket.highest then bucket.highest, bucket.name = level, R(child, "GetName") end
+                else unreadable = unreadable + 1 end
+              end
+              Walk(child, depth + 1)
+            end
+          end
+        end
+        Walk(unitFrame, 1)
+        Say("  layer unit frame contents", "frames sampled", count, "unreadable observations", unreadable, "limit reached", Fmt(capped))
+        local keys = {}
+        for stratum in pairs(strata) do keys[#keys + 1] = stratum end
+        table.sort(keys)
+        for _, stratum in ipairs(keys) do
+          local bucket = strata[stratum]
+          Say("  layer unit frame contents", "strata", stratum, "visible frames", bucket.count, "highest level", Fmt(bucket.highest), "(" .. bucket.name .. ")")
+        end
+      end
+      if instance.anchoredTo ~= unitFrame then Layer("anchor", instance.anchoredTo) end
+      Layer("region", region)
+      Layer("container", c)
+      Layer("missing stage", single and single.stage)
+      Layer("missing slot", slot)
+      Layer("missing clip", missing and missing.clip)
+      Layer("presence container", missing and missing.container)
+      Layer("missing sample", sample)
+      Layer("missing sample cooldown", sampleCooldown)
+      -- Compare the texture owners in both drawing paths, not just their outer buttons.
+      local function IconLayers(label, texture)
+        if issecretvalue(texture) then Say("  layer", label, "texture <secret>"); return end
+        if texture == nil then return end
+        local okH, holder = Get(texture, "GetParent")
+        if not okH then Say("  layer", label .. " holder", "unreadable")
+        elseif issecretvalue(holder) then Say("  layer", label .. " holder", "<secret>")
+        elseif holder == nil then Say("  layer", label .. " holder", "none")
+        else
+          Know(holder, label .. " holder")
+          Layer(label .. " holder", holder)
+        end
+        local okD, drawLayer, sublevel = Get(texture, "GetDrawLayer")
+        Say("  layer", label .. " texture", "shown", R(texture, "IsShown"), "visible", R(texture, "IsVisible"), "alpha", R(texture, "GetAlpha"),
+          "draw layer", Read(okD, drawLayer), "sublevel", Read(okD, sublevel))
+      end
+      IconLayers("missing icon", missing and missing.native and missing.native.icon)
+      for n, button in ipairs(instance.buttons or {}) do
+        if n > 3 then break end
+        Layer("list button " .. n, button.button)
+        IconLayers("list icon " .. n, button.icon)
+      end
+      if #(instance.buttons or {}) > 3 then Say("  layer list icons", "first 3 records only of", #instance.buttons, "not selected by visibility") end
+      Say("  layer cache", "draw", Fmt(instance.drawStrata), Fmt(instance.drawLevel), "applied", Fmt(instance.appliedStrata), Fmt(instance.appliedLevel),
+        "raised", Fmt(missing and missing.raisedLevel), "anchored", Fmt(instance.anchored), "display strata setting", Fmt(data.frameStrata))
+    end
     if missing then
       local presence, clip = missing.container, missing.clip
       Say(" missing active", Fmt(missing.active), "erased", Fmt(missing.erased), "failed", Fmt(single.missingFailed))
@@ -3605,13 +3883,13 @@ function Display.PrintDebug(id)
       Say(" sample", R(sample, "GetWidth"), "left", R(sample, "GetLeft"), "top", R(sample, "GetTop"), "alpha", R(sample, "GetAlpha"), "texture", R(icon, "GetTexture"))
       local children = Objects(presence, "GetChildren")
       if children then
-        for n = 2, children.n do
-          local child = children[n]
-          Say("  presence child", n - 1, R(child, "GetWidth"), "x", R(child, "GetHeight"), "shown", R(child, "IsShown"))
-        end
+        local first = children[2]
+        Say("  presence children", children.n - 1, "first", R(first, "GetWidth"), "x", R(first, "GetHeight"), "shown", R(first, "IsShown"))
       else Say("  presence children unreadable") end
     end
   end
+  muted = false
+  if idle > 0 then Say(idle, "instances have no unit and are not listed") end
   Say("region", R(region, "GetWidth"), "x", R(region, "GetHeight"), "left", R(region, "GetLeft"), "top", R(region, "GetTop"), "scale", R(region, "GetEffectiveScale"))
   local labels = {}
   local function Label(object, label)
@@ -3626,6 +3904,7 @@ function Display.PrintDebug(id)
     for index, element in pairs(owner.sharedElements or {}) do Label(element.text, prefix .. " element " .. tostring(index)) end
   end
   for index, instance in ipairs(native.instances or {}) do
+    muted = not issecretvalue(instance.boundUnit) and instance.boundUnit == nil
     for n, button in ipairs(instance.buttons or {}) do
       LabelNative(button, "list button " .. index .. "." .. n)
       local okS, shown = Get(button.button, "IsShown")
@@ -3667,6 +3946,7 @@ function Display.PrintDebug(id)
     end
     if single and single.missing then LabelNative(single.missing.native, "missing sample") end
   end
+  muted = false
   local okSamples, samples = Field(region, "secretAuraSamples")
   for index, sample in ipairs(okSamples and not issecretvalue(samples) and samples or {}) do LabelNative(sample, "preview sample " .. index) end
   local okParts, parts = Field(region, "subRegions")

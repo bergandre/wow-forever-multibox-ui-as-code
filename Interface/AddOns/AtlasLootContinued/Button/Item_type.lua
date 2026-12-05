@@ -38,6 +38,13 @@ local DUMMY_ITEM_ICON = "Interface\\Icons\\INV_Misc_QuestionMark"
 local WHITE_TEXT = "|cffffffff%s|r"
 local ITEM_DESC_EXTRA_SEP = "%s | %s"
 
+-- Item tags: [itemID] = "Forever" puts that word, coloured, in front of the description of the item wherever its row is
+-- drawn. For an item that exists in two versions, so the version that only one client has can be told from the other.
+-- Data files fill it (e.g. Collections/data-forever.lua); it is empty on a client that has no such item.
+local ITEM_TAG_COLOR = "|cff33ccff"
+AtlasLoot.ItemTags = AtlasLoot.ItemTags or {}
+local ItemTags = AtlasLoot.ItemTags
+
 local itemIsOnEnter, buttonOnEnter = nil, nil
 
 local ItemClickHandler = nil
@@ -142,7 +149,11 @@ function Item.OnMouseAction(button, mouseButton)
 			DressUpItemLink(itemLink)
 		end
 	elseif mouseButton == "ShowExtraItems" then
-		if Token.IsToken(button.ItemID) then
+		local onClick = button.type ~= "secButton" and button.__atlaslootinfo.onClick
+		if onClick then
+			-- a row with a click of its own (set by the table, see SetContentTable) goes before the extra items
+			onClick(button)
+		elseif Token.IsToken(button.ItemID) then
 			button.ExtraFrameShown = true
 			AtlasLoot.Button:ExtraItemFrame_GetFrame(button, Token.GetTokenData(button.ItemID))
 		elseif Recipe.IsRecipe(button.ItemID) then
@@ -213,6 +224,8 @@ function Item.OnEnter(button, owner)
 	else
 		tooltip:SetOwner(button, "ANCHOR_RIGHT", -(button:GetWidth() * 0.5), 5)
 	end
+	AtlasLoot.Tooltip:ResetItemHooks(tooltip)
+	AtlasLoot.Tooltip:SetItemOverride(tooltip, (owner and type(owner) == "table") and owner[1] or button, button.ItemID)
 	if button.ItemString then
 		tooltip:SetHyperlink(button.ItemString)
 	else
@@ -224,8 +237,13 @@ function Item.OnEnter(button, owner)
 			_G.Atr_ShowTipWithPricing(tooltip, itemLink)
 		end
 	end
+	-- clients without the item tooltip script: the game's post call may not reach this tooltip
+	AtlasLoot.Tooltip:RunItemHooks(tooltip)
 	if button.Droprate and AtlasLoot.db.showDropRate then
 		tooltip:AddDoubleLine(AL["Droprate:"], format(WHITE_TEXT, button.Droprate.."%"))
+	end
+	if button.type ~= "secButton" and button.__atlaslootinfo.onClickHint then
+		tooltip:AddLine(button.__atlaslootinfo.onClickHint, 0.4, 1, 0.4)
 	end
 	if not AtlasLoot.db.showTooltipInfoGlobal then
 		if AtlasLoot.db.showCompanionLearnedInfo and AtlasLoot.Data.Companion.IsCompanion(button.ItemID) then
@@ -314,6 +332,10 @@ function Item.GetDescription(itemID, itemEquipLoc, itemType, itemSubType)
 	end
 	if ret and Requirements.HasRequirements(itemID) then
 		ret = Requirements.GetReqString(itemID)..ret
+	end
+	local tag = ItemTags[itemID]
+	if tag then
+		ret = ret and format(ITEM_DESC_EXTRA_SEP, ITEM_TAG_COLOR..tag.."|r", ret) or ITEM_TAG_COLOR..tag.."|r"
 	end
 	return ret
 end
@@ -494,7 +516,12 @@ local function EventFrame_OnEvent(frame, event, arg1, arg2)
 			for i = 1, #button_list[arg1] do
 				local button = button_list[arg1][i]
 				if button.type == "secButton" then
-					button.obj:GetSecTypeFunctions().Refresh(button)
+					-- the row may have been cleared (and its info wiped) while the item was still loading
+					local info = button.obj and button.obj.__atlaslootinfo
+					local secFunc = info and info.secType and button.obj:GetSecTypeFunctions()
+					if secFunc then
+						secFunc.Refresh(button)
+					end
 				else
 					local typFunc = button:GetTypeFunctions()
 					if typFunc then
@@ -552,8 +579,17 @@ end
 
 function Query:Remove(button)
 	if not button then return end
-	if button_list[button] then
-		button_list[button] = nil
+	-- button_list is keyed by item id, so take this button out of the list of its item
+	local list = button.ItemID and button_list[button.ItemID]
+	if list then
+		for i = #list, 1, -1 do
+			if list[i] == button then
+				table.remove(list, i)
+			end
+		end
+		if #list == 0 then
+			button_list[button.ItemID] = nil
+		end
 		if not next(button_list) then
 			Query.EventFrame:UnregisterEvent("GET_ITEM_INFO_RECEIVED")
 		end

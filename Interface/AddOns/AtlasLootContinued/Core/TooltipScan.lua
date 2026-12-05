@@ -9,8 +9,7 @@ local match, find = string.match, string.find
 -- WoW
 local GetSpellLink = GetSpellLink
 
-local cache = {}
-setmetatable(cache, { __mode = "kv" })
+local cache = AtlasLoot.Caches:New("TooltipScan.tradeskill", { weak = true })
 
 local AtlasLootScanTooltip = CreateFrame("GAMETOOLTIP", "AtlasLootScanTooltip", nil, "GameTooltipTemplate")
 AtlasLootScanTooltip:SetOwner(UIParent, "ANCHOR_NONE")
@@ -44,11 +43,14 @@ local AtlasLootQueryTooltip = CreateFrame("GAMETOOLTIP", "AtlasLootQueryTooltip"
 AtlasLootQueryTooltip:SetOwner(UIParent, "ANCHOR_TOP")
 
 local queryList = {}
-local queryCacheMT = { __mode = "kv" }
-local queryCache = { "quest" }
+local queryCacheMT = { __mode = "kv" } -- cache: not registered (the weak metatable of queryCache)
+local queryCache = { "quest" } -- cache: registered as "TooltipScan.query"
 for i = 1, #queryCache do
 	queryCache[queryCache[i]] = setmetatable({}, queryCacheMT)
 end
+AtlasLoot.Caches:Register("TooltipScan.query", function()
+	for i = 1, #queryCache do wipe(queryCache[queryCache[i]]) end
+end)
 
 local function SetNextQuery()
 	if AtlasLootQueryTooltip.curQuery then return end

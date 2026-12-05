@@ -59,6 +59,10 @@ local TT_DefaultConfig = {
 	hideSkyborneTitle = false,
 	showFullLevelText = false,
 	colorLevelByDifficultyForAllUnits = false, -- color the level by difficulty (grey/green/yellow/orange/red) for units you can't attack as well
+	showCreatureTypeWithFamily = false, -- show "Beast (Wolf)" instead of just "Wolf"
+	showCreatureTypeOnSeparateLine = false, -- show the creature type on a separate line (like the player's class) instead of in the level line
+	hideGameCreatureTypeLine = false, -- like TipTac Reborn: hide the game's creature type line (e.g. "Humanoid") and show the creature type in the level line
+	hideCreatureTypeNotSpecified = false, -- hide creature type "Not specified"
 	showCurrentUnitSpeed = true,
 	showMythicPlusDungeonScore = true,
 	mythicPlusDungeonScoreFormat = "both",
@@ -195,6 +199,7 @@ local TT_DefaultConfig = {
 	
 	-- fading
 	overrideFade = true,
+	fadeOutStaleUnitTips = false, -- fade out unit tips in the world that stay on the screen although the unit under the cursor is gone (e.g. after pressing the right mouse button)
 	preFadeTime = 0.1,
 	fadeTime = 0.1,
 	hideWorldTips = true,
@@ -4664,6 +4669,11 @@ LibFroznFunctions:RegisterForGroupEvents(MOD_NAME, {
 				local timestampStartCustomUnitFadeout = currentDisplayParams.timestampStartCustomUnitFadeout;
 				
 				if (not timestampStartCustomUnitFadeout) then
+					-- option: fade out unit tips in the world that stay on the screen although the unit under the cursor is gone
+					if (cfg.fadeOutStaleUnitTips) then
+						tt:FadeOutStaleWorldUnitTip(tip, currentDisplayParams);
+					end
+					
 					-- no override of default unit fadeout
 					if (not cfg.overrideFade) then
 						return;
@@ -4712,6 +4722,42 @@ LibFroznFunctions:RegisterForGroupEvents(MOD_NAME, {
 ----------------------------------------------------------------------------------------------------
 --                                   Hide World Tips Instantly                                    --
 ----------------------------------------------------------------------------------------------------
+
+-- fade out a unit tip in the world that stays on the screen although the unit under the cursor is gone (long-standing game issue, e.g. after pressing the
+-- right mouse button while hovering a unit). only called if the option is enabled.
+local TT_StaleUnitTipGraceTime = 0.3; -- seconds the unit has to be gone before the tip is faded out
+local TT_StaleUnitTipHideTime = 2; -- seconds after FadeOut() before the tip is hidden if it's still shown
+
+function tt:FadeOutStaleWorldUnitTip(tip, currentDisplayParams)
+	-- only unit tips in the world
+	if (not currentDisplayParams.unitRecord) or (not tip:IsShown()) or (not tip:IsOwned(UIParent)) or (UnitExists("mouseover")) then
+		tip.ttStaleSince = nil;
+		tip.ttStaleFadeStarted = nil;
+		return;
+	end
+	
+	local now = GetTime();
+	
+	-- wait a moment, the unit can be gone just for a frame
+	if (not tip.ttStaleSince) then
+		tip.ttStaleSince = now;
+		return;
+	end
+	
+	if (now - tip.ttStaleSince < TT_StaleUnitTipGraceTime) then
+		return;
+	end
+	
+	-- fade out. if it's still shown afterwards, hide it
+	if (not tip.ttStaleFadeStarted) then
+		tip.ttStaleFadeStarted = now;
+		tip:FadeOut();
+	elseif (now - tip.ttStaleFadeStarted >= TT_StaleUnitTipHideTime) then
+		tip.ttStaleSince = nil;
+		tip.ttStaleFadeStarted = nil;
+		tip:Hide();
+	end
+end
 
 -- hide world tips instantly
 function tt:HideWorldTipsInstantly()

@@ -45,6 +45,7 @@ end
 local C_AddOns = _G.C_AddOns or {}
 local C_Item = _G.C_Item or {}
 local C_Spell = _G.C_Spell or {}
+local C_QuestLog = _G.C_QuestLog or {}
 
 -- ##############################
 -- Secret values
@@ -90,6 +91,13 @@ end)
 Resolve("DoesItemExistByID", C_Item.DoesItemExistByID, Compat.GetItemInfoInstant ~= Stub and function(item)
 	return Compat.GetItemInfoInstant(item) ~= nil
 end)
+
+-- ##############################
+-- Quests
+-- ##############################
+Resolve("IsQuestFlaggedCompleted", C_QuestLog.IsQuestFlaggedCompleted, _G.IsQuestFlaggedCompleted)
+-- the index of a quest in the log: nil or 0 when it is not in it
+Resolve("GetLogIndexForQuestID", C_QuestLog.GetLogIndexForQuestID, _G.GetQuestLogIndexByID)
 
 -- ##############################
 -- Spells

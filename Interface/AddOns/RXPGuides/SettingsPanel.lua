@@ -203,6 +203,7 @@ local settingsDBDefaults = {
         enableVendorTreasure = true,
         enableInventoryManager = true,
         enableBankAutomation = true,
+        showGuideItemTooltips = true,
 
         -- Themes
         activeTheme = 'RXP Blue',
@@ -988,6 +989,13 @@ function addon.settings:CreateAceOptionsPanel()
                         type = "toggle",
                         width = optionsWidth * 1.5,
                         order = 6.110,
+                    },
+                    showGuideItemTooltips = {
+                        name = L("Enable Guide Item Tooltips"),
+                        desc = L("Show which guides use an item"),
+                        type = "toggle",
+                        width = optionsWidth * 1.5,
+                        order = 6.111,
                     },
                     enableInventoryManager = {
                         name = L("Enable Inventory Manager"),
@@ -2721,7 +2729,7 @@ function addon.settings:CreateAceOptionsPanel()
                         width = optionsWidth,
                         order = 5.6,
                         hidden = function()
-                            return not addon.itemUpgrades or addon.game == "CATA" or addon.game == "FOREVER"
+                            return not addon.itemUpgrades or addon.game == "CATA"
                         end,
                         disabled = function()
                             return not (self.profile.enableTips and

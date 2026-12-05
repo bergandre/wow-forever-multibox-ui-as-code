@@ -298,6 +298,10 @@ function CacheMonitorMixin:Reset()
   end
 end
 --
+-- Classification depends only on a discovered frame name and the default name
+-- filters. Unit assignments, visibility, aliases and frame selection stay live.
+local defaultNameFilters = {}
+local rosterNamePriorities
 local FrameToFrameName = {}   -- frame adress => frame name
 local FrameToUnit = {}        -- frame adress => unitToken
 Mixin(FrameToFrameName, CacheMonitorMixin)
@@ -307,6 +311,63 @@ FrameToUnit:Init(true)
 
 local profiling = false
 local profileData
+local status = "ready"
+local scanProfile, pendingSources, currentSources
+
+-- Requests may merge into one walk. Keep at most one entry per known source,
+-- and never retain a frame, unit token or arbitrary caller-supplied string.
+local function RecordScanStart(route)
+  scanProfile.started[route] = scanProfile.started[route] + 1
+  if not next(pendingSources) then
+    pendingSources["settle timer"] = true
+  end
+  currentSources, pendingSources = pendingSources, currentSources
+  wipe(pendingSources)
+  local first = next(currentSources)
+  if next(currentSources, first) then scanProfile.mixed = scanProfile.mixed + 1 end
+  for source in pairs(currentSources) do
+    local row = scanProfile.bySource[source]
+    if not row then
+      row = {walks=0, changed=0, unchanged=0, failed=0, added=0, rebound=0,
+             removed=0, alone=0, aloneChanged=0}
+      scanProfile.bySource[source] = row
+    end
+    row.walks = row.walks + 1
+  end
+end
+
+local function RecordScanOutcome(success)
+  local first = next(currentSources)
+  if not first then return end -- This walk started before profiling.
+  local outcome = "failed"
+  local added, rebound, removed
+  if success then
+    -- These sets are already maintained to dispatch the library's callbacks.
+    added = next(FrameToUnit.added) ~= nil
+    rebound = next(FrameToUnit.updated) ~= nil
+    removed = next(FrameToUnit.removed) ~= nil
+    outcome = (added or rebound or removed) and "changed" or "unchanged"
+    scanProfile.completed = scanProfile.completed + 1
+  end
+  scanProfile[outcome] = scanProfile[outcome] + 1
+  local alone = success and not next(currentSources, first)
+  for source in pairs(currentSources) do
+    local row = scanProfile.bySource[source]
+    row[outcome] = row[outcome] + 1
+    if added then row.added = row.added + 1 end
+    if rebound then row.rebound = row.rebound + 1 end
+    if removed then row.removed = row.removed + 1 end
+    if alone then
+      row.alone = row.alone + 1
+      if outcome == "changed" then row.aloneChanged = row.aloneChanged + 1 end
+    end
+  end
+  wipe(currentSources)
+end
+
+function lib.GetScanProfile()
+  return scanProfile
+end
 
 local function doNothing()
 end
@@ -375,6 +436,14 @@ function lib.StartProfile()
   end
   profiling = true
   profileData = {}
+  local inProgress = status == "scanning" or status == "scan_queued"
+  scanProfile = {requests={}, bySource={}, started={immediate=0, timer=0, followup=0},
+                 changed=0, unchanged=0, failed=0, completed=0, mixed=0,
+                 carryIn=inProgress and 1 or 0}
+  pendingSources, currentSources = {}, {}
+  if status == "scan_delay" or status == "scan_queued" then
+    pendingSources["before capture"] = true
+  end
   StartProfiling = _StartProfiling
   StopProfiling = _StopProfiling
 end
@@ -385,6 +454,7 @@ function lib.StopProfile()
     return false
   end
   profiling = false
+  pendingSources, currentSources = nil, nil
   StartProfiling = doNothing
   StopProfiling = doNothing
 end
@@ -420,11 +490,14 @@ local notAUnitFrameTypeAttribute = {
   cancelaura = true
 }
 
+local scanStart
+local function YieldIfScanSliceElapsed()
+  if debugprofilestop() - scanStart >= 2 then coroutine.yield() end
+end
+
 local function ScanFrames(depth, frame, ...)
-  coroutine.yield()
-  if not frame then
-    return
-  end
+  if not frame then return end
+  YieldIfScanSliceElapsed()
   local accessible, frameType = false, nil
   if depth < maxDepth and frame.IsForbidden and not frame:IsForbidden() then
     accessible, frameType = pcall(frame.GetObjectType, frame)
@@ -437,6 +510,9 @@ local function ScanFrames(depth, frame, ...)
       ScanFrames(depth + 1, frame:GetChildren())
     end
     if frameType == "Button" then
+      -- A deep branch can finish several parents in succession. Keep the
+      -- slice budget while unwinding as well as while visiting children.
+      YieldIfScanSliceElapsed()
       local typeAttribute = frame:GetAttribute("type")
       if not notAUnitFrameTypeAttribute[typeAttribute] then
         local unit = SecureButton_GetUnit(frame)
@@ -456,13 +532,13 @@ local function ScanFrames(depth, frame, ...)
   return ScanFrames(depth, ...)
 end
 
-local status = "ready"
 local co
 local coroutineFrame = CreateFrame("Frame")
 coroutineFrame:Hide()
 
-local function doScanForUnitFrames()
+local function doScanForUnitFrames(route)
   if not coroutineFrame:IsShown() then
+    if profiling then RecordScanStart(route) end
     -- ForeverAuras (1.4.6-dev.7): how many scans began (the "scan frames" runs are its steps)
     StartProfiling("scan started")
     StopProfiling("scan started")
@@ -473,28 +549,51 @@ local function doScanForUnitFrames()
 end
 
 coroutineFrame:SetScript("OnUpdate", function()
-  local start = debugprofilestop()
-  -- Limit to 2ms per frame
+  scanStart = debugprofilestop()
   StartProfiling("scan frames")
-  while debugprofilestop() - start < 2 and coroutine.status(co) ~= "dead" do
-    local ok, message = coroutine.resume(co, 0, UIParent)
-    if not ok then
-      -- A failed traversal is not a new frame inventory. Keep the last complete
-      -- scan; lookups still check each frame's current unit before using it.
-      wipe(FrameToFrameName.cache)
-      wipe(FrameToUnit.cache)
-      FrameToFrameName:Reset()
-      FrameToUnit:Reset()
-      coroutineFrame:Hide()
-      status = "ready"
-      StopProfiling("scan frames")
-      geterrorhandler()(message)
-      return
+  local ok, message = coroutine.resume(co, 0, UIParent)
+  if not ok then
+    -- Keep serving the last complete inventory if a frame became inaccessible.
+    if profiling then
+      RecordScanOutcome(false)
+      wipe(pendingSources) -- The scheduler abandons the queued follow-up here.
     end
+    wipe(FrameToFrameName.cache)
+    wipe(FrameToUnit.cache)
+    FrameToFrameName:Reset()
+    FrameToUnit:Reset()
+    coroutineFrame:Hide()
+    status = "ready"
+    co = nil
+    StopProfiling("scan frames")
+    geterrorhandler()(message)
+    return
   end
   StopProfiling("scan frames")
   if coroutine.status(co) == "dead" then
     StartProfiling("callbacks")
+    -- Preserve the name rules for surviving buttons; unit bindings and the
+    -- candidate tiers are still rebuilt. Bound this work on the completion
+    -- frame for UIs with an unusually large inventory of unit buttons.
+    if next(defaultNameFilters) or rosterNamePriorities then
+      local inspected = 0
+      for frame, name in pairs(FrameToFrameName.data) do
+        inspected = inspected + 1
+        local current = FrameToFrameName.cache[frame]
+        if inspected > 256 or (issecretvalue and (issecretvalue(name) or issecretvalue(current))) then
+          wipe(defaultNameFilters)
+          rosterNamePriorities = nil
+          break
+        end
+        if current ~= name then
+          for _, filters in pairs(defaultNameFilters) do filters.excluded[name] = nil end
+          if rosterNamePriorities then rosterNamePriorities.byName[name] = nil end
+        end
+      end
+      if rosterNamePriorities then
+        rosterNamePriorities.filter, rosterNamePriorities.tiers = nil, nil
+      end
+    end
     FrameToFrameName:WriteCache()
     FrameToUnit:CalcRemoved()
     FrameToUnit:WriteCache()
@@ -524,32 +623,38 @@ coroutineFrame:SetScript("OnUpdate", function()
       StopProfiling("callback FRAME_UNIT_REMOVED")
     end
     coroutineFrame:Hide()
+    if profiling then RecordScanOutcome(true) end
     FrameToFrameName:Reset()
     FrameToUnit:Reset()
     StopProfiling("callbacks")
     if status == "scan_queued" then
-      doScanForUnitFrames("queued")
+      doScanForUnitFrames("followup")
     else
       status = "ready"
     end
   end
 end)
 
-local function ScanForUnitFrames(noDelay)
+local function ScanForUnitFrames(noDelay, source)
+  if profiling then
+    source = source or (noDelay and "public immediate" or "public delayed")
+    scanProfile.requests[source] = (scanProfile.requests[source] or 0) + 1
+    pendingSources[source] = true
+  end
   -- ForeverAuras: an immediate scan asked for while the delayed one is
   -- pending (a roster change a moment ago) runs now; the delayed scan still
   -- follows and finds nothing new.
   if noDelay and status == "scan_delay" then
-    doScanForUnitFrames()
+    doScanForUnitFrames("immediate")
     return
   end
   if status == "ready" then
     if noDelay then
-      doScanForUnitFrames()
+      doScanForUnitFrames("immediate")
     else
       status = "scan_delay"
       C_Timer.After(1, function()
-        doScanForUnitFrames()
+        doScanForUnitFrames("timer")
       end)
     end
   elseif status == "scanning" then
@@ -559,17 +664,45 @@ end
 
 -- ForeverAuras (1.4.6-dev.12, Astra): explicit false shares the delayed event-scan queue;
 -- existing callers (no argument, or true) stay immediate.
-function lib.ScanForUnitFrames(noDelay)
-  ScanForUnitFrames(noDelay ~= false)
+function lib.ScanForUnitFrames(noDelay, source)
+  local assignment = profiling and not (issecretvalue and issecretvalue(source))
+    and source == "FA_UNIT_FRAME_ASSIGNED"
+  ScanForUnitFrames(noDelay ~= false, assignment and "FA_UNIT_FRAME_ASSIGNED" or nil)
 end
 
-local function isFrameFiltered(name, ignoredFrames)
+local function isFrameFiltered(name, ignoredFrames, excluded)
+  if excluded and excluded[name] ~= nil then return excluded[name] end
+  local filtered = false
   for _, filter in pairs(ignoredFrames) do
     if name:find(filter) then
-      return true
+      filtered = true
+      break
     end
   end
-  return false
+  if excluded then excluded[name] = filtered end
+  return filtered
+end
+
+local function SameFilters(saved, current)
+  for key, value in pairs(saved) do
+    if current[key] ~= value then return false end
+  end
+  for key in pairs(current) do
+    if saved[key] == nil then return false end
+  end
+  return true
+end
+
+local function DefaultNameFilter(target, filters)
+  local key = (target == "target" or target == "targettarget" or target == "focus") and target or "other"
+  local entry = defaultNameFilters[key]
+  if not entry or not SameFilters(entry.filters, filters) then
+    -- An options table receives the defaults as its metatable fallback. A caller
+    -- can consequently edit even a default filter list; compare its contents.
+    entry = {filters = filters, excluded = {}}
+    defaultNameFilters[key] = entry
+  end
+  return entry.excluded
 end
 
 local function SecretCheck(value)
@@ -579,10 +712,11 @@ local function SecretCheck(value)
   return false
 end
 
-local function GetUnitFrames(target, ignoredFrames)
+local function GetUnitFrames(target, ignoredFrames, defaultOpt)
   if SecretCheck(target) then
     return
   end
+  local filterTarget = target
   if not UnitExists(target) then
     if type(target) ~= "string" then
       return
@@ -597,10 +731,11 @@ local function GetUnitFrames(target, ignoredFrames)
     end
   end
 
+  local excluded = defaultOpt and DefaultNameFilter(filterTarget, ignoredFrames)
   local frames
   for frame, frameName in pairs(FrameToFrameName.data) do
-    local unit = SecureButton_GetUnit(frame)
-    if (not SecretCheck(unit)) and unit and not isFrameFiltered(frameName, ignoredFrames) then
+    local unit = not frame:IsForbidden() and SecureButton_GetUnit(frame)
+    if (not SecretCheck(unit)) and unit and not isFrameFiltered(frameName, ignoredFrames, excluded) then
       -- Public unit tokens can match directly even when UnitIsUnit's result is restricted.
       local matches = unit == target
       if not matches then
@@ -730,26 +865,12 @@ local function Init(noDelay)
       StartProfiling("asked on " .. tostring(event))
       StopProfiling("asked on " .. tostring(event))
     end
-    ScanForUnitFrames(false)
+    ScanForUnitFrames(false, event)
   end)
-  ScanForUnitFrames(noDelay)
+  ScanForUnitFrames(noDelay, "first lookup")
 end
 
-local function FindUnitFrame(target, opt)
-  if type(GetFramesCacheListener) ~= "table" then
-    Init(true)
-  end
-  local defaultOpt
-  if not opt then
-    opt = {}
-    defaultOpt = true
-  end
-  setmetatable(opt, { __index = defaultOptions })
-
-  if not target then
-    return
-  end
-
+local function IgnoreList(target, opt, defaultOpt)
   local ignoredFrames = CopyTable(opt.ignoreFrames)
   if opt.ignorePlayerFrame then
     for _, v in pairs(opt.playerFrames) do
@@ -791,8 +912,26 @@ local function FindUnitFrame(target, opt)
       tinsert(ignoredFrames, v)
     end
   end
+  return ignoredFrames
+end
 
-  local frames = GetUnitFrames(target, ignoredFrames)
+local function FindUnitFrame(target, opt)
+  if type(GetFramesCacheListener) ~= "table" then
+    Init(true)
+  end
+  local defaultOpt
+  if not opt then
+    opt = {}
+    defaultOpt = true
+  end
+  setmetatable(opt, { __index = defaultOptions })
+
+  if not target then
+    return
+  end
+
+  local ignoredFrames = IgnoreList(target, opt, defaultOpt)
+  local frames = GetUnitFrames(target, ignoredFrames, defaultOpt)
 
   if not (opt.ignoreRaidFrame or opt.skipCellOverrides) then
     frames = CellGetUnitFrames(target, frames, opt.framePriorities)
@@ -830,6 +969,119 @@ function lib.GetUnitFrame(target, opt)
 end
 saveGetUnitFrame = lib.GetUnitFrame
 lib.GetFrame = lib.GetUnitFrame -- compatibility
+
+-- Only frame names and their priorities are shared across this roster event.
+-- Providers can reassign button units synchronously, even while we are placing
+-- other auras, so each competing button is read at the time of its lookup.
+local rosterKey = {}
+local function CollectRosterCandidates()
+  StartProfiling("raid frame candidates")
+  local ignored = IgnoreList("raid1", defaultOptions, true)
+  local excluded = DefaultNameFilter("raid1", ignored)
+  local priorities = defaultOptions.framePriorities
+  -- Callers can edit the inherited default pattern list in place. Only the
+  -- priority of a name survives a dispatch; membership and tie order are live.
+  if not rosterNamePriorities or not SameFilters(rosterNamePriorities.patterns, priorities) then
+    rosterNamePriorities = {patterns = CopyTable(priorities), byName = {}}
+  end
+  -- A completed discovery replaces this inventory. Between scans, only the
+  -- ignore and priority rules can change which frames belong to each tier.
+  -- Each dispatch still uses new player slots and re-reads button units.
+  if rosterNamePriorities.filter == excluded then
+    StopProfiling("raid frame candidates")
+    return {tiers = rosterNamePriorities.tiers, last = #priorities + 1, slots = {}, answers = {}}
+  end
+  local byName = rosterNamePriorities.byName
+  local tiers, last = {}, #priorities + 1
+  for frame, name in pairs(FrameToFrameName.data) do
+    if not isFrameFiltered(name, ignored, excluded) then
+      local priority = byName[name]
+      if not priority then
+        priority = last
+        for i, pattern in ipairs(priorities) do
+          if name:find(pattern) then priority = i; break end
+        end
+        byName[name] = priority
+      end
+      local tier = tiers[priority]
+      if not tier then tier = {}; tiers[priority] = tier end
+      tier[#tier + 1] = frame
+    end
+  end
+  rosterNamePriorities.tiers, rosterNamePriorities.filter = tiers, excluded
+  local roster = {tiers = tiers, last = last, slots = {}, answers = {}}
+  StopProfiling("raid frame candidates")
+  return roster
+end
+
+-- Two player tokens with distinct, verified raid indices cannot identify the
+-- same player. Hidden or refused indices keep the usual UnitIsUnit path.
+local function VerifiedRaidSlot(unit, slots)
+  if slots[unit] == nil then
+    slots[unit] = false
+    local number = unit:match("^raid(%d+)$")
+    if number and UnitInRaid then
+      local ok, index = pcall(UnitInRaid, unit)
+      if ok and not SecretCheck(index) and type(index) == "number" and index == tonumber(number) then
+        slots[unit] = index
+      end
+    end
+  end
+  return slots[unit]
+end
+
+local function FindRaidFrame(target, batch)
+  if type(GetFramesCacheListener) ~= "table" then Init(true) end
+  if not UnitExists(target) then return end
+  local roster = batch[rosterKey] or CollectRosterCandidates()
+  batch[rosterKey] = roster
+  local answers = roster.answers
+  wipe(answers)
+  local targetSlot = VerifiedRaidSlot(target, roster.slots)
+  answers[target] = true
+  for priority = 1, roster.last do
+    local tier = roster.tiers[priority]
+    if tier then
+      local winner
+      for _, frame in ipairs(tier) do
+        if not frame:IsForbidden() then
+          local unit = SecureButton_GetUnit(frame)
+          if not SecretCheck(unit) and type(unit) == "string" then
+            local matches = answers[unit]
+            if matches == nil then
+              local slot = targetSlot and VerifiedRaidSlot(unit, roster.slots)
+              matches = false
+              if not slot or slot == targetSlot then
+                local same = UnitIsUnit(unit, target)
+                matches = not SecretCheck(same) and same and true or false
+              end
+              answers[unit] = matches
+            end
+            if matches then
+              -- The original fallback uses the traversal order of its complete
+              -- match table, including lower-priority frames, to break ties.
+              if winner then return FindUnitFrame(target) end
+              winner = frame
+            end
+          end
+        end
+      end
+      if winner then return ElvuiWorkaround(winner) end
+    end
+  end
+end
+
+function lib.GetUnitFrameForRoster(target, batch)
+  if lib.GetUnitFrame ~= saveGetUnitFrame or not batch or SecretCheck(target)
+    or type(target) ~= "string" or not target:match("^raid%d+$")
+    or C_AddOns.IsAddOnLoaded("Cell") then
+    return lib.GetUnitFrame(target)
+  end
+  StartProfiling("GetUnitFrame")
+  local result = FindRaidFrame(target, batch)
+  StopProfiling("GetUnitFrame")
+  return result
+end
 
 -- nameplates
 function lib.GetUnitNameplate(unit)

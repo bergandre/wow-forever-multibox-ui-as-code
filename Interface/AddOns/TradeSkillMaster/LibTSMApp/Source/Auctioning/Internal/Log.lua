@@ -73,16 +73,15 @@ end
 ---@param field string The field to update
 ---@param value any The value to set
 function Log.UpdateRowByIndex(index, field, value)
+	if field == "state" then
+		assert(STATE:HasValue(value) and value ~= STATE.PENDING)
+	end
 	local uuid = private.db:NewAutoReleaseQuery()
 		:Equal("index", index)
 		:GetFirstResultWithUUID()
-	if field == "state" then
-		assert(STATE:HasValue(value) and value ~= STATE.PENDING)
-		if not uuid then
-			return
-		end
+	if not uuid then
+		return
 	end
-	assert(uuid)
 	private.db:UpdateRow(uuid, field, value)
 end
 

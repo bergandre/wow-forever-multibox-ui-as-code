@@ -80,6 +80,7 @@ local IngameLocales = {
 	["Engineering"]                        = GetSpellInfo(4036),
 	["Enchanting"]                         = GetSpellInfo(7411),
 	["Fishing"]                            = GetSpellInfo(7732),
+	["Study"]                              = GetSpellInfo(1302508), -- World of Warcraft: Forever, Mage (nothing on the other clients)
 	["Skinning"]                           = GetSpellInfo(8618),
 	["Poisons"]                            = GetSpellInfo(2842),
 	["Jewelcrafting"]                      = GetSpellInfo(353970) or UNKNOWN,

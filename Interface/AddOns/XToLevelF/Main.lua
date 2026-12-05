@@ -1,9 +1,28 @@
 
 
 local addonName, addonTable = ...
+local ns = addonTable or (XToLevel and XToLevel._ns) or {}
+
+local L = setmetatable({}, {
+    __index = function(_, k)
+        if ns and ns.L and ns.L[k] ~= nil then return ns.L[k] end
+        if XToLevel and XToLevel.L and XToLevel.L[k] ~= nil then return XToLevel.L[k] end
+        if _G and _G.L and _G.L[k] ~= nil then return _G.L[k] end
+        return k
+    end
+})
+
+local console = (ns and ns.console) or (XToLevel and XToLevel.console) or {
+    log = function(_, message)
+        if XToLevel and XToLevel.Messages and XToLevel.Messages.Debug then
+            XToLevel.Messages:Debug(message)
+        end
+    end
+}
 
 XToLevel = XToLevel or { }
 XToLevelF = XToLevel
+XToLevel._ns = ns
 if _G then _G.XToLevelF = XToLevel end
 LibStub("AceEvent-3.0"):Embed(XToLevel)
 XToLevel.frame = CreateFrame("FRAME", "XToLevelFrame", UIParent)
@@ -529,6 +548,7 @@ function XToLevel:RegisterEvents(level)
     
     SLASH_XTOLEVELF1 = "/xtolevelf";
     SLASH_XTOLEVELF2 = "/xtlf";
+    SLASH_XTOLEVELF3 = "/xtl";
     SlashCmdList["XTOLEVELF"] = function(arg1) XToLevel:OnSlashCommand(arg1) end
     SlashCmdList["XTOLEVEL"] = SlashCmdList["XTOLEVELF"]
 end
@@ -578,8 +598,8 @@ function XToLevel:DetectSlashCommandConflicts()
 
     
     
-    local mine = { ["/xtolevelf"] = true, ["/xtlf"] = true }
-    local ownGlobals = { ["SLASH_XTOLEVELF1"] = true, ["SLASH_XTOLEVELF2"] = true, ["SLASH_XTOLEVEL1"] = true, ["SLASH_XTOLEVEL2"] = true }
+    local mine = { ["/xtolevelf"] = true, ["/xtlf"] = true, ["/xtl"] = true }
+    local ownGlobals = { ["SLASH_XTOLEVELF1"] = true, ["SLASH_XTOLEVELF2"] = true, ["SLASH_XTOLEVELF3"] = true, ["SLASH_XTOLEVEL1"] = true, ["SLASH_XTOLEVEL2"] = true }
 
     local conflicts = {}
     for name, value in pairs(_G) do
@@ -632,38 +652,57 @@ function XToLevel:OnPlayerLogin()
 
     
     
-    if RefreshSupportedLocales then RefreshSupportedLocales() end
+    local refreshFn = (ns and ns.RefreshSupportedLocales) or (XToLevel and XToLevel.RefreshSupportedLocales) or RefreshSupportedLocales
+    if refreshFn then refreshFn() end
 
-    L = LOCALE[XToLevel.db.profile.general.displayLocale]
-    if L == nil then
+    local locSource = (ns and ns.LOCALE) or (XToLevel and XToLevel.LOCALE) or LOCALE or {}
+    local resolvedL = locSource[XToLevel.db.profile.general.displayLocale]
+    if resolvedL == nil then
         console:log("Attempted to load unknow locale '" .. tostring(XToLevel.db.profile.general.displayLocale) .."'. Falling back on 'enUS'.")
-        L = LOCALE["enUS"]
+        resolvedL = locSource["enUS"]
         XToLevel.db.profile.general.displayLocale = "enUS"
-        if L == nil then
+        if resolvedL == nil then
             XToLevel.Messages:Print("|cFFaaaaaaXToLevelF - |r|cFFFF5533Fatal error:|r Locale files not found. (Try re-installing the addon.)")
             return;
         end
     end
-    if LOCALE["enUS"] then
-        setmetatable(LOCALE["enUS"], {
+    if locSource["enUS"] then
+        setmetatable(locSource["enUS"], {
             __index = function(t, k)
                 return k
             end
         })
     end
-    if L ~= LOCALE["enUS"] and LOCALE["enUS"] then
-        setmetatable(L, {
-            __index = LOCALE["enUS"]
+    if resolvedL ~= locSource["enUS"] and locSource["enUS"] then
+        setmetatable(resolvedL, {
+            __index = locSource["enUS"]
         })
     else
-        setmetatable(L, {
+        setmetatable(resolvedL, {
             __index = function(t, k)
                 return k
             end
         })
     end
-    local enUSRef = LOCALE["enUS"]
-    LOCALE = nil 
+    if ns then ns.L = resolvedL end
+    XToLevel.L = resolvedL
+
+    
+    if ns then ns.LOCALE = nil end
+    if XToLevel then XToLevel.LOCALE = nil end
+    LOCALE = nil
+    if _G then
+        _G.LOCALE = nil
+        _G.RefreshSupportedLocales = nil
+        _G.LOCALE_SUPPORTED = nil
+        if _G.L == resolvedL or _G.L == locSource then
+            _G.L = nil
+        end
+        if _G.console == console then
+            _G.console = nil
+        end
+        _G.RequestTimePlayedSilently = nil
+    end
     
     XToLevel.Player:Initialize(XToLevel.db.char.data.killAverage, XToLevel.db.char.data.questAverage)
     XToLevel.Pet:Initialize(XToLevel.db.char.pet.killAverage)
@@ -745,14 +784,27 @@ function XToLevel:OnGetItemInfoReceived(event, itemID, success)
 end
 
 function XToLevel:OnUnitAura(event, unit)
-    if unit == "player" and XToLevel.BuffReminder and XToLevel.BuffReminder.CheckBuffs then
-        XToLevel.BuffReminder:CheckBuffs()
+    if unit == "player" then
+        if XToLevel.Player and XToLevel.Player.UpdateConsumptionState then
+            XToLevel.Player:UpdateConsumptionState()
+        end
+        if XToLevel.BuffReminder then
+            if XToLevel.BuffReminder.QueueCheckBuffs then
+                XToLevel.BuffReminder:QueueCheckBuffs()
+            elseif XToLevel.BuffReminder.CheckBuffs then
+                XToLevel.BuffReminder:CheckBuffs()
+            end
+        end
     end
 end
 
 function XToLevel:OnBagUpdate(event, bagID)
-    if XToLevel.BuffReminder and XToLevel.BuffReminder.CheckBuffs then
-        XToLevel.BuffReminder:CheckBuffs()
+    if XToLevel.BuffReminder then
+        if XToLevel.BuffReminder.QueueCheckBuffs then
+            XToLevel.BuffReminder:QueueCheckBuffs()
+        elseif XToLevel.BuffReminder.CheckBuffs then
+            XToLevel.BuffReminder:CheckBuffs()
+        end
     end
 end
 function XToLevel:OnPlayerTargetChanged(event)
@@ -826,6 +878,14 @@ end
 function XToLevel:OnPlayerRegenDisabled(event)
     if XToLevel.Player and XToLevel.Player.SetActivityState then
         XToLevel.Player:SetActivityState("combat", true)
+        if XToLevel.Player.activity then
+            if XToLevel.Player.activity.eating then
+                XToLevel.Player:SetActivityState("eating", false)
+            end
+            if XToLevel.Player.activity.drinking then
+                XToLevel.Player:SetActivityState("drinking", false)
+            end
+        end
     end
 end
 
@@ -1299,7 +1359,7 @@ function XToLevel:ShowOnboardingHintIfNeeded()
 
     local hint = L["Onboarding Dashboard Hint"]
     if hint == "Onboarding Dashboard Hint" then
-        hint = "|cFF00CCFF[XToLevelF]|r Type |cFFFFFF00/xtlf|r to open the Leveling Dashboard."
+        hint = "|cFF00CCFF[XToLevelF]|r Type |cFFFFFF00/xtlf history|r to open the Leveling Dashboard."
     end
     if XToLevel.Messages and XToLevel.Messages.System and XToLevel.Messages.System.Info then
         XToLevel.Messages.System:Info(hint)
@@ -1722,6 +1782,12 @@ function XToLevel:OnPlayerLevelUp(event, newLevel)
 
 	self:RequestTimePlayed(true)
 
+    if XToLevel.Messages and XToLevel.Messages.ScheduleAutoLevelSummary then
+        XToLevel.Messages:ScheduleAutoLevelSummary(oldLevel, oldArch or ld)
+    elseif XToLevel.Messages and XToLevel.Messages.SendAutoLevelSummary then
+        XToLevel.Messages:SendAutoLevelSummary(oldLevel, oldArch or ld)
+    end
+
 	if XToLevel.db.profile.messages.displayLevelDetails and ld then
         local soloT = ld.soloTime or 0
         local partyT = ld.partyTime or 0
@@ -1739,15 +1805,13 @@ function XToLevel:OnPlayerLevelUp(event, newLevel)
         
         local msg = string.format(
             "|cff00FF00XToLevelF Level %d Details:|r  Time: %s (Solo: %s | Party: %s)  Pace: %s XP/h (Solo: %s | Party: %s)  Breakdown (XP/h): Kills: %s | Quests: %s | Dungeons: %s",
-            newLevel,
+            oldLevel,
             XToLevel.Lib:TimeFormat(totalT), XToLevel.Lib:TimeFormat(soloT), XToLevel.Lib:TimeFormat(partyT),
             XToLevel.Lib:NumberFormat(math.floor(totalXPH)), XToLevel.Lib:NumberFormat(math.floor(soloXPH)), XToLevel.Lib:NumberFormat(math.floor(partyXPH)),
             XToLevel.Lib:NumberFormat(math.floor(killsXPH)), XToLevel.Lib:NumberFormat(math.floor(questsXPH)), XToLevel.Lib:NumberFormat(math.floor(dungeonsXPH))
         )
         DEFAULT_CHAT_FRAME:AddMessage(msg)
     end
-    
-    XToLevel.Player:ResetLevelData()
 end
 
 local cachedOpenLockPattern = nil
@@ -2218,6 +2282,11 @@ function XToLevel:OnChatXPGain(event, message)
         if self.pendingGenericXPTimer then
             self.timer:CancelTimer(self.pendingGenericXPTimer)
             self.pendingGenericXPTimer = nil
+            if self.pendingGenericXP then
+                local prevXP = self.pendingGenericXP
+                self.pendingGenericXP = nil
+                self:ProcessGenericXP(prevXP)
+            end
         end
         self.pendingGenericXP = xp
         self.pendingGenericXPTimer = self.timer:ScheduleTimer(function()
@@ -2305,7 +2374,14 @@ function XToLevel:OnLfgProposalSucceeded(event)
 end
 
 function XToLevel:PlayerLeavingInstance(force)
-    if force == true or (XToLevel.Player:IsDungeonInProgress() and (UnitIsDeadOrGhost("player") == nil)) then
+    local isDeadOrGhost = false
+    if XToLevel.Lib and XToLevel.Lib.SafeBool then
+        isDeadOrGhost = XToLevel.Lib:SafeBool(UnitIsDeadOrGhost, "player")
+    elseif UnitIsDeadOrGhost then
+        local dead = UnitIsDeadOrGhost("player")
+        isDeadOrGhost = (not IsSecret(dead)) and (dead == true or dead == 1)
+    end
+    if force == true or (XToLevel.Player:IsDungeonInProgress() and not isDeadOrGhost) then
         local zoneName = GetRealZoneText()
         local success = XToLevel.Player:DungeonEnd(zoneName)
         
@@ -2368,7 +2444,7 @@ function XToLevel:CheckDonorImportProposal()
     if not best or (best.missingCount or 0) < 1 then return end
 
     local charName = UnitName("player") or "this character"
-    local L = (LOCALE and self.db and self.db.profile and self.db.profile.general and LOCALE[self.db.profile.general.displayLocale]) or _G.L or {}
+    local L = (ns and ns.L) or (XToLevel and XToLevel.L) or L or {}
     local promptFmt = L["Donor Import Prompt"] or "XToLevel detected leveling history from %s (%d levels).\n\nWould you like to import this data into XToLevel for %s?"
     local promptText = string.format(promptFmt, best.name, best.missingCount, charName)
 
@@ -2428,9 +2504,6 @@ function XToLevel:OnPlayerEnteringWorld(event, isLogin, isReload)
     end
     if XToLevel.Player and XToLevel.Player.SyncData then
         XToLevel.Player:SyncData()
-    end
-    if XToLevel.DeathMarks and XToLevel.DeathMarks.OnEnteringWorld then
-        XToLevel.DeathMarks:OnEnteringWorld()
     end
     if self.InitStateBuffer then
         self:InitStateBuffer()
@@ -2562,9 +2635,6 @@ function XToLevel:OnAreaChanged(event)
     if XToLevel.Player and XToLevel.Player.UpdateZoneTracking then
         XToLevel.Player:UpdateZoneTracking()
     end
-    if XToLevel.DeathMarks and XToLevel.DeathMarks.OnAreaChanged then
-        XToLevel.DeathMarks:OnAreaChanged()
-    end
     if XToLevel.BuffReminder and XToLevel.BuffReminder.UpdateDisplay then
         XToLevel.BuffReminder:UpdateDisplay()
     end
@@ -2691,20 +2761,7 @@ function XToLevel:OnTimePlayedMsg(event, total, level)
 		end
 
 		
-		local class = (XToLevel.Player and XToLevel.Player.GetPBClass and XToLevel.Player:GetPBClass()) or nil
-		local pbScope = class and XToLevel.db and XToLevel.db.global and XToLevel.db.global.pb and XToLevel.db.global.pb[class:upper()]
-		if type(pbScope) == "table" then
-			for oLvl, entry in pairs(pbScope) do
-				local numLvl = tonumber(oLvl)
-				if numLvl and type(entry) == "table" and type(entry.cumulativeBest) == "number" then
-					if (numLvl < targetLevel and entry.cumulativeBest > boundary) or (numLvl > targetLevel and entry.cumulativeBest < boundary) then
-						
-						return
-					end
-				end
-			end
-		end
-
+		
 		
 		self.lastServerTotalTime = total
 		self.pendingLevelUpSpeedrun = nil
@@ -2796,9 +2853,9 @@ function XToLevel:RequestTimePlayedSilently(force)
 	return self:RequestTimePlayed(force == nil and true or force)
 end
 
-function RequestTimePlayedSilently()
+function XToLevel.RequestTimePlayedSilently(force)
 	if XToLevel and XToLevel.RequestTimePlayed then
-		return XToLevel:RequestTimePlayed(true)
+		return XToLevel:RequestTimePlayed(force == nil and true or force)
 	else
 		local now = (GetTime and GetTime()) or (time and time()) or 0
 		silentSuppressionExpiry = now + 10
@@ -2808,6 +2865,10 @@ function RequestTimePlayedSilently()
 			RequestTimePlayed()
 		end
 	end
+end
+
+if _G and _G.RequestTimePlayedSilently == nil then
+	_G.RequestTimePlayedSilently = XToLevel.RequestTimePlayedSilently
 end
 
 function XToLevel.TimePlayedTriggerCallback(self)
@@ -2883,21 +2944,21 @@ function XToLevel:OnSlashCommand(arg1)
 			XToLevel:RequestTimePlayed(false)
 		end
 	elseif cmd == "clear kills" then
-		XToLevel.Player:ClearKillList()
+		XToLevel.Player:ClearKills()
 		XToLevel.Player.killAverage = nil
 		XToLevel.Messages:Print("Player kill records cleared.")
 		XToLevel.Average:Update()
         XToLevel.LDB:BuildAndCachePattern();
 		XToLevel.LDB:Update()
 	elseif cmd == "clear quests" then
-		XToLevel.Player:ClearQuestList()
+		XToLevel.Player:ClearQuests()
 		XToLevel.Player.questAverage = nil
 		XToLevel.Messages:Print("Player quests records cleared.")
 		XToLevel.Average:Update()
         XToLevel.LDB:BuildAndCachePattern();
 		XToLevel.LDB:Update()
 	elseif cmd == "clear bg" then
-		XToLevel.Player:ClearBattlegroundList()
+		XToLevel.Player:ClearBattlegrounds()
 		XToLevel.Player.bgAverage = nil
 		XToLevel.Player.bgObjAverage = nil
 		XToLevel.Messages:Print("Player battleground records cleared.")
@@ -2943,11 +3004,15 @@ function XToLevel:OnSlashCommand(arg1)
             console:log("  killCount: ".. tostring(data.killCount))
             console:log("  killTotal: ".. tostring(data.killTotal))
         end
-	elseif cmd == "history" or cmd == "chart" then
+	elseif cmd == "history" or cmd == "chart" or cmd == "dashboard" then
 		if XToLevel.Visualizer then
 			XToLevel.Visualizer:Toggle()
 		else
 			XToLevel.Messages:Print("Visualizer module failed to load.")
+		end
+	elseif cmd == "help" then
+		if XToLevel.Messages and XToLevel.Messages.Print then
+			XToLevel.Messages:Print("|cFF00CCFF[XToLevelF]|r Commands: /xtlf [history|config|auto|session|level|grind|pause|export|import|ghost|perf|clear kills/quests/bg/dungeons|debug]")
 		end
 	elseif cmd == "export" or cmd:sub(1, 7) == "export " then
 		if XToLevel.ImportExport then
@@ -2960,6 +3025,10 @@ function XToLevel:OnSlashCommand(arg1)
 				XToLevel.ImportExport:OpenExportDialog("LEVELS")
 			elseif sub == "ghost" then
 				XToLevel.ImportExport:OpenExportDialog("GHOST")
+			elseif sub == "csv" then
+				XToLevel.ImportExport:OpenExportDialog("CSV")
+			elseif sub == "md" or sub == "markdown" then
+				XToLevel.ImportExport:OpenExportDialog("MARKDOWN")
 			else
 				XToLevel.ImportExport:OpenExportDialog("ALL")
 			end

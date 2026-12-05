@@ -2,6 +2,29 @@ local _, ns = ...
 local L = ns.L
 local CliqueBar = ns.addon
 
+-- Settings.OpenToCategory also moves the gamepad focus into the page, and
+-- Blizzard allows that step only from its own code: called from an addon it
+-- prints "Interface action failed because of an AddOn". Open the panel and
+-- select the page instead; the stock call stays as a fallback.
+local function OpenPage(page)
+	local panel = SettingsPanel
+	local list = panel and panel.GetCategoryList and panel:GetCategoryList()
+	local entry = list and list.GetCategory and list:GetCategory(page:GetID())
+	if not (entry and panel.Open and panel.SelectCategory) then
+		Settings.OpenToCategory(page:GetID())
+		return
+	end
+	panel:Open()
+	local parent = entry.GetParentCategory and entry:GetParentCategory()
+	if parent and parent.SetExpanded then
+		parent:SetExpanded(true)
+	end
+	if entry.SetExpanded then
+		entry:SetExpanded(true)
+	end
+	panel:SelectCategory(entry)
+end
+
 -- Native Blizzard Settings panel (retail + Mists/Vanilla Classic — all on the modern
 -- engine). The main page is the About canvas (icon, version, All Settings and link rows),
 -- like Class Codex; the settings themselves live in subcategories. The 3.3.5a build
@@ -18,7 +41,7 @@ function CliqueBar:SetupOptions()
 	-- only, because the open call is protected.
 	local function OpenSettingsPage()
 		if InCombatLockdown() or not self.settingsSubcategory then return end
-		Settings.OpenToCategory(self.settingsSubcategory:GetID())
+		OpenPage(self.settingsSubcategory)
 	end
 	local aboutCanvas = ns.CreateSettingsAboutCanvas and Settings.RegisterCanvasLayoutCategory
 		and ns.CreateSettingsAboutCanvas(OpenSettingsPage)
@@ -120,11 +143,15 @@ function CliqueBar:SetupOptions()
 	section(L["Icons"])
 	checkbox("border", L["Show border"], true)
 	checkbox("showCooldown", L["Show cooldown swipe"], true)
+	checkbox("showRank", L["Show spell rank"], true,
+		L["Show the rank a binding casts in the corner of its icon (R3). Only spells with ranks show it."])
 	if ns.util.spellOverlaySupported then
 		checkbox("showGlow", L["Show proc highlight glow"], true,
 			L["Make icons glow while their spell is highlighted on your action bars, matching the default UI."],
 			function(value) self:SetGlowEventsEnabled(value) end)
 	end
+	checkbox("showReagentCount", L["Show reagent count"], true,
+		L["Show how many casts your reagents allow on spells that use them, like the default action bars."])
 	if ns.Masque then
 		checkbox("masque", L["Use Masque skinning"], true,
 			L["Skin the icons with Masque to match your other buttons. Requires the Masque addon."],
@@ -165,6 +192,6 @@ end
 
 function CliqueBar:OpenOptions()
 	if self.settingsCategory and Settings and Settings.OpenToCategory then
-		Settings.OpenToCategory(self.settingsCategory:GetID())
+		OpenPage(self.settingsCategory)
 	end
 end

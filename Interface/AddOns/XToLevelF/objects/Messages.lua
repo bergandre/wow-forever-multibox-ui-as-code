@@ -1,5 +1,17 @@
 
 
+local addonName, addonTable = ...
+local ns = addonTable or (XToLevel and XToLevel._ns) or {}
+
+local L = setmetatable({}, {
+    __index = function(_, k)
+        if ns and ns.L and ns.L[k] ~= nil then return ns.L[k] end
+        if XToLevel and XToLevel.L and XToLevel.L[k] ~= nil then return XToLevel.L[k] end
+        if _G and _G.L and _G.L[k] ~= nil then return _G.L[k] end
+        return k
+    end
+})
+
 XToLevel.Messages = 
 {  
     
@@ -283,6 +295,175 @@ XToLevel.Messages =
     
     
     
+    
+    BuildAutoLevelSummary = function(self, level, rec)
+        if not rec or type(rec) ~= "table" then return nil end
+        local lvl = tonumber(level) or rec.level or 1
+        local totalT = math.max(1, tonumber(rec.activeTime) or tonumber(rec.totalTime) or ((tonumber(rec.soloTime) or 0) + (tonumber(rec.partyTime) or 0)) or 1)
+
+        local lib = XToLevel and XToLevel.Lib
+        local timeFmt = (lib and lib.TimeFormat) and function(t) return lib:TimeFormat(t) end or function(t) return tostring(math.floor(t or 0)) .. "s" end
+        local numFmt = (lib and lib.NumberFormat) and function(n) return lib:NumberFormat(n) end or function(n) return tostring(n or 0) end
+        local sanitize = function(s)
+            if lib and lib.SanitizeChatString then return lib:SanitizeChatString(s) end
+            if XToLevel and XToLevel.Visualizer and XToLevel.Visualizer.SanitizeChatString then
+                return XToLevel.Visualizer:SanitizeChatString(s)
+            end
+            s = tostring(s or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("[\r\n\t]+", " ")
+            if #s > 254 then s = string.sub(s, 1, 251) .. "..." end
+            return s
+        end
+
+        
+        local combatT = tonumber(rec.combatTime) or 0
+        local moveT = tonumber(rec.oocMovementTime)
+        if moveT == nil then moveT = tonumber(rec.movementTime) or 0 end
+        local idleT = tonumber(rec.idleTime) or 0
+        local unknownT = tonumber(rec.unknownTime) or 0
+        local observed = combatT + moveT + idleT + unknownT
+
+        local cbtPct, movPct, idlPct = 0, 0, 0
+        if observed > 0 then
+            cbtPct = math.floor((combatT / observed) * 100 + 0.5)
+            movPct = math.floor((moveT / observed) * 100 + 0.5)
+            idlPct = math.floor((idleT / observed) * 100 + 0.5)
+        end
+
+        
+        local soloT = tonumber(rec.soloTime) or 0
+        local partyT = tonumber(rec.partyTime) or 0
+        local spTotal = soloT + partyT
+        local soloPct, grpPct = 100, 0
+        if spTotal > 0 then
+            soloPct = math.floor((soloT / spTotal) * 100 + 0.5)
+            if soloPct > 100 then soloPct = 100 end
+            if soloPct < 0 then soloPct = 0 end
+            grpPct = 100 - soloPct
+        end
+
+        
+        local benchPart = nil
+        if XToLevel and XToLevel.Player and XToLevel.Player.GetFastestLevelBenchmark then
+            local bestTime, bestName = XToLevel.Player:GetFastestLevelBenchmark(lvl)
+            if type(bestTime) == "number" and bestTime > 0 and bestName and bestName ~= "" then
+                local diff = totalT - bestTime
+                local pct = math.floor((math.abs(diff) / bestTime) * 100 + 0.5)
+                if diff < 0 and pct > 0 then
+                    benchPart = string.format(L["Level Summary Faster"], pct, bestName)
+                elseif diff > 0 and pct > 0 then
+                    benchPart = string.format(L["Level Summary Slower"], pct, bestName)
+                else
+                    benchPart = string.format(L["Level Summary Tied"], bestName)
+                end
+            end
+        end
+
+        local parts = {
+            string.format(L["Level Summary Header"], lvl, timeFmt(totalT)),
+            string.format(L["Level Summary Activity"], cbtPct, movPct, idlPct),
+        }
+        if benchPart then
+            table.insert(parts, benchPart)
+        end
+        table.insert(parts, string.format(L["Level Summary Playstyle"], soloPct, grpPct))
+
+        local msg = sanitize(table.concat(parts, " | "))
+
+        local function tryAppend(segment)
+            if not segment or segment == "" then return end
+            local candidate = sanitize(msg .. " | " .. segment)
+            if #candidate <= 254 and not candidate:find("%.%.%.$") then
+                msg = candidate
+            end
+        end
+
+        
+        local eatT = math.floor((tonumber(rec.eatingTime) or 0) + 0.5)
+        local drinkT = math.floor((tonumber(rec.drinkingTime) or 0) + 0.5)
+        if eatT > 0 and drinkT > 0 then
+            tryAppend(string.format(L["Level Summary Eat Drink"], timeFmt(eatT), timeFmt(drinkT)))
+        elseif eatT > 0 then
+            tryAppend(string.format(L["Level Summary Eat"], timeFmt(eatT)))
+        elseif drinkT > 0 then
+            tryAppend(string.format(L["Level Summary Drink"], timeFmt(drinkT)))
+        end
+
+        local totalXP = tonumber(rec.totalXP) or ((tonumber(rec.soloXP) or 0) + (tonumber(rec.partyXP) or 0))
+        if totalXP and totalXP > 0 then
+            local pace = math.floor((totalXP / totalT) * 3600)
+            if pace > 0 then
+                tryAppend(string.format(L["Level Summary Pace"], numFmt(pace)))
+            end
+        end
+
+        local deathCount = (type(rec.deaths) == "table" and #rec.deaths) or tonumber(rec.totalDeaths) or 0
+        if deathCount == 1 then
+            tryAppend(L["Level Summary Death Single"])
+        elseif deathCount > 1 then
+            tryAppend(string.format(L["Level Summary Deaths"], deathCount))
+        end
+
+        local questsCount = tonumber(rec.totalQuests) or tonumber(rec.questsCount) or 0
+        if questsCount > 0 then
+            tryAppend(string.format(L["Level Summary Quests"], questsCount))
+        end
+
+        return msg
+    end,
+
+    
+    SendAutoLevelSummary = function(self, level, rec)
+        local msgs = XToLevel and XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.messages
+        if not msgs or msgs.autoLevelSummary ~= true then return false end
+
+        local summary = self:BuildAutoLevelSummary(level, rec)
+        if not summary or summary == "" then return false end
+
+        local channel = msgs.autoLevelSummaryChannel or "SELF"
+        local inGroup = (IsInGroup and IsInGroup()) or ((GetNumSubgroupMembers and GetNumSubgroupMembers() or 0) > 0)
+        local sendChat = (C_ChatInfo and C_ChatInfo.SendChatMessage) or SendChatMessage
+
+        if channel == "PARTY" and inGroup and sendChat then
+            local chatType = "PARTY"
+            if LE_PARTY_CATEGORY_INSTANCE and IsInGroup and IsInGroup(LE_PARTY_CATEGORY_INSTANCE) then
+                chatType = "INSTANCE_CHAT"
+            end
+            pcall(sendChat, summary, chatType)
+            return true, chatType, summary
+        end
+
+        if DEFAULT_CHAT_FRAME and DEFAULT_CHAT_FRAME.AddMessage then
+            DEFAULT_CHAT_FRAME:AddMessage("|cff00FF00" .. summary .. "|r")
+        end
+        return true, "SELF", summary
+    end,
+
+    
+    ScheduleAutoLevelSummary = function(self, level, rec)
+        local msgs = XToLevel and XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.messages
+        if not msgs or msgs.autoLevelSummary ~= true then return false end
+
+        local delay = tonumber(msgs.autoLevelSummaryDelay) or 2
+        if delay < 1 then delay = 1 elseif delay > 6 then delay = 6 end
+
+        local function fire()
+            if XToLevel and XToLevel.Messages and XToLevel.Messages.SendAutoLevelSummary then
+                XToLevel.Messages:SendAutoLevelSummary(level, rec)
+            end
+        end
+
+        if C_Timer and C_Timer.After then
+            C_Timer.After(delay, fire)
+            return true, delay
+        elseif XToLevel and XToLevel.timer and XToLevel.timer.ScheduleTimer then
+            XToLevel.timer:ScheduleTimer(fire, delay)
+            return true, delay
+        else
+            fire()
+            return true, 0
+        end
+    end,
+
     TriggerRestedExhausted = function(self)
         local p = XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.messages
         if not p then return end

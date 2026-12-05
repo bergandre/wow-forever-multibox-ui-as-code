@@ -182,7 +182,7 @@ step << NightElf Hunter
     .target Regnus Thundergranite
 step << NightElf Priest
     .goto 1455/0,-897.200,-4607.200
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_High Priest Rohan|r  
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_High Priest Rohan|r
     .trainer >> Train your class spells
     .target High Priest Rohan
 step << NightElf Rogue
@@ -660,7 +660,7 @@ RXPGuides.RegisterGuide([[
 #forever
 #version 1
 << Alliance !NightElf
-#name 13-15 Westfall 
+#name 13-15 Westfall
 #displayname 14-15 Westfall << Gnome/Dwarf !Hunter
 #group RestedXP Forever Dungeon Guide (A)
 #subgroup Dungeon Guide 1-20
@@ -709,7 +709,7 @@ step << Human
 step << !Skyborne
     .goto 1453/0,484.200,-8832.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Dungar Longdrink|r
-    .fly Westfall >> Fly to Westfall << !NightElf !Dwarf/!Hunter
+    .fly Westfall >> Fly to Westfall << !NightElf !(Dwarf Hunter)
     .fp Stormwind >> Get the Stormwind Flight Path << NightElf/Dwarf Hunter
     .target Dungar Longdrink
 step
@@ -763,6 +763,14 @@ step
     .target Gryan Stoutmantle
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Gryan Stoutmantle|r
     .accept 12 >> Accept The People's Militia
+    .turnin -98021 >>Turn in Journey to Sentinel Hill << Skyborne
+step
+    #optional
+    .goto 1436/0,1045.12,-10508.80
+    .target Gryan Stoutmantle
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Gryan Stoutmantle|r
+    .accept 65 >> The Defias Brotherhood
+    .xp <14,1
 step << skip
     .goto 1436/0,1041.97,-10511.13
     .target Captain Danuvin
@@ -1348,7 +1356,7 @@ step
     .target Auctioneer Jaxon
 step
     .goto 1453/0,1193.100,-8328.900
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Manifest Clerk Philmor::268511|r 
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Manifest Clerk Philmor::268511|r
     .target Manifest Clerk Philmor::268511
     .accept 97220 >>Accept Philmor's Favor
 step
@@ -2825,7 +2833,7 @@ step
     #completewith next
     .goto 1424/0,-136.700,-535.800,125 >> |cRXP_WARN_NOTE: You may encounter higher level |cRXP_ENEMY_Lions|r and |cRXP_ENEMY_Bears|r on the way to the Hillsbrad Fields|r
     >>|cRXP_WARN_Be careful of Horde players if you are on a PVP server|r
-    .zoneskip 1424,1 
+    .zoneskip 1424,1
 step
     #label EnterRoL
     .enabledungeon ROL
@@ -2843,7 +2851,7 @@ step
     .goto 1458/0,170.700,1804.700,20 >>Travel to the Ruins of Lordaeron in Undercity. Enter the dungeon
     >>|cRXP_WARN_Be careful of high level |cRXP_ENEMY_Lions|r, |cRXP_ENEMY_Bears|r, |cRXP_ENEMY_Spiders|r or |cRXP_ENEMY_Murlocs|r as you run over|r
     >>|cRXP_WARN_As soon as you enter Undercity you will be automatically PVP flagged, becoming attackable by|r |cRXP_ENEMY_Horde|r
-    .link https://www.youtube.com/watch?v=jxmG6_JPFMc >> |cRXP_WARN_Click here for a video guide on how to enter the Ruins of Lordaeon dungeon|r
+    .link https://www.youtube.com/watch?v=jxmG6_JPFMc >> |cRXP_WARN_Click here for a video guide on how to enter the Ruins of Lordaeron dungeon|r
 step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Captain Truman|r
     .accept 95250 >> Accept Abominable Creatures
@@ -2857,7 +2865,7 @@ step
 step
     >>Loot all mobs for the |T133328:0|t[|cRXP_LOOT_Bloodied Insignia|r]
     .use 268535 >> |cRXP_WARN_Use the|r |T133328:0|t[|cRXP_LOOT_Bloodied Insignia|r] |cRXP_WARN_to start the quest|r
-    .collect 268535,1,95195,1 -- Bloodied Insignia (1)  
+    .collect 268535,1,95195,1 -- Bloodied Insignia (1)
     .accept 95195 >> Accept Bloodied Insignia
 step
     #sticky
@@ -2900,7 +2908,7 @@ step
     .hs >> Hearth to Ironforge << NightElf
     .zoneskip Ironforge
     .zoneskip Stormwind City
-step 
+step
     #optional
     .goto 1455/0,-1319.2893,-4839.7968,10,0
     .zone Stormwind City >> Take the tram to Stormwind
@@ -3139,7 +3147,7 @@ step
     .home >> Set your Hearthstone to Stormwind City
     .target Innkeeper Allison
     .bindlocation 16509
-step << !NightElf !Dwarf/!Hunter
+step << !NightElf !(Dwarf Hunter)
     #completewith TDB1
     .goto 1453/0,484.200,-8832.500
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Dungar Longdrink|r
@@ -3160,7 +3168,7 @@ step << !Skyborne
     .goto 1453/0,484.200,-8832.500,-1
     .goto 1436/0,1037.42,-10628.27,-1
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Dungar Longdrink|r or |cRXP_FRIENDLY_Thor|r
-    .fly Redridge >> Fly to Redridge Mountains << !NightElf !Dwarf/!Hunter
+    .fly Redridge >> Fly to Redridge Mountains << !NightElf !(Dwarf Hunter)
     .fp Westfall >> Get the Westfall flight path << NightElf/Dwarf Hunter
     .target Dungar Longdrink
     .target Thor
@@ -4639,18 +4647,18 @@ step -- only want to do this if turned in 950 and already next to onu
     >>|cRXP_WARN_This is a timed quest, you have to escort him to his bag in 20 minutes|r
     .accept 5321 >> Accept The Sleeper Has Awakened
     .target Kerlonian Evershade
-step
-    .isOnQuest 5321
-    .goto 1439/1,34.78,5001.570
-    >>Open |cRXP_PICK_Kerlonian's Chest|r. Loot it for the |T134229:0|t[|cRXP_LOOT_Horn of Awakening|r]
-    .complete 5321,1 -- Horn of Awakening (1)
+--step
+--    .isOnQuest 5321
+--    .goto 1439/1,34.78,5001.570
+--    >>Open |cRXP_PICK_Kerlonian's Chest|r. Loot it for the |T134229:0|t[|cRXP_LOOT_Horn of Awakening|r]
+--    .complete 5321,1 -- Horn of Awakening (1)
 step
     #label Kerlonian
     .goto 1439/1,206.400,4402.500
     >>|cRXP_WARN_Escort |cRXP_FRIENDLY_Kerlonian|r to his bag |cRXP_WARN_in Darkshore|r|r
     .use 13536 >> |cRXP_WARN_Use the|r |T134229:0|t[|cRXP_LOOT_Horn of Awakening|r] |cRXP_WARN_whenever |cRXP_FRIENDLY_Kerlonian|r falls asleep next to him|r
     >>|cRXP_WARN_Avoid running on the main road as much as possible. Enemies will only spawn if you're on the road|r
-    .complete 5321,2
+    .complete 5321,1
     .isOnQuest 5321
 step
     #optional
@@ -4737,13 +4745,13 @@ step
 	.target Delgren the Purifier
     .goto 1440/1,189.71,3185.77
     .turnin 970 >> Turn in The Tower of Althalaxx
-    .accept 973 >> Accept The Tower of Althalaxx
-step
-    .isQuestTurnedIn 970
-	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Delgren the Purifier|r
-	.target Delgren the Purifier
-    .goto 1440/1,189.71,3185.77
-    .accept 973 >> Accept The Tower of Althalaxx
+--    .accept 973 >> Accept The Tower of Althalaxx
+--step
+--    .isQuestTurnedIn 970
+--	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Delgren the Purifier|r
+--	.target Delgren the Purifier
+--    .goto 1440/1,189.71,3185.77
+--    .accept 973 >> Accept The Tower of Althalaxx
 step
     #optional
     .goto 1440/1,-138.99,3806.92

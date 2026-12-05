@@ -4,12 +4,23 @@
 ## Title: Lib: SharedMedia-3.0
 ## Notes: Shared handling of media data (fonts, sounds, textures, ...) between addons.
 ## Author: Elkano
-## Version: 3.0-185
-## X-Website: https://www.curseforge.com/wow/addons/libsharedmedia-3-0
-## X-Category: Library
+## Version: 3.0-187
 
-## X-Revision: 185
-## X-Date: 2026-10-21T15:01:23Z
+## Category: Libraries
+## Category-deDE: Bibliotheken
+## Category-esES: Bibliotecas
+## Category-esMX: Bibliotecas
+## Category-frFR: Bibliothèques
+## Category-itIT: Librerie
+## Category-koKR: 라이브러리
+## Category-ptBR: Bibliotecas
+## Category-ruRU: Библиотеки
+## Category-zhCN: 函数库
+## Category-zhTW: 函式庫
+
+## X-Website: https://www.curseforge.com/wow/addons/libsharedmedia-3-0
+## X-Revision: 187
+## X-Date: 2026-11-25T19:56:29Z
 
 LibStub\LibStub.lua
 CallbackHandler-1.0\CallbackHandler-1.0.lua

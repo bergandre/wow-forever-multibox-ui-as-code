@@ -29,862 +29,84 @@ local sformat, sgsub, slower, sfind, supper = string.format, string.gsub, string
 -- WoW
 local CreateFrame = CreateFrame
 
-local Nav = { active = false, dirty = true }
-GUI.Nav = Nav
+
+local Nav = GUI.Nav -- made in GUI\NavKit.lua, which is loaded before this file and holds what the window is built from
 
 local Theme = GUI.NavTheme -- GUI\NavTheme.lua, loaded before this file
+local Chrome = GUI.NavChrome -- GUI\NavChrome.lua, loaded before this file: the game's own window frames
 
--- ----------------------------------------------------------------------------
--- Look
--- ----------------------------------------------------------------------------
-local WIDTH, HEIGHT = 920, 600
-local RAIL_W = 56
-local HEADER_H = 40
-local CONTROLS_H = 96 -- title and subtitle; the list moves up into the lower part (see List:SetLift)
--- Everything that depends on the layout: where the tree, the main area and the loot list are, and how big a loot row
--- is. The values here are the layout "nav" (a sidebar: rail, tree, main area). A theme can name another layout (see
--- NavTheme.lua), and ApplyLayout sets the values of that one before anything is built. The layout decides where things
--- are, the theme how they look.
-local G = {
-	TREE_X = RAIL_W, TREE_TOP = 1, TREE_BOTTOM = 1, TREE_W = 232,
-	SEARCH_X = 10, SEARCH_Y = -12, SEARCH_W = 212, SEARCH_H = 30, SCROLL_Y = -52, TREE_VIEW_H = HEIGHT - 56 - 8,
-	MAIN_X = RAIL_W + 232, -- 288, the main area is 632 wide
-	CONTENT_X = RAIL_W + 232 + 36, -- the loot list is 560 wide, like the legacy content frame
-	LIST_Y = HEADER_H + CONTROLS_H + 8, -- 144
-	CONTENT_Y = HEADER_H + CONTROLS_H + 8 - 30, -- the legacy content frame starts with a 30 pixel top bar
-	LIST_W = 560, LIST_H = 450, LIFT = 36,
-	ROW_H = 38, ROW_PITCH = 40,
-	ICON = 30, ICON_X = 5, SLOT_PAD = 3, SLOT_BORDER = 1,
-	NAME_X = 46, NAME_GAP = 8, NAME_SIZE = 13, EXTRA_SIZE = 11,
-	TITLE_X = RAIL_W + 232 + 36, TITLE_Y = HEADER_H + 10, TITLE_W = 560, TITLE_SIZE = 22,
-	TAB = 38, TAB_W = 38, TAB_GAP = 6, TAB_TOP = 62, TAB_BOTTOM = 12, TAB_LIFT = 0,
-	-- the header bar (breadcrumb, version, close) and the close button in it
-	BAR_X = RAIL_W + 232, BAR_Y = 1, BAR_W = WIDTH - RAIL_W - 232 - 1, BAR_H = HEADER_H - 1,
-	CRUMB_LEFT = 20, CRUMB_RIGHT = -200, CRUMB_TITLE = false, MODULE_ONLY = false,
-	CLOSE_H = 26, CLOSE_X = -10,
-	TREE_BOX = false, TIP_LEFT = false,
-}
-local CAT_H, INST_H, BOSS_H = 26, 30, 28 -- instance and boss rows are 28 and 26 pixels high with 2 pixels between them
-local HIT_H = 42 -- a search result with a second line (an item or a boss and where it is)
+-- Why the window frame is "custom" although "blizzard" was wanted (BuildWindow). Which one it is lives in Nav.chrome.
+local CHROME_REASON
 
-local WHITE = "Interface\\Buttons\\WHITE8X8"
-local ICON_PATH = "Interface\\AddOns\\AtlasLootContinued\\Images\\Nav\\"
-
-local C = {
-	bg      = { 0.071, 0.078, 0.102, 1 },
-	rail    = { 0.047, 0.055, 0.071, 1 },
-	panel   = { 0.059, 0.067, 0.086, 1 },
-	line    = { 0.118, 0.133, 0.165, 1 },
-	field   = { 0.094, 0.106, 0.133, 1 },
-	guide   = { 0.137, 0.157, 0.192, 1 }, -- the line down the left of the boss rows
-	edge    = { 0.165, 0.184, 0.227, 1 },
-	text    = { 0.867, 0.886, 0.918, 1 },
-	muted   = { 0.486, 0.522, 0.580, 1 },
-	dim     = { 0.365, 0.396, 0.447, 1 },
-	ink     = { 0.043, 0.063, 0.125, 1 }, -- text on an accent coloured surface
-	-- The rest are what a theme can change without Atlas Nav looking different when it does not (see NavTheme.lua).
-	title     = { 0.867, 0.886, 0.918, 1 }, -- the page title
-	inst      = { 0.486, 0.522, 0.580, 1 }, -- an instance row of the tree, and the open one
-	instOpen  = { 0.867, 0.886, 0.918, 1 },
-	plate     = { 0.094, 0.106, 0.133, 1 }, -- group names of the tree as plates (themes with `plates`)
-	plateEdge = { 0.165, 0.184, 0.227, 1 },
-	slot      = { 0.094, 0.106, 0.133, 1 }, -- a framed icon (themes with the "slot" rail or item icons)
-	slotEdge  = { 0.165, 0.184, 0.227, 1 },
-	stripe    = { 1, 1, 1, 0.03 },          -- every second loot row (themes with `stripes`)
-	hover     = { 1, 1, 1, 0.05 },          -- the background of a row or button under the mouse
-	fieldHover = { 0.13, 0.145, 0.18, 1 },  -- a field or button under the mouse
-	tip       = { 0.098, 0.110, 0.141, 1 }, -- tooltips and dropdown lists
-	closeFill = { 0.094, 0.106, 0.133, 1 }, -- the close button (themes with the red one)
-	closeEdge = { 0.165, 0.184, 0.227, 1 },
-	closeText = { 0.486, 0.522, 0.580, 1 },
-	titlebar  = { 0.047, 0.055, 0.071, 1 }, -- the title bar and the header of the main area (layout "foreverbronze")
-	btnDown   = { 0.094, 0.106, 0.133, 1 }, -- a selected button that is pressed in (themes with `pressedSelect`)
-	selTop    = { 0.094, 0.106, 0.133, 1 }, -- the selected row of the tree, top and bottom of its gradient (themes with `selOutline`)
-	selBottom = { 0.094, 0.106, 0.133, 1 },
-}
-local DEFAULT_ACCENT = { r = 0.357, g = 0.553, b = 0.937 }
-
--- The look of the session's theme. TH.font, TH.rail and so on are the fields of NavTheme.lua; the colours are in C.
-local TH = setmetatable({}, { __index = function(_, key) return Theme.Active(C)[key] end })
-
--- the rail icon of a module, by the part of its addon name after the underscore
-local MODULE_ICON = {
-	DungeonsAndRaids = "castle",
-	Collections = "grid",
-	Crafting = "hammer",
-	Factions = "shield",
-	PvP = "swords",
-	BiS = "trophy",
-	Upgrades = "star",
-}
-
-local function DB()
-	return AtlasLoot.db and AtlasLoot.db.GUI
-end
-
-local function Accent()
-	local theme = Theme.Active(C)
-	local a
-	if theme.accentLocked then
-		a = theme.accent
-	else
-		local db = DB()
-		a = db and db.nav and db.nav.accent
-	end
-	a = a or DEFAULT_ACCENT
-	return a.r or DEFAULT_ACCENT.r, a.g or DEFAULT_ACCENT.g, a.b or DEFAULT_ACCENT.b
-end
-
--- the alpha of the tint of a selected row: `base` in Atlas Nav, stronger in themes that ask for it
-local function SelAlpha(base)
-	return mmin(base * TH.selScale, 1)
-end
-
--- The fill and the text colour of a selected button: the accent colour with dark text, or (themes with pressedSelect) a
--- dark pressed-in fill with the title colour.
-local function SelButton()
-	if TH.pressedSelect then
-		return C.btnDown[1], C.btnDown[2], C.btnDown[3], C.title
-	end
-	local r, g, b = Accent()
-	return r, g, b, C.ink
-end
-
--- A vertical colour gradient on a texture, `top` and `bottom` being { r, g, b }. The clients take it in two ways
--- (SetGradient with colour objects, or with the numbers), and one that takes neither gets the colour in the middle.
-local function SetVerticalGradient(texture, top, bottom)
-	texture:SetColorTexture(1, 1, 1, 1)
-	local done = false
-	if _G.CreateColor then
-		done = pcall(function()
-			texture:SetGradient("VERTICAL", _G.CreateColor(bottom[1], bottom[2], bottom[3], 1), _G.CreateColor(top[1], top[2], top[3], 1))
-		end)
-	end
-	if not done then
-		done = pcall(function()
-			texture:SetGradient("VERTICAL", bottom[1], bottom[2], bottom[3], top[1], top[2], top[3])
-		end)
-	end
-	if not done then
-		texture:SetColorTexture((top[1] + bottom[1]) / 2, (top[2] + bottom[2]) / 2, (top[3] + bottom[3]) / 2, 1)
-	end
-end
-
--- ----------------------------------------------------------------------------
--- Layout
--- ----------------------------------------------------------------------------
--- "nav": rail on the left, tree, main area (the values of G above). "foreverbronze": the layout of the game's own
--- panels: a title bar with a portrait medallion, the module tabs on the right edge outside the frame, the tree and the
--- main area as two panels, a header strip with the page title and the difficulty drop-down. The layout is fixed with the
--- theme of the session, before the first window part is built.
--- LAYOUT is the layout in use. LAYOUTS has what each layout changes: `geometry` (values of G that differ from the
--- defaults above, which are the layout "nav") and, registered once the builders exist (see the end of the builders), the
--- functions that build the parts only that layout has: Rail(frame), Controls(frame), Before(frame, built) and
--- After(frame, built) for the decorations, AfterRail(nav, module) after the rail is refreshed and AfterSubtitle(nav) after
--- the subtitle is set. The code that is the same for
--- every layout never asks which one it is: it reads G and calls these.
-local LAYOUT = {}
-local LAYOUTS = {
-	nav = { geometry = {} },
-	foreverbronze = { geometry = {
-		-- the tree panel: 8 pixels in, below the title bar, 224 wide; the search field starts below the medallion, which
-		-- hangs over the top left corner of the panel
-		TREE_X = 8, TREE_TOP = 44, TREE_BOTTOM = 8, TREE_W = 224, TREE_BOX = true,
-		SEARCH_X = 8, SEARCH_Y = -18, SEARCH_W = 208, SEARCH_H = 28, SCROLL_Y = -56, TREE_VIEW_H = HEIGHT - 44 - 8 - 56 - 6,
-		-- the main panel, its header strip and the loot list inside it
-		MAIN_X = 240, MAIN_W = 672, MAIN_TOP = 44, MAIN_RIGHT = 8, MAIN_BOTTOM = 8, HEAD_H = 50,
-		LIST_Y = 100, CONTENT_X = 248, CONTENT_Y = 70, LIST_W = 646, LIST_H = 488, LIFT = 0,
-		-- loot rows of one line (the default row size "compact"): the name, and from EXTRA_X on its type (or recipe) line;
-		-- half the height of two lines. The player can choose the rows of two lines instead, see `tallRows` below.
-		ROW_H = 28, ROW_PITCH = 28, ONE_LINE = true, EXTRA_X = 300,
-		-- the quality coloured frame of a loot icon is 2 pixels and sits right against the art
-		ICON = 20, ICON_X = 6, SLOT_PAD = 2, SLOT_BORDER = 2,
-		NAME_X = 36, NAME_GAP = 10, NAME_SIZE = 14, EXTRA_SIZE = 12,
-		TITLE_X = 256, TITLE_Y = 55, TITLE_W = 340, TITLE_SIZE = 20,
-		-- the tabs: 52 x 56 pixels at the right edge, flat against the frame with the outer corners cut; the open one is
-		-- marked by its gold border and the glow inside it, no tab moves
-		TAB = 56, TAB_W = 52, TAB_GAP = 4, TAB_TOP = 0, TAB_BOTTOM = 0, TAB_LIFT = 0, TIP_LEFT = true,
-		-- the title bar across the window right of the medallion, with the name of the module centred in it
-		BAR_X = 34, BAR_Y = 1, BAR_W = WIDTH - 35, BAR_H = 33,
-		CRUMB_LEFT = 240, CRUMB_RIGHT = -240, CRUMB_TITLE = true, MODULE_ONLY = true,
-		CLOSE_H = 24, CLOSE_X = -6,
-	},
-	-- the values of G for the loot rows of two lines (the row size "normal"), which replace the compact ones
-	tallRows = { ROW_H = 54, ROW_PITCH = 54, ONE_LINE = false, ICON = 40, NAME_X = 58, NAME_GAP = 12 } },
-}
-
-local function ApplyLayout()
-	if LAYOUT.name then return end
-	local name = TH.layout == "foreverbronze" and "foreverbronze" or "nav"
-	local spec = LAYOUTS[name]
-	LAYOUT.name = name
-	for key, value in pairs(spec.geometry) do G[key] = value end
-	if spec.tallRows then
-		local db = DB()
-		local nav = db and db.nav
-		if nav and nav.rowSize == "normal" then
-			for key, value in pairs(spec.tallRows) do G[key] = value end
-		end
-	end
-	for _, key in ipairs({ "Rail", "Controls", "Before", "After", "AfterRail", "AfterSubtitle" }) do LAYOUT[key] = spec[key] end
-end
-
--- ----------------------------------------------------------------------------
--- Small building blocks
--- ----------------------------------------------------------------------------
-local function Solid(parent, layer, c, alpha, sub)
-	local t = parent:CreateTexture(nil, layer or "BACKGROUND", nil, sub or 0)
-	t:SetColorTexture(c[1], c[2], c[3], alpha or c[4] or 1)
-	return t
-end
-
--- The windows are set in Inter, like the drafts, instead of the game's Friz Quadrata: three weights shipped in the
--- addon (Fonts\Inter-*.ttf, cut down by tools/images/make_nav_fonts.py). Inter has no Chinese or Korean letters, so
--- those clients keep the game's font, and so does any client where a font file cannot be loaded (a file added while
--- the game runs is only found after a restart).
-local FONT_DIR = "Interface\\AddOns\\AtlasLootContinued\\Fonts\\Inter-"
-local FONT_FILES = { regular = "Regular", medium = "Medium", semibold = "SemiBold" }
-local NO_INTER = { zhCN = true, zhTW = true, koKR = true }
-local fontPaths = {}
-
-local function FontPath(weight)
-	local path = fontPaths[weight]
-	if path then return path end
-	path = _G.STANDARD_TEXT_FONT
-	local locale = _G.GetLocale and _G.GetLocale()
-	if TH.font ~= "game" and FONT_FILES[weight] and not NO_INTER[locale] then
-		local probe = _G.UIParent:CreateFontString(nil, "OVERLAY")
-		local file = FONT_DIR..FONT_FILES[weight]..".ttf"
-		local ok = probe:SetFont(file, 12, "")
-		if ok == nil then ok = probe:GetFont() ~= nil end
-		if ok then path = file end
-	end
-	if Theme.active then fontPaths[weight] = path end -- before the session's theme is fixed the font is not final
-	return path
-end
-
--- weight: "regular", "medium" (the default for text) or "semibold" (titles and the small capitals labels)
-local function SetFont(fs, size, weight, flags)
-	if not weight then weight = (size >= 14 or size <= 10) and "semibold" or "medium" end
-	fs:SetFont(FontPath(weight), size, flags or "")
-end
-
-local function Label(parent, size, c, justify, weight)
-	local fs = parent:CreateFontString(nil, "OVERLAY")
-	SetFont(fs, size, weight)
-	fs:SetTextColor(c[1], c[2], c[3], c[4] or 1)
-	fs:SetJustifyH(justify or "LEFT")
-	if fs.SetWordWrap then fs:SetWordWrap(false) end
-	return fs
-end
-
--- Icon textures. The game scales a texture without smoothing it first, so an icon is sharpest when the texture has as
--- many pixels as the icon is shown at on the screen, and that depends on the screen and the UI scale. Every icon file
--- exists in four sizes (tools/images/make_nav_icons.py, which has the same table and rules): ICON_NATIVE (its size in UI
--- units) times 1, 1.5, 2 and 3. SetIcon picks the one closest to the pixel scale of the texture's window, and shows only
--- the corner of the (power of two) file that holds the icon. flip = true mirrors it left to right.
-local ICON_NATIVE = {
-	castle = 20, grid = 20, hammer = 20, shield = 20, swords = 20, trophy = 20, star = 20, gear = 20, dot = 20,
-	chevron_right = 12, chevron_down = 12, close = 12,
-	search = 14, info = 14, check = 14, map = 14, plus = 14, minus = 14, pan = 14, rotate = 14, reset = 14,
-}
-local ICON_VARIANTS = { { "", 1 }, { "_x15", 1.5 }, { "_x2", 2 }, { "_x3", 3 } }
-local iconRegistry = setmetatable({}, { __mode = "k" }) -- texture -> { name, flip }, for RefreshIcons
-
--- screen pixels per UI unit where the texture is drawn
-local function PixelScale(texture)
-	local physical = _G.GetPhysicalScreenSize and select(2, _G.GetPhysicalScreenSize())
-	local height = _G.GetScreenHeight and _G.GetScreenHeight()
-	if not physical or not height or height <= 0 then return 1 end
-	local parent = texture.GetParent and texture:GetParent()
-	local scale = parent and parent.GetEffectiveScale and parent:GetEffectiveScale()
-	local ui = _G.UIParent.GetEffectiveScale and _G.UIParent:GetEffectiveScale()
-	if not scale or not ui or ui <= 0 then return 1 end
-	return physical / height * scale / ui
-end
-
-local function SetIcon(texture, name, flip)
-	iconRegistry[texture] = { name, flip }
-	local native = ICON_NATIVE[name]
-	if not native then
-		texture:SetTexture(ICON_PATH..name)
-		texture:SetTexCoord(0, 1, 0, 1)
-		return
-	end
-	local scale = PixelScale(texture)
-	local best, bestDistance = ICON_VARIANTS[1], nil
-	for i = 1, #ICON_VARIANTS do
-		local distance = math.abs(math.log(ICON_VARIANTS[i][2] / scale))
-		if not bestDistance or distance < bestDistance then
-			best, bestDistance = ICON_VARIANTS[i], distance
-		end
-	end
-	local pixels = floor(native * best[2] + 0.5)
-	local file = 16
-	while file < pixels do file = file * 2 end
-	local part = pixels / file
-	texture:SetTexture(ICON_PATH..name..best[1])
-	if flip then
-		texture:SetTexCoord(part, 0, 0, part)
-	else
-		texture:SetTexCoord(0, part, 0, part)
-	end
-end
-
--- picks the sizes again, after a window's scale changed
-local function RefreshIcons()
-	for texture, icon in pairs(iconRegistry) do
-		SetIcon(texture, icon[1], icon[2])
-	end
-end
-
-local function Icon(parent, name, size, c)
-	local t = parent:CreateTexture(nil, "ARTWORK")
-	SetIcon(t, name)
-	t:SetSize(size, size)
-	if c then t:SetVertexColor(c[1], c[2], c[3], c[4] or 1) end
-	return t
-end
-
--- A rounded rectangle without a border: nine textures. `o` has
---   r        corner radius (the corner pieces are cut from a 16 or 32 pixel texture)
---   anchor   the region it covers (default: the host)
---   inset    pixels to stay inside the anchor on every side
---   corners  { tl, tr, bl, br } = true for the corners that are rounded (default: all)
---   layer, sub  draw layer and sub layer of the textures
-local CORNER_FLIPS = { tl = { 0, 1, 0, 1 }, tr = { 1, 0, 0, 1 }, bl = { 0, 1, 1, 0 }, br = { 1, 0, 1, 0 } }
-local ALL_CORNERS = { tl = true, tr = true, bl = true, br = true }
-
--- the corner radius a box really gets: themes can limit how round a corner is
-local function Radius(r)
-	local limit = TH.maxRadius
-	if limit and r > limit then return limit end
-	return r
-end
-
-local function Panel(host, o)
-	local r = Radius(o.r or 6)
-	local anchor = o.anchor or host
-	local i = o.inset or 0
-	local layer, sub = o.layer or "BACKGROUND", o.sub or 0
-	local corners = o.corners or ALL_CORNERS
-	local panel = { pieces = {}, solid = {} }
-	local cornerTexture = ICON_PATH..(r <= 8 and "corner16" or "corner32")
-
-	local function Piece(solid)
-		local t = host:CreateTexture(nil, layer, nil, sub)
-		panel.pieces[#panel.pieces + 1] = t
-		panel.solid[#panel.pieces] = solid
-		return t
-	end
-	local function Rect(p1, rel1, x1, y1, p2, rel2, x2, y2)
-		local t = Piece(true)
-		t:SetPoint(p1, anchor, rel1, x1, y1)
-		t:SetPoint(p2, anchor, rel2, x2, y2)
-	end
-	local function Corner(key, point, x, y)
-		local rounded = corners[key]
-		local t = Piece(not rounded)
-		t:SetSize(r, r)
-		t:SetPoint(point, anchor, point, x, y)
-		if rounded then
-			t:SetTexture(cornerTexture)
-			t:SetTexCoord(CORNER_FLIPS[key][1], CORNER_FLIPS[key][2], CORNER_FLIPS[key][3], CORNER_FLIPS[key][4])
-		end
-	end
-	Rect("TOPLEFT", "TOPLEFT", i + r, -(i + r), "BOTTOMRIGHT", "BOTTOMRIGHT", -(i + r), i + r) -- centre
-	Rect("TOPLEFT", "TOPLEFT", i + r, -i, "BOTTOMRIGHT", "TOPRIGHT", -(i + r), -(i + r)) -- top
-	Rect("TOPLEFT", "BOTTOMLEFT", i + r, i + r, "BOTTOMRIGHT", "BOTTOMRIGHT", -(i + r), i) -- bottom
-	Rect("TOPLEFT", "TOPLEFT", i, -(i + r), "BOTTOMRIGHT", "BOTTOMLEFT", i + r, i + r) -- left
-	Rect("TOPLEFT", "TOPRIGHT", -(i + r), -(i + r), "BOTTOMRIGHT", "BOTTOMRIGHT", -i, i + r) -- right
-	Corner("tl", "TOPLEFT", i, -i)
-	Corner("tr", "TOPRIGHT", -i, -i)
-	Corner("bl", "BOTTOMLEFT", i, i)
-	Corner("br", "BOTTOMRIGHT", -i, i)
-
-	function panel:SetColor(red, green, blue, alpha)
-		for n = 1, #self.pieces do
-			if self.solid[n] then
-				self.pieces[n]:SetColorTexture(red, green, blue, alpha or 1)
-			else
-				self.pieces[n]:SetVertexColor(red, green, blue, alpha or 1)
-			end
-		end
-	end
-	function panel:Show()
-		for n = 1, #self.pieces do self.pieces[n]:Show() end
-	end
-	function panel:Hide()
-		for n = 1, #self.pieces do self.pieces[n]:Hide() end
-	end
-	return panel
-end
-
--- A rounded rectangle with a one pixel border: an edge coloured panel with a fill coloured panel one pixel inside.
--- Use an opaque fill when there is an edge; a see-through fill would show the edge colour through it.
-local function Box(host, o)
-	local box = {}
-	local r = Radius(o.r or 6)
-	local inset = o.inset or 0
-	if o.edge then
-		box.edge = Panel(host, { r = r, anchor = o.anchor, inset = inset, layer = o.layer, sub = (o.sub or 0) - 1, corners = o.corners })
-		box.edge:SetColor(o.edge[1], o.edge[2], o.edge[3], o.edge[4] or 1)
-	end
-	local border = o.edge and (o.border or 1) or 0
-	box.fill = Panel(host, {
-		r = o.edge and mmax(r - border, 1) or r, anchor = o.anchor, inset = inset + border,
-		layer = o.layer, sub = o.sub or 0, corners = o.corners,
-	})
-	box.fill:SetColor(o.fill[1], o.fill[2], o.fill[3], o.fill[4] or 1)
-	function box:SetFill(red, green, blue, alpha) self.fill:SetColor(red, green, blue, alpha) end
-	function box:SetEdge(red, green, blue, alpha)
-		if self.edge then self.edge:SetColor(red, green, blue, alpha) end
-	end
-	function box:Show()
-		if self.edge then self.edge:Show() end
-		self.fill:Show()
-	end
-	function box:Hide()
-		if self.edge then self.edge:Hide() end
-		self.fill:Hide()
-	end
-	return box
-end
-
--- The rounded box behind a whole window: its fill and one pixel border, and, in themes that have a frame, the rings
--- of the frame. The rings are drawn outside the window's rectangle, so a frame takes no room from the layout.
-local function WindowBox(host, o)
-	o = o or {}
-	local rings = TH.frame -- first: this also fixes the session's theme, whose colours the next line reads
-	local box = Box(host, { r = 10, fill = C.bg, edge = C.edge, sub = o.sub or -7 })
-	if rings then
-		local textures = {}
-		local inner = 0
-		for i = 1, #rings do
-			local width, color = rings[i][1], rings[i][2]
-			local outer = inner + width
-			-- the four strips of a ring; the top and bottom ones also cover the corners
-			local strips = {
-				{ "TOPLEFT", "TOPLEFT", -outer, outer, "BOTTOMRIGHT", "TOPRIGHT", outer, inner },
-				{ "TOPLEFT", "BOTTOMLEFT", -outer, -inner, "BOTTOMRIGHT", "BOTTOMRIGHT", outer, -outer },
-				{ "TOPLEFT", "TOPLEFT", -outer, inner, "BOTTOMRIGHT", "BOTTOMLEFT", -inner, -inner },
-				{ "TOPLEFT", "TOPRIGHT", inner, inner, "BOTTOMRIGHT", "BOTTOMRIGHT", outer, -inner },
-			}
-			for n = 1, #strips do
-				local s = strips[n]
-				local t = host:CreateTexture(nil, "BACKGROUND", nil, -8)
-				t:SetColorTexture(color[1], color[2], color[3], color[4] or 1)
-				t:SetPoint(s[1], host, s[2], s[3], s[4])
-				t:SetPoint(s[5], host, s[6], s[7], s[8])
-				textures[#textures + 1] = t
-			end
-			inner = outer
-		end
-		local showBox, hideBox = box.Show, box.Hide
-		function box:Show()
-			showBox(self)
-			for i = 1, #textures do textures[i]:Show() end
-		end
-		function box:Hide()
-			hideBox(self)
-			for i = 1, #textures do textures[i]:Hide() end
-		end
-	end
-	return box
-end
-
--- The close button of a window: Atlas Nav draws only the X; a theme can have a red square behind it ("red") or use the
--- client's own close button ("game": UIPanelCloseButton, which is the red and gold one in the Forever client). `icon` is
--- the X of ours.
-local function SkinClose(close, icon)
-	if TH.closeButton == "game" then
-		-- the game's button sits on top of ours, which only keeps the place and the click
-		local game = CreateFrame("Button", nil, close, "UIPanelCloseButton")
-		game:SetSize(32, 32)
-		game:SetPoint("CENTER", close, "CENTER", 0, 0)
-		game:SetFrameLevel(close:GetFrameLevel() + 2)
-		game:SetScript("OnClick", function()
-			local click = close:GetScript("OnClick")
-			if click then click(close) end
-		end)
-		icon:Hide()
-		close.game = game
-		return
-	end
-	if TH.closeButton ~= "red" then return end
-	close.skin = Box(close, { r = 4, fill = C.closeFill, edge = C.closeEdge, sub = -1 })
-	icon:SetVertexColor(C.closeText[1], C.closeText[2], C.closeText[3], 1)
-end
-
--- The close button of a window: the X on a rounded highlight (what SkinClose makes of it in a theme). `o.height` and `o.x`
--- place it at the right of `parent` (default 26 and -10). `onClick` runs when it is pressed.
-local function CloseButton(parent, onClick, o)
-	local close = CreateFrame("Button", nil, parent)
-	close:SetSize(26, o and o.height or 26)
-	close:SetPoint("RIGHT", parent, "RIGHT", o and o.x or -10, 0)
-	close.hl = Panel(close, { r = 6 })
-	close.hl:SetColor(1, 1, 1, 0.08)
-	close.hl:Hide()
-	close.icon = Icon(close, "close", 12, C.muted)
-	close.icon:SetPoint("CENTER", close, "CENTER", 0, 0)
-	SkinClose(close, close.icon)
-	close:SetScript("OnEnter", function(self) self.hl:Show() end)
-	close:SetScript("OnLeave", function(self) self.hl:Hide() end)
-	close:SetScript("OnClick", onClick)
-	return close
-end
-
--- The header of a window: a bar across the top with a line under it, the title on the left and the close button on the
--- right, which hides the window. `o.height` is the height with the line, `o.title` the title. With `o.drag` the bar moves
--- the window (it has to be movable), and `o.onMoved` runs after a move. Returns the bar, with .title and .close.
-local function WindowHeader(frame, o)
-	local head = CreateFrame("Frame", nil, frame)
-	head:SetPoint("TOPLEFT", frame, "TOPLEFT", 1, -1)
-	head:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -1, -1)
-	head:SetHeight(o.height - 1)
-	if o.drag then
-		head:EnableMouse(true)
-		head:SetScript("OnMouseDown", function() frame:StartMoving() end)
-		head:SetScript("OnMouseUp", function()
-			frame:StopMovingOrSizing()
-			if o.onMoved then o.onMoved() end
-		end)
-	end
-	local line = Solid(head, "BORDER", C.line)
-	line:SetPoint("BOTTOMLEFT", head, "BOTTOMLEFT", 0, 0)
-	line:SetPoint("BOTTOMRIGHT", head, "BOTTOMRIGHT", 0, 0)
-	line:SetHeight(1)
-	head.title = Label(head, 14, C.title)
-	head.title:SetPoint("LEFT", head, "LEFT", 20, 0)
-	head.title:SetText(o.title or "")
-	head.close = CloseButton(head, function() frame:Hide() end)
-	return head
-end
-
--- A switch: a pill with a knob, accent coloured while on. `clickable` makes it a button of its own (the caller sets its
--- OnClick); otherwise it is a plain frame in a row that takes the click. :SetOn(on, dimmed) shows a state, .on is the last.
-local function Switch(parent, clickable)
-	local switch = CreateFrame(clickable and "Button" or "Frame", nil, parent)
-	switch:SetSize(34, 19)
-	switch.track = Panel(switch, { r = 9, sub = 0 })
-	switch.knob = CreateFrame("Frame", nil, switch)
-	switch.knob:SetSize(15, 15)
-	Panel(switch.knob, { r = 7, sub = 1 }):SetColor(1, 1, 1, 1)
-	function switch:SetOn(on, dimmed)
-		on = on and true or false
-		self.on = on
-		if on then
-			local r, g, b = Accent()
-			self.track:SetColor(r, g, b, dimmed and 0.4 or 1)
-		else
-			self.track:SetColor(C.edge[1], C.edge[2], C.edge[3], 1)
-		end
-		self.knob:ClearAllPoints()
-		self.knob:SetPoint(on and "RIGHT" or "LEFT", self, on and "RIGHT" or "LEFT", on and -2 or 2, 0)
-	end
-	switch:SetOn(false)
-	return switch
-end
-
--- A scroll bar for a scroll frame: a thin track along its right edge with a thumb on it that can be dragged. `getRange()`
--- is how far the content can scroll (0 or less: no bar). The window's own mouse wheel code calls :Update() after it has
--- scrolled, and whenever the range or the content changed. The bar is one frame on top of the scroll frame (bar.frame),
--- so it is not hidden by the rows; bar:Hide() hides it (:Update() shows it again when there is something to scroll).
-local function ScrollBar(parent, scroll, getRange)
-	local bar = {}
-	bar.frame = CreateFrame("Frame", nil, parent)
-	bar.frame:SetPoint("TOPRIGHT", scroll, "TOPRIGHT", 0, 0)
-	bar.frame:SetPoint("BOTTOMRIGHT", scroll, "BOTTOMRIGHT", 0, 0)
-	bar.frame:SetWidth(8)
-	bar.track = bar.frame:CreateTexture(nil, "ARTWORK")
-	bar.track:SetColorTexture(C.line[1], C.line[2], C.line[3], 1)
-	bar.track:SetWidth(2)
-	bar.track:SetPoint("TOPRIGHT", bar.frame, "TOPRIGHT", -2, 0)
-	bar.track:SetPoint("BOTTOMRIGHT", bar.frame, "BOTTOMRIGHT", -2, 0)
-	bar.thumb = CreateFrame("Button", nil, bar.frame)
-	bar.thumb:SetSize(6, 30)
-	bar.thumbBox = Panel(bar.thumb, { r = 3 })
-	bar.thumbBox:SetColor(C.edge[1] + 0.08, C.edge[2] + 0.08, C.edge[3] + 0.08, 1)
-	function bar:Update()
-		local range = getRange()
-		if range <= 0 then
-			self.frame:Hide()
-			return
-		end
-		local viewH = scroll:GetHeight()
-		local h = mmax(30, viewH * viewH / (viewH + range))
-		local pos = mmin(1, scroll:GetVerticalScroll() / range) * (viewH - h)
-		self.thumb:SetHeight(h)
-		self.thumb:ClearAllPoints()
-		self.thumb:SetPoint("TOPRIGHT", scroll, "TOPRIGHT", 0, -pos)
-		self.frame:Show()
-		self.range, self.thumbHeight = range, h
-	end
-	function bar:Hide() self.frame:Hide() end
-	bar.thumb:SetScript("OnMouseDown", function(thumb)
-		local _, y = _G.GetCursorPosition()
-		bar.dragY, bar.dragScroll = y / thumb:GetEffectiveScale(), scroll:GetVerticalScroll()
-	end)
-	bar.thumb:SetScript("OnMouseUp", function() bar.dragY = nil end)
-	bar.thumb:SetScript("OnUpdate", function(thumb)
-		if not bar.dragY then return end
-		local _, y = _G.GetCursorPosition()
-		local travel = scroll:GetHeight() - (bar.thumbHeight or 30)
-		if travel <= 0 then return end
-		local value = bar.dragScroll + (bar.dragY - y / thumb:GetEffectiveScale()) * (bar.range or 0) / travel
-		scroll:SetVerticalScroll(mmax(0, mmin(bar.range or 0, value)))
-		bar:Update()
-	end)
-	return bar
-end
-
--- rounds the corners of a texture (an item icon) with a mask; older clients without masks keep square icons
--- With a size, the mask is that many pixels square and centred on the texture, so it also crops the texture's edge.
-local function MaskTexture(host, texture, size)
-	if not host.CreateMaskTexture or not texture.AddMaskTexture then return nil end
-	local mask = host:CreateMaskTexture()
-	mask:SetTexture(ICON_PATH.."mask", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
-	if size then
-		mask:SetPoint("CENTER", texture, "CENTER", 0, 0)
-		mask:SetSize(size, size)
-	else
-		mask:SetAllPoints(texture)
-	end
-	texture:AddMaskTexture(mask)
-	return mask
-end
-
--- Clips `texture` to the shape of a mask texture file, laid over `region` (default: the texture); clients without masks
--- keep the unclipped texture.
-local function ShapeMask(host, texture, path, region)
-	if not host.CreateMaskTexture or not texture.AddMaskTexture then return nil end
-	local mask = host:CreateMaskTexture()
-	mask:SetTexture(path, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
-	mask:SetAllPoints(region or texture)
-	texture:AddMaskTexture(mask)
-	return mask
-end
-
--- a round mask (the game's own portrait mask), for the discs of the medallion
-local function CircleMask(host, texture)
-	return ShapeMask(host, texture, "Interface\\CharacterFrame\\TempPortraitAlphaMask")
-end
-
--- The side tab of the layout "foreverbronze": flat on the side that meets the frame, the outer corners cut, a bevelled
--- bronze border (gold on the open tab) and a soft glow on the inside of the border. The shapes are textures
--- (Images/Nav/tab_*.tga, drawn by tools/images/make_nav_tabs.py). Returns the pieces a rail button works with.
-local TAB_ART = ICON_PATH.."tab_"
-
-local function TabShape(b, fillColor)
-	local function Piece(file, layer, sub)
-		local t = b:CreateTexture(nil, layer, nil, sub)
-		t:SetTexture(TAB_ART..file)
-		t:SetAllPoints(b)
-		local piece = { texture = t }
-		function piece:SetColor(r, g, bl, a) t:SetVertexColor(r, g, bl, a or 1) end
-		function piece:Show() t:Show() end
-		function piece:Hide() t:Hide() end
-		return piece
-	end
-	local fill = Piece("fill", "BACKGROUND", -4)
-	local ring = Piece("ring", "BACKGROUND", -3)
-	local glow = Piece("glow", "OVERLAY", 1) -- inside the border, above the icon
-	local hover = Piece("fill", "OVERLAY", 0)
-	fill:SetColor(fillColor[1], fillColor[2], fillColor[3], 1)
-	glow:Hide()
-	hover:Hide()
-	local body = {}
-	function body:SetSelected(selected)
-		ring.texture:SetTexture(TAB_ART..(selected and "ring_gold" or "ring"))
-	end
-	function body:Show() fill:Show() ring:Show() end
-	function body:Hide() fill:Hide() ring:Hide() end
-	return body, glow, hover
-end
-
--- Tooltips of the Atlas Nav controls: a rounded card in the window's colours instead of the game's tooltip.
-local tooltip
-
-local function GetTooltip()
-	if tooltip then return tooltip end
-	tooltip = CreateFrame("Frame", nil, _G.UIParent)
-	tooltip:SetFrameStrata("TOOLTIP")
-	tooltip:SetClampedToScreen(true)
-	Box(tooltip, { r = 8, fill = C.tip, edge = TH.plates and C.plateEdge or C.edge })
-	tooltip.title = Label(tooltip, 12, C.text)
-	tooltip.title:SetPoint("TOPLEFT", tooltip, "TOPLEFT", 10, -9)
-	tooltip.body = tooltip:CreateFontString(nil, "OVERLAY")
-	SetFont(tooltip.body, 11, "regular")
-	tooltip.body:SetTextColor(C.muted[1], C.muted[2], C.muted[3], 1)
-	tooltip.body:SetJustifyH("LEFT")
-	tooltip.body:SetJustifyV("TOP")
-	if tooltip.body.SetWordWrap then tooltip.body:SetWordWrap(true) end
-	tooltip:Hide()
-	return tooltip
-end
-
-local TOOLTIP_MAX_W = 240
-
--- opts (optional): maxW, the widest the card may get; below, the card hangs under the owner (right edges aligned)
--- instead of standing to its right, for controls at the right edge of a window
-local function ShowTip(owner, title, text, opts)
-	if not title and not text then return end
-	if text == "" then text = nil end
-	local maxW = opts and opts.maxW or TOOLTIP_MAX_W
-	local tip = GetTooltip()
-	tip.title:SetText(title or "")
-	tip.body:SetText(text or "")
-	local w = mmax(tip.title:GetStringWidth(), text and mmin(maxW, tip.body:GetUnboundedStringWidth()) or 0, 40)
-	w = mmin(w, maxW)
-	tip.title:SetWidth(w)
-	local height = 9 + 14 + 9
-	tip.body:ClearAllPoints()
-	if text then
-		tip.body:SetWidth(w)
-		tip.body:SetPoint("TOPLEFT", tip, "TOPLEFT", 10, -29)
-		tip.body:Show()
-		height = height + 6 + tip.body:GetStringHeight()
-	else
-		tip.body:Hide()
-	end
-	tip:SetSize(w + 20, height)
-	tip:ClearAllPoints()
-	if opts and opts.below then
-		tip:SetPoint("TOPRIGHT", owner, "BOTTOMRIGHT", 0, -6)
-	elseif opts and opts.left then
-		tip:SetPoint("RIGHT", owner, "LEFT", -10, 0)
-	else
-		tip:SetPoint("LEFT", owner, "RIGHT", 10, 0)
-	end
-	tip:Show()
-end
-
-local function HideTip()
-	if tooltip then tooltip:Hide() end
-end
-
--- The "i" button of the main and favourites windows: lists the click shortcuts of the loot buttons. Replaces the
--- legacy info button (which draws the game's gold "i" and a game tooltip); the lines are the same ones.
-local function InfoLines()
-	local key = sformat("|cff%02x%02x%02x", floor(C.text[1] * 255 + 0.5), floor(C.text[2] * 255 + 0.5), floor(C.text[3] * 255 + 0.5))
-	local lines = {}
-	local function add(shortcut, what) lines[#lines + 1] = key..shortcut.."|r  "..what end
-	add(AL["Shift + Left Click"], AL["Add item into chat"])
-	add(AL["Ctrl + Left Click"], AL["Shows the item in the Dressing room"])
-	add(AL["Alt + Left Click"], AL["Set/Remove the item as favourite"])
-	if AtlasLoot.db and AtlasLoot.db.enableWoWHeadIntegration then
-		add(AL["Shift + Right Click"], AL["Shows a copyable link for WoWHead"])
-	end
-	return table.concat(lines, "\n")
-end
-
-local function CreateInfoButton(parent)
-	local b = CreateFrame("Button", nil, parent)
-	b:SetSize(22, 26)
-	b.hl = Panel(b, { r = 6 })
-	b.hl:SetColor(1, 1, 1, 0.08)
-	b.hl:Hide()
-	b.icon = Icon(b, "info", 14, C.muted)
-	b.icon:SetPoint("CENTER", b, "CENTER", 0, 0)
-	b:SetScript("OnEnter", function(self)
-		self.hl:Show()
-		ShowTip(self, "AtlasLoot", InfoLines(), { maxW = 380, below = true })
-	end)
-	b:SetScript("OnLeave", function(self)
-		self.hl:Hide()
-		HideTip()
-	end)
-	return b
-end
-
--- the legacy info button stays in the window, hidden; Nav:Revert (and the favourites window's Revert) show it again
-local function NoShow() end
-
-local function HideLegacyInfo(button)
-	button:Hide()
-	button.Show = NoShow
-end
-
-local function ShowLegacyInfo(button)
-	if not button then return end
-	button.Show = nil
-	button:Show()
-end
-
--- Names as Atlas Nav shows them: without an inline icon ("|Tpath:0:0|t Name") and without the level range the
--- classic window appends to an instance name ("  (|cffff804013|r - |cff40bf4018|r)").
-local function Plain(text)
-	text = sgsub(text or "", "|T.-|t%s*", "")
-	return (sgsub(text, "%s*%(|c%x%x%x%x%x%x%x%x%d+|r[^%)]-%)", ""))
-end
-
-local function SavePoints(region)
-	local pts = {}
-	for i = 1, region:GetNumPoints() do
-		pts[i] = { region:GetPoint(i) }
-	end
-	return pts
-end
-
-local function RestorePoints(region, pts)
-	region:ClearAllPoints()
-	for i = 1, #pts do
-		local p = pts[i]
-		region:SetPoint(p[1], p[2], p[3], p[4], p[5])
-	end
-end
-
--- the id of the selected entry of a legacy Select ("selected" is { index, id }, or a bare id before it resolved)
-local function SelectedId(select)
-	local s = select and select.selected
-	if type(s) == "table" then return s[2] end
-	return s
-end
-
--- ----------------------------------------------------------------------------
--- Style: everything that depends on the accent colour registers here
--- ----------------------------------------------------------------------------
-local styleFuncs = {}
-
-local function OnStyle(func)
-	styleFuncs[#styleFuncs + 1] = func
-	func()
-end
-
-local function ClearLegacyBackgrounds(content)
-	-- the legacy top bar, loot area and bottom bar are drawn as coloured rectangles; Atlas Nav draws none
-	content.topBG:SetColorTexture(0, 0, 0, 0)
-	content.itemBG:SetColorTexture(0, 0, 0, 0)
-	content.downBG:SetColorTexture(0, 0, 0, 0)
-end
-
-function Nav:RefreshStyle()
-	local frame = GUI.frame
-	if not frame then return end
-	local content = frame.contentFrame
-	if content then
-		ClearLegacyBackgrounds(content)
-		SetFont(content.title, G.TITLE_SIZE, "semibold")
-		content.title:SetTextColor(C.title[1], C.title[2], C.title[3], 1)
-	end
-	for i = 1, #styleFuncs do
-		styleFuncs[i]()
-	end
-	RefreshIcons()
-	Nav.dirty = true
-end
-
--- called whenever the legacy window refreshes the colours of the content area
-function Nav:RefreshContent()
-	local content = GUI.frame and GUI.frame.contentFrame
-	if not content then return end
-	ClearLegacyBackgrounds(content)
-end
+-- the foundation (GUI\NavKit.lua): sizes, colours, layouts and the building blocks
+local Core = GUI.NavCore
+local Accent, ApplyLayout, BOSS_H, Box, C, CAT_H, CHROME_RAISE, CHROME_TOP = Core.Accent, Core.ApplyLayout, Core.BOSS_H, Core.Box, Core.C, Core.CAT_H, Core.CHROME_RAISE, Core.CHROME_TOP
+local CircleMask, ClassFilterSize, CloseButton, CONTROLS_H, CreateClassFilterButton, CreateInfoButton, DB, G = Core.CircleMask, Core.ClassFilterSize, Core.CloseButton, Core.CONTROLS_H, Core.CreateClassFilterButton, Core.CreateInfoButton, Core.DB, Core.G
+local HEADER_H, HideLegacyInfo, HideTip, HIT_H, Icon, iconRegistry, INST_H, InstanceName = Core.HEADER_H, Core.HideLegacyInfo, Core.HideTip, Core.HIT_H, Core.Icon, Core.iconRegistry, Core.INST_H, Core.InstanceName
+local Label, LAYOUT, LAYOUTS, MaskTexture, MODULE_ICON, NoShow, OnStyle, Panel = Core.Label, Core.LAYOUT, Core.LAYOUTS, Core.MaskTexture, Core.MODULE_ICON, Core.NoShow, Core.OnStyle, Core.Panel
+local Plain, RAIL_W, RefreshIcons, RestorePoints, SavePoints, ScrollBar, SelAlpha, SelButton = Core.Plain, Core.RAIL_W, Core.RefreshIcons, Core.RestorePoints, Core.SavePoints, Core.ScrollBar, Core.SelAlpha, Core.SelButton
+local SelectedId, SetFont, SetIcon, SetVerticalGradient, ShapeMask, ShowLegacyInfo, ShowTip, Solid = Core.SelectedId, Core.SetFont, Core.SetIcon, Core.SetVerticalGradient, Core.ShapeMask, Core.ShowLegacyInfo, Core.ShowTip, Core.Solid
+local TAB_ART, TabShape, TH, WindowBox = Core.TAB_ART, Core.TabShape, Core.TH, Core.WindowBox
 
 -- ----------------------------------------------------------------------------
 -- Rail: one button per module, plus favourites and settings at the bottom
 -- ----------------------------------------------------------------------------
+local function Noop() end
+-- stands in for the parts of a drawn tab (the hover, the selection and the glow) that a tab of the game has no use for
+local NOOP_PIECE = { SetColor = Noop, Show = Noop, Hide = Noop, SetSelected = Noop }
+local gameTabsFailed = false -- the game's tab template could not be used: every tab is drawn here (see BuildWindow)
+
+-- A tab of the game's own kind (CHROME "blizzard"): the template does the border, the hover and the checked look. It gets
+-- the same parts a drawn tab has (picture, slot, ...) so that the code around it works with either; the picture is the
+-- template's icon, the slot checks the tab. Its size is the template's own, and the rail goes by that from then on.
+local function CreateGameTab(rail)
+	local tab, err = Chrome.SideTab(rail)
+	if not tab then return nil, err end
+	local w, h = tab:GetWidth(), tab:GetHeight()
+	if w and w > 0 and h and h > 0 then G.TAB_W, G.TAB = w, h end
+	tab.game = true
+	tab.picture = tab.Icon
+	tab.picture:SetTexCoord(0.03125, 0.96875, 0.03125, 0.96875) -- the crop the game gives a square icon file
+	tab.picture:Hide()
+	-- the open module is the checked tab; a click must not change that by itself (the template may toggle the check on the
+	-- release of the mouse button, so it is put back after that, and favourites and settings stay unchecked)
+	tab.navChecked = false
+	tab.slot = { Show = Noop, Hide = Noop, SetSelected = function(_, selected)
+		tab.navChecked = selected and true or false
+		tab:SetChecked(tab.navChecked)
+	end }
+	pcall(tab.HookScript, tab, "OnMouseUp", function(self) self:SetChecked(self.navChecked) end)
+	tab.glow, tab.hl, tab.sel = NOOP_PIECE, NOOP_PIECE, NOOP_PIECE
+	tab.icon = Icon(tab, "dot", 20, C.muted) -- the line icon of the drawn tab is never shown here
+	tab.icon:Hide()
+	tab:SetChecked(false)
+	return tab
+end
+
+-- What a click on a rail button does. A drawn tab is a button; the game's tab is a frame that takes a handler for the
+-- release of the mouse button.
+local function SetRailClick(b, func)
+	if b.game then
+		b:SetCustomOnMouseUpHandler(function(_, button, upInside)
+			if button == "LeftButton" and upInside then func(b) end
+		end)
+	else
+		b:SetScript("OnClick", func)
+	end
+end
+
+-- The tooltip of a rail button. The game's tab shows its own tooltip, from tooltipText, so it has no card of ours.
+local function SetRailTip(b, title, text)
+	b.tipTitle, b.tipText = title, text
+	if b.game then b.tooltipText = title end
+end
+
 local function CreateRailButton(rail, iconName)
+	if Nav.chrome == "blizzard" and not gameTabsFailed then
+		local tab = CreateGameTab(rail)
+		if tab then return tab end
+		gameTabsFailed = true -- all the tabs of the rail are one kind
+	end
 	local b = CreateFrame("Button", nil, rail)
 	b:SetSize(G.TAB_W, G.TAB)
 	local shaped
@@ -922,6 +144,7 @@ end
 local function StyleRailButton(b, key)
 	local icons = TH.rail == "slot" and TH.railIcons
 	local path = icons and key and icons[key]
+	if b.game and not path then path = "Interface\\Icons\\INV_Misc_QuestionMark" end -- a module of ours the theme has no icon for
 	b.slotted = path and b.slot and true or false
 	if b.slotted then
 		b.picture:SetTexture(path)
@@ -948,7 +171,8 @@ local function SetRailSelected(b, selected)
 			b.picture:SetVertexColor(1, 1, 1, 1)
 		else
 			b.glow:Hide()
-			b.picture:SetVertexColor(0.9, 0.9, 0.9, 1)
+			local dim = b.game and 1 or 0.9 -- the game's tab is not dimmed
+			b.picture:SetVertexColor(dim, dim, dim, 1)
 		end
 		return
 	end
@@ -962,14 +186,131 @@ local function SetRailSelected(b, selected)
 	end
 end
 
+-- A "NEW" marker on the Favourites button of the rail until the player has opened the new Favourites window once (Forever
+-- only). Every player sees it, also those who already have favourites. Whether it is shown is Core/NewMarkers.lua's
+-- "favourites"; the flag is global, so it is shown once per account.
+-- Opens the Favourites window; the button of the rail and the banner at it both do this.
+local function OpenFavourites()
+	local favourites = AtlasLoot.Addons:GetAddon("Favourites")
+	if favourites and favourites.GUI then
+		favourites.GUI:Toggle()
+		AtlasLoot.NewMarkers:Mark("favourites")
+	end
+end
+
+-- The banner that points at the Favourites button: a box in the accent colour with two lines of text, and an arrow that
+-- moves a little towards the button. It stands to the right of the button (outside the window when the tabs are on the
+-- right edge, over the tree when the rail is on the left), is clickable (opens the window) and has a small cross that
+-- dismisses it without opening it. Both call NewMarkers:Mark; the banner goes away through NewMarkers:OnChange (below).
+local BANNER_W, BANNER_H, BANNER_ARROW, BANNER_GAP = 196, 44, 18, 2
+local function AddNewBadge(button, titleText, subText, onOpen, onDismiss)
+	local badge = CreateFrame("Frame", nil, button)
+	badge:SetSize(BANNER_W + BANNER_ARROW + 6, BANNER_H)
+	badge:SetFrameLevel(button:GetFrameLevel() + 40)
+	badge:SetPoint("LEFT", button, "RIGHT", BANNER_GAP, 0)
+
+	local body = CreateFrame("Button", nil, badge)
+	body:SetSize(BANNER_W, BANNER_H)
+	body:SetPoint("RIGHT", badge, "RIGHT", 0, 0)
+	local back = Panel(body, { r = 9 })
+	local title = Label(body, 13, C.ink, "LEFT", "semibold")
+	title:SetPoint("TOPLEFT", body, "TOPLEFT", 11, -8)
+	title:SetWidth(BANNER_W - 34)
+	title:SetText(titleText)
+	local sub = Label(body, 11, C.ink, "LEFT", "medium")
+	sub:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -3)
+	sub:SetWidth(BANNER_W - 22)
+	sub:SetText(subText)
+	body:SetScript("OnClick", onOpen)
+
+	local close = CreateFrame("Button", nil, body)
+	close:SetSize(16, 16)
+	close:SetPoint("TOPRIGHT", body, "TOPRIGHT", -4, -4)
+	local cross = Icon(close, "close", 10, C.ink)
+	cross:SetPoint("CENTER", close, "CENTER", 0, 0)
+	close:SetScript("OnClick", onDismiss)
+
+	local arrow = badge:CreateTexture(nil, "ARTWORK")
+	arrow:SetSize(BANNER_ARROW, BANNER_ARROW)
+	SetIcon(arrow, "chevron_right", true) -- the chevron points right; mirrored it points left, at the button
+	OnStyle(function()
+		local r, g, b = Accent()
+		back:SetColor(r, g, b, 1)
+		arrow:SetVertexColor(r, g, b, 1)
+		local ink = C.ink
+		title:SetTextColor(ink[1], ink[2], ink[3], 1)
+		sub:SetTextColor(ink[1], ink[2], ink[3], 0.85)
+	end)
+
+	-- the arrow moves 0 to 5 pixels towards the button, about once a second; it only runs while the banner is shown
+	local elapsed = 0
+	local function PlaceArrow(shift)
+		arrow:ClearAllPoints()
+		arrow:SetPoint("LEFT", badge, "LEFT", shift, 0)
+	end
+	PlaceArrow(0)
+	badge:SetScript("OnUpdate", function(_, dt)
+		elapsed = elapsed + (dt or 0)
+		PlaceArrow(2.5 + 2.5 * math.sin(elapsed * 6))
+	end)
+	badge:Hide()
+	return badge
+end
+
+local function RefreshFavouritesBadge(rail)
+	local fav = rail and rail.favourites
+	if not fav or not fav.newBadge then return end
+	local isNew = AtlasLoot.NewMarkers:IsNew("favourites")
+	fav.newBadge:SetShown(isNew)
+	SetRailTip(fav, AL["Favourites"], isNew and AL["New: outfits, previews on your character and transmog browsing."] or nil)
+end
+
+function Nav:RefreshFavouritesBadge()
+	RefreshFavouritesBadge(self.rail)
+end
+
+-- The same marker on the Upgrades tab of the rail until the player has opened that tab once (every client that has the
+-- module). The flag is global too (AtlasLootDB global, upgradesBannerSeen), so it is shown once per account. The tab's
+-- button is one of the module buttons, which RefreshRail hands out by position, so the banner is made for the button
+-- that shows the Upgrades tab and hidden again when that button shows another module.
+local UPGRADES_SUFFIX = "Upgrades"
+
+local function RefreshUpgradesBadge(rail)
+	if not rail then return end
+	for i = 1, #rail.moduleButtons do
+		local b = rail.moduleButtons[i]
+		if b.newBadge then
+			local isNew = b.isUpgrades and AtlasLoot.NewMarkers:IsNew("upgradesTab")
+			b.newBadge:SetShown(isNew and true or false)
+			if b.isUpgrades then
+				SetRailTip(b, b.tipTitle, isNew and AL["New: find the items that are an upgrade for you, per equipment slot and in every dungeon."] or b.moduleTip)
+			end
+		end
+	end
+end
+
+function Nav:RefreshUpgradesBadge()
+	RefreshUpgradesBadge(self.rail)
+end
+
+-- Whoever marks a banner (a click, a dismissal, the Favourites window opening) only calls NewMarkers:Mark; the rail draws it
+-- away from here.
+AtlasLoot.NewMarkers:OnChange(function(id)
+	if id == "favourites" then
+		Nav:RefreshFavouritesBadge()
+	elseif id == "upgradesTab" then
+		Nav:RefreshUpgradesBadge()
+	end
+end)
+
 -- bottom of the rail: favourites and settings
 local function AddUtilityButtons(rail)
 	rail.settings = CreateRailButton(rail, "gear")
 	rail.settings:SetPoint("BOTTOM", rail, "BOTTOM", 0, G.TAB_BOTTOM)
 	StyleRailButton(rail.settings, "settings")
 	SetRailSelected(rail.settings, false)
-	rail.settings.tipTitle = AL["Settings"]
-	rail.settings:SetScript("OnClick", function()
+	SetRailTip(rail.settings, AL["Settings"])
+	SetRailClick(rail.settings, function()
 		AtlasLoot.SlashCommands:Run("options")
 	end)
 
@@ -977,27 +318,36 @@ local function AddUtilityButtons(rail)
 	rail.favourites:SetPoint("BOTTOM", rail.settings, "TOP", 0, G.TAB_GAP)
 	StyleRailButton(rail.favourites, "favourites")
 	SetRailSelected(rail.favourites, false)
-	rail.favourites.tipTitle = AL["Favourites"]
-	rail.favourites:SetScript("OnClick", function()
-		local favourites = AtlasLoot.Addons:GetAddon("Favourites")
-		if favourites and favourites.GUI then
-			favourites.GUI:Toggle()
-		end
-	end)
+	SetRailTip(rail.favourites, AL["Favourites"])
+	if AtlasLoot.IS_FOREVER then
+		rail.favourites.newBadge = AddNewBadge(rail.favourites, AL["NEW"]..": "..AL["Outfits and previews"],
+			AL["Try items on your character."], OpenFavourites, function() AtlasLoot.NewMarkers:Mark("favourites") end)
+		RefreshFavouritesBadge(rail)
+	end
+	SetRailClick(rail.favourites, OpenFavourites)
 end
 
 -- layout "foreverbronze": the module tabs stand on the right edge, outside the frame
 local function BuildTabs(frame)
 	local rail = CreateFrame("Frame", nil, frame)
-	-- the tabs are connected to the outer edge of the frame: their flat side is where the rings of the window frame end
-	-- (the rail is 64 wide and a tab 52, so a tab starts 6 pixels into it)
-	local ringsWidth = 0
-	for _, ring in ipairs(TH.frame or {}) do ringsWidth = ringsWidth + ring[1] end
-	rail:SetPoint("TOPLEFT", frame, "TOPRIGHT", ringsWidth - 6, -66)
-	rail:SetPoint("BOTTOMLEFT", frame, "BOTTOMRIGHT", ringsWidth - 6, 14)
-	rail:SetWidth(64)
 	rail.moduleButtons = {}
-	AddUtilityButtons(rail)
+	gameTabsFailed = false
+	AddUtilityButtons(rail) -- this decides whether the tabs are the game's or drawn here (CreateRailButton)
+	if rail.settings.game then
+		-- the game's tabs start where its own tab strips do: at the right edge of the frame, below the title bar, as wide as
+		-- a tab is
+		rail:SetPoint("TOPLEFT", frame, "TOPRIGHT", 0, -CHROME_TOP)
+		rail:SetPoint("BOTTOMLEFT", frame, "BOTTOMRIGHT", 0, 14)
+		rail:SetWidth(G.TAB_W)
+	else
+		-- the tabs are connected to the outer edge of the frame: their flat side is where the rings of the window frame end
+		-- (the rail is 64 wide and a tab 52, so a tab starts 6 pixels into it)
+		local ringsWidth = 0
+		for _, ring in ipairs(TH.frame or {}) do ringsWidth = ringsWidth + ring[1] end
+		rail:SetPoint("TOPLEFT", frame, "TOPRIGHT", ringsWidth - 6, -66)
+		rail:SetPoint("BOTTOMLEFT", frame, "BOTTOMRIGHT", ringsWidth - 6, 14)
+		rail:SetWidth(64)
+	end
 	return rail
 end
 
@@ -1051,7 +401,7 @@ function Nav:RefreshRail()
 		local b = rail.moduleButtons[i]
 		if not b then
 			b = CreateRailButton(rail)
-			b:SetScript("OnClick", function(self)
+			SetRailClick(b, function(self)
 				local s = GUI.frame.moduleSelect
 				if self.id and s.selectedId ~= self.id then
 					-- the instance list of the module arrives a moment later; see ChooseInstance
@@ -1065,18 +415,29 @@ function Nav:RefreshRail()
 		SetIcon(b.icon, MODULE_ICON[suffix] or "dot")
 		StyleRailButton(b, suffix)
 		b.id = e.id
-		b.tipTitle = Plain(e.name)
-		b.tipText = e.tt_text
+		SetRailTip(b, Plain(e.name), e.tt_text)
+		b.moduleTip = e.tt_text
+		b.isUpgrades = suffix == UPGRADES_SUFFIX
+		if b.isUpgrades and not b.newBadge then
+			b.newBadge = AddNewBadge(b, AL["NEW"]..": "..AL["Upgrades"], AL["Find your next upgrade."],
+				function() if b.id then Nav.pendingModule, Nav.pendingTime = b.id, _G.GetTime(); GUI.frame.moduleSelect:SetSelected(b.id, true) end; AtlasLoot.NewMarkers:Mark("upgradesTab") end,
+				function() AtlasLoot.NewMarkers:Mark("upgradesTab") end)
+		end
 		b:ClearAllPoints()
 		-- the open tab of the right edge layout is lifted out of the frame
 		b:SetPoint("TOP", rail, "TOP", e.id == selected and -G.TAB_LIFT or 0, -(G.TAB_TOP + (i - 1) * (G.TAB + G.TAB_GAP)))
 		b:Show()
 		SetRailSelected(b, e.id == selected)
 		if e.id == selected then selectedKey = suffix end
+		if b.isUpgrades and e.id == selected then
+			AtlasLoot.NewMarkers:Mark("upgradesTab") -- the tab is open: the marker has done its work
+		end
 	end
 	for i = #entries + 1, #rail.moduleButtons do
 		rail.moduleButtons[i]:Hide()
+		rail.moduleButtons[i].isUpgrades = false
 	end
+	RefreshUpgradesBadge(rail)
 	if LAYOUT.AfterRail then LAYOUT.AfterRail(self, selectedKey) end
 end
 
@@ -1098,6 +459,7 @@ local function HideBack(row)
 		row.gradBoss:Hide()
 	end
 	if row.plate then row.plate:Hide() end
+	if row.newTag then row.newTag:Hide() end
 end
 
 local function CreateRow(tree)
@@ -1150,6 +512,10 @@ local function CreateRow(tree)
 	row.chev = Icon(row, "chevron_right", 10, C.muted)
 	row.chev:SetPoint("LEFT", row, "LEFT", 8, 0)
 	row.text = Label(row, 12, C.muted)
+	-- the "NEW" at the right end of the "Upgrades for you" row (see the extra list in Tree:Rebuild)
+	row.newTag = Label(row, 10, C.newTag, "RIGHT", "semibold")
+	row.newTag:SetPoint("RIGHT", row, "RIGHT", -8, 0)
+	row.newTag:Hide()
 	-- the second line of a search result
 	row.sub = Label(row, 10, C.dim, "LEFT", "regular")
 	row.sub:Hide()
@@ -1397,7 +763,16 @@ function Tree:Rebuild()
 					local hasChildren = selected and ((boss.data and #boss.data > 0) or (frame.extra.data and #frame.extra.data > 0))
 					local folded = selected and hasChildren and self.fold and self.fold.inst == selInst and self.fold.boss == selBoss
 					StyleRow(row, "inst", selected, selected and (folded or not hasChildren), folded)
-					row.text:SetText(Plain(e.name))
+					row.text:SetText(InstanceName(e.name))
+					if e.newKey and selected then AtlasLoot.NewMarkers:Mark(e.newKey) end -- the open page is seen, only this one
+					if e.newKey and AtlasLoot.NewMarkers:IsNew(e.newKey) then
+						-- a page that a release added: "NEW" at the right end until that page has been opened once; asked again at
+						-- every rebuild, so the marker is gone from the row as soon as the page has been opened
+						row.newTag:SetText(AL["NEW"])
+						row.newTag:SetTextColor(C.newTag[1], C.newTag[2], C.newTag[3], C.newTag[4] or 1)
+						row.newTag:Show()
+						row.text:SetPoint("RIGHT", row, "RIGHT", -(row.newTag:GetStringWidth() + 16), 0)
+					end
 					if selected and not folded then
 						selY = y - INST_H
 						local bosses = boss.data
@@ -1421,6 +796,16 @@ function Tree:Rebuild()
 								erow.id, erow.tipTitle, erow.tipText = ee.id, ee.tt_title, ee.tt_text
 								StyleRow(erow, "boss", ee.id == selExtra)
 								erow.text:SetText(ee.name or "")
+								if ee.upgradesEntry then
+									-- "NEW" until the entry has been opened once, on any page (Forever only); the open one is seen
+									if ee.id == selExtra then AtlasLoot.NewMarkers:Mark("upgradesEntry") end
+									if AtlasLoot.NewMarkers:IsNew("upgradesEntry") then
+										erow.newTag:SetText(AL["NEW"])
+										erow.newTag:SetTextColor(C.newTag[1], C.newTag[2], C.newTag[3], C.newTag[4] or 1)
+										erow.newTag:Show()
+										erow.text:SetPoint("RIGHT", erow, "RIGHT", -(erow.newTag:GetStringWidth() + 16), 0)
+									end
+								end
 							end
 						end
 					end
@@ -1630,7 +1015,10 @@ local function BuildTree(frame)
 	panel:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", G.TREE_X, G.TREE_BOTTOM)
 	panel:SetWidth(G.TREE_W)
 	if G.TREE_BOX then
-		Box(panel, { r = 4, fill = C.panel, edge = C.edge })
+		-- the game's inner panel (CHROME "blizzard"), or the rounded box; it lies above the window frame and below what it holds
+		if not (Nav.chrome == "blizzard" and Chrome.Inset(panel, frame:GetFrameLevel())) then
+			Box(panel, { r = 4, fill = C.panel, edge = C.edge })
+		end
 	else
 		local bg = Solid(panel, "BACKGROUND", C.panel)
 		bg:SetAllPoints(panel)
@@ -1739,10 +1127,14 @@ local function BuildHeader(frame)
 	local head = CreateFrame("Frame", nil, frame)
 	head:SetPoint("TOPLEFT", frame, "TOPLEFT", G.BAR_X, -G.BAR_Y)
 	head:SetSize(G.BAR_W, G.BAR_H)
-	local edge = Solid(head, "BORDER", C.line)
-	edge:SetPoint("BOTTOMLEFT", head, "BOTTOMLEFT", 0, 0)
-	edge:SetPoint("BOTTOMRIGHT", head, "BOTTOMRIGHT", 0, 0)
-	edge:SetHeight(1)
+	local window = Nav.chromeWindow
+	if window then head:SetFrameLevel(frame:GetFrameLevel() + CHROME_RAISE) end -- before its children are made: they follow it
+	if not window then
+		local edge = Solid(head, "BORDER", C.line)
+		edge:SetPoint("BOTTOMLEFT", head, "BOTTOMLEFT", 0, 0)
+		edge:SetPoint("BOTTOMRIGHT", head, "BOTTOMRIGHT", 0, 0)
+		edge:SetHeight(1)
+	end
 
 	head.crumb = Label(head, 12, C.muted)
 	if G.CRUMB_TITLE then
@@ -1754,15 +1146,25 @@ local function BuildHeader(frame)
 	head.crumb:SetPoint("LEFT", head, "LEFT", G.CRUMB_LEFT, 0)
 	head.crumb:SetPoint("RIGHT", head, "RIGHT", G.CRUMB_RIGHT, 0)
 
-	-- close
-	head.close = CloseButton(head, function() GUI.frame:Hide() end, { height = G.CLOSE_H, x = G.CLOSE_X })
+	if window then
+		-- the title is the window frame's own: the crumb keeps the text (RefreshHeader) and the frame shows it
+		head.crumb:Hide()
+		function head.titleSink(text) window:SetTitle(text) end
+	end
+
+	-- close: the window frame of the game has its own button, in the corner
+	head.close = CloseButton(head, function() GUI.frame:Hide() end, { height = G.CLOSE_H, x = G.CLOSE_X, placeholder = window and window.close ~= nil })
 
 	-- The legacy game version logo is moved to the left of the close button when the legacy window is swapped out
 	-- (see Swap), with the info button left of it: 8 + 52 + 6 + 22 pixels, so the version text sits just left of them.
 	head.info = CreateInfoButton(head)
 	head.info:Hide()
+	-- the class filter switch sits left of the game version logo (see Swap); in the drawn window the version text
+	-- moves left to make room for it, with the game's frame the logo hangs below the title bar and nothing is in the way
+	head.classFilter = CreateClassFilterButton(head)
+	head.classFilter:Hide()
 	head.version = Label(head, 10, C.dim, "RIGHT")
-	head.version:SetPoint("RIGHT", head, "RIGHT", -132, 0)
+	head.version:SetPoint("RIGHT", head, "RIGHT", G.VERSION_X - (window and 0 or ClassFilterSize() + 4), 0)
 	head.version:SetText(AtlasLoot.__addonversion or "")
 
 	head.newVersion = Label(head, 10, { 0.29, 0.82, 0.54, 1 }, "RIGHT")
@@ -1806,6 +1208,7 @@ function Nav:RefreshHeader()
 	if G.MODULE_ONLY then
 		-- the title bar only has the module
 		self.header.crumb:SetText(module and Plain(module) or "")
+		if self.header.titleSink then self.header.titleSink(module and Plain(module) or "") end
 		self.instanceName = inst and Plain(inst) or nil
 		return
 	end
@@ -1917,7 +1320,7 @@ end
 local function BuildSidebarControls(frame)
 	local ctl = CreateFrame("Frame", nil, frame)
 	ctl:SetPoint("TOPLEFT", frame, "TOPLEFT", G.MAIN_X, -HEADER_H)
-	ctl:SetSize(WIDTH - G.MAIN_X - 1, CONTROLS_H)
+	ctl:SetSize(G.WIDTH - G.MAIN_X - 1, CONTROLS_H)
 
 	ctl.subtitle = Label(ctl, 12, C.muted)
 	ctl.subtitle:SetPoint("TOPLEFT", ctl, "TOPLEFT", 36, -40)
@@ -1993,9 +1396,8 @@ local function HideBottomBar(content)
 			b:Hide()
 		end
 	end
-	-- the class filter has no button here to switch it off, so it is switched off
-	local db = DB()
-	if db then db.classFilter = false end
+	-- the class filter has no button here: it is a setting (Options > AtlasLoot), kept as the player chose it, and
+	-- the loot rows (the classic buttons in the list) are dimmed by ItemFrame.UpdateFilter as in the classic window
 	local selection = content.clasFilterButton and content.clasFilterButton.selectionFrame
 	if selection then selection:Hide() end
 end
@@ -2026,7 +1428,7 @@ end
 
 -- The list runs down to 12 pixels above the window edge, less the room of the page arrows when it has pages.
 function List:Fit()
-	self.viewH = HEIGHT - (G.LIST_Y - self.lift) - 12 - self.footer
+	self.viewH = G.HEIGHT - (G.LIST_Y - self.lift) - 12 - self.footer
 	self.scroll:ClearAllPoints()
 	self.scroll:SetPoint("TOPLEFT", self.parent, "TOPLEFT", 0, self.lift)
 	self.scroll:SetSize(G.LIST_W, self.viewH)
@@ -2109,7 +1511,7 @@ function List:UpdateThumb()
 end
 
 local function BuildList(parent)
-	local list = setmetatable({ maxScroll = 0, lift = 0, footer = 0, viewH = HEIGHT - (G.LIST_Y - G.LIFT) - 12, parent = parent }, { __index = List })
+	local list = setmetatable({ maxScroll = 0, lift = 0, footer = 0, viewH = G.HEIGHT - (G.LIST_Y - G.LIFT) - 12, parent = parent }, { __index = List })
 	local scroll = CreateFrame("ScrollFrame", nil, parent)
 	scroll:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, 0)
 	scroll:SetSize(G.LIST_W, G.LIST_H)
@@ -2282,6 +1684,7 @@ function Nav:LayoutItems()
 	list:ShowPager(selected and selected[5] or 0, GUI.ItemFrame.pageCount or 1)
 
 	local y, count, prev = 0, 0, nil
+	local items = 0 -- the rows that are items (the subtitle); count also counts the other rows, for the stripes
 	for i = 1, #buttons do
 		local b = buttons[i]
 		if b:IsShown() then
@@ -2296,6 +1699,11 @@ function Nav:LayoutItems()
 			y = y + G.ROW_PITCH
 			prev = i
 			count = count + 1
+			-- Only an entry that is an item counts for the subtitle: the header rows (a reputation, a group name), the text rows
+			-- (a placeholder, "No upgrades found", "Searching...") and the links to another page are shown as rows too, but are not.
+			local info = b.__atlaslootinfo
+			local kind = info and info.type and info.type[1]
+			if not (kind == "Dummy" or kind == "Faction" or kind == "Link") then items = items + 1 end
 
 			-- room on the right for the second item of a row (a token or alternative), when it has one
 			local secShown = b.secButton:IsShown()
@@ -2323,7 +1731,7 @@ function Nav:LayoutItems()
 	list:UpdateThumb()
 
 	-- the subtitle under the page title
-	local text = sformat("%d %s", count, AL["items"])
+	local text = items == 1 and AL["1 item"] or sformat("%d %s", items, AL["items"])
 	if self.instanceName then text = text.."  ·  "..self.instanceName end
 	self.controls.subtitle:SetText(text)
 	if LAYOUT.AfterSubtitle then LAYOUT.AfterSubtitle(self) end
@@ -2548,6 +1956,20 @@ local function BuildMainPanel(frame)
 	local rect = CreateFrame("Frame", nil, frame)
 	rect:SetPoint("TOPLEFT", frame, "TOPLEFT", G.MAIN_X, -G.MAIN_TOP)
 	rect:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -G.MAIN_RIGHT, G.MAIN_BOTTOM)
+	local inset = Nav.chrome == "blizzard" and Chrome.Inset(rect, frame:GetFrameLevel())
+	if inset then
+		-- the game's inner panel; the title bar is the window frame's own, and the header strip is a darker band over the top
+		-- of the panel (the line under it is drawn by the strip's controls, BuildStrip)
+		local band = inset:CreateTexture(nil, "ARTWORK")
+		band:SetColorTexture(0, 0, 0, 0.3)
+		band:SetPoint("TOPLEFT", inset, "TOPLEFT", 1, -1)
+		band:SetPoint("TOPRIGHT", inset, "TOPRIGHT", -1, -1)
+		band:SetHeight(G.HEAD_H)
+		local panel = {}
+		function panel:Show() inset:Show() end
+		function panel:Hide() inset:Hide() end
+		return panel
+	end
 	local box = Box(frame, { r = 4, fill = C.panel, edge = C.edge, anchor = rect, sub = -5 })
 	local bars = {}
 	local function Bar(x, y, w, h)
@@ -2575,7 +1997,7 @@ end
 local function BuildMedallion(frame)
 	local medal = CreateFrame("Frame", nil, frame)
 	medal:SetSize(66, 66)
-	medal:SetPoint("TOPLEFT", frame, "TOPLEFT", -6, 6)
+	medal:SetPoint("TOPLEFT", frame, "TOPLEFT", -20, 20)
 	medal:SetFrameLevel(frame:GetFrameLevel() + 30)
 	local function Disc(sub, size, r, g, b)
 		local t = medal:CreateTexture(nil, "BACKGROUND", nil, sub)
@@ -2605,14 +2027,20 @@ LAYOUTS.foreverbronze.Rail = BuildTabs
 LAYOUTS.foreverbronze.Controls = BuildStrip
 LAYOUTS.foreverbronze.Before = function(frame, built) built.mainPanel = BuildMainPanel(frame) end
 LAYOUTS.foreverbronze.After = function(frame, built)
+	-- the game's window frame has its own portrait
+	if Nav.chrome == "blizzard" then return end
 	built.medal = BuildMedallion(frame)
 	Nav.medal = built.medal
 end
 -- the medallion shows the icon of the open module
 LAYOUTS.foreverbronze.AfterRail = function(nav, module)
-	local medal = nav.medal
 	local icons = TH.railIcons
 	local path = icons and module and icons[module]
+	if Nav.chrome == "blizzard" then
+		nav.chromeWindow:SetPortrait(path or "Interface\\Icons\\INV_Misc_QuestionMark")
+		return
+	end
+	local medal = nav.medal
 	if path then
 		medal.icon:SetTexture(path)
 		medal.icon:Show()
@@ -2631,10 +2059,49 @@ LAYOUTS.foreverbronze.AfterSubtitle = function(nav)
 	nav.controls.subtitle:SetPoint("BOTTOMLEFT", title, "BOTTOMRIGHT", 10, 3)
 end
 
+-- The game's own frames (CHROME "blizzard") or the ones drawn here? The player's choice (db.nav.chrome, /al chrome) comes
+-- first; without one a theme that asks for them gets them on Forever, where the templates are known to exist. Only the
+-- layout "foreverbronze" has them.
+local function ChromeChoice()
+	local db = DB()
+	local nav = db and db.nav
+	local choice = nav and nav.chrome
+	if choice == "blizzard" or choice == "custom" then return choice end
+	return nil
+end
+
+local function ChromeWanted()
+	if TH.layout ~= "foreverbronze" or not Chrome then return false end -- TH also fixes the theme of the session
+	local choice = ChromeChoice()
+	if choice then return choice == "blizzard" end
+	return TH.chrome == "blizzard" and AtlasLoot.IS_FOREVER == true
+end
+
+-- The window of the main window, behind everything: the game's own frame, or the rounded box with the rings of the
+-- theme's frame. It decides CHROME for the parts that follow; a client that has no such frame (or whose frame fails) gets
+-- the box, so the look is drawn whatever the client has.
+local function BuildWindow(frame)
+	Nav.chrome, CHROME_REASON, Nav.chromeWindow = "custom", nil, nil
+	if ChromeWanted() then
+		local window, err = Chrome.Window(frame)
+		if window then
+			Nav.chrome = "blizzard"
+			Nav.chromeWindow = window
+		else
+			CHROME_REASON = err or "the game's window frame could not be made"
+		end
+	elseif TH.layout == "foreverbronze" and ChromeChoice() == "custom" then
+		CHROME_REASON = "chosen"
+	end
+	if Chrome then Chrome.state = { kind = Nav.chrome, reason = CHROME_REASON } end
+	if Nav.chrome == "blizzard" then return Nav.chromeWindow end
+	return WindowBox(frame)
+end
+
 -- Phase 1: create every new frame and texture. Nothing of the legacy window is changed, so an error here changes nothing.
 local function Build(frame, built)
-	-- the rounded window: its fill and one pixel border, behind everything
-	built.window = WindowBox(frame) -- this also fixes the theme, and so the layout
+	-- the window: the game's own frame, or the rounded box with its fill and one pixel border, behind everything
+	built.window = BuildWindow(frame) -- this also fixes the theme, and so the layout
 	ApplyLayout()
 	if LAYOUT.Before then LAYOUT.Before(frame, built) end
 	built.rail = LAYOUT.Rail(frame)
@@ -2685,7 +2152,7 @@ local function Swap(frame, built)
 	local content = frame.contentFrame
 	Nav.rail, Nav.tree, Nav.header, Nav.controls, Nav.list, Nav.parts = built.rail, built.tree, built.header, built.controls, built.list, built
 
-	frame:SetSize(WIDTH, HEIGHT)
+	frame:SetSize(G.WIDTH, G.HEIGHT)
 	frame:SetBackdrop(nil) -- the rounded window box above replaces the legacy backdrop
 
 	-- the legacy game version logo and info button move into the header
@@ -2693,11 +2160,40 @@ local function Swap(frame, built)
 	gv:ClearAllPoints()
 	gv:SetPoint("RIGHT", built.header.close, "LEFT", -8, 0)
 	gv:SetSize(52, 26)
+	if Nav.chrome == "blizzard" then
+		-- the logo keeps its size and hangs under the window frame's close button, in the strip below the title bar
+		gv:ClearAllPoints()
+		gv:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -10, -29)
+		-- the logo is a picture of the window itself, which the window frame of the game covers; it is drawn by its button
+		Nav.gvLevel = gv:GetFrameLevel()
+		gv:SetFrameLevel(frame:GetFrameLevel() + CHROME_RAISE + 1)
+		local logo = frame.gameVersionLogo
+		if logo then
+			logo:SetParent(gv)
+			Nav.logoMoved = true
+		end
+	end
 	-- the info button is replaced by a new one (the legacy one is only hidden, see Revert)
 	HideLegacyInfo(frame.titleFrame.infoButton)
 	built.header.info:ClearAllPoints()
-	built.header.info:SetPoint("RIGHT", gv, "LEFT", -6, 0)
+	if Nav.chrome == "blizzard" then
+		built.header.info:SetPoint("RIGHT", built.header.close, "LEFT", -6, 0) -- in the title bar, left of the corner
+	else
+		built.header.info:SetPoint("RIGHT", gv, "LEFT", -6, 0)
+	end
 	built.header.info:Show()
+	-- the class filter switch: left of the game version logo with the game's frame (the info button is in the title bar
+	-- there), left of the info button in the drawn window
+	local filterButton = built.header.classFilter
+	if filterButton then
+		filterButton:ClearAllPoints()
+		if Nav.chrome == "blizzard" then
+			filterButton:SetPoint("RIGHT", gv, "LEFT", -6, 0)
+		else
+			filterButton:SetPoint("RIGHT", built.header.info, "LEFT", -4, 0)
+		end
+		filterButton:Show()
+	end
 
 	frame.titleFrame:Hide()
 	frame.CloseButton:Hide()
@@ -2750,6 +2246,7 @@ local function Swap(frame, built)
 	Nav.active = true
 	Nav.dirty = true
 	Nav:RefreshStyle()
+	Nav:RefreshClassFilter()
 	Nav:SkinContent()
 	GUI.RefreshVersionUpdate()
 end
@@ -2870,6 +2367,11 @@ function Nav:Revert()
 		frame:SetSize(orig.width, orig.height)
 		RestorePoints(content, orig.contentPoints)
 		RestorePoints(frame.gameVersionButton, orig.gameVersionPoints)
+		if self.logoMoved then
+			frame.gameVersionLogo:SetParent(frame)
+			frame.gameVersionButton:SetFrameLevel(self.gvLevel)
+			self.logoMoved = nil
+		end
 		frame.gameVersionButton:SetSize(orig.gameVersionSize[1], orig.gameVersionSize[2])
 		frame.titleFrame.newVersion = orig.newVersion
 		RestorePoints(content.title, orig.titlePoints)
@@ -3003,6 +2505,29 @@ function Nav.SetTheme(key)
 	return Nav.SetLook(key)
 end
 
+-- The game's own window frames (GUI\NavChrome.lua) in the layout of the game's own panels. GetChrome says what the window
+-- that is built uses, "blizzard" or "custom" (drawn here), and why it is "custom" when the player or the theme wanted
+-- "blizzard" ("chosen" is the player's own choice, anything else is what the client answered). GetChromeChoice is the
+-- player's choice, nil while the theme decides. Like the theme, a change applies when the interface is loaded.
+function Nav.GetChrome()
+	return Nav.chrome, CHROME_REASON
+end
+
+function Nav.GetChromeChoice()
+	return ChromeChoice()
+end
+
+function Nav.SetChrome(key)
+	if key ~= "blizzard" and key ~= "custom" and key ~= "default" then return false end
+	local db = DB()
+	if not db then return false end
+	db.nav = db.nav or {}
+	local before = db.nav.chrome
+	db.nav.chrome = key ~= "default" and key or nil
+	if before ~= db.nav.chrome and Nav.active and _G.StaticPopup_Show then _G.StaticPopup_Show("ATLASLOOT_RELOAD_THEME") end
+	return true
+end
+
 function Nav.Init()
 	_G.StaticPopupDialogs["ATLASLOOT_RELOAD_THEME"] = {
 		text = AL["The AtlasLoot look changes after the interface is reloaded."],
@@ -3026,6 +2551,23 @@ function Nav.Init()
 			AtlasLoot:Print(sformat(AL["Theme: %s. Use /al theme <%s>."], LookName(Nav.GetLook()), table.concat(keys, "|")))
 		end
 	end, AL["/al theme <name> - Switch the look of the AtlasLoot windows."])
+	AtlasLoot.SlashCommands:Add("chrome", function(arg)
+		arg = arg and slower(arg) or ""
+		if arg == "probe" then
+			if Chrome then Chrome.Probe(function(line) AtlasLoot:Print(line) end) end
+			return
+		end
+		if arg == "debug" then
+			if Chrome then Chrome.Debug(function(line) AtlasLoot:Print(line) end, GUI.frame, Nav.chromeWindow) end
+			return
+		end
+		if arg == "blizzard" or arg == "custom" or arg == "default" then
+			Nav.SetChrome(arg)
+		end
+		local kind, reason = Nav.GetChrome()
+		AtlasLoot:Print(sformat(AL["Window frames: %s (choice: %s)%s. Use /al chrome <blizzard|custom|default|probe|debug>."],
+			kind, Nav.GetChromeChoice() or "default", reason and (" - "..reason) or ""))
+	end, AL["/al chrome <blizzard|custom|default|probe|debug> - Use the game's own window frames or the drawn ones in the Forever Bronze look."])
 	_G.StaticPopupDialogs["ATLASLOOT_RELOAD_STYLE"] = {
 		text = AL["The AtlasLoot window style changes after the interface is reloaded."],
 		button1 = _G.RELOADUI or "Reload UI",
@@ -3047,107 +2589,5 @@ function Nav.Init()
 		end
 	end, AL["/al style <nav|legacy> - Switch between the Atlas Nav and the classic window."])
 end
-
--- A dropdown list for the other Atlas Nav windows: entries { { key =, text = }, ... } below `owner`, `onPick(key)` on a
--- click, closed by a click anywhere else. One list is shared by all of them.
-local dropdown
-
-local function OpenDropdown(owner, entries, current, onPick, opts)
-	if not dropdown then
-		local d = CreateFrame("Frame", nil, _G.UIParent)
-		d:SetFrameStrata("TOOLTIP")
-		d:Hide()
-		d.catcher = CreateFrame("Button", nil, _G.UIParent)
-		d.catcher:SetFrameStrata("FULLSCREEN_DIALOG")
-		d.catcher:SetAllPoints(_G.UIParent)
-		d.catcher:Hide()
-		d.catcher:SetScript("OnClick", function() d:Hide() end)
-		d:SetScript("OnShow", function() d.catcher:Show() end)
-		d:SetScript("OnHide", function() d.catcher:Hide() end)
-		Box(d, { r = 8, fill = C.tip, edge = TH.plates and C.plateEdge or C.edge })
-		d.rows, d.offset = {}, 0
-		d:EnableMouseWheel(true)
-		d:SetScript("OnMouseWheel", function(_, delta)
-			d.offset = mmax(0, mmin(d.offset - delta, mmax(0, #d.entries - d.visible)))
-			d:Refresh()
-		end)
-		function d:Refresh()
-			local r, g, b = Accent()
-			for i = 1, self.visible do
-				local row, e = self.rows[i], self.entries[self.offset + i]
-				if e then
-					row.key = e.key
-					row.text:SetText(e.text)
-					if e.key == self.current then
-						row.sel:SetColor(r, g, b, SelAlpha(0.18))
-						row.sel:Show()
-						row.text:SetTextColor(C.text[1], C.text[2], C.text[3], 1)
-					else
-						row.sel:Hide()
-						row.text:SetTextColor(C.muted[1], C.muted[2], C.muted[3], 1)
-					end
-					row:Show()
-				else
-					row:Hide()
-				end
-			end
-		end
-		dropdown = d
-	end
-	local d = dropdown
-	if d:IsShown() and d.owner == owner then
-		d:Hide()
-		return
-	end
-	d.owner, d.entries, d.current, d.offset, d.onPick = owner, entries, current, 0, onPick
-	d.visible = mmin(#entries, 10)
-	for i = 1, d.visible do
-		if not d.rows[i] then
-			local row = CreateFrame("Button", nil, d)
-			row:SetHeight(24)
-			row.sel = Panel(row, { r = 6, sub = 0 })
-			row.sel:Hide()
-			row.hover = Panel(row, { r = 6, sub = -1 })
-			row.hover:SetColor(C.hover[1], C.hover[2], C.hover[3], mmax(C.hover[4], 0.06))
-			row.hover:Hide()
-			row.text = Label(row, 12, C.muted)
-			row.text:SetPoint("LEFT", row, "LEFT", 10, 0)
-			row.text:SetPoint("RIGHT", row, "RIGHT", -10, 0)
-			row:SetScript("OnEnter", function(self) self.hover:Show() end)
-			row:SetScript("OnLeave", function(self) self.hover:Hide() end)
-			row:SetScript("OnClick", function(self)
-				d:Hide()
-				if d.onPick then d.onPick(self.key) end
-			end)
-			d.rows[i] = row
-		end
-		d.rows[i]:ClearAllPoints()
-		d.rows[i]:SetPoint("TOPLEFT", d, "TOPLEFT", 4, -4 - (i - 1) * 24)
-		d.rows[i]:SetPoint("TOPRIGHT", d, "TOPRIGHT", -4, -4 - (i - 1) * 24)
-	end
-	for i = d.visible + 1, #d.rows do d.rows[i]:Hide() end
-	d:SetSize(mmax(owner:GetWidth(), 160), d.visible * 24 + 8)
-	d:ClearAllPoints()
-	if opts and opts.right then
-		d:SetPoint("TOPRIGHT", owner, "BOTTOMRIGHT", 0, -4)
-	else
-		d:SetPoint("TOPLEFT", owner, "BOTTOMLEFT", 0, -4)
-	end
-	d:Refresh()
-	d:Show()
-	return d
-end
-
-Nav.OpenDropdown = OpenDropdown
-
--- The building blocks, for the other windows in the Atlas Nav style (the settings window in AtlasLootContinued_Options).
-Nav.Kit = {
-	C = C, TH = TH, WHITE = WHITE, ICON_PATH = ICON_PATH,
-	WindowBox = WindowBox, SkinClose = SkinClose, SelAlpha = SelAlpha, SelButton = SelButton,
-	WindowHeader = WindowHeader, CloseButton = CloseButton, Switch = Switch, ScrollBar = ScrollBar,
-	Solid = Solid, Label = Label, Icon = Icon, Panel = Panel, Box = Box, Accent = Accent,
-	ShowTip = ShowTip, HideTip = HideTip, Plain = Plain, OpenDropdown = OpenDropdown, MaskTexture = MaskTexture,
-	SetFont = SetFont, SetIcon = SetIcon, RefreshIcons = RefreshIcons, CreateInfoButton = CreateInfoButton, HideLegacyInfo = HideLegacyInfo, ShowLegacyInfo = ShowLegacyInfo,
-}
 
 AtlasLoot:AddInitFunc(Nav.Init)

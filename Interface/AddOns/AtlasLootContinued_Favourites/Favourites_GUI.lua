@@ -103,6 +103,9 @@ local SLOTS_ROWS = {
 	bottom = { 16, 17, 18 },
 }
 local EQUIP_ITEM_SIZE, LIST_ITEM_SIZE = 35, 35
+-- what the Forever window (Favourites_Forever.lua) needs to know about the slots: the picture of an empty slot, the item
+-- types (INVTYPE_) each slot takes, and the order of the slots on the window
+GUI.SlotInfo = { EMPTY = EMPTY_SLOTS, EMPTY_DUMMY = EMPTY_SLOT_DUMMY, ITYPE = SLOTID_ITYPE, ROWS = SLOTS_ROWS }
 
 -- locale
 local function UpdateItemFrame(notPushChange)

@@ -307,24 +307,20 @@ AtlasLoot.Changelog:Add({
 })
 
 AtlasLoot.Changelog:Add({
-	id = 4,
+	id = 5,
 	date = "2026-11-22",
-	title = "Find upgrades for your equipment",
-	summary = "There is a new Upgrades tab. Pick an equipment slot and it lists the items from the AtlasLoot loot tables that are better than what you wear, best first, with the gain and where each one comes from.\n"
+	title = "Find upgrades for your equipment, and Tarnished Undermine Real",
+	summary = "|cffffd100Find upgrades for your equipment|r\n"
+		.."There is a new Upgrades tab. Pick an equipment slot and it lists the items from the AtlasLoot loot tables that are better than what you wear, best first, with the gain and where each one comes from.\n"
 		.."\n"
 		.."|cffffd100Slots and profiles|r\n"
 		.."Every slot of your character has an entry. Choose a profile to say what the stats are worth to you, for example Arms / Fury or Protection for a warrior. The weights are rough estimates, so use the list as a guide.\n"
 		.."\n"
 		.."|cffffd100What is listed|r\n"
-		.."Only items your class can use and that you are the level for. Items that need reputation are listed when you have it, or when you can earn it at your level (those are shown in orange, as a goal). The list updates when you wear something new or gain a level. To look ahead, type /al upgrades ahead 5 to include items up to 5 levels above you, or /al upgrades all on to list items that are no upgrade as well.",
-	sections = {},
-})
-
-AtlasLoot.Changelog:Add({
-	id = 5,
-	date = "2026-11-22",
-	title = "Tarnished Undermine Real",
-	summary = "We have added the Tarnished Undermine Real to these dungeons and bosses:\n"
+		.."Only items your class can use and that you are the level for. Items that need reputation are listed when you have it, or when you can earn it at your level (those are shown in orange, as a goal). The list updates when you wear something new or gain a level. To look ahead, type /al upgrades ahead 5 to include items up to 5 levels above you, or /al upgrades all on to list items that are no upgrade as well."
+		.."\n\n"
+		.."|cffffd100Tarnished Undermine Real|r\n"
+		.."We have added the Tarnished Undermine Real to these dungeons and bosses:\n"
 		.."\n"
 		.."|cffffd100The Temple of Atal'Hakkar|r\n"
 		.."Atal'alarion, Avatar of Hakkar, Jammal'an the Prophet, Dreamscythe, Morphaz, Shade of Eranikus.\n"
@@ -348,5 +344,172 @@ AtlasLoot.Changelog:Add({
 		.."The new page Collections > World Events > Tarnished Undermine Real lists the 53 items the vendor Pix Xizzix sells for it, with the price of each. It also lists what a Damaged Undermine Supply Crate contains.\n"
 		.."\n"
 		.."The vendor list, the prices and the drops come from Wowhead Forever. For 15 of the bosses, Wowhead's currency page lists the drop but the boss's own page does not yet, so check those in game.",
+	sections = {},
+})
+
+AtlasLoot.Changelog:Add({
+	id = 7,
+	date = "2026-11-23",
+	title = "Adjustable upgrades, Mage scrolls, better food lists and tooltips with sources",
+	summary = "|cffffd100Upgrades|r\n"
+		.."- Click an item in the Upgrades tab to open the dungeon, boss or vendor it comes from.\n"
+		.."- It now offers the armor your class can really wear at your level. A hunter sees leather and mail from level 40 (and leather before that), a warrior sees plate from level 40, and everyone can wear cloth.\n"
+		.."- New settings page, Options > Upgrades: set what each stat is worth to you per profile, for example more agility. A button puts a profile back to the default, and the two slash settings (levels ahead, list items that are no upgrade) are on the page too. The page needs one restart of the game to appear.\n"
+		.."\n"
+		.."|cffffd100Crafting|r\n"
+		.."- Mage: a new page lists the Study spell and every scroll the Bundle of Scrolls can give (imbue, combat and utility scrolls, familiars, weapon scrolls), and the Comprehension scrolls you study with it.\n"
+		.."- Cooking: foods are listed by what they give in Forever, not by what they gave in Classic. Mightfish Steak is under Attack Power now, Nightfin Soup under Spell Damage and Grilled Squid under Critical Strike. The new categories are Attack Power, Spell Damage, Healing Power, Critical Strike, Armor and Skill.\n"
+		.."- Blacksmithing, Leatherworking and Tailoring list armor sets (Officer's, ...) again, next to the slot categories.\n"
+		.."\n"
+		.."|cffffd100Windows|r\n"
+		.."- Forever Bronze shows the loot in rows of one line, so more items fit. For the two-line rows, set Options > AtlasLoot > Loot row size to Normal and reload.\n"
+		.."- Loot tables with more than one page have page arrows below the list.\n"
+		.."- Options > AtlasLoot > Sort dungeons lists the dungeons by level instead of by name.\n"
+		.."- Fixed rows that showed only their second item (Darkmoon, Factions and Crafting)."
+		.."\n\n"
+		.."|cffffd100Tooltips|r\n"
+		.."- Item tooltips (bags, the loot window and chat links) show where an item comes from again: the dungeon and boss, the recipe source and profession rank, the vendor price, favourites, the item id and the item level. The game's new tooltip system no longer told the addon when an item was shown.",
+	sections = {},
+})
+
+AtlasLoot.Changelog:Add({
+	id = 9,
+	date = "2026-11-25",
+	title = "Upgrades for you in every dungeon, a new Favourites window with outfits, the game's own window frame and tooltips with sources for the new dungeons",
+	summary = "|cffffd100Tooltips|r\n"
+		.."- Recipes (Plans, Patterns, ...) show where they drop; their tooltips were read as the item they make. Items of the Forever dungeons that were not in the old source list (Krol'dok Stronghold and the other new dungeons, and the new items of the old ones) now show their dungeon and boss in item tooltips, in your bags too."
+		.."\n\n"
+		.."|cffffd100Upgrades|r\n"
+		.."- Every dungeon and raid page has a new entry, Upgrades for you, at the bottom of its list below Trash. It shows the items of that dungeon that are better than what you wear, for your class and profile, best first, with the gain, the slot and the boss. Each difficulty has its own list. Click an item to open the boss it drops from, and click the first row to switch to another profile (spec) of your class.\n"
+		.."- Gear you wear with a bonus such as \"of the Wolf\" is now measured with its real stats. Before, it counted as plain armor, so almost anything looked like a big upgrade.\n"
+		.."- Armor of a lighter type than your class wears best counts for less: a hunter at level 40 or more prefers mail over leather and cloth, and a warrior or paladin prefers plate.\n"
+		.."- Hunters are no longer offered off-hand weapons. A worn item that is worth nothing to your profile is no longer called an empty slot.\n"
+		.."- New slash command /al upgrades worn: shows what the Upgrades search reads of each item you wear. /al upgrades also works straight after a reload now."
+		.."\n\n"
+		.."|cffffd100Windows|r\n"
+		.."- Forever Bronze now uses the game's own window frame: its border, title bar with the round portrait of the open module, close button, inner panels and the module tabs on the right edge. The window is a little taller. If you prefer the drawn frame, type /al chrome custom and reload; /al chrome default goes back."
+		.."\n- The dungeons in the list show their level range again. Options > AtlasLoot > Show level range if available turns it off."
+		.."\n\n"
+		.."|cffffd100Favourites|r\n"
+		.."- Favourites has a new window in the same frame as the main window, with Outfits, a character model and your items shown as previews on your character. Only available with the Atlas Nav window style; /al style legacy brings the old Favourites window back.\n"
+		.."- On the left are your Outfits. Every favourites list you already have is there, profile lists first and then the global ones, with the items you had chosen for each slot. Click an outfit to wear it. Right-click it to rename, duplicate or remove it (the two base lists are emptied and hidden instead of deleted). New outfit makes another, Show worn gear shows what you wear now.\n"
+		.."- Next to the Outfits are the model and the equipment slots. On the right the items are shown on your character, 15 to a page. Favourites shows the items of the outfit; All items shows every item there is for the slot you click, for example all shoulders, also the ones from vendors, crafting and quests that no boss drops, with a search field and a switch that keeps only what your class can wear.\n"
+		.."- Click an item to try it on the model; Alt + click adds it to your favourites. Trying on does not save anything: Save outfit keeps the look in the slots as the outfit, and it lights up while there is something to save."
+			.."\n\n"
+			.."|cffffd100Profiles|r\n"
+			.."- The profile you pick in the options (also Default or one shared by your characters) is now kept after a reload. Before, a character could fall back to its own profile at the next reload or login.",
+	sections = {},
+})
+
+AtlasLoot.Changelog:Add({
+	id = 10,
+	date = "2026-11-26",
+	title = "World Blues and Quest Blues pages, Forever tabards, mounts and pets, where recipes come from, and 39 more dungeon items",
+	summary = "|cffffd100Collections|r\n"
+		.."- New page World Blues: all 269 blue items that drop in the open world, sorted by armor and weapon type.\n"
+		.."- New page Quest Blues: the 244 blue items that quests give, with the quest beside each item.\n"
+		.."- World Epics are back on their page, with the items that were missing.\n"
+		.."- Tabards, Mounts and Companions list what only Forever has: 14 tabards (the Farholde Keep Tabard, ...) and the new mounts and pets, grouped by Quest, Vendor, Drops or Misc. Wrath tabards that do not exist on Forever are gone.\n"
+		.."- Legendarys: the weaker Thunderfury and Sulfuras of item level 45 that Forever added are listed next to the Classic ones, with a blue \"Forever\" tag, and Ashbringer is listed too.\n"
+		.."- Items that the Forever servers do not have (they showed as empty rows) are removed from the Collections pages, and from the Factions pages: 18 recipes of Cenarion Circle, Hydraxian Waterlords and Timbermaw Hold."
+		.."\n\n"
+		.."|cffffd100Dungeons|r\n"
+		.."- 39 more items that drop in the Forever dungeons: Stratholme, Scholomance, Dire Maul East, Blackrock Depths, Upper Blackrock Spire (the Pattern: Black Dragonscale Helm), Uldaman, Blackmaw Hold, Alcaz Prison and Shaper's Terrace, among them 13 recipes (Formulas, Patterns, Plans and Schematics) on the page of the mob that drops them."
+		.."\n\n"
+		.."|cffffd100Tooltips|r\n"
+		.."- An item that rare monsters drop in the open world names them: Zone - Name of the rare.\n"
+		.."- A quest reward shows Quest - the quest (Completed, In progress or Available).\n"
+		.."- Recipes you can not find on a loot page (748 of them) say where they come from: the monsters that drop them, the zones for recipes that many bosses drop, the vendors (only the ones your faction can use) and the quests. The item a recipe makes shows the same under its profession, so the Black Dragonscale Helm says it can be crafted and where its pattern drops."
+		.."\n\n"
+		.."|cffffd100Search|r\n"
+		.."- The search of the main window finds crafted items (Elixir of the Mongoose) and enchants by name."
+		.."\n\n"
+		.."|cffffd100Favourites|r\n"
+		.."- The Favourites button has a banner with an arrow until you have opened the new window.\n"
+		.."- All items has a Filter button: only your class, and the armor and weapon types (Cloth, Leather, Mail, Plate, Shields, axes, swords, bows, ...).\n"
+		.."- Only my class knows the class of Forever's own items, and leaves out the set pieces of other classes (a hunter no longer gets the shaman Earthshatter Headpiece)."
+		.."\n\n"
+		.."|cffffd100Options|r\n"
+		.."- Upgrades: the settings tabs open on the profile you use, and choosing a tab makes it the profile in use.\n"
+		.."- The minimap button keeps its position and settings for all your characters.\n"
+		.."- Fixed an error when the information of a cleared set row arrived late.",
+	sections = {},
+})
+
+AtlasLoot.Changelog:Add({
+	id = 11,
+	date = "2026-11-27",
+	title = "PvP Premier gear and Darkspear Islands, NEW markers for Upgrades, grey out loot your class can't use, and 15 dungeon rows that do not exist removed",
+	summary = "|cffffd100PvP|r\n"
+		.."- New Premier sections on the Armor, Weapons and Insignia pages: the honor gear of the PvP vendors that costs Honor and Marks of Honor, for your faction. 128 items that no page listed: bracers, belts, shoulders, helms, robes, gloves, cloaks, tabards, the 8 Emboldened Seals, weapons, shields, tomes and the Greater and Sergeant's Insignia.\n"
+		.."- New page Darkspear Islands: the new battleground's reputation rewards (Theramore Expeditionary Force for the Alliance, Darkspear Raiders for the Horde) by standing, and its Mark of Honor and care packages as quest rewards.\n"
+		.."- The tooltip of a PvP vendor item says what it costs: the Honor, the gold and the Mark of Honor (Vendor: ...). It follows Options > Show vendor prices.\n"
+		.."- The empty PvP Ranks list is gone from the PvP pages; it showed nothing in the game."
+		.."\n\n"
+		.."|cffffd100Upgrades|r\n"
+		.."- The Upgrades tab on the left of the window has a NEW banner, like the Favourites button, until you have opened the tab or closed the banner. Its tooltip tells what is new.\n"
+		.."- The Upgrades for you entry below Trash on every dungeon page has a cyan NEW until you have opened it once."
+		.."\n\n"
+		.."|cffffd100Options|r\n"
+		.."- New setting Options > AtlasLoot > Grey out loot my class can't use: the items on the loot pages that your class can not use are dimmed, and you can still point at them for the tooltip. The class icon next to the game logo at the top right of the window switches it too. It was a button in the bottom bar of the old window."
+		.."\n\n"
+		.."|cffffd100Dungeons|r\n"
+		.."- 15 rows are removed that the game does not have, so they no longer show as blank rows: Sever (Shadowfang Keep), Revanchion (Dire Maul West), Lord Blackwood (Scholomance), Atiesh and Andonisus (Stratholme), Rockfist (Blackrock Depths), Chillpike (Lower Blackrock Spire), Pristine Hide of the Beast (Upper Blackrock Spire), Darkshade Gloves and Detention Strap (Scholomance), and the Waistband and Staff of Balzaphon.",
+	sections = {},
+})
+
+AtlasLoot.Changelog:Add({
+	id = 12,
+	date = "2026-11-28",
+	title = "Ten new faction pages",
+	summary = "|cffffd100Factions|r\n"
+		.."- New faction page Barkskin Burrow (Mount Hyjal): what Dala Fairmaw sells at Friendly, Honored, Revered and Exalted for Deadwood Tribal Beads, and the items its quests give.\n"
+		.."- Nine more factions that have items on Wowhead Forever and no page yet: Nightclaw Druids (48 plans and patterns), Kirin Tor (Alliance) and Earthen Ring (Horde), Guardians of Hyjal, The Watchers (18 items), and the Steamwheedle towns Booty Bay, Gadgetzan, Everlook, Ratchet and Powderfuse. Wowhead does not say at which standing these items unlock, so they are listed per vendor."
+		.."\n\n"
+		.."|cffffd100Window|r\n"
+		.."- The list of updates in the What's new window scrolls and stays above the footer.",
+	sections = {},
+})
+
+AtlasLoot.Changelog:Add({
+	id = 13,
+	date = "2026-11-29",
+	title = "New Skinning page",
+	summary = "|cffffd100Crafting|r\n"
+		.."- New Skinning page under the gathering professions. It lists the 44 materials that creatures give when they are skinned, as Wowhead Forever lists them: leather, hides, scales (dragonscales, whelp scales, Deviate and scorpid scales), special leathers (Chimera, Warbear, Frostsaber, Devilsaur, Primal Bat and Tiger, silithid carapace and chitin) and the scales that only raid bosses give. It includes the Forever items Pristine Leather, Hide and Scale and Fel Leather and Fel Hide.\n"
+		.."- The leather and Cured Hide recipes (Light to Rugged Leather, Cured Light to Rugged Hide and Faintly Glowing Leather) moved from the Leatherworking page, under Misc, to the new page. Leatherworking keeps the armor kits and the Heavy Leather Ball.",
+	sections = {},
+})
+
+AtlasLoot.Changelog:Add({
+	id = 14,
+	date = "2026-12-02",
+	title = "Quest Rewards for 32 dungeons, a Keys page, Upgrades offers items the professions make, and Alterac Valley quest rewards on Quest Blues",
+	summary = "|cffffd100Dungeons|r\n"
+		.."- Stratholme is now two pages, Stratholme - Living and Stratholme - Undead, like the Scarlet Monastery wings. Living has Skul, the Stratholme Courier, Hearthsinger Forresten, The Unforgiven, Postmaster Malown, Timmy the Cruel, Malor the Zealous, Crimson Hammersmith, Cannon Master Willey, Archivist Galford, Balnazzar and Ezra Grimm; Undead has Magistrate Barthilas, Stonespine, Baroness Anastari, the Black Guard Swordsmith, Nerub'enkan, Maleki the Pallid, Ramstein the Gorger and Baron Rivendare. Each page has its own Trash, with the items that drop from the creatures of that side; an item that drops on both sides is on both pages."
+		.."\n"
+		.."- Baron Aquanis is back on the Blackfathom Deeps page, with the Strange Water Globe and Pattern: Filigreed Flame Circlet, the drops Wowhead Forever shows for him."
+		.."\n"
+		.."- 15 boss levels on the dungeon pages are corrected or filled in, among them Balnazzar (62 instead of the skull), Archmage Arugal, Bloodmage Thalnos, Dustwraith, Avatar of Hakkar, Death Knight Darkreaver, Lord Valthalak, Kormok and Mor Grayhoof."
+		.."\n"
+		.."- 32 dungeon pages have a new entry, Quest Rewards, below Trash: the quests of the dungeon for your side and the items each one rewards, for example Beastslayer's Trident from Mapping the Way Forward in The Shaper's Terrace or the Shadowshard pendants in Maraudon. The items are found by the search and are offered by Upgrades for you too. Dungeons with no quest that rewards an item on Wowhead Forever (Dire Maul West, Stratholme) and the raids have no entry; the quests of Dire Maul East and North and of Razorfen Kraul are only the ones we know of."
+		.."\n"
+		.."- The dungeons no longer list all the keys of the game. 17 dungeon pages have a new entry, Misc, below Trash. It holds the one key that belongs to the dungeon (The Scarlet Key in the four Scarlet Monastery wings, the Crescent Key in Dire Maul West, the Gordok Courtyard Key in Dire Maul North, the Skeleton Key in Scholomance, the Key to the City in the two Stratholme pages, the Shadowforge Key in Blackrock Depths and the Workshop Key in Gnomeregan) and the small lists that were entries of their own, each under its own heading: Defias Gunpowder in The Deadmines; Jordan's Smithing Hammer, The Book of Ur and the Black Tome in Shadowfang Keep; Baelog's Chest, the Conspicuous Urn, the Shadowforge Cache and the Tablet of Will in Uldaman; The Nameless Prophet and the five Khans (Kolk, Gelk, Magra, Maraudos and Veng) with their gems in Maraudon; Henry Stern in Razorfen Downs; Scorn in the Scarlet Monastery Graveyard; the Darkstone Tablet in Upper Blackrock Spire; the Shen'dralar Provisioner and Lord Hel'nurath in Dire Maul West; Balzaphon in Stratholme - Living. Dire Maul East has none."
+		.."\n\n"
+		.."|cffffd100PvP|r\n"
+		.."- The Armor, Weapons and Insignia pages only list the Premier gear now. The Classic rank gear (the Sergeant Major's and First Sergeant's bracers, the Grand Marshal's and High Warlord's weapons, the Master and Senior Sergeant's Insignia, the Sergeant's capes and cloaks, the Private's and Scout's Tabards, the class Insignia and the two rank books) is no longer in the game, so it no longer shows."
+		.."\n"
+		.."- The Rare Class Sets page no longer lists the 11 sets that only have Classic pieces, for example Dreadgear, Guard, Pursuance, Battlearmor, Redoubt, Arcanum and Stormcaller: 5 for the Alliance and 6 for the Horde. Only the sets with Premier pieces are left."
+		.."\n\n"
+		.."|cffffd100Collections|r\n"
+		.."- New Keys page: the keys of the game and the items that open a dungeon or a raid in one place, for example the Skeleton Key, the Shadowforge Key, the Drakefire Amulet, the Seal of Ascension and the Aqual Quintessence."
+		.."\n\n"
+		.."|cffffd100Upgrades|r\n"
+		.."- The Upgrades tab and Upgrades for you now also list items that a profession makes, when they can be bought from the crafter: items that are not bound when picked up (bind on equip), like the armor and weapons you can buy from a crafter. The source is the profession page, for example Leatherworking - Armor - Cloak. Items that are bound when picked up are still left out, because only the crafter can wear them."
+		.."\n"
+		.."- Upgrades no longer offers items from raids that are not in the game yet. Items that only drop in Molten Core, Blackwing Lair, Naxxramas and other Classic raids that Forever has no page for are left out. An item that also comes from a dungeon, PvP or a profession is still offered, with that place as its source."
+		.."\n\n"
+		.."|cffffd100Quest Blues|r\n"
+		.."- Three rewards of the Alterac Valley quests were missing from the Quest Blues page: Bloodseeker (Ranged Weapons), Ice Barbed Spear (Two-Handed Weapons) and Cold Forged Hammer (One-Handed Weapons). Wand of Biting Cold, which the same quests give, was already there. The Korrak quests and Hero of the Stormpike and Hero of the Frostwolf let you choose one of them (the hammer only from the two Hero quests).",
 	sections = {},
 })

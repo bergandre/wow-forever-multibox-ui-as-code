@@ -1,4 +1,24 @@
 local addonName, addonTable = ...
+local ns = addonTable or (XToLevel and XToLevel._ns) or {}
+local setmetatable = setmetatable or (_G and _G.setmetatable) or function(t) return t end
+
+local L = setmetatable({}, {
+    __index = function(_, k)
+        if ns and ns.L and ns.L[k] ~= nil then return ns.L[k] end
+        if XToLevel and XToLevel.L and XToLevel.L[k] ~= nil then return XToLevel.L[k] end
+        if _G and _G.L and _G.L[k] ~= nil then return _G.L[k] end
+        return k
+    end
+})
+
+local console = (ns and ns.console) or (XToLevel and XToLevel.console) or {
+    log = function(_, message)
+        if XToLevel and XToLevel.Messages and XToLevel.Messages.Debug then
+            XToLevel.Messages:Debug(message)
+        end
+    end
+}
+
 local wipe = wipe or table.wipe or function(t) if type(t) == "table" then for k in pairs(t) do t[k] = nil end end return t end
 
 XToLevel.TIMER_MODES = {
@@ -34,7 +54,6 @@ function XToLevel.Config:Initialize()
 				playerDungeon = {1, 0.75, 0.35, 1},
 				playerLevel = {0.35, 1, 0.35, 1},
                 petKill = {0.72, 1, 0.71, 1},
-                archaeology = {1.0, 0.5, 0.15, 1},
                 readyToDing = {1.0, 0.82, 0.0, 1.0},
                 restedExhausted = {0.5, 0.75, 1.0, 1.0},
 			};
@@ -58,7 +77,7 @@ function XToLevel.Config:Initialize()
         { key = "ResetPlayerKills",  text = L["Reset Player Kill Dialog"],  fn = function() XToLevel.Player:ClearKills() end },
         { key = "ResetPlayerQuests", text = L["Reset Player Quest Dialog"], fn = function() XToLevel.Player:ClearQuests() end },
         { key = "ResetBattles",      text = L["Reset Battleground Dialog"], fn = function() XToLevel.Player:ClearBattlegrounds() end },
-        { key = "ResetPetBattles",   text = L["Reset Pet Battles Dialog"],  fn = function() XToLevel.Player:ClearPetBattles() end },
+        { key = "ResetPetBattles",   text = L["Reset Pet Battles Dialog"],  fn = function() if XToLevel.Player and XToLevel.Player.ClearPetBattles then XToLevel.Player:ClearPetBattles() elseif XToLevel.db and XToLevel.db.char and XToLevel.db.char.data then XToLevel.db.char.data.petBattleList = {} end end },
         { key = "ResetDungeons",     text = L["Reset Dungeon Dialog"],     fn = function() XToLevel.Player:ClearDungeonList() end },
         { key = "ResetPetKills",     text = L["Reset Pet Kill Dialog"],    fn = function() XToLevel.Pet:ClearKills() end },
         { key = "ResetGathering",    text = L["Reset Gathering Dialog"],   fn = function() XToLevel.db.char.data.gathering = {} end },
@@ -95,6 +114,8 @@ function XToLevel.Config:Initialize()
             XToLevel.db.char.data.timer.movementTime_accumulated = 0
             XToLevel.db.char.data.timer.oocMovementTime_accumulated = 0
             XToLevel.db.char.data.timer.idleTime_accumulated = 0
+            XToLevel.db.char.data.timer.eatingTime_accumulated = 0
+            XToLevel.db.char.data.timer.drinkingTime_accumulated = 0
             XToLevel.db.char.data.timer.lastActivity = time()
             XToLevel.db.char.data.timer.manuallyPaused = false
             XToLevel.db.char.data.timer.autoPaused = false
@@ -111,6 +132,14 @@ function XToLevel.Config:Initialize()
             XToLevel.db.char.data.timer.iema = 0
             XToLevel.db.char.data.timer.macdFast = 0
             XToLevel.db.char.data.timer.lastEmaUpdate = time()
+            if XToLevel.Player then
+                XToLevel.Player.lastSmaUpdate = nil
+                XToLevel.Player.lastEmaUpdate = nil
+                XToLevel.Player.lastIemaUpdate = nil
+                XToLevel.Player.mobLastKillTime = nil
+                XToLevel.Player.mobRecentIntervals = nil
+                XToLevel.Player.sessionXP = { kills = 0, quests = 0, tradeskill = 0, total = 0 }
+            end
 			XToLevel.Average:UpdateTimer()
 			XToLevel.LDB:UpdateTimer()
 	    end,
@@ -133,17 +162,30 @@ function XToLevel.Config:Initialize()
     
     local head_frame_str = "XToLevelF";
     local A3CFG = LibStub("AceConfigDialog-3.0")
-    self.frames.Information = A3CFG:AddToBlizOptions("XToLevelF", head_frame_str, nil, "Information")
-    self.frames.General = A3CFG:AddToBlizOptions("XToLevelF", L["General Tab"], head_frame_str, "General")
-    self.frames.Messages = A3CFG:AddToBlizOptions("XToLevelF", L["Messages Tab"], head_frame_str, "Messages")
-    self.frames.Window = A3CFG:AddToBlizOptions("XToLevelF", L["Window Tab"], head_frame_str, "Window")
-    self.frames.LDB = A3CFG:AddToBlizOptions("XToLevelF", L["LDB Tab"], head_frame_str, "LDB")
-    self.frames.Data = A3CFG:AddToBlizOptions("XToLevelF", L["Data Tab"], head_frame_str, "Data")
-    self.frames.Tooltip = A3CFG:AddToBlizOptions("XToLevelF", L["Tooltip"], head_frame_str, "Tooltip")
-    self.frames.Timer = A3CFG:AddToBlizOptions("XToLevelF", L["Timer"], head_frame_str, "Timer")
-    self.frames.DeathMarks = A3CFG:AddToBlizOptions("XToLevelF", L["Death Marks Tab"], head_frame_str, "DeathMarks")
-    self.frames.GhostRace = A3CFG:AddToBlizOptions("XToLevelF", L["Ghost Racing"] or "Ghost Racing", head_frame_str, "GhostRace")
-    self.frames.BuffReminder = A3CFG:AddToBlizOptions("XToLevelF", L["XP Buff Reminders"], head_frame_str, "BuffReminder")
+    self.categoryIDs = self.categoryIDs or {}
+    local function addPanel(key, title, parent, path)
+        local frame, catID = A3CFG:AddToBlizOptions("XToLevelF", title, parent, path)
+        self.frames[key] = frame
+        if catID ~= nil then
+            self.categoryIDs[key] = catID
+            if type(frame) == "table" and frame.categoryID == nil then
+                frame.categoryID = catID
+            end
+        end
+    end
+    addPanel("Information", head_frame_str, nil, "Information")
+    addPanel("General", L["General Tab"], head_frame_str, "General")
+    addPanel("Messages", L["Messages Tab"], head_frame_str, "Messages")
+    addPanel("Window", L["Window Tab"], head_frame_str, "Window")
+    addPanel("LDB", L["LDB Tab"], head_frame_str, "LDB")
+    addPanel("CustomPattern", L["Custom Pattern Section"], head_frame_str, "CustomPattern")
+    addPanel("Data", L["Data Tab"], head_frame_str, "Data")
+    addPanel("Tooltip", L["Tooltip"], head_frame_str, "Tooltip")
+    addPanel("Timer", L["Timer"], head_frame_str, "Timer")
+    addPanel("DeathMarks", L["Death Marks Tab"], head_frame_str, "DeathMarks")
+    addPanel("GhostRace", L["Ghost Racing"] or "Ghost Racing", head_frame_str, "GhostRace")
+    addPanel("BuffReminder", L["XP Buff Reminders"], head_frame_str, "BuffReminder")
+    addPanel("ImportExport", L["Export Button"] or "Export / Import", head_frame_str, "ImportExport")
 end
 
 function XToLevel.Config:Open(frameName)
@@ -169,13 +211,16 @@ function XToLevel.Config:Open(frameName)
         elseif frameName == "deathmarks" or frameName == "danger" then frameName = "DeathMarks"
         elseif frameName == "ghost" or frameName == "ghostrace" then frameName = "GhostRace"
         elseif frameName == "buffreminder" or frameName == "buff" or frameName == "buffs" then frameName = "BuffReminder"
+        elseif frameName == "importexport" or frameName == "export" or frameName == "import" then frameName = "ImportExport"
+        elseif frameName == "custompattern" or frameName == "pattern" then frameName = "CustomPattern"
         end
     end
 
-    local target = self.frames[frameName] or self.frames.Information
+    local resolvedKey = (self.frames[frameName] and frameName) or "Information"
+    local target = self.frames[resolvedKey]
     if target then
         if Settings and Settings.OpenToCategory then
-            local categoryID = target.categoryID or (target.ID) or (target.name) or target
+            local categoryID = (self.categoryIDs and self.categoryIDs[resolvedKey]) or target.categoryID or target.ID or target.name or target
             local ok = pcall(function() Settings.OpenToCategory(categoryID) end)
             if not ok and InterfaceOptionsFrame_OpenToCategory then
                 pcall(InterfaceOptionsFrame_OpenToCategory, target)
@@ -665,6 +710,73 @@ local function BuildOptionsTable()
                                         XToLevel.db.profile.messages.colors = {}
                                     end
                                     XToLevel.db.profile.messages.colors.restedExhausted = {r, g, b, a or 1.0}
+                                end,
+                            },
+                        },
+                    },
+                    autoLevelSummary = {
+                        type = 'group',
+                        name = L["Auto Level Summary"],
+                        inline = true,
+                        order = 40,
+                        args = {
+                            enabled = {
+                                type = 'toggle',
+                                name = L["Enable Auto Level Summary"],
+                                desc = L["Enable Auto Level Summary Description"],
+                                width = 1.45,
+                                order = 1,
+                                get = function()
+                                    return XToLevel.db.profile.messages and XToLevel.db.profile.messages.autoLevelSummary == true
+                                end,
+                                set = function(_, val)
+                                    XToLevel.db.profile.messages.autoLevelSummary = not not val
+                                end,
+                            },
+                            channel = {
+                                type = 'select',
+                                style = 'dropdown',
+                                name = L["Summary Visibility"],
+                                desc = L["Summary Visibility Description"],
+                                width = 1.45,
+                                order = 2,
+                                values = {
+                                    SELF = L["Summary Self Only"],
+                                    PARTY = L["Summary Party Chat"],
+                                },
+                                disabled = function()
+                                    return not (XToLevel.db.profile.messages and XToLevel.db.profile.messages.autoLevelSummary)
+                                end,
+                                get = function()
+                                    local ch = XToLevel.db.profile.messages and XToLevel.db.profile.messages.autoLevelSummaryChannel
+                                    if ch == "PARTY" then return "PARTY" end
+                                    return "SELF"
+                                end,
+                                set = function(_, val)
+                                    XToLevel.db.profile.messages.autoLevelSummaryChannel = (val == "PARTY") and "PARTY" or "SELF"
+                                end,
+                            },
+                            delay = {
+                                type = 'range',
+                                name = L["Summary Delay (Seconds)"],
+                                desc = L["Summary Delay Description"],
+                                min = 1,
+                                max = 6,
+                                step = 1,
+                                width = 1.45,
+                                order = 3,
+                                disabled = function()
+                                    return not (XToLevel.db.profile.messages and XToLevel.db.profile.messages.autoLevelSummary)
+                                end,
+                                get = function()
+                                    local d = XToLevel.db.profile.messages and tonumber(XToLevel.db.profile.messages.autoLevelSummaryDelay)
+                                    if not d or d < 1 or d > 6 then return 2 end
+                                    return d
+                                end,
+                                set = function(_, val)
+                                    local d = tonumber(val) or 2
+                                    if d < 1 then d = 1 elseif d > 6 then d = 6 end
+                                    XToLevel.db.profile.messages.autoLevelSummaryDelay = d
                                 end,
                             },
                         },
@@ -1793,7 +1905,7 @@ local function BuildOptionsTable()
                 		name = L["Data"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("timerData")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("timerData") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("timerData", r, g, b) end end,
             		},
             		colorTimerTTL = {
@@ -1802,7 +1914,7 @@ local function BuildOptionsTable()
                 		name = L["Time to level"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("timerTTL")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("timerTTL") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("timerTTL", r, g, b) end end,
             		},
             		colorTimerElapsed = {
@@ -1811,7 +1923,7 @@ local function BuildOptionsTable()
                 		name = L["Time elapsed"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("timerElapsed")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("timerElapsed") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("timerElapsed", r, g, b) end end,
             		},
             		colorTimerTotalPlayed = {
@@ -1820,7 +1932,7 @@ local function BuildOptionsTable()
                 		name = L["Total Played"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("timerTotalPlayed")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("timerTotalPlayed") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("timerTotalPlayed", r, g, b) end end,
             		},
             		colorTimerLevelPlayed = {
@@ -1829,7 +1941,7 @@ local function BuildOptionsTable()
                 		name = L["Level Played"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("timerLevelPlayed")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("timerLevelPlayed") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("timerLevelPlayed", r, g, b) end end,
             		},
             		colorTimerCombat = {
@@ -1838,7 +1950,7 @@ local function BuildOptionsTable()
                 		name = L["Combat Time"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("timerCombat")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("timerCombat") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("timerCombat", r, g, b) end end,
             		},
             		colorTimerOocMovement = {
@@ -1847,7 +1959,7 @@ local function BuildOptionsTable()
                 		name = L["OOC Movement Time"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("timerOocMovement")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("timerOocMovement") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("timerOocMovement", r, g, b) end end,
             		},
             		colorTimerIdle = {
@@ -1856,7 +1968,7 @@ local function BuildOptionsTable()
                 		name = L["Idle Time"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("timerIdle")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("timerIdle") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("timerIdle", r, g, b) end end,
             		},
             		colorTimerEfficiency = {
@@ -1865,7 +1977,7 @@ local function BuildOptionsTable()
                 		name = L["Activity Efficiency"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("timerEfficiency")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("timerEfficiency") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("timerEfficiency", r, g, b) end end,
             		},
             		colorTimerMovement = {
@@ -1874,7 +1986,7 @@ local function BuildOptionsTable()
                 		name = L["Movement Time"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("timerMovement")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("timerMovement") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("timerMovement", r, g, b) end end,
             		},
             		colorTimerUnknown = {
@@ -1883,7 +1995,7 @@ local function BuildOptionsTable()
                 		name = L["Unknown Activity Time"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("timerUnknown")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("timerUnknown") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("timerUnknown", r, g, b) end end,
             		},
             		colorTimerTotalXP = {
@@ -1892,7 +2004,7 @@ local function BuildOptionsTable()
                 		name = L["Total XP"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("timerTotalXP")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("timerTotalXP") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("timerTotalXP", r, g, b) end end,
             		},
             		colorTimerXPPerHour = {
@@ -1901,7 +2013,7 @@ local function BuildOptionsTable()
                 		name = L["XP per hour"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("timerXPPerHour")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("timerXPPerHour") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("timerXPPerHour", r, g, b) end end,
             		},
             		colorTimerXPNeeded = {
@@ -1910,7 +2022,7 @@ local function BuildOptionsTable()
                 		name = L["XP Needed"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("timerXPNeeded")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("timerXPNeeded") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("timerXPNeeded", r, g, b) end end,
             		},
             		colorPlayerKills = {
@@ -1919,7 +2031,7 @@ local function BuildOptionsTable()
                 		name = L["Kills"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("playerKills")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("playerKills") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("playerKills", r, g, b) end end,
             		},
             		colorPlayerQuests = {
@@ -1928,7 +2040,7 @@ local function BuildOptionsTable()
                 		name = L["Quests"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("playerQuests")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("playerQuests") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("playerQuests", r, g, b) end end,
             		},
             		colorPlayerDungeons = {
@@ -1937,7 +2049,7 @@ local function BuildOptionsTable()
                 		name = L["Dungeons"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("playerDungeons")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("playerDungeons") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("playerDungeons", r, g, b) end end,
             		},
             		colorPlayerBGs = {
@@ -1946,7 +2058,7 @@ local function BuildOptionsTable()
                 		name = L["Battlegrounds"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("playerBGs")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("playerBGs") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("playerBGs", r, g, b) end end,
             		},
             		colorPlayerExperience = {
@@ -1955,7 +2067,7 @@ local function BuildOptionsTable()
                 		name = L["Experience"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("playerExperience")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("playerExperience") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("playerExperience", r, g, b) end end,
             		},
             		colorPetDetails = {
@@ -1964,7 +2076,7 @@ local function BuildOptionsTable()
                 		name = L["Pet"],
                 		width = 1.45,
                 		hasAlpha = false,
-                		get = function() return (XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor and XToLevel.Tooltip:GetLabelColor("petDetails")) or 0.75, 0.75, 0.75 end,
+                		get = function() if XToLevel.Tooltip and XToLevel.Tooltip.GetLabelColor then return XToLevel.Tooltip:GetLabelColor("petDetails") end return 0.75, 0.75, 0.75 end,
                 		set = function(_, r, g, b) if XToLevel.Tooltip and XToLevel.Tooltip.SetLabelColor then XToLevel.Tooltip:SetLabelColor("petDetails", r, g, b) end end,
             		},
         		}
@@ -2272,6 +2384,20 @@ name = L["Timer Mode Description"],
                             end
                         end,
                     },
+                    showMinimapPins = {
+                        order = 4.5,
+                        type = "toggle",
+                        width = "full",
+                        name = L["DM Show Minimap Pins"],
+                        desc = L["DM Show Minimap Pins Description"],
+                        get = function() return XToLevel.db.profile.deathMarks and XToLevel.db.profile.deathMarks.showMinimapPins end,
+                        set = function(_, v)
+                            XToLevel.db.profile.deathMarks.showMinimapPins = v
+                            if XToLevel.DeathMarks and XToLevel.DeathMarks.RefreshMinimapPins then
+                                XToLevel.DeathMarks:RefreshMinimapPins()
+                            end
+                        end,
+                    },
                     
                     
                     
@@ -2292,10 +2418,10 @@ name = L["Timer Mode Description"],
                             if XToLevel.DeathMarks and XToLevel.DeathMarks.GetVisibility then
                                 return XToLevel.DeathMarks:GetVisibility()
                             end
-                            return (dmCfg and dmCfg.visibility) or 4
+                            return (dmCfg and dmCfg.visibility) or 2
                         end,
                         set = function(_, v)
-                            XToLevel.db.profile.deathMarks.visibility = tonumber(v) or 4
+                            XToLevel.db.profile.deathMarks.visibility = tonumber(v) or 2
                             if XToLevel.DeathMarks and XToLevel.DeathMarks.RefreshMap then
                                 XToLevel.DeathMarks:RefreshMap()
                             end
@@ -2844,6 +2970,17 @@ name = L["Timer Mode Description"],
                     width = "full",
                     name = L["Active Ghost Targets (Max 5)"] or "Active Ghost Targets (Max 5)",
                 },
+                raceClassPbBtn = {
+                    order = 10.5,
+                    type = "execute",
+                    name = L["Race Class PB / Best Alt"],
+                    desc = L["Race Class PB Description"],
+                    func = function()
+                        if XToLevel.GhostRace and XToLevel.GhostRace.RaceClassPb then
+                            XToLevel.GhostRace:RaceClassPb()
+                        end
+                    end,
+                },
                 activeGhostsList = {
                     order = 11,
                     type = "multiselect",
@@ -2956,6 +3093,28 @@ name = L["Timer Mode Description"],
                     type = "header",
                     width = "full",
                     name = L["Manage Imported Ghost Runs"] or "Manage Imported Ghost Runs",
+                },
+                exportCharBtn = {
+                    order = 20.2,
+                    type = "execute",
+                    name = L["Export Character"],
+                    desc = L["Export Character Description"],
+                    func = function()
+                        if XToLevel.ImportExport and XToLevel.ImportExport.OpenExportDialog then
+                            XToLevel.ImportExport:OpenExportDialog("GHOST")
+                        end
+                    end,
+                },
+                importGhostBtn = {
+                    order = 20.4,
+                    type = "execute",
+                    name = L["Import Ghost Run"],
+                    desc = L["Import Ghost Run Description"],
+                    func = function()
+                        if XToLevel.ImportExport and XToLevel.ImportExport.OpenImportDialog then
+                            XToLevel.ImportExport:OpenImportDialog()
+                        end
+                    end,
                 },
                 deleteImportSelect = {
                     order = 21,
@@ -3181,7 +3340,6 @@ name = L["Timer Mode Description"],
     end
 
     sections.BuffReminder = buildSectionBuffReminder()
-    sections.buffReminder = sections.BuffReminder
 
     return {
         name = L["XToLevel"],
@@ -3254,13 +3412,15 @@ end
 
 function XToLevel.Config:SetTimerEnabled(info, value)
     XToLevel.db.profile.timer.enabled = value
+    if XToLevel.Player.timerHandler then
+        XToLevel.timer:CancelTimer(XToLevel.Player.timerHandler)
+        XToLevel.Player.timerHandler = nil
+    end
     if XToLevel.db.profile.timer.enabled then
-		XToLevel.Player.timerHandler = XToLevel.timer:ScheduleRepeatingTimer(XToLevel.Player.TriggerTimerUpdate, XToLevel.Player.xpPerSecTimeout)
-	elseif XToLevel.Player.timerHandler then
-		XToLevel.timer:CancelTimer(XToLevel.Player.timerHandler)
-	end
+        XToLevel.Player.timerHandler = XToLevel.timer:ScheduleRepeatingTimer(XToLevel.Player.TriggerTimerUpdate, XToLevel.Player.xpPerSecTimeout)
+    end
     XToLevel.Average:UpdateTimer(nil)
-	XToLevel.LDB:UpdateTimer()
+    XToLevel.LDB:UpdateTimer()
 end
 
 function XToLevel.Config:GetDefaults()
@@ -3315,7 +3475,8 @@ function XToLevel.Config:GetDefaults()
                 enabled = true,
                 showAllCharacters = true,
                 
-                visibility = 3,
+                visibility = 2,
+                showMinimapPins = false,
                 
                 
                 
@@ -3336,7 +3497,7 @@ function XToLevel.Config:GetDefaults()
             general = {
 		        allowDrag = true,
 		        allowSettingsClick = true,
-		        displayLocale = GetLocale(),
+		        displayLocale = (GetLocale and GetLocale()) or "enUS",
 		        showDebug = false,
 	            xpRateModifier = 1.0,
                 showNpcTooltipData = true,
@@ -3356,6 +3517,9 @@ function XToLevel.Config:GetDefaults()
 	        },
             messages = {
 			displayLevelDetails = false,
+                autoLevelSummary = false,
+                autoLevelSummaryChannel = "SELF",
+                autoLevelSummaryDelay = 2,
 		        playerFloating = true,
 		        playerChat = false,
 		        petFloating = true,
@@ -3455,6 +3619,9 @@ function XToLevel.Config:GetDefaults()
 			        restedp = true,
 			        restedkills = true,
 			        restedtime = true,
+			        pet = true,
+			        petxp = true,
+			        petxpnum = false,
 		        },
 		        tooltip = {
 			        showDetails = true,
@@ -3532,10 +3699,32 @@ function XToLevel.Config:GetDefaults()
 		        bgList = {},
 		        dungeonList = {},
 			                    petBattleList = {},
+                migratedCompression = true,
 		        timer = {
 			        start = nil,
 			        total = nil,
 			        xpPerSec = nil,
+                    gains = {},
+                    activeSnapshots = {},
+                    activeEvents = {},
+                    smaBuckets = {},
+                    unknownTime_accumulated = 0,
+                    combatTime_accumulated = 0,
+                    movementTime_accumulated = 0,
+                    oocMovementTime_accumulated = 0,
+                    idleTime_accumulated = 0,
+                    eatingTime_accumulated = 0,
+                    drinkingTime_accumulated = 0,
+                    timePlayed_accumulated = 0,
+                    lastUnpausedTime = 0,
+                    lastActivity = 0,
+                    lastEmaUpdate = 0,
+                    paused = false,
+                    manuallyPaused = false,
+                    autoPaused = false,
+                    ema = 0,
+                    iema = 0,
+                    macdFast = 0,
 		        },
                 gathering = {},
                 digs = {},
@@ -3561,7 +3750,7 @@ function XToLevel.Config:GetDefaults()
     return defaults
 end
 
-XToLevel.Config.SCHEMA_VERSION = 7
+XToLevel.Config.SCHEMA_VERSION = 8
 
 function XToLevel.Config:NormalizeCharName(name)
     if type(name) ~= "string" then return nil end
@@ -3572,10 +3761,17 @@ end
 
 function XToLevel.Config:SplitLegacyCharKey(key)
     if type(key) ~= "string" then return nil, nil end
+    local s, e = key:find(" - ", 1, true)
+    if s then
+        local name = key:sub(1, s - 1):match("^%s*(.-)%s*$")
+        local realm = key:sub(e + 1):match("^%s*(.-)%s*$")
+        if name == "" then return nil, nil end
+        return name, realm
+    end
     local dash = key:find("%-%s") or key:find("%s%-")
     if not dash then return key, nil end
     local name = key:sub(1, dash - 1):match("^%s*(.-)%s*$")
-    local realm = key:sub(dash + 1):match("^%s*(.-)%s*$")
+    local realm = key:sub(dash + 1):gsub("^%s*%-+%s*", ""):match("^%s*(.-)%s*$")
     if name == "" then return nil, nil end
     return name, realm
 end
@@ -4090,21 +4286,173 @@ function XToLevel.Config:SetPersonalBest(class, level, field, value, estimated, 
     return true
 end
 
+XToLevel.Config.SCHEMA_CONSTRAINTS = {
+    
+    ["timer.mode"] = { min = 1, max = 4, default = 4 },
+    ["timer.smoothingMethod"] = { min = 1, max = 5, default = 2 },
+    ["timer.killSmoothingMethod"] = { min = 1, max = 4, default = 2 },
+    ["timer.killMovingAverageWindow"] = { min = 1, max = 20, default = 5 },
+    ["timer.questSmoothingMethod"] = { min = 1, max = 2, default = 1 },
+    ["timer.questMovingAverageWindow"] = { min = 5, max = 60, default = 20 },
+    ["buffReminder.sleepingBagMinStacks"] = { min = 1, max = 3, default = 3 },
+    ["buffReminder.throttleMinutes"] = { min = 1, max = 30, default = 5 },
+    ["deathMarks.visibility"] = { min = 1, max = 4, default = 2 },
+    ["messages.autoLevelSummaryDelay"] = { min = 1, max = 6, default = 2 },
+    ["deathMarks.dotSize"] = { min = 10, default = 16 },
+    ["deathMarks.dotAlpha"] = { min = 0.3, max = 1.0, default = 0.85 },
+    ["averageDisplay.scale"] = { min = 0.5, max = 2.0, default = 1.0 },
+    ["averageDisplay.playerKillListLength"] = { min = 1, default = 10 },
+    ["averageDisplay.petKillListLength"] = { min = 1, default = 10 },
+    ["averageDisplay.playerQuestListLength"] = { min = 1, default = 10 },
+    ["averageDisplay.playerBGListLength"] = { min = 1, default = 15 },
+    ["averageDisplay.playerBGOListLength"] = { min = 1, default = 15 },
+    ["averageDisplay.playerDungeonListLength"] = { min = 1, default = 15 },
+    ["averageDisplay.xpBar.thickness"] = { min = 6, max = 24, default = 8 },
+    ["general.xpRateModifier"] = { min = 0.0001, default = 1.0 },
+
+    
+    ["messages.autoLevelSummaryChannel"] = { enum = { ["SELF"] = true, ["PARTY"] = true }, default = "SELF" },
+    ["ghostRace.mode"] = { enum = { ["level"] = true, ["cumulative"] = true }, default = "level" },
+    ["ghostRace.dockMode"] = { enum = { ["docked"] = true, ["detached"] = true }, default = "docked" },
+    ["ghostRace.deltaFormat"] = { enum = { ["both"] = true, ["xp"] = true, ["time"] = true }, default = "both" },
+    ["ghostRace.detachedOrientation"] = { enum_or_nil = { ["h"] = true, ["v"] = true } },
+    ["averageDisplay.xpBar.positionH"] = { enum = { ["above"] = true, ["below"] = true }, default = "above" },
+    ["averageDisplay.xpBar.positionV"] = { enum = { ["left"] = true, ["right"] = true }, default = "left" },
+}
+
+local function copySchemaValue(val)
+    if type(val) ~= "table" then
+        return val
+    end
+    local copy = {}
+    for k, v in pairs(val) do
+        copy[k] = copySchemaValue(v)
+    end
+    return copy
+end
+
+local function reconcilePosition(avgDisplay)
+    if type(avgDisplay) == "table" and avgDisplay.position ~= nil then
+        if type(avgDisplay.position) ~= "table" then
+            avgDisplay.position = nil
+        else
+            local pos = avgDisplay.position
+            if type(pos.point) ~= "string" or type(pos.relativePoint) ~= "string"
+                or type(pos.x) ~= "number" or type(pos.y) ~= "number" then
+                avgDisplay.position = nil
+            end
+        end
+    end
+end
+
+function XToLevel.Config:ValidateTable(target, schema, path, isPartial)
+    if type(target) ~= "table" then return false end
+    if type(schema) ~= "table" then return true end
+
+    local constraints = self.SCHEMA_CONSTRAINTS or (XToLevel and XToLevel.Config and XToLevel.Config.SCHEMA_CONSTRAINTS) or {}
+
+    for k, defaultVal in pairs(schema) do
+        local subPath = path and (path .. "." .. tostring(k)) or tostring(k)
+        local currVal = target[k]
+
+        if currVal == nil then
+            if not isPartial and defaultVal ~= nil then
+                return false
+            end
+        else
+            local rule = constraints[subPath] or constraints[subPath:gsub("^profile%.", "")]
+            if defaultVal == nil then
+                if rule and rule.enum_or_nil and not rule.enum_or_nil[currVal] then
+                    return false
+                end
+            elseif type(defaultVal) == "table" and next(defaultVal) ~= nil and defaultVal[1] == nil then
+                if type(currVal) ~= "table" then
+                    return false
+                end
+                if not self:ValidateTable(currVal, defaultVal, subPath, isPartial) then
+                    return false
+                end
+            else
+                local expectedType = type(defaultVal)
+                if type(currVal) ~= expectedType then
+                    return false
+                end
+                if rule then
+                    if expectedType == "number" then
+                        if rule.min and currVal < rule.min then return false end
+                        if rule.max and currVal > rule.max then return false end
+                    elseif expectedType == "string" then
+                        if rule.enum and not rule.enum[currVal] then return false end
+                    end
+                end
+            end
+        end
+    end
+    return true
+end
+
+function XToLevel.Config:ReconcileTable(target, schema, path)
+    if type(target) ~= "table" or type(schema) ~= "table" then return end
+
+    local constraints = self.SCHEMA_CONSTRAINTS or (XToLevel and XToLevel.Config and XToLevel.Config.SCHEMA_CONSTRAINTS) or {}
+
+    for k, defaultVal in pairs(schema) do
+        local subPath = path and (path .. "." .. tostring(k)) or tostring(k)
+        local currVal = target[k]
+        local rule = constraints[subPath] or constraints[subPath:gsub("^profile%.", "")]
+
+        if defaultVal == nil then
+            if rule and rule.enum_or_nil and currVal ~= nil and not rule.enum_or_nil[currVal] then
+                target[k] = nil
+            end
+        elseif type(defaultVal) == "table" and next(defaultVal) ~= nil and defaultVal[1] == nil then
+            if type(currVal) ~= "table" then
+                currVal = {}
+                target[k] = currVal
+            end
+            self:ReconcileTable(currVal, defaultVal, subPath)
+        else
+            local expectedType = type(defaultVal)
+            if type(currVal) ~= expectedType then
+                target[k] = copySchemaValue(defaultVal)
+            else
+                if rule then
+                    if expectedType == "number" then
+                        if (rule.min and currVal < rule.min) or (rule.max and currVal > rule.max) then
+                            target[k] = rule.default or defaultVal
+                        end
+                    elseif expectedType == "string" then
+                        if rule.enum and not rule.enum[currVal] then
+                            target[k] = rule.default or defaultVal
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
 function XToLevel.Config:IsSchemaValid(target)
+    local getDefaults = self.GetDefaults or (XToLevel and XToLevel.Config and XToLevel.Config.GetDefaults)
+
     if type(target) == "table" and not target.char then
         local p = target.profile or target
-        if type(p) ~= "table" then return false end
-        if type(p.messages) ~= "table" then return false end
-        if type(p.messages.restedExhaustedChat) ~= "boolean" then return false end
-        if type(p.messages.restedExhaustedFloating) ~= "boolean" then return false end
-        if type(p.messages.restedExhaustedSound) ~= "boolean" then return false end
-        if type(p.messages.colors) ~= "table" or type(p.messages.colors.restedExhausted) ~= "table" then return false end
-        if type(p.tooltip) ~= "table" or type(p.tooltip.showRestedExhaustion) ~= "boolean" then return false end
-        if type(p.ghostRace) ~= "table" then return false end
+        if type(p) ~= "table" or next(p) == nil then return false end
+        if not getDefaults then return true end
+        local defaults = getDefaults(self)
+        if not defaults or not defaults.profile then return true end
+        local hasKnown = false
+        for k in pairs(defaults.profile) do
+            if p[k] ~= nil then hasKnown = true; break end
+        end
+        if not hasKnown then return false end
+        if self.ValidateTable then
+            return self:ValidateTable(p, defaults.profile, "profile", true)
+        end
         return true
     end
 
-    local db = target or XToLevel.db
+    local db = target or (XToLevel and XToLevel.db)
     if type(db) ~= "table" or type(db.profile) ~= "table" or type(db.char) ~= "table" then return false end
     if type(db.char.data) ~= "table" or type(db.char.data.timer) ~= "table" then return false end
 
@@ -4120,19 +4468,40 @@ function XToLevel.Config:IsSchemaValid(target)
         if type(data.timer[timerFields[i]]) ~= "table" then return false end
     end
 
-    if type(db.profile.general) ~= "table" or type(db.profile.messages) ~= "table" then return false end
-    if type(db.profile.averageDisplay) ~= "table" or type(db.profile.ldb) ~= "table" then return false end
-    if type(db.profile.timer) ~= "table" or type(db.profile.deathMarks) ~= "table" then return false end
-    if type(db.profile.ghostRace) ~= "table" then return false end
+    local profileSections = { "general", "messages", "averageDisplay", "ldb", "timer", "deathMarks", "ghostRace", "buffReminder" }
+    for i = 1, #profileSections do
+        local secName = profileSections[i]
+        local sec = db.profile[secName]
+        if type(sec) ~= "table" then return false end
+        if self.ValidateTable and getDefaults then
+            local defs = getDefaults(self)
+            if defs and defs.profile and defs.profile[secName] then
+                if not self:ValidateTable(sec, defs.profile[secName], secName, true) then
+                    return false
+                end
+            end
+        end
+    end
+
     if type(db.profile.messages.colors) ~= "table" then return false end
     if type(db.char.pet) ~= "table" or type(db.char.pet.killList) ~= "table" then return false end
     if type(data.total) ~= "table" then return false end
     if type(data.timer.unknownTime_accumulated) ~= "number" then return false end
+    if type(data.timer.eatingTime_accumulated) ~= "number" then return false end
+    if type(data.timer.drinkingTime_accumulated) ~= "number" then return false end
+
     if type(data.levelData) == "table" then
         if type(data.levelData.combatTime) ~= "number"
+            or type(data.levelData.movementTime) ~= "number"
             or type(data.levelData.oocMovementTime) ~= "number"
             or type(data.levelData.idleTime) ~= "number"
-            or type(data.levelData.unknownTime) ~= "number" then
+            or type(data.levelData.unknownTime) ~= "number"
+            or type(data.levelData.eatingTime) ~= "number"
+            or type(data.levelData.drinkingTime) ~= "number"
+            or type(data.levelData.zoneOrder) ~= "number" then
+            return false
+        end
+        if type(data.levelData.zones) == "table" and data.levelData.zones[""] ~= nil then
             return false
         end
     end
@@ -4144,21 +4513,12 @@ function XToLevel.Config:IsSchemaValid(target)
     
     
     
-    
-    if type(data.levelData) == "table" and type(data.levelData.zones) == "table" then
-        if data.levelData.zones[""] ~= nil then return false end
-    end
-    if type(data.levelData) == "table" and type(data.levelData.zoneOrder) ~= "number" then return false end
-
-    
-    
-    
     if type(db.global) ~= "table" or type(db.global.pb) ~= "table" then return false end
     if type(db.global.ghostRuns) ~= "table" then return false end
     if type(db.profile) ~= "table" or type(db.profile.ghostRace) ~= "table" then return false end
-    if db.global[self.LEGACY_PB_LEVEL] ~= nil then return false end
-    local raw = _G["XToLevelFDB"]
-    if type(raw) == "table" and raw[self.LEGACY_PB_CUMULATIVE] ~= nil then return false end
+    if self.LEGACY_PB_LEVEL and db.global[self.LEGACY_PB_LEVEL] ~= nil then return false end
+    local raw = _G and _G["XToLevelFDB"]
+    if type(raw) == "table" and self.LEGACY_PB_CUMULATIVE and raw[self.LEGACY_PB_CUMULATIVE] ~= nil then return false end
 
     return true
 end
@@ -4196,237 +4556,72 @@ function XToLevel.Config:Verify(mode)
     return true
 end
 
-local function repairBuffReminder(p)
-    if type(p) ~= "table" then return end
-    if type(p.buffReminder) ~= "table" then p.buffReminder = {} end
-    local br = p.buffReminder
-    if type(br.enabled) ~= "boolean" then br.enabled = true end
-    if type(br.food) ~= "boolean" then br.food = true end
-    if type(br.sleepingBag) ~= "boolean" then br.sleepingBag = true end
-    if type(br.sleepingBagMinStacks) ~= "number" or br.sleepingBagMinStacks < 1 or br.sleepingBagMinStacks > 3 then
-        br.sleepingBagMinStacks = 3
-    end
-    if type(br.checkCooldown) ~= "boolean" then br.checkCooldown = true end
-    if type(br.showBadges) ~= "boolean" then br.showBadges = true end
-    if type(br.showTooltip) ~= "boolean" then br.showTooltip = true end
-    if type(br.disableInBattlegrounds) ~= "boolean" then br.disableInBattlegrounds = true end
-    if type(br.disableInInstances) ~= "boolean" then br.disableInInstances = false end
-    if type(br.chatAlert) ~= "boolean" then br.chatAlert = false end
-    if type(br.soundAlert) ~= "boolean" then br.soundAlert = false end
-    if type(br.throttleMinutes) ~= "number" or br.throttleMinutes < 1 or br.throttleMinutes > 30 then
-        br.throttleMinutes = 5
-    end
-end
-
 function XToLevel.Config:Repair(target)
-    if type(target) == "table" then
+    target = target or (XToLevel and XToLevel.db)
+    if type(target) ~= "table" then return false end
+
+    local getDefaults = self.GetDefaults or (XToLevel and XToLevel.Config and XToLevel.Config.GetDefaults)
+    local defaults = getDefaults and getDefaults(self)
+
+    
+    if not target.char and not target.global and (not XToLevel or target ~= XToLevel.db) then
         local p = target.profile or target
-        if type(p) == "table" then
-            repairBuffReminder(p)
-            if type(p.messages) ~= "table" then p.messages = {} end
-            if type(p.messages.restedExhaustedChat) ~= "boolean" then p.messages.restedExhaustedChat = false end
-            if type(p.messages.restedExhaustedFloating) ~= "boolean" then p.messages.restedExhaustedFloating = false end
-            if type(p.messages.restedExhaustedSound) ~= "boolean" then p.messages.restedExhaustedSound = false end
-            if type(p.messages.colors) ~= "table" then p.messages.colors = {} end
-            if type(p.messages.colors.restedExhausted) ~= "table" then p.messages.colors.restedExhausted = { 0.5, 0.75, 1.0, 1.0 } end
-            if type(p.tooltip) ~= "table" then p.tooltip = {} end
-            if type(p.tooltip.showRestedExhaustion) ~= "boolean" then p.tooltip.showRestedExhaustion = true end
-            if type(p.ghostRace) ~= "table" then
-                p.ghostRace = {
-                    enabled = true,
-                    mode = "level",
-                    dockMode = "docked",
-                    detachedPos = nil,
-                    detachedWidth = 220,
-                    scale = 1.0,
-                    thickness = 10,
-                    spacing = 2,
-                    showLabels = true,
-                    deltaFormat = "both",
-                    showPlayerMarker = true,
-                    showEventTicks = true,
-                    activeGhosts = {},
-                }
-            else
-                local gr = p.ghostRace
-                if gr.enabled == nil then gr.enabled = true end
-                if gr.mode ~= "level" and gr.mode ~= "cumulative" then gr.mode = "level" end
-                if gr.dockMode ~= "docked" and gr.dockMode ~= "detached" then gr.dockMode = "docked" end
-                if type(gr.detachedWidth) ~= "number" then gr.detachedWidth = 220 end
-                if type(gr.scale) ~= "number" then gr.scale = 1.0 end
-                if type(gr.thickness) ~= "number" then gr.thickness = 10 end
-                if type(gr.spacing) ~= "number" then gr.spacing = 2 end
-                if gr.showLabels == nil then gr.showLabels = true end
-                if gr.deltaFormat ~= "both" and gr.deltaFormat ~= "xp" and gr.deltaFormat ~= "time" then gr.deltaFormat = "both" end
-                if gr.showPlayerMarker == nil then gr.showPlayerMarker = true end
-                if gr.showEventTicks == nil then gr.showEventTicks = true end
-                if type(gr.activeGhosts) ~= "table" then gr.activeGhosts = {} end
+        if type(p) == "table" and defaults and defaults.profile then
+            if self.ReconcileTable then
+                self:ReconcileTable(p, defaults.profile, "profile")
             end
+            reconcilePosition(p.averageDisplay)
         end
-        local c = target.char
-        if type(c) == "table" then
-            if type(c.ghostRace) ~= "table" then
-                c.ghostRace = { activeGhosts = {} }
-            elseif type(c.ghostRace.activeGhosts) ~= "table" then
-                local pActive = p and p.ghostRace and p.ghostRace.activeGhosts
-                if type(pActive) == "table" and #pActive > 0 then
-                    local t = {}
-                    for _, id in ipairs(pActive) do t[#t + 1] = id end
-                    c.ghostRace.activeGhosts = t
-                else
-                    c.ghostRace.activeGhosts = {}
-                end
-            end
-        end
-        if not target.char and not target.global and target ~= XToLevel.db then
-            return true
-        end
+        return true
     end
 
     
-    
-    
-    if type(XToLevel.db) ~= "table" then return false end
+    if not XToLevel or type(XToLevel.db) ~= "table" then return false end
 
+    
     if type(XToLevel.db.profile) ~= "table" then XToLevel.db.profile = {} end
-    if type(XToLevel.db.profile.general) ~= "table" then XToLevel.db.profile.general = {} end
-    if type(XToLevel.db.profile.messages) ~= "table" then XToLevel.db.profile.messages = {} end
-    if type(XToLevel.db.profile.tooltip) ~= "table" then XToLevel.db.profile.tooltip = {} end
-    if type(XToLevel.db.profile.averageDisplay) ~= "table" then XToLevel.db.profile.averageDisplay = {} end
-    if type(XToLevel.db.profile.ldb) ~= "table" then XToLevel.db.profile.ldb = {} end
-    if type(XToLevel.db.profile.timer) ~= "table" then XToLevel.db.profile.timer = {} end
-    if type(XToLevel.db.profile.timer.mode) ~= "number" or XToLevel.db.profile.timer.mode < 1 or XToLevel.db.profile.timer.mode > 4 then
-        XToLevel.db.profile.timer.mode = 4
+    if defaults and defaults.profile and self.ReconcileTable then
+        self:ReconcileTable(XToLevel.db.profile, defaults.profile, "profile")
     end
-    if type(XToLevel.db.profile.timer.movingAverageWindow) ~= "number" then XToLevel.db.profile.timer.movingAverageWindow = 5 end
-    if type(XToLevel.db.profile.timer.activityPollingInterval) ~= "number" then XToLevel.db.profile.timer.activityPollingInterval = 3 end
-    if type(XToLevel.db.profile.timer.smoothingMethod) ~= "number" or XToLevel.db.profile.timer.smoothingMethod < 1 or XToLevel.db.profile.timer.smoothingMethod > 5 then XToLevel.db.profile.timer.smoothingMethod = 2 end
-    if type(XToLevel.db.profile.timer.separateSmoothing) ~= "boolean" then XToLevel.db.profile.timer.separateSmoothing = true end
-    if type(XToLevel.db.profile.timer.killSmoothingMethod) ~= "number" or XToLevel.db.profile.timer.killSmoothingMethod < 1 or XToLevel.db.profile.timer.killSmoothingMethod > 4 then XToLevel.db.profile.timer.killSmoothingMethod = 2 end
-    if type(XToLevel.db.profile.timer.killMovingAverageWindow) ~= "number" or XToLevel.db.profile.timer.killMovingAverageWindow < 1 or XToLevel.db.profile.timer.killMovingAverageWindow > 20 then XToLevel.db.profile.timer.killMovingAverageWindow = 5 end
-    if type(XToLevel.db.profile.timer.questSmoothingMethod) ~= "number" or XToLevel.db.profile.timer.questSmoothingMethod < 1 or XToLevel.db.profile.timer.questSmoothingMethod > 2 then XToLevel.db.profile.timer.questSmoothingMethod = 1 end
-    if type(XToLevel.db.profile.timer.questMovingAverageWindow) ~= "number" or XToLevel.db.profile.timer.questMovingAverageWindow < 5 or XToLevel.db.profile.timer.questMovingAverageWindow > 60 then XToLevel.db.profile.timer.questMovingAverageWindow = 20 end
-    if type(XToLevel.db.profile.timer.seedPriorLevelQuestPace) ~= "boolean" then XToLevel.db.profile.timer.seedPriorLevelQuestPace = true end
-    if type(XToLevel.db.profile.timer.sessionDataTimeout) ~= "number" then XToLevel.db.profile.timer.sessionDataTimeout = 5.0 end
+    reconcilePosition(XToLevel.db.profile.averageDisplay)
+
+    
+    if type(XToLevel.db.global) ~= "table" then XToLevel.db.global = {} end
+    if defaults and defaults.global and self.ReconcileTable then
+        self:ReconcileTable(XToLevel.db.global, defaults.global, "global")
+    end
+
+    
+    if self.MigratePersonalBests then self:MigratePersonalBests() end
+    if self.RepairPersonalBests then self:RepairPersonalBests() end
+
+    
     if type(XToLevel.db.char) ~= "table" then XToLevel.db.char = {} end
     if type(XToLevel.db.char.data) ~= "table" then XToLevel.db.char.data = {} end
-    if type(XToLevel.db.char.data.timer) ~= "table" then XToLevel.db.char.data.timer = {} end
-    if type(XToLevel.db.char.data.questList) ~= "table" then XToLevel.db.char.data.questList = {} end
-    if type(XToLevel.db.char.data.bgList) ~= "table" then XToLevel.db.char.data.bgList = {} end
-    if type(XToLevel.db.char.data.dungeonList) ~= "table" then XToLevel.db.char.data.dungeonList = {} end
-    if type(XToLevel.db.char.data.killList) ~= "table" then XToLevel.db.char.data.killList = {} end
-    if type(XToLevel.db.char.data.petBattleList) ~= "table" then XToLevel.db.char.data.petBattleList = {} end
-    if type(XToLevel.db.char.data.gathering) ~= "table" then XToLevel.db.char.data.gathering = {} end
-    if type(XToLevel.db.char.data.digs) ~= "table" then XToLevel.db.char.data.digs = {} end
-    if type(XToLevel.db.char.data.npcXP) ~= "table" then XToLevel.db.char.data.npcXP = {} end
-    if type(XToLevel.db.char.data.total) ~= "table" then
-        XToLevel.db.char.data.total = {
-            startedRecording = time(),
-            mobKills = 0,
-            dungeonKills = 0,
-            pvpKills = 0,
-            quests = 0,
-            objectives = 0
-        }
+    if defaults and defaults.char and defaults.char.data and self.ReconcileTable then
+        self:ReconcileTable(XToLevel.db.char.data, defaults.char.data, "char.data")
     end
-    if type(XToLevel.db.char.data.levelHistory) ~= "table" then XToLevel.db.char.data.levelHistory = {} end
-    if type(XToLevel.db.char.data.levelStartTimestamp) ~= "number" then XToLevel.db.char.data.levelStartTimestamp = time() end
-    if not XToLevel.db.global then XToLevel.db.global = {} end
-    if type(XToLevel.db.global.pb) ~= "table" then XToLevel.db.global.pb = {} end
-    
-    
-    
-    self:MigratePersonalBests()
-    self:RepairPersonalBests()
-    if type(XToLevel.db.global.dict) ~= "table" then XToLevel.db.global.dict = {} end
-    if type(XToLevel.db.global.ghostRuns) ~= "table" then XToLevel.db.global.ghostRuns = {} end
-    if type(XToLevel.db.profile.general.xpRateModifier) ~= "number" or XToLevel.db.profile.general.xpRateModifier <= 0 then XToLevel.db.profile.general.xpRateModifier = 1.0 end
-    if type(XToLevel.db.profile.general.showNpcEfficiency) ~= "boolean" then
-        XToLevel.db.profile.general.showNpcEfficiency = true
+    if type(XToLevel.db.char.data.levelStartTimestamp) ~= "number" then
+        XToLevel.db.char.data.levelStartTimestamp = time()
     end
-    if type(XToLevel.db.profile.general.donorIntegrations) ~= "table" then
-        XToLevel.db.profile.general.donorIntegrations = {
-            AutoBiographer = false,
-            JourneyTracker = false,
-            RoadToSixty = false,
-        }
-    else
-        local di = XToLevel.db.profile.general.donorIntegrations
-        if di.AutoBiographer == nil then di.AutoBiographer = false end
-        if di.JourneyTracker == nil then di.JourneyTracker = false end
-        if di.RoadToSixty == nil then di.RoadToSixty = false end
-    end
-    if type(XToLevel.db.profile.visualizer) ~= "table" then XToLevel.db.profile.visualizer = {} end
-    if type(XToLevel.db.profile.visualizer.fontSize) ~= "number" then XToLevel.db.profile.visualizer.fontSize = 2 end
-    if type(XToLevel.db.profile.deathMarks) ~= "table" then XToLevel.db.profile.deathMarks = {} end
-    local dm = XToLevel.db.profile.deathMarks
-    if dm.enabled == nil then dm.enabled = true end
-    if dm.showAllCharacters == nil then dm.showAllCharacters = true end
-    if type(dm.visibility) ~= "number" or dm.visibility < 1 or dm.visibility > 4 then dm.visibility = 4 end
-    
-    
-    
-    
-    if dm.hideOnMaxLevel == nil then dm.hideOnMaxLevel = false end
-    if type(dm.hideOnMaxLevel) ~= "boolean" then dm.hideOnMaxLevel = false end
-    if type(dm.dotSize) ~= "number" or dm.dotSize < 10 then dm.dotSize = 16 end
-    if type(dm.dotAlpha) ~= "number" or dm.dotAlpha < 0.3 then dm.dotAlpha = 0.85 end
-    if dm.proximityAlert == nil then dm.proximityAlert = true end
-    if type(dm.proximityRadius) ~= "number" then dm.proximityRadius = 40 end
-    if dm.alertChat == nil then dm.alertChat = true end
-    if dm.alertScreen == nil then dm.alertScreen = true end
-    if dm.alertSound == nil then dm.alertSound = true end
-    if type(dm.soundChoice) ~= "number" then dm.soundChoice = 1 end
-    if type(dm.excludedZones) ~= "table" then dm.excludedZones = {} end
-    if type(dm.ignoredDeathSpots) ~= "table" then dm.ignoredDeathSpots = {} end
-    if type(dm.bannedDeathSpots) ~= "table" then dm.bannedDeathSpots = {} end
-    if type(dm.removedDeathSpots) ~= "table" then dm.removedDeathSpots = {} end
-    if type(XToLevel.db.profile.ghostRace) ~= "table" then
-        XToLevel.db.profile.ghostRace = {
-            enabled = true,
-            mode = "level",
-            dockMode = "docked",
-            detachedPos = nil,
-            detachedWidth = 220,
-            scale = 1.0,
-            thickness = 10,
-            spacing = 2,
-            showLabels = true,
-            deltaFormat = "both",
-            showPlayerMarker = true,
-            showEventTicks = true,
-            activeGhosts = {},
-        }
-    else
-        local gr = XToLevel.db.profile.ghostRace
-        if gr.enabled == nil then gr.enabled = true end
-        if gr.mode ~= "level" and gr.mode ~= "cumulative" then gr.mode = "level" end
-        if gr.dockMode ~= "docked" and gr.dockMode ~= "detached" then gr.dockMode = "docked" end
-        if gr.detachedOrientation ~= nil and gr.detachedOrientation ~= "h" and gr.detachedOrientation ~= "v" then gr.detachedOrientation = nil end
-        if type(gr.detachedWidth) ~= "number" then gr.detachedWidth = 220 end
-        if type(gr.scale) ~= "number" then gr.scale = 1.0 end
-        if type(gr.thickness) ~= "number" then gr.thickness = 10 end
-        if type(gr.spacing) ~= "number" then gr.spacing = 2 end
-        if gr.showLabels == nil then gr.showLabels = true end
-        if gr.deltaFormat ~= "both" and gr.deltaFormat ~= "xp" and gr.deltaFormat ~= "time" then gr.deltaFormat = "both" end
-        if gr.showPlayerMarker == nil then gr.showPlayerMarker = true end
-        if gr.showEventTicks == nil then gr.showEventTicks = true end
-        if type(gr.activeGhosts) ~= "table" then gr.activeGhosts = {} end
-    end
-    repairBuffReminder(XToLevel.db.profile)
 
-    if type(XToLevel.db.char) == "table" then
-        if type(XToLevel.db.char.ghostRace) ~= "table" then
-            XToLevel.db.char.ghostRace = { activeGhosts = {} }
-        elseif type(XToLevel.db.char.ghostRace.activeGhosts) ~= "table" then
-            local pActive = XToLevel.db.profile and XToLevel.db.profile.ghostRace and XToLevel.db.profile.ghostRace.activeGhosts
-            if type(pActive) == "table" and #pActive > 0 then
-                local t = {}
-                for _, id in ipairs(pActive) do t[#t + 1] = id end
-                XToLevel.db.char.ghostRace.activeGhosts = t
-            else
-                XToLevel.db.char.ghostRace.activeGhosts = {}
-            end
+    
+    if type(XToLevel.db.char.pet) ~= "table" then XToLevel.db.char.pet = {} end
+    if defaults and defaults.char and defaults.char.pet and self.ReconcileTable then
+        self:ReconcileTable(XToLevel.db.char.pet, defaults.char.pet, "char.pet")
+    end
+
+    
+    if type(XToLevel.db.char.ghostRace) ~= "table" then
+        XToLevel.db.char.ghostRace = { activeGhosts = {} }
+    elseif type(XToLevel.db.char.ghostRace.activeGhosts) ~= "table" then
+        local pActive = XToLevel.db.profile and XToLevel.db.profile.ghostRace and XToLevel.db.profile.ghostRace.activeGhosts
+        if type(pActive) == "table" and #pActive > 0 then
+            local t = {}
+            for _, id in ipairs(pActive) do t[#t + 1] = id end
+            XToLevel.db.char.ghostRace.activeGhosts = t
+        else
+            XToLevel.db.char.ghostRace.activeGhosts = {}
         end
     end
 
@@ -4584,33 +4779,8 @@ function XToLevel.Config:Repair(target)
             end
             if currentTarget then
                 if not currentTarget.data then currentTarget.data = {} end
-                currentTarget.data.levelHistory = currentTarget.data.levelHistory or {}
-                if type(currentTarget.data.questList) ~= "table" then currentTarget.data.questList = {} end
-                if type(currentTarget.data.bgList) ~= "table" then currentTarget.data.bgList = {} end
-                if type(currentTarget.data.dungeonList) ~= "table" then currentTarget.data.dungeonList = {} end
-                if type(currentTarget.data.killList) ~= "table" then currentTarget.data.killList = {} end
-                if type(currentTarget.data.petBattleList) ~= "table" then currentTarget.data.petBattleList = {} end
-                if type(currentTarget.data.gathering) ~= "table" then currentTarget.data.gathering = {} end
-                if type(currentTarget.data.digs) ~= "table" then currentTarget.data.digs = {} end
-                if type(currentTarget.data.npcXP) ~= "table" then currentTarget.data.npcXP = {} end
-                if type(currentTarget.data.total) ~= "table" then
-                    currentTarget.data.total = {
-                        startedRecording = time(),
-                        mobKills = 0,
-                        dungeonKills = 0,
-                        pvpKills = 0,
-                        quests = 0,
-                        objectives = 0
-                    }
-                end
-                if type(currentTarget.data.timer) ~= "table" then
-                    currentTarget.data.timer = {
-                        start = time(),
-                        total = 0,
-                        lastUpdated = time(),
-                        activeSnapshots = {},
-                        activeEvents = {}
-                    }
+                if defaults and defaults.char and defaults.char.data and self.ReconcileTable then
+                    self:ReconcileTable(currentTarget.data, defaults.char.data, "char.data")
                 end
 
                 
@@ -4802,171 +4972,65 @@ function XToLevel.Config:Repair(target)
         end
     end
 
-    if not XToLevel.db.profile.visualizer then XToLevel.db.profile.visualizer = {} end
-    if type(XToLevel.db.profile.visualizer.hideEmptyCharacters) ~= "boolean" then
-        XToLevel.db.profile.visualizer.hideEmptyCharacters = true
-    end
-
-    if not XToLevel.db.profile.averageDisplay then XToLevel.db.profile.averageDisplay = {} end
-    if type(XToLevel.db.profile.averageDisplay.playerKillListLength) ~= "number" or XToLevel.db.profile.averageDisplay.playerKillListLength <= 0 then XToLevel.db.profile.averageDisplay.playerKillListLength = 10 end
-    if type(XToLevel.db.profile.averageDisplay.petKillListLength) ~= "number" or XToLevel.db.profile.averageDisplay.petKillListLength <= 0 then XToLevel.db.profile.averageDisplay.petKillListLength = 10 end
-    if type(XToLevel.db.profile.averageDisplay.showPetFrame) ~= "boolean" then XToLevel.db.profile.averageDisplay.showPetFrame = true end
-    if type(XToLevel.db.profile.averageDisplay.petKills) ~= "boolean" then XToLevel.db.profile.averageDisplay.petKills = true end
-    if type(XToLevel.db.profile.averageDisplay.petProgress) ~= "boolean" then XToLevel.db.profile.averageDisplay.petProgress = true end
-    if type(XToLevel.db.profile.averageDisplay.scale) ~= "number" or XToLevel.db.profile.averageDisplay.scale < 0.5 or XToLevel.db.profile.averageDisplay.scale > 2.0 then
-        XToLevel.db.profile.averageDisplay.scale = 1.0
-    end
-    if XToLevel.db.profile.averageDisplay.position ~= nil then
-        if type(XToLevel.db.profile.averageDisplay.position) ~= "table" then
-            XToLevel.db.profile.averageDisplay.position = nil
-        else
-            local pos = XToLevel.db.profile.averageDisplay.position
-            if type(pos.point) ~= "string" or type(pos.relativePoint) ~= "string" or type(pos.x) ~= "number" or type(pos.y) ~= "number" then
-                XToLevel.db.profile.averageDisplay.position = nil
+    
+    if XToLevel.db.char and XToLevel.db.char.data then
+        if not XToLevel.db.char.data.timer then XToLevel.db.char.data.timer = {} end
+        local timerData = XToLevel.db.char.data.timer
+        local sessionTimeout = (XToLevel.db.profile and XToLevel.db.profile.timer and XToLevel.db.profile.timer.sessionDataTimeout) or 180
+        if type(timerData.lastUpdated) ~= "number" or type(timerData.start) ~= "number" or time() - timerData.lastUpdated > (sessionTimeout * 60) or time() - timerData.start < 0 then
+            timerData.start = time()
+            timerData.total = 0
+            timerData.lastUpdated = time()
+            timerData.paused = false
+            timerData.timePlayed_accumulated = 0
+            timerData.lastUnpausedTime = time()
+            timerData.combatTime_accumulated = 0
+            timerData.movementTime_accumulated = 0
+            timerData.oocMovementTime_accumulated = 0
+            timerData.idleTime_accumulated = 0
+            timerData.unknownTime_accumulated = 0
+            timerData.eatingTime_accumulated = 0
+            timerData.drinkingTime_accumulated = 0
+            timerData.gains = {}
+            timerData.smaBuckets = {}
+            timerData.ema = 0
+            timerData.iema = 0
+            timerData.macdFast = 0
+            timerData.lastEmaUpdate = time()
+            if XToLevel.Player and XToLevel.Player.ResetActivityCounters then
+                XToLevel.Player:ResetActivityCounters("session")
+            end
+            if XToLevel.Player and XToLevel.Player.ResetAutoTimerState then
+                XToLevel.Player:ResetAutoTimerState()
+            end
+            if XToLevel.Player then
+                XToLevel.Player.lastIemaUpdate = nil
+                XToLevel.Player.lastSmaUpdate = nil
+                XToLevel.Player.lastEmaUpdate = nil
             end
         end
     end
-    if not XToLevel.db.profile.averageDisplay.xpBar or type(XToLevel.db.profile.averageDisplay.xpBar) ~= "table" then
-        XToLevel.db.profile.averageDisplay.xpBar = {
-            enabled = true,
-            positionH = "above",
-            positionV = "left",
-            thickness = 8,
-            showRegularXP = true,
-            showRested = true,
-            showQuest = true,
-            showEmpty = true,
-            showPB = true,
-            showPBc = true,
-            showPBSoloParty = true,
-            showPBcSoloParty = true,
-        }
-    else
-        local xb = XToLevel.db.profile.averageDisplay.xpBar
-        if type(xb.enabled) ~= "boolean" then xb.enabled = true end
-        if xb.positionH ~= "above" and xb.positionH ~= "below" then xb.positionH = "above" end
-        if xb.positionV ~= "left" and xb.positionV ~= "right" then xb.positionV = "left" end
-        if type(xb.thickness) ~= "number" or xb.thickness < 6 or xb.thickness > 24 then xb.thickness = 8 end
-        if type(xb.showRegularXP) ~= "boolean" then xb.showRegularXP = true end
-        if type(xb.showRested) ~= "boolean" then xb.showRested = true end
-        if type(xb.showQuest) ~= "boolean" then xb.showQuest = true end
-        if type(xb.showEmpty) ~= "boolean" then xb.showEmpty = true end
-        if type(xb.showPB) ~= "boolean" then xb.showPB = true end
-        if type(xb.showPBc) ~= "boolean" then xb.showPBc = true end
-        if type(xb.showPBSoloParty) ~= "boolean" then xb.showPBSoloParty = true end
-        if type(xb.showPBcSoloParty) ~= "boolean" then xb.showPBcSoloParty = true end
-    end
 
-    if not XToLevel.db.profile.ldb then XToLevel.db.profile.ldb = {} end
-    if not XToLevel.db.profile.ldb.tooltip then XToLevel.db.profile.ldb.tooltip = {} end
-    if type(XToLevel.db.profile.ldb.tooltip.showPetInfo) ~= "boolean" then XToLevel.db.profile.ldb.tooltip.showPetInfo = true end
-    if type(XToLevel.db.profile.ldb.tooltip.showDetails) ~= "boolean" then XToLevel.db.profile.ldb.tooltip.showDetails = true end
-    if type(XToLevel.db.profile.ldb.tooltip.showExperience) ~= "boolean" then XToLevel.db.profile.ldb.tooltip.showExperience = true end
-    if type(XToLevel.db.profile.ldb.tooltip.showBGInfo) ~= "boolean" then XToLevel.db.profile.ldb.tooltip.showBGInfo = true end
-    if type(XToLevel.db.profile.ldb.tooltip.showDungeonInfo) ~= "boolean" then XToLevel.db.profile.ldb.tooltip.showDungeonInfo = true end
-    if type(XToLevel.db.profile.ldb.tooltip.showTimerInfo) ~= "boolean" then XToLevel.db.profile.ldb.tooltip.showTimerInfo = true end
-    if type(XToLevel.db.profile.ldb.tooltip.showTotalTimePlayed) ~= "boolean" then XToLevel.db.profile.ldb.tooltip.showTotalTimePlayed = true end
-    if type(XToLevel.db.profile.ldb.tooltip.showCombatTime) ~= "boolean" then XToLevel.db.profile.ldb.tooltip.showCombatTime = true end
-    if type(XToLevel.db.profile.ldb.tooltip.showOocMovementTime) ~= "boolean" then XToLevel.db.profile.ldb.tooltip.showOocMovementTime = true end
-    if type(XToLevel.db.profile.ldb.tooltip.showIdleTime) ~= "boolean" then XToLevel.db.profile.ldb.tooltip.showIdleTime = true end
-    if type(XToLevel.db.profile.ldb.tooltip.showMovementTime) ~= "boolean" then XToLevel.db.profile.ldb.tooltip.showMovementTime = true end
-    if type(XToLevel.db.profile.ldb.tooltip.showUnknownTime) ~= "boolean" then XToLevel.db.profile.ldb.tooltip.showUnknownTime = true end
-    if type(XToLevel.db.profile.ldb.tooltip.showActivityEfficiency) ~= "boolean" then XToLevel.db.profile.ldb.tooltip.showActivityEfficiency = true end
-    if type(XToLevel.db.profile.ldb.tooltip.colorProfile) ~= "string" then XToLevel.db.profile.ldb.tooltip.colorProfile = "Default" end
-    if type(XToLevel.db.profile.ldb.tooltip.customColorProfiles) ~= "table" then XToLevel.db.profile.ldb.tooltip.customColorProfiles = {} end
-
-    if not XToLevel.db.profile.messages then XToLevel.db.profile.messages = {} end
-    if type(XToLevel.db.profile.messages.petFloating) ~= "boolean" then XToLevel.db.profile.messages.petFloating = true end
-    if type(XToLevel.db.profile.messages.petChat) ~= "boolean" then XToLevel.db.profile.messages.petChat = false end
-    if type(XToLevel.db.profile.messages.readyToDingPulse) ~= "boolean" then XToLevel.db.profile.messages.readyToDingPulse = true end
-    if type(XToLevel.db.profile.messages.readyToDingFloating) ~= "boolean" then XToLevel.db.profile.messages.readyToDingFloating = false end
-    if type(XToLevel.db.profile.messages.readyToDingChat) ~= "boolean" then XToLevel.db.profile.messages.readyToDingChat = false end
-    if type(XToLevel.db.profile.messages.readyToDingSound) ~= "boolean" then XToLevel.db.profile.messages.readyToDingSound = false end
-    if not XToLevel.db.profile.messages.colors then XToLevel.db.profile.messages.colors = {} end
-    if type(XToLevel.db.profile.messages.colors.petKill) ~= "table" then XToLevel.db.profile.messages.colors.petKill = {0.72, 1, 0.71, 1} end
-    if type(XToLevel.db.profile.messages.colors.readyToDing) ~= "table" then XToLevel.db.profile.messages.colors.readyToDing = {1.0, 0.82, 0.0, 1.0} end
-    if type(XToLevel.db.profile.messages.restedExhaustedChat) ~= "boolean" then XToLevel.db.profile.messages.restedExhaustedChat = false end
-    if type(XToLevel.db.profile.messages.restedExhaustedFloating) ~= "boolean" then XToLevel.db.profile.messages.restedExhaustedFloating = false end
-    if type(XToLevel.db.profile.messages.restedExhaustedSound) ~= "boolean" then XToLevel.db.profile.messages.restedExhaustedSound = false end
-    if type(XToLevel.db.profile.messages.colors.restedExhausted) ~= "table" then XToLevel.db.profile.messages.colors.restedExhausted = {0.5, 0.75, 1.0, 1.0} end
-    if not XToLevel.db.profile.tooltip then XToLevel.db.profile.tooltip = {} end
-    if type(XToLevel.db.profile.tooltip.showRestedExhaustion) ~= "boolean" then XToLevel.db.profile.tooltip.showRestedExhaustion = true end
-
-    if not XToLevel.db.char.pet then XToLevel.db.char.pet = {} end
-    if type(XToLevel.db.char.pet.killList) ~= "table" then XToLevel.db.char.pet.killList = {} end
-
-    if type(XToLevel.db.char.data.timer.lastUpdated) ~= "number" or time() - XToLevel.db.char.data.timer.lastUpdated > (XToLevel.db.profile.timer.sessionDataTimeout * 60) or time() - XToLevel.db.char.data.timer.start <= 0 then
-        XToLevel.db.char.data.timer.start = time();
-        XToLevel.db.char.data.timer.total = 0;
-        XToLevel.db.char.data.timer.lastUpdated = time();
-        XToLevel.db.char.data.timer.paused = false;
-        XToLevel.db.char.data.timer.timePlayed_accumulated = 0;
-        XToLevel.db.char.data.timer.lastUnpausedTime = time();
-        XToLevel.db.char.data.timer.combatTime_accumulated = 0;
-        XToLevel.db.char.data.timer.movementTime_accumulated = 0;
-        XToLevel.db.char.data.timer.oocMovementTime_accumulated = 0;
-        XToLevel.db.char.data.timer.idleTime_accumulated = 0;
-        XToLevel.db.char.data.timer.unknownTime_accumulated = 0;
-        XToLevel.db.char.data.timer.gains = {};
-        XToLevel.db.char.data.timer.smaBuckets = {};
-        XToLevel.db.char.data.timer.ema = 0;
-        XToLevel.db.char.data.timer.iema = 0;
-        XToLevel.db.char.data.timer.macdFast = 0;
-        XToLevel.db.char.data.timer.lastEmaUpdate = time();
-        if XToLevel.Player and XToLevel.Player.ResetActivityCounters then
-            XToLevel.Player:ResetActivityCounters("session")
-        end
-        if XToLevel.Player and XToLevel.Player.ResetAutoTimerState then
-            XToLevel.Player:ResetAutoTimerState()
-        end
-        if XToLevel.Player then
-            XToLevel.Player.lastIemaUpdate = nil
-        end
-    end
-    
-    if type(XToLevel.db.char.data.timer.paused) ~= "boolean" then XToLevel.db.char.data.timer.paused = false end
-    if type(XToLevel.db.char.data.timer.timePlayed_accumulated) ~= "number" then XToLevel.db.char.data.timer.timePlayed_accumulated = 0 end
-    if type(XToLevel.db.char.data.timer.lastUnpausedTime) ~= "number" then XToLevel.db.char.data.timer.lastUnpausedTime = time() end
-    if type(XToLevel.db.char.data.timer.combatTime_accumulated) ~= "number" then XToLevel.db.char.data.timer.combatTime_accumulated = 0 end
-    if type(XToLevel.db.char.data.timer.movementTime_accumulated) ~= "number" then XToLevel.db.char.data.timer.movementTime_accumulated = 0 end
-    if type(XToLevel.db.char.data.timer.oocMovementTime_accumulated) ~= "number" then XToLevel.db.char.data.timer.oocMovementTime_accumulated = 0 end
-    if type(XToLevel.db.char.data.timer.idleTime_accumulated) ~= "number" then XToLevel.db.char.data.timer.idleTime_accumulated = 0 end
-    if type(XToLevel.db.char.data.timer.unknownTime_accumulated) ~= "number" then XToLevel.db.char.data.timer.unknownTime_accumulated = 0 end
-
-    
-    
-    
-    
-    
     
     do
-        local ld = XToLevel.db.char.data.levelData
+        local ld = XToLevel.db.char and XToLevel.db.char.data and XToLevel.db.char.data.levelData
         if type(ld) == "table" then
             if type(ld.combatTime) ~= "number" then ld.combatTime = 0 end
             if type(ld.movementTime) ~= "number" then ld.movementTime = 0 end
             if type(ld.oocMovementTime) ~= "number" then ld.oocMovementTime = 0 end
             if type(ld.idleTime) ~= "number" then ld.idleTime = 0 end
             if type(ld.unknownTime) ~= "number" then ld.unknownTime = 0 end
+            if type(ld.eatingTime) ~= "number" then ld.eatingTime = 0 end
+            if type(ld.drinkingTime) ~= "number" then ld.drinkingTime = 0 end
         end
     end
 
-    if type(XToLevel.db.char.data.timer.lastActivity) ~= "number" then XToLevel.db.char.data.timer.lastActivity = time() end
-    if type(XToLevel.db.char.data.timer.manuallyPaused) ~= "boolean" then XToLevel.db.char.data.timer.manuallyPaused = false end
-    if type(XToLevel.db.char.data.timer.autoPaused) ~= "boolean" then XToLevel.db.char.data.timer.autoPaused = false end
-    if type(XToLevel.db.char.data.timer.gains) ~= "table" then XToLevel.db.char.data.timer.gains = {} end
-    if type(XToLevel.db.char.data.timer.activeSnapshots) ~= "table" then XToLevel.db.char.data.timer.activeSnapshots = {} end
-    if type(XToLevel.db.char.data.timer.activeEvents) ~= "table" then XToLevel.db.char.data.timer.activeEvents = {} end
-    if type(XToLevel.db.char.data.timer.smaBuckets) ~= "table" then XToLevel.db.char.data.timer.smaBuckets = {} end
-    if type(XToLevel.db.char.data.timer.ema) ~= "number" then XToLevel.db.char.data.timer.ema = 0 end
-    if type(XToLevel.db.char.data.timer.iema) ~= "number" then XToLevel.db.char.data.timer.iema = 0 end
-    if type(XToLevel.db.char.data.timer.macdFast) ~= "number" then XToLevel.db.char.data.timer.macdFast = 0 end
-    if type(XToLevel.db.char.data.timer.lastEmaUpdate) ~= "number" then XToLevel.db.char.data.timer.lastEmaUpdate = time() end
-    
-    if type(XToLevel.db.char.data.dungeonList) ~= "table" then XToLevel.db.char.data.dungeonList = {} end
-    for index = 1, # XToLevel.db.char.data.dungeonList, 1 do
-    	if not XToLevel.db.char.data.dungeonList[index].rested then
-    		XToLevel.db.char.data.dungeonList[index].rested = 0
-    	end
+    if XToLevel.db.char and XToLevel.db.char.data and type(XToLevel.db.char.data.dungeonList) == "table" then
+        for index = 1, #XToLevel.db.char.data.dungeonList do
+            if not XToLevel.db.char.data.dungeonList[index].rested then
+                XToLevel.db.char.data.dungeonList[index].rested = 0
+            end
+        end
     end
 
     if type(XToLevel.db.char.data.npcXP) == "table" and (#XToLevel.db.char.data.npcXP > 0) and (type(XToLevel.db.char.data.npcXP[1]) ~= "table" or type(XToLevel.db.char.data.npcXP[1].name) ~= "string") then

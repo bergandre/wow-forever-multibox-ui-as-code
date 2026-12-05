@@ -42,6 +42,12 @@ function Changelog:Add(entry)
 	tsort(entries, function(a, b) return a.id < b.id end)
 end
 
+--- The date ("2026-11-28") of the newest entry, or nil without entries: Core/NewMarkers.lua tells a first install by it.
+function Changelog:GetLatestDate()
+	local latest = entries[#entries]
+	return latest and latest.date or nil
+end
+
 function Changelog:GetLatestID()
 	local latest = entries[#entries]
 	return latest and latest.id or 0

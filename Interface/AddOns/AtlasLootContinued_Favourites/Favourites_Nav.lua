@@ -57,14 +57,7 @@ end
 -- ----------------------------------------------------------------------------
 -- Pieces
 -- ----------------------------------------------------------------------------
-local function Field(parent, w, h)
-	local b = CreateFrame("Button", nil, parent)
-	b:SetSize(w, h)
-	b.box = Box(b, { r = 8, fill = C.field, edge = C.edge })
-	b:SetScript("OnEnter", function(self) self.box:SetFill(C.fieldHover[1], C.fieldHover[2], C.fieldHover[3], 1) end)
-	b:SetScript("OnLeave", function(self) self.box:SetFill(C.field[1], C.field[2], C.field[3], 1) end)
-	return b
-end
+local Field = Kit.Field
 
 local BUTTON_PARTS = { "Left", "Middle", "Right", "LeftSeparator", "RightSeparator", "Center" }
 local STATE_TEXTURES = { "GetNormalTexture", "GetPushedTexture", "GetDisabledTexture", "GetHighlightTexture" }

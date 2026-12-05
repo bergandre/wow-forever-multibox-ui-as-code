@@ -36,6 +36,7 @@ local LocalizedFrostShock = GetSpellName(8056)
 local LBG
 local LCG
 local LibCustomGlow = LibStub("LibCustomGlow-1.0")
+local db
 
 local spellNamesByID = {}
 local reverseSpellRanks = {}
@@ -146,10 +147,34 @@ function f:ADDON_LOADED(event, loadedAddon)
             end
         end
 
-        if ActionButton_UpdateOverlayGlow then
-            hooksecurefunc("ActionButton_UpdateOverlayGlow", function(self)
-                ns.UpdateOverlayGlowLCG(self)
-            end)
+
+        EventRegistry:RegisterCallback("ActionButton.OnActionChanged", function(owner, actionButton)
+            ns.UpdateOverlayGlowLCG(actionButton)
+        end, self)
+
+
+        -- SavedVariables setup with defaults
+        local defaults = {
+            overpowerOnDodge = true
+        }
+
+        ClassicSpellActivationsDB = ClassicSpellActivationsDB or {}
+        db = ClassicSpellActivationsDB
+        for k,v in pairs(defaults) do
+            if db[k] == nil then db[k] = v end
+        end
+        self:RegisterEvent("PLAYER_LOGOUT")
+        self.PLAYER_LOGOUT = function(self)
+            for k, v in pairs(defaults) do
+                if db[k] == v then db[k] = nil end
+            end
+        end
+        -------
+
+        local category = f:CreateSettings(addonName, db)
+        SLASH_CLASSICSPELLACTIVATIONS1 = "/csa"
+        SlashCmdList["CLASSICSPELLACTIVATIONS"] = function()
+            Settings.OpenToCategory(category:GetID())
         end
 
         --[[
@@ -462,6 +487,7 @@ function f:Activate(spellName, actID, duration, keepExpiration)
         f:ForEachCDMItemFrame(ActivateCDMFrame, highestRankSpellID)
         -- self:FanoutEvent("SPELL_ACTIVATION_OVERLAY_GLOW_SHOW", highestRankSpellID)
     elseif not keepExpiration then
+        -- Refreshing expiration when keepExpiration is not set
         state.expirationTime = duration and GetTime() + duration
     end
 end
@@ -505,7 +531,6 @@ function f:Deactivate(spellName, actID)
 
     if not next(states) then
         local highestRankSpellID = findHighestRank(spellName)
-        local firstRankSpellID = GetFirstRank(spellName)
         self:FanoutFunc(DeactivateButton, highestRankSpellID)
         f:ForEachCDMItemFrame(DeactivateCDMFrame, highestRankSpellID)
     end
@@ -597,6 +622,27 @@ ns.configs.WARRIOR = function(self)
     local CheckVictoryRush = MakeUsableChecker(BaseVictoryRushSpellID, "VictoryRush", 20)
     local CheckExecute = MakeUsableChecker(BaseExecuteSpellID, "Execute")
 
+    local lastComboPoints = 0
+    self:RegisterUnitEvent("UNIT_POWER_UPDATE", "player")
+    self:RegisterEvent("PLAYER_TARGET_CHANGED")
+    self.CheckOverpowerOnTarget = function(self)
+        -- local cp = GetComboPoints("player", "target") -- Doesn't work for Overpower counter
+        local cp = UnitPower("player", Enum.PowerType.ComboPoints)
+        if db.overpowerOnDodge then
+            if cp > 0 then
+                f:Activate("Overpower", "Dodge", 5)
+            elseif lastComboPoints > 0 then
+                f:Deactivate("Overpower", "Dodge")
+            end
+        end
+        lastComboPoints = cp
+    end
+    self.UNIT_POWER_UPDATE = function(self, event, unit, powerType)
+        if powerType ~= "COMBO_POINTS" then return end
+        self:CheckOverpowerOnTarget()
+    end
+    self.PLAYER_TARGET_CHANGED = self.CheckOverpowerOnTarget
+
 
     self.SPELL_UPDATE_USABLE = function()
         CheckOverpower()
@@ -675,8 +721,42 @@ end
 
 
 
+function f:CreateSettings(addonName, dbTable)
+    -- 1. Create a vertical layout category in the AddOns tab
+    local category, layout = Settings.RegisterVerticalLayoutCategory(addonName)
 
+    -- 2. Define the setting details
+    local variable = "overpowerOnDodge" -- This is like a setting id?
+    local name = "Overpower in all stances"
+    local tooltip = "Highlights Overpower in all stances on target's dodge even if it's not technically usable yet outside Battle Stance."
+    local variableKey = "overpowerOnDodge" -- The key inside your SavedVariables table
+    local defaultValue = false
 
+    -- 3. Register the setting with Blizzard's Settings system
+    -- Note: Make sure dbTable (your SavedVariables) is initialized before calling this (e.g., on ADDON_LOADED)
+    local setting = Settings.RegisterAddOnSetting(
+        category,
+        variable,
+        variableKey,
+        dbTable,
+        type(defaultValue),
+        name,
+        defaultValue
+    )
+
+    -- Optional: React immediately when the checkbox value changes
+    -- setting:SetValueChangedCallback(function(setting, value)
+    --     print(name .. " is now:", value)
+    -- end)
+
+    -- 4. Create the checkbox control inside the category
+    Settings.CreateCheckbox(category, setting, tooltip)
+
+    -- 5. Register the category so it appears in the Escape -> Options -> AddOns list
+    Settings.RegisterAddOnCategory(category)
+
+    return category
+end
 
 
 

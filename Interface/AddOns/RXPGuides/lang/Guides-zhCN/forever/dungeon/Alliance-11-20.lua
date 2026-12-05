@@ -58,7 +58,7 @@ step
 step
     .isOnQuest 96392
     .goto 1426/0,-1394.24,-5797.83
-    .gossipoption 139831 >> 与|cRXP_FRIENDLY_大地先知法尔森|r交谈以查看他的远视
+    .gossipoption 139831 >> 与|cRXP_FRIENDLY_大地先知法尔森|r 对话以查看他的视界术
     >>|cRXP_WARN_目标完成后你可以取消远视|r
     .target Earthseer Farsen
 step
@@ -782,7 +782,7 @@ step << !Human
 step
     .goto 1436/0,1166.57,-10653.23
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_与旅店老板对话|r
-    .vendor >>|cRXP_BUY_按需购买食物/水|r
+    .vendor >>|cRXP_BUY_如有需要，购买食物/水|r
 	.target 旅店老板希瑟尔
 step
     .goto 1436/0,1179.800,-10635.601
@@ -1600,7 +1600,7 @@ step
     #completewith next
     >>|cRXP_WARN_对|r |cRXP_WARN_狂暴蓟熊|r |cRXP_ENEMY_使用|r |T134335:0|t[萨纳瑞恩的希望] --|cRXP_WARN_. It can be used from any range as long as you're targeting the|r |cRXP_ENEMY_Bear|r
     -->>|cRXP_WARN_==DO NOT USE THE QUEST ITEM IF THERES NO |cRXP_ENEMY_BEAR|r NEARBY==|r
-    >>你可能会浪费陷阱，导致该任务无法完成！如果发生这种情况，你需要返回任务给予者那里再领取一个新的陷阱
+    >>|cRXP_WARN_你可能会浪费陷阱，导致该任务无法完成！如果发生这种情况，你需要返回任务给予者那里再领取一个新的陷阱|r
     .complete 2118,1 --Rabid Thistle Bear Captured (1)
     .unitscan 狂暴蓟熊
     .use 7586
@@ -1622,7 +1622,7 @@ step
     .goto 1439/1,378.72,5749.31,50,0--c:1439,39.129,59.176
     >>|cRXP_WARN_对|r |cRXP_WARN_狂暴蓟熊|r |cRXP_ENEMY_使用|r |T134335:0|t[萨纳瑞恩的希望] --|cRXP_WARN_. It can be used from any range as long as you're targeting the bear|r
     -->>|cRXP_WARN_==DO NOT USE THE QUEST ITEM IF THERES NO BEAR NEARBY==|r
-    >>你可能会浪费陷阱，导致该任务无法完成！如果发生这种情况，你需要返回任务给予者那里再领取一个新的陷阱
+    >>|cRXP_WARN_你可能会浪费陷阱，导致该任务无法完成！如果发生这种情况，你需要返回任务给予者那里再领取一个新的陷阱|r
     .complete 2118,1 --Rabid Thistle Bear Captured (1)
     .unitscan 狂暴蓟熊
     .use 7586
@@ -2472,7 +2472,7 @@ step
 step
     >>|cRXP_WARN_乘坐矿道地铁前往铁炉堡方向|r
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_蒙提|r 对话，你可在地深矿道铁炉堡站台的中央平台上找到他
-    >>|cRXP_WARN_18级或以上请跳过此步骤|r
+    >>|cRXP_WARN_如果你已达到18级及以上，请跳过这一步|r
     .accept 6661 >> 接受任务 捕捉矿道老鼠
     .target 蒙提
     .xp >17,1
@@ -2489,7 +2489,7 @@ step
     .target 蒙提
 step
     #label TramIF
-    .zone Ironforge >> 乘坐电车进入铁炉堡
+    .zone Ironforge >> 乘坐地铁，进入铁炉堡
     .zoneskip Dun Morogh
 ]])
 
@@ -2701,7 +2701,7 @@ step << Shaman
     .trainer >> 训练你的职业技能
 step << Priest/Paladin/Mage
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_托德雷·铁矿|r 对话 << Priest
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_布兰度尔·铁锤|r 对话 << Paladin
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_布兰度尔·铁锤|r 对话 << Paladin
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_丁克|r 对话 << Mage
     .goto 1455/0,-928.48,-4614.620 << Mage
     .goto 1455/0,-912.88,-4625.99 << Priest
@@ -3619,13 +3619,7 @@ step
 step
     #label Level20Check
 
-step << !Druid !Rogue
-    .hs >> 将炉石使用回暴风城
-    .cooldown item,6948,>2,1
-    .zoneskip Stormwind City
-    .zoneskip Darkshore
 step
-    #optional
     #completewith DarkshoreBoat
     .goto 1433/0,-2234.900,-9435.300,-1
     .goto 1436/0,1037.42,-10628.27,-1
@@ -3692,12 +3686,12 @@ step << Rogue
     .goto 1436/0,514.52,-11114.77,30,0
     .goto 1436/0,531.32,-11166.80,30,0
     .goto 1436/0,581.37,-11104.97,30,0
-    >>|T133644:0|t[搜索] |cRXP_ENEMY_丑陋的迪菲亚懒汉|r。拾取 |cRXP_LOOT_迪菲亚塔楼钥匙|r
+    >>|T133644:0|t[搜索] |cRXP_ENEMY_丑陋的迪菲亚懒汉|r。拾取地上的物品以获得 |cRXP_LOOT_迪菲亚塔楼钥匙|r
     >>|cRXP_WARN_你必须处于|r |T132320:0|t[潜行] |cRXP_WARN_状态下才能使用|r |T133644:0|t[偷窃]
     >>|cRXP_WARN_|cRXP_ENEMY_丑陋的迪菲亚懒汉|r 出现在塔楼入口处，随后会在塔楼外侧巡逻|r
-    >>|cRXP_WARN_小心，他伤害很高。如果你的|r |T132320:0|t[潜行] |cRXP_WARN_被打破，立刻使用|r |T132307:0|t[疾跑] |cRXP_WARN_逃离|r
+    >>|cRXP_WARN_小心，他伤害很高。如果你的|r |T132320:0|t[潜行] |cRXP_WARN_被打破，立刻使用|r |T132307:0|t[疾跑] |cRXP_WARN_并逃离|r
     .complete 2359,2 --Collect Defias Tower Key (x1)
-    .link https://www.youtube.com/watch?v=5sIew15IcG0 >> 点这里看视频教学
+    .link https://www.youtube.com/watch?v=5sIew15IcG0 >> 点击此处查看视频指南
     .mob Malformed Defias Drone
 step << Rogue
     #optional
@@ -3708,14 +3702,14 @@ step << Rogue
 step << Rogue
     #label Mortwake
     .goto 1436/0,551.93,-11127.39--c:1436,70.421,74.031
-    >>|cRXP_WARN_往上走到塔的倒数第二层。在|r|T132320:0|t[潜行]|cRXP_WARN_状态下，趁|cRXP_ENEMY_迪菲亚哨兵|r不在你身边时，跳到椅子上，再跳到灯上，然后跳到位于坐标点正上方的书架上|r
+    >>|cRXP_WARN_前往塔楼的第2层顶楼。在|r |T132320:0|t[潜行] |cRXP_WARN_状态下，并且 |cRXP_ENEMY_迪菲亚哨兵|r 不在你身旁时，跳到椅子上，再跳到灯上，最后跳到路径点位置顶部的书架上|r
     >>|cRXP_WARN_手动|r |T132320:0|t[取消潜行]|cRXP_WARN_，然后按下你的 "与目标互动" 快捷键来打开 |cRXP_PICK_暮色森林宝箱|r。拾取其中的|r |cRXP_LOOT_克拉文·摩特维克的日志|r
     >>|cRXP_WARN_注意：你的|r |T132320:0|t[潜行] |cRXP_WARN_在拾取|r |cRXP_LOOT_克拉文·摩特维克的日志|r 后会暂时失效
     >>|cRXP_WARN_如果你在第2层没有击杀 |cRXP_ENEMY_迪菲亚哨兵|r，请做好逃跑的准备。当你站在书架顶部时，他们很可能会一直对你产生仇恨 (但不会攻击你) ，因为那里是一个脱战点|r
-    >>|cRXP_WARN_如果你的背包中或已装备|r |T135641:0|t[匕首] |cRXP_WARN_，你可以施放|r |T132282:0|t[伏击] |cRXP_WARN_对付里面的 |cRXP_ENEMY_迪菲亚巡塔员|r 和 |cRXP_ENEMY_迪菲亚哨兵|r，从而瞬间击杀他们，击杀第一个 |cRXP_ENEMY_迪菲亚哨兵|r 后请做好逃跑准备，并记住你可能会从上方被攻击。这种方法更慢，但安全性高得多|r
+    >>|cRXP_WARN_如果你的背包中或已装备|r |T135641:0|t[匕首] |cRXP_WARN_，你可以施放|r |T132282:0|t[伏击] |cRXP_WARN_对付里面的 |cRXP_ENEMY_迪菲亚巡塔员|r 和 |cRXP_ENEMY_迪菲亚哨兵|r，从而瞬间击杀他们。击杀第一个 |cRXP_ENEMY_迪菲亚哨兵|r 后请做好逃跑准备，并记住你可能会从上方被攻击。这种方法更慢，但安全性高得多|r
     >>|cRXP_WARN_注意，如果你需要跑出塔楼，|cRXP_ENEMY_丑陋的迪菲亚懒汉|r 和 |cRXP_ENEMY_迪菲亚苦工|r 可能会在塔楼入口处|r
     .complete 2359,1 --Collect Klaven Mortwake's Journal (x1)
-    .link https://www.youtube.com/watch?v=5sIew15IcG0 >> 点这里看视频教学
+    .link https://www.youtube.com/watch?v=5sIew15IcG0 >> 点击此处查看视频指南
     .mob Defias Tower Patroller
     .mob Defias Tower Sentry
 step << !Dwarf Rogue
@@ -3737,15 +3731,9 @@ step << Dwarf Rogue
     #optional
     #sticky
     #label AntiVenomEnd2
-    .cast 20594 >>|cRXP_WARN_施放 |T136225:0|t[石像形态] ，来移除 |T136230:0|t[赞吉尔之触] 的减益效果|r
+    .cast 20594 >>|cRXP_WARN_施放 |T136225:0|t[石像形态] 来移除 |T136230:0|t[赞吉尔之触] 的减益效果|r
     .aura -9991
 step << Rogue
-    .hs >> 将炉石使用回暴风城
-    .cooldown item,6948,>2,1
-    .zoneskip Stormwind City
-    .zoneskip Darkshore
-step << Rogue
-    #optional
     #completewith KlavenEnd
     .goto 1436/0,1037.42,-10628.27
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_索尔|r 对话
@@ -3764,7 +3752,7 @@ step << !Dwarf Rogue
 step << !Dwarf Rogue
     #requires AntiVenomEnd
     .goto 1453/0,801.99,-8513.29--c:1453,43.070,26.155
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_珊娜·弗勒|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_珊娜·弗勒|r 对话
     >>|cRXP_WARN_如果你有一个|r |T626003:0|t|cFFF48CBA圣骑士|r|cRXP_WARN_、|r |T625999:0|t|cFFFF7C0A德鲁伊|r |cRXP_WARN_或者|r |T626006:0|t|cFF0070DD萨满|r |cRXP_WARN_朋友，|r |cRXP_WARN_请他们为你移除|r |T136230:0|t[赞吉尔之触]
     .skill firstaid,80 >> |cRXP_WARN_将你的|r |T135966:0|t[急救] |cRXP_WARN_提升到 80|r
     .aura -9991
@@ -3772,7 +3760,7 @@ step << !Dwarf Rogue
 step << !Dwarf Rogue
     #label FirstAidEnd
     .goto 1453/0,801.99,-8513.29--c:1453,43.070,26.155
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t 与 |cRXP_FRIENDLY_珊娜·弗勒|r 对话
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_珊娜·弗勒|r 对话
     >>|cRXP_WARN_如果你有一个|r |T626003:0|t|cFFF48CBA圣骑士|r|cRXP_WARN_、|r |T625999:0|t|cFFFF7C0A德鲁伊|r |cRXP_WARN_或者|r |T626006:0|t|cFF0070DD萨满|r |cRXP_WARN_朋友，|r |cRXP_WARN_请他们为你移除|r |T136230:0|t[赞吉尔之触]
     .train 7934 >> |cRXP_WARN_学习|r |T134437:0|t[抗毒药剂]
     .aura -9991
@@ -4088,10 +4076,17 @@ step << Druid
     .target 维斯派塔斯
     .zoneskip Darkshore
 step
+    .goto 1439/1,515.55,6406.32
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_旅店老板莎希因|r 对话
+    .home >> 将你的炉石设为奥伯丁
+    .target 旅店老板莎希因
+    .bindlocation 442
+step
     .goto 1439/1,497.08,6427.72--c:1439,37.322,43.640
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_巴瑞萨斯·月影|r 对话
     .accept 947 >> 接受任务 洞中的蘑菇
     .target 巴瑞萨斯·月影
+    .maxlevel 21
 step
     #optional
     .isOnQuest 4763
@@ -4099,6 +4094,7 @@ step
     >>|cRXP_WARN_在奥伯丁月亮井|r|cRXP_WARN_使用|r |T133748:0|t[空的净化碗]
     .collect 12347,1,4763,1 --Filled Cleansing Bowl (1)
     .use 12346
+    .maxlevel 21
 step
     .goto 1439/1,489.41,6506.36--c:1439,37.439,41.839
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_考古学家霍莉|r 对话
@@ -4110,6 +4106,7 @@ step
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_桑迪斯·织风|r 对话
     .accept 4763 >> 接受任务 黑木熊怪的堕落
     .target 桑迪斯·织风
+    .maxlevel 21
 step
     .isOnQuest 3765
     .goto 1439/1,431.300,6454.000
@@ -4139,6 +4136,7 @@ step
     >>|cRXP_WARN_在奥伯丁月亮井|r|cRXP_WARN_使用|r |T133748:0|t[空的净化碗]
     .collect 12347,1,4763,1 --Filled Cleansing Bowl (1)
     .use 12346
+    .maxlevel 21
 step
     #optional
     .goto 1439/1,48.66,6748.71--c:1439,44.168,36.289
@@ -4160,6 +4158,7 @@ step
     .complete 4763,1 --Talisman of Corruption (1)
     .disablecheckbox
     .itemcount 12355,<1 --Talisman of Corruption (<1)
+    .maxlevel 21
 step
     .isOnQuest 2139
     .goto 1439/1,-503.63,6732.95,45,0
@@ -4183,6 +4182,7 @@ step
     .complete 4763,1 --Talisman of Corruption (1)
     .disablecheckbox
     .itemcount 12355,<1 --Talisman of Corruption (<1)
+    .maxlevel 21
 step
     .isOnQuest 4763
     #sticky
@@ -4198,6 +4198,7 @@ step
     .complete 4763,1 --Talisman of Corruption (1)
     .disablecheckbox
     .itemcount 12355,<1 --Talisman of Corruption (<1)
+    .maxlevel 21
 step
     .isOnQuest 4763
     #optional
@@ -4207,6 +4208,7 @@ step
     .cast 16072 >> |cRXP_WARN_使用|r |T134712:0|t[装满水的净化碗] |cRXP_WARN_在 |cRXP_PICK_篝火|r 处来召唤|r |cRXP_ENEMY_萨巴克希斯|r
     .timer 17,黑木熊怪的堕落 剧情
     .use 12347
+    .maxlevel 21
 step
     .isOnQuest 4763
     #requires Blackwood3
@@ -4216,6 +4218,7 @@ step
     .use 12347
     .complete 4763,1 -- Talisman of Corruption (1)
     .mob 萨巴克希斯
+    .maxlevel 21
 step
     .goto 1439/1,-690.31,6751.29,12,0
     .goto 1439/1,-706.68,6748.23,12,0
@@ -4235,6 +4238,7 @@ step
     .goto 1439/1,-663.45,6877.49
     .complete 947,2 --Death Cap (1)
     .goto 1439/1,-685.72,6746.49
+    .maxlevel 21
 step
     .goto 1439/1,-659.06,7246.69--c:1439,54.973,24.885
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_巴苏尔·影击|r 对话
@@ -4364,6 +4368,7 @@ step
     .goto 1439/1,-537.23,7543.01--c:1439,53.113,18.099
     >>点击地上的 |cRXP_PICK_搁浅的海龟|r
     .accept 4727 >> 接受任务 搁浅的海龟
+    .maxlevel 21
 step << Druid
     .goto 1439/1,-259.32,7839.03
     >>|cRXP_WARN_游到水中|r
@@ -4391,20 +4396,26 @@ step << Druid
     .turnin 272 >> 交任务海狮试炼
     .accept 5061 >> 接受任务水栖形态
     .target 德迪利特·星焰
-step << Druid
-    .isOnQuest 5061
-    .goto 1450/1,-2489.25,7457.07
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_辛德拉尔|r 对话
-    .target 辛德拉尔
-    .fly Darkshore >> 飞往黑海岸
-    .zoneskip Darkshore
+--step << Druid
+--    .isOnQuest 5061
+--    .goto 1450/1,-2489.25,7457.07
+--    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|tTalk to |cRXP_FRIENDLY_Sindrayl|r
+--    .target Sindrayl
+--    .fly Darkshore >> Fly to Darkshore
+--    .zoneskip Darkshore
 step
     #sticky
     #optional
     .destroy 7442 >> 从背包中删除|T134459:0|t|T134459:0|t[基尔卡克的钥匙]，因为不再需要了
 step
+    .hs >> 炉石回到奥伯丁
+    .bindlocation 442
+    .cooldown item,6948,>2,1
+step
+    #optional
     #completewith ReturnAuberdine
     .subzone 442 >> Return to 奥伯丁，黑海岸
+
 step
     .isQuestComplete 2139
     .goto 1439/1,397.45,6437.50--c:1439,38.843,43.416
@@ -4427,6 +4438,7 @@ step
     .goto 1439/1,504.41,6402.39
     >>点击 |cRXP_PICK_通缉告示|r
     .accept 4740 >> 接受任务 通缉：莫克迪普！
+    .maxlevel 21
 step
     #label ReturnAuberdine
     .isOnQuest 4727
@@ -4441,6 +4453,10 @@ step
     .accept 4728 >> 接受任务 搁浅的海洋生物
     .isQuestTurnedIn 4681
 step
+    #optional
+    #sticky
+    .abandon 4763 >> 放弃任务 黑木熊怪的堕落
+step
     .goto 1439/1,621.07,4989.95,0--c:1439,35.429,76.566
     .goto 1439/1,621.07,4989.95,60,0--c:1439,35.429,76.566
     .goto 1439/1,541.75,4991.52
@@ -4453,18 +4469,28 @@ step
     .mob 灰雾战士
     .mob 灰雾猎人
     .mob 灰雾滩行者
+    .maxlevel 21
 step
+    .isOnQuest 948
+    .goto 1439/1,88.81,5001.87--c:1439,43.555,76.293
+    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_安努|r 对话
+    .turnin 948 >> 交任务 安努
+    .target 安努
+step
+    #optional
     #label Onu
     .goto 1439/1,88.81,5001.87--c:1439,43.555,76.293
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_安努|r 对话
     .turnin 948 >> 交任务 安努
     .accept 944 >> 接受任务 主宰之剑
     .target 安努
+    .maxlevel 21
 step
     #label MasterG
     .goto 1439/1,417.30,4575.82,100 >> 前往主宰之剑
     .subzoneskip 449
     .isOnQuest 944
+    .maxlevel 21
 step
     #optional
     #completewith FunandGames
@@ -4474,22 +4500,26 @@ step
     .collect 5352,1,968,1 --Book: The Powers Below (1)
     .mob 暮光信徒
     .mob 暮光暴徒
+    .maxlevel 21
 step
     #optional
     .goto 1439/1,390.700,4542.700
     >>发现主宰之剑
     .complete 944,1 --Enter the Master's Glaive (1)
+    .maxlevel 21
 step
     #optional
     #completewith next
     .cast 5809 >> |cRXP_WARN_使用|r |T134715:0|t[占卜之水] |cRXP_WARN_并将其放置在地面上|r
     .use 5251
+    .maxlevel 21
 step
     .goto 1439/1,417.30,4575.82
     >>|cRXP_WARN_点击地上的 |cRXP_PICK_占卜之碗|r|r
     .turnin 944 >> 交任务 主宰之剑
     .accept 949 >> 接受任务 暮光之锤的营地
     .use 5251
+    .maxlevel 21
 step
     #label FunandGames
     .goto 1439/1,417.49,4575.82--c:1439,38.537,86.050
@@ -4497,6 +4527,7 @@ step
     .turnin 949 >> 交任务 暮光之锤的营地
     .accept 950 >> 接受任务 向安努回复
     .accept 98042 >>接受任务 开玩笑也要有个限度……
+    .maxlevel 21
 step
     #completewith TheryluneEnd
     >>击杀 |cRXP_ENEMY_暮光信徒|r 和 |cRXP_ENEMY_暮光暴徒|r。拾取他们的 |cRXP_LOOT_无双之眼|r 和 |T133743:0|t[|cRXP_LOOT_《深渊之神》|r]
@@ -4507,18 +4538,21 @@ step
     .mob +Twilight Thug
     .collect 5352,1,968,1 --Book: The Powers Below (1)
     .disablecheckbox
+    .maxlevel 21
 step
     .goto 1439/1,409.44,4521.01--c:1439,38.660,87.305
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_瑟瑞露尼|r 对话，这将开始一次护送任务
     >>|cRXP_WARN_如果他不在，就跳过这一步|r
     .accept 945 >> 接受任务 护送瑟瑞露尼
     .target 瑟瑞露尼
+    .maxlevel 21
 step
     #label TheryluneEnd
     .goto 1439/1,288.26,4530.40
     >>|cRXP_WARN_护送 |cRXP_FRIENDLY_瑟瑞露尼|r 离开主宰之剑|r
     .complete 945,1 --Escort Therylune away from the Master's Glaive (1)
     .isOnQuest 945
+    .maxlevel 21
 step
     #loop
     .goto 1439/1,376.800,4608.600,40,0
@@ -4532,6 +4566,7 @@ step
     .mob +Twilight Thug
     .collect 5352,1,968,1 --Book: The Powers Below (1)
     .disablecheckbox
+    .maxlevel 21
 step
     #optional
     #sticky
@@ -4560,25 +4595,31 @@ step
     .goto 1439/1,803.48,4808.95--c:1439,32.644,80.711
     >>点击 |cRXP_PICK_搁浅的海洋生物|r
     .accept 4730 >> 接受任务 搁浅的海洋生物
+    .maxlevel 21
 step
     .isQuestTurnedIn 4681
     .goto 1439/1,865.97,4678.43--c:1439,31.690,83.700
     >>|cRXP_WARN_注意 |cRXP_ENEMY_灰雾智者|r 的|r |T136048:0|t[闪电箭] |cRXP_WARN_伤害，他们还会使用|r |T136052:0|t[治疗波]|r
     >>点击地上的 |cRXP_PICK_搁浅的海龟|r
     .accept 4731 >> 接受任务 搁浅的海龟
+    .maxlevel 21
 step
     .isQuestTurnedIn 4681
     .goto 1439/1,896.17,4597.04--c:1439,31.229,85.564
     >>|cRXP_WARN_注意 |cRXP_ENEMY_灰雾智者|r 的|r |T136048:0|t[闪电箭] |cRXP_WARN_伤害，他们还会使用|r |T136052:0|t[治疗波]|r
     >>点击地上的 |cRXP_PICK_搁浅的海龟|r
     .accept 4732 >> 接受任务 搁浅的海龟
+    .maxlevel 21
 step
     .isQuestTurnedIn 4681
     .goto 1439/1,894.73,4516.04--c:1439,31.251,87.419
     >>点击 |cRXP_PICK_搁浅的海洋生物|r
     .accept 4733 >> 接受任务 搁浅的海洋生物
     >>|cRXP_WARN_注意 |cRXP_ENEMY_灰雾智者|r 的|r |T136048:0|t[闪电箭] |cRXP_WARN_伤害，他们还会使用|r |T136052:0|t[治疗波]|r
+    .maxlevel 21
 step
+    #optional
+    .isOnQuest 950
     .goto 1439/1,88.81,5001.87--c:1439,43.555,76.293
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_安努|r 对话
     .turnin 950 >> 交任务 向安努回复
@@ -4590,36 +4631,19 @@ step
     .accept 968 >> 接受任务 深渊之神
     .use 5352
     .itemcount 5352,1
-step
-    #optional
+step -- only want to do this if turned in 950 and already next to onu
+    .isQuestTurnedIn 950
     .goto 1439/1,33.40,4996.11--c:1439,44.401,76.425
     >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_克罗尼亚·恒影|r 对话来开启护送任务
     >>|cRXP_WARN_如果他不在那里就跳过这一步。他最多需要25分钟才会重新刷新|r
     >>|cRXP_WARN_这是一个限时任务，你必须在20分钟内护送他安全抵达他的背包处|r
     .accept 5321 >> 接受任务 苏醒者已醒
     .target Kerlonian Evershade
-    .isQuestTurnedIn 731 --Only shows if Prospector was already escorted
-step
-    #optional
-    .isOnQuest 5321
-    .goto 1439/1,34.78,5001.570
-    >>打开 |cRXP_PICK_克罗尼亚的箱子|r。拾取 |T134229:0|t[|cRXP_LOOT_唤醒号角|r]
-    .complete 5321,1 -- Horn of Awakening (1)
-    .isQuestTurnedIn 731 --Only shows if Prospector was already escorted
-step
-    .goto 1439/1,33.40,4996.11--c:1439,44.401,76.425
-    >>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_克罗尼亚·恒影|r 对话来开启护送任务
-    >>|cRXP_WARN_如果他不在那里就跳过这一步。他最多需要25分钟才会重新刷新|r
-    >>|cRXP_WARN_这是一个限时任务，你必须在20分钟内护送他安全抵达他的背包处|r
-    .accept 5321 >> 接受任务 苏醒者已醒
-    .target Kerlonian Evershade
-    .itemcount 13536,<1 --Horn of Awakening
 step
     .isOnQuest 5321
     .goto 1439/1,34.78,5001.570
     >>打开 |cRXP_PICK_克罗尼亚的箱子|r。拾取 |T134229:0|t[|cRXP_LOOT_唤醒号角|r]
     .complete 5321,1 -- Horn of Awakening (1)
-    .itemcount 13536,<1 --Horn of Awakening
 step
     #label Kerlonian
     .goto 1439/1,206.400,4402.500
@@ -4630,6 +4654,7 @@ step
     .isOnQuest 5321
 step
     #optional
+    #sticky
     .abandon 2138 >> 放弃任务 清除疫病
     .abandon 1002 >> 放弃任务 传声盒323号
 step
@@ -4662,6 +4687,7 @@ step
     .complete 970,1
     .mob 暗滩祭司
     .mob 暗滩精兵
+    .maxlevel 21
 step
     .goto 1440/1,-102.08,3492.890
     .xp 20-1650 >>持续击杀 |cRXP_ENEMY_暗滩挖掘者|r 直到你有足够的经验值达到20级
@@ -4706,10 +4732,17 @@ step
     .target 奥雷迪尔·阔叶
     .isQuestTurnedIn 1010
 step
+    .isQuestComplete 970
 	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_净化者德尔格伦|r 对话
 	.target 净化者德尔格伦
     .goto 1440/1,189.71,3185.77
     .turnin 970 >> 交任务 奥萨拉克斯之塔
+    .accept 973 >> 接受任务 奥萨拉克斯之塔
+step
+    .isQuestTurnedIn 970
+	>>|Tinterface/worldmap/chatbubble_64grey.blp:20|t与 |cRXP_FRIENDLY_净化者德尔格伦|r 对话
+	.target 净化者德尔格伦
+    .goto 1440/1,189.71,3185.77
     .accept 973 >> 接受任务 奥萨拉克斯之塔
 step
     #optional
@@ -4744,6 +4777,10 @@ step
     .turnin 1010 >> 交任务 巴斯兰的头发
     .accept 1020 >> 接受任务 奥雷迪尔的药剂
     .target 奥雷迪尔·阔叶
+step
+    #optional
+    #sticky
+    .abandon 970 >> 放弃任务 奥萨拉克斯之塔
 step
     #optional
     #completewith TZS

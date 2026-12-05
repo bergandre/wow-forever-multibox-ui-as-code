@@ -3453,8 +3453,10 @@ for k, v in pairs(RECIPE) do
 	end
 end
 
--- maybe weak table?
-local RecipeCache = {}
+-- every recipe item of this client: for itemID, data in Recipe.IterateRecipes() do (the dev addon's /al checkids recipes)
+function Recipe.IterateRecipes()
+	return next, RECIPE
+end
 
 function Recipe.IsRecipe(itemID)
 	return (RECIPE[itemID or 0] and RECIPE[itemID or 0][3] ~= 0) and true or false

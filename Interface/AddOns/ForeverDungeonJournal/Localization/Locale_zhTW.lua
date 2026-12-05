@@ -1,9 +1,9 @@
 local ADDON_NAME, FDJ = ...
 FDJ = FDJ or _G.ForeverDungeonJournal_NS
 FDJ.Locales = FDJ.Locales or {}
--- Traditional Chinese (Taiwan) UI strings, converted from zhCN and adjusted
--- to zhTW WoW terminology. Missing keys fall back to English. Text is always drawn with Blizzard font objects, so
--- Chinese glyphs render on every client without breaking other languages.
+
+
+
 FDJ.Locales.zhTW = {
     ["RANDOM_ENCHANT"] = "<隨機附魔>",
     ["ALSO_RECEIVE"] = "你還會得到：",
@@ -20,6 +20,13 @@ FDJ.Locales.zhTW = {
     ["MAP_SWIM_HERE"] = "在此潛入水下前往第%d層",
     ["MAP_ALT_SPAWN"] = "也可能在這裡出現",
     ["MAP_SWIM_LEVEL"] = "潛入水下前往第%d層",
+    ["MAP_ELEVATOR_LEVEL"] = "搭乘電梯前往第%d層",
+    ["MAP_RAS_FROSTWHISPER"] = "萊斯·霜語",
+    ["MAP_LIVE_POS_TBD"] = "此地城的即時位置：待定",
+    ["MAP_JANDICE"] = "詹迪斯",
+    ["CAN_ALSO_SPAWN_AT"] = "也可能出現在 %s",
+    ["MAP_GATE"] = "大門",
+    ["MAP_GATE_KROLDOK_KEY"] = "用克羅多克鑰匙打開",
     ["MAP_ENTRANCE"] = "入口",
     ["LOOT_COMPACT"] = "緊湊檢視",
     ["LOOT_DETAILED"] = "詳細檢視",
@@ -215,7 +222,7 @@ FDJ.Locales.zhTW = {
     ["RPG_CONFIRM_TEXT"] = "在此模式下，地城會一直鎖定，直到你擊殺最終首領。你隨時可以在設定面板中更改模式。",
     ["RPG_CONFIRM_OK"] = "確定",
     ["RPG_CONFIRM_BACK"] = "重新選擇",
-    ["RPG_INTRO_TEXT"] = "在你擊殺最終首領之前，地城會一直鎖定。\n你仍可以在選項面板中選擇顯示任務。", -- introline (2.0.17, text 2.0.18)
+    ["RPG_INTRO_TEXT"] = "在你擊殺最終首領之前，地城會一直鎖定。\n你仍可以在選項面板中選擇顯示任務。",
     ["RPG_INTRO_KEEP"] = "保持 RPG 模式",
     ["RPG_INTRO_OPTIONS"] = "在設定中關閉",
     ["MODE_RPG_ENABLE"] = "在設定中開啟",
@@ -304,7 +311,26 @@ FDJ.Locales.zhTW = {
     ["CLICK_RESTORE_DUNGEON"] = "點選恢復此地城。",
     ["AUTO_HIDDEN_BY"] = "被以下選項隱藏：%s",
     ["CLICK_SHOW_ANYWAY"] = "點擊仍然顯示。",
-    ["ALL_DUNGEONS_HIDDEN"] = "所有地城都已隱藏。點選“隱藏地城”以恢復。",
+    ["ALL_DUNGEONS_HIDDEN"] = "所有地城都已隱藏。點擊「編輯模式」，再點擊「隱藏地城」即可恢復。",
+    ["EDIT_MODE"] = "編輯模式",
+    ["EDIT_MODE_TIP"] = "隱藏地城、調整順序，或更改列表的顯示方式。",
+    ["EDIT_MODE_NEW"] = "現在你可以更改地城的顯示方式了",
+    ["REORDER_DUNGEONS"] = "調整地城順序",
+    ["HIDE_DUNGEONS_TIP"] = "點擊一個地城將其隱藏。再次點擊即可恢復。",
+    ["REORDER_TIP"] = "將一個地城拖到另一個上即可交換位置，或先點擊一個，再點擊另一個。",
+    ["REORDER_RESET_TIP"] = "右鍵點擊：重置順序",
+    ["RESET_ORDER"] = "重置順序",
+    ["REORDER_CARD_TIP"] = "拖到另一個地城上即可交換位置，或點擊將其拿起。",
+    ["REORDER_PICKED_TIP"] = "點擊另一個地城即可交換位置。再次點擊這個地城即可取消。",
+    ["REORDER_PLACE_TIP"] = "點擊與%s交換位置。",
+    ["VIEW_MODE"] = "檢視模式",
+    ["VIEW_MODE_TIP"] = "地城列表的顯示方式：預設卡片、小卡片或列表。",
+    ["VIEW_DEFAULT"] = "預設",
+    ["VIEW_SMALL"] = "小卡片",
+    ["VIEW_LIST"] = "列表",
+    ["RESET_UI"] = "重置",
+    ["RESET_UI_TIP"] = "恢復預設的地城列表：隱藏的地城重新顯示，恢復原本的順序和預設卡片。",
+    ["RESET_UI_CONFIRM"] = "重置為預設介面？",
     ["FACTION_QUESTS"] = "%s任務",
     ["QUEST_IN_LOG"] = "這個前置任務在你的任務日誌中。",
     ["QUEST_COMPLETED"] = "這個前置任務已完成。",
@@ -336,6 +362,9 @@ FDJ.Locales.zhTW = {
     ["TRACKING"] = "追蹤中",
     ["TRACK_TIP"] = "在畫面上顯示此地城的任務與你的進度。可拖曳到任何位置。",
     ["TRACK_STOP"] = "停止追蹤",
+    ["TRACK_UNTRACKED"] = "未追蹤的任務",
+    ["TRACK_BOX_ON"] = "取消勾選以停止追蹤此任務",
+    ["TRACK_BOX_OFF"] = "勾選以重新追蹤此任務",
     ["TRACK_READY"] = "可以交付",
     ["TRACK_DONE"] = "已完成",
     ["TRACK_IN_LOG"] = "在你的任務日誌中",

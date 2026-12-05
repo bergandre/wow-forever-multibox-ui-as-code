@@ -15,7 +15,7 @@ local QUEST_ICONS = {
 }
 local SPLIT_A = ":"
 
-local Cache = {}
+local Cache = {} -- cache: not registered (this file is commented out in every TOC and never runs; register it with Caches:New when it is loaded again)
 setmetatable(Cache, {__mode = "kv"})
 
 local function SetQuest(name, typ, frame)

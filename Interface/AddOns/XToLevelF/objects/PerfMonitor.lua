@@ -173,6 +173,13 @@ function XToLevel.PerfMonitor:CreateWindow()
     if not CreateFrame or not UIParent then return nil end
 
     local f = CreateFrame("Frame", "XToLevelProfilerUI", UIParent, "BackdropTemplate")
+    if UISpecialFrames then
+        local found = false
+        for _, n in ipairs(UISpecialFrames) do
+            if n == "XToLevelProfilerUI" then found = true break end
+        end
+        if not found then table.insert(UISpecialFrames, "XToLevelProfilerUI") end
+    end
     f:SetSize(780, 500)
     if f.SetMinResize then
         f:SetMinResize(650, 200)

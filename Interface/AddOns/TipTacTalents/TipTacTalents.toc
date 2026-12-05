@@ -1,5 +1,5 @@
 ## Interface: 120100, 16001
-## Version: 11.14.26
+## Version: 11.29.26
 ## IconTexture: Interface\AddOns\TipTacTalents\media\tiptac_logo
 ## Title: TipTacTalents
 ## Author: Frozn45, Aezay (Earthen Ring EU)

@@ -1,7 +1,12 @@
+local addonName, addonTable = ...
+local ns = addonTable or {}
 
-LOCALE_CLIENT = GetLocale()
+XToLevel = XToLevel or {}
+XToLevelF = XToLevel
+XToLevel._ns = ns
+if _G then _G.XToLevelF = XToLevel end
 
-LOCALE_SUPPORTED = { 
+local defaultSupported = { 
 	enUS = true,
 	frFR = true,
 	deDE = true,
@@ -13,43 +18,48 @@ LOCALE_SUPPORTED = {
 	zhTW = true,
 	ptBR = true,
 	dkDK = true,
-};
+}
 
-LOCALE_DISPLAY = { 
-	enUS = true,
-	frFR = true,
-	deDE = true,
-	esES = true,
-	esMX = true,
-	ruRU = true,
-	koKR = true,
-	zhCN = true,
-	zhTW = true,
-	ptBR = true,
-	dkDK = true,
-};
+ns.LOCALE_SUPPORTED = defaultSupported
+XToLevel.LOCALE_SUPPORTED = defaultSupported
+if _G and _G.LOCALE_SUPPORTED == nil then
+	_G.LOCALE_SUPPORTED = defaultSupported
+end
 
-LOCALE = { }
+ns.LOCALE = ns.LOCALE or {}
+XToLevel.LOCALE = ns.LOCALE
+if _G and _G.LOCALE == nil then
+	_G.LOCALE = ns.LOCALE
+end
 
-L = { }
+ns.L = ns.L or {}
+XToLevel.L = ns.L
 
-function RefreshSupportedLocales()
-    if type(LOCALE) ~= "table" then return LOCALE_SUPPORTED end
+local function RefreshSupportedLocales()
+    local locTable = (ns and ns.LOCALE) or (XToLevel and XToLevel.LOCALE) or _G.LOCALE
+    local currentSupported = (ns and ns.LOCALE_SUPPORTED) or (XToLevel and XToLevel.LOCALE_SUPPORTED) or _G.LOCALE_SUPPORTED or defaultSupported
+    if type(locTable) ~= "table" then return currentSupported end
 
-    local derived, derivedDisplay = {}, {}
-    for name in pairs(LOCALE) do
-        if type(name) == "string" and type(LOCALE[name]) == "table" then
+    local derived = {}
+    for name in pairs(locTable) do
+        if type(name) == "string" and type(locTable[name]) == "table" then
             derived[name] = true
-            derivedDisplay[name] = true
         end
     end
 
     
     if next(derived) == nil then
-        return LOCALE_SUPPORTED
+        return currentSupported
     end
 
-    LOCALE_SUPPORTED = derived
-    LOCALE_DISPLAY = derivedDisplay
-    return LOCALE_SUPPORTED
+    if ns then ns.LOCALE_SUPPORTED = derived end
+    if XToLevel then XToLevel.LOCALE_SUPPORTED = derived end
+    if _G then _G.LOCALE_SUPPORTED = derived end
+    return derived
+end
+
+ns.RefreshSupportedLocales = RefreshSupportedLocales
+XToLevel.RefreshSupportedLocales = RefreshSupportedLocales
+if _G and _G.RefreshSupportedLocales == nil then
+    _G.RefreshSupportedLocales = RefreshSupportedLocales
 end

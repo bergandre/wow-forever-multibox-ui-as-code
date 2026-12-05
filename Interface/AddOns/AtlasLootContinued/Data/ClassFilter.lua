@@ -480,12 +480,38 @@ function ClassFilter.GetStatListForOptions()
 	return STAT_LIST, OptionsClassSort, db
 end
 
-function ClassFilter.ClassCanUseItem(className, itemID)
-	if not className or not itemID then return true end
+-- What a class can wear, by the armor type of an item and the level from which (1 = from the start). The filter above
+-- gives a class its own type only, which is right for a list of loot but not for what the character can put on: everyone
+-- wears cloth, a class wears the types below its own, and the heaviest type of warriors, paladins, hunters and shamans
+-- comes at level 40. Used when ClassCanUseItem is given a level.
+local ARMOR_FROM_LEVEL, ARMOR_TYPES = {}, {}
+do
+	local A = Enum.ItemArmorSubclass
+	ARMOR_TYPES[A.Cloth], ARMOR_TYPES[A.Leather], ARMOR_TYPES[A.Mail], ARMOR_TYPES[A.Plate] = true, true, true, true
+	local function Types(leather, mail, plate)
+		return { [A.Cloth] = 1, [A.Leather] = leather, [A.Mail] = mail, [A.Plate] = plate }
+	end
+	ARMOR_FROM_LEVEL.PRIEST = Types()
+	ARMOR_FROM_LEVEL.MAGE = Types()
+	ARMOR_FROM_LEVEL.WARLOCK = Types()
+	ARMOR_FROM_LEVEL.ROGUE = Types(1)
+	ARMOR_FROM_LEVEL.DRUID = Types(1)
+	ARMOR_FROM_LEVEL.HUNTER = Types(1, 40)
+	ARMOR_FROM_LEVEL.SHAMAN = Types(1, 40)
+	ARMOR_FROM_LEVEL.WARRIOR = Types(1, 1, 40)
+	ARMOR_FROM_LEVEL.PALADIN = Types(1, 1, 40)
+	ARMOR_FROM_LEVEL.DEATHKNIGHT = Types(1, 1, 1)
+end
+
+-- Can the class equip the item: what the game lets the class wear and wield, by the class restriction of the item, its
+-- type and its armor type. Not the stat choices of the class filter, see ClassCanUseItem. The second result is true when
+-- nothing was known about the item or the class (the stats are not looked at then either).
+local function ClassCanEquip(className, itemID, level)
+	if not className or not itemID then return true, true end
 	if not CLASS_FILTER then BuildClassFilterList() end
 	local _, itemType, itemSubType, itemEquipLoc, icon, itemClassID, itemSubClassID = GetItemInfoInstant(itemID)
 	local classID = CLASS_NAME_TO_ID[className]
-	if not itemType or not classID then return true end
+	if not itemType or not classID then return true, true end
 
 	if not Requirements.ClassCanUseItem(className, itemID) then
 		return false
@@ -501,9 +527,42 @@ function ClassFilter.ClassCanUseItem(className, itemID)
 
 	if ITEM_SUB_CLASS_IGNORE[itemClassID] and ITEM_SUB_CLASS_IGNORE[itemClassID][itemEquipLoc] then
 		-- ignore
+	elseif level and itemClassID == Enum.ItemClass.Armor and ARMOR_FROM_LEVEL[className] and ARMOR_TYPES[itemSubClassID] then
+		local from = ARMOR_FROM_LEVEL[className][itemSubClassID]
+		if not from or level < from then return false end
 	elseif CLASS_FILTER.itemSubClass[itemClassID][itemSubClassID] and not CLASS_FILTER.itemSubClass[itemClassID][itemSubClassID][classID] then
 		return false
 	end
+
+	return true
+end
+
+-- An item of a class set (the Earthshatterer is for shamans) belongs to the classes of the set, although the game lets
+-- other classes of that armor type wear it and its tooltip has no "Classes:" line. The classes of a set are in the item
+-- set data (ItemSet.lua, loaded after this file, so it is looked up when asked).
+local function SetAllowsClass(className, itemID)
+	local ItemSet = AtlasLoot.Data and AtlasLoot.Data.ItemSet
+	if not ItemSet or not ItemSet.GetSetIDforItemID or not ItemSet.GetSetClassBits then return true end
+	local setID = ItemSet.GetSetIDforItemID(itemID)
+	local classBits = setID and ItemSet.GetSetClassBits(setID)
+	if not classBits or classBits <= 0 then return true end
+	return bit_band(classBits, CLASS_BITS[className] or 0) ~= 0
+end
+
+-- The same without the stat choices: the transmog list of the favourites window shows what a class can wear, whatever its
+-- stats, and leaves out the class sets of the other classes. With a level (use a high one for "ever") the armor type
+-- follows ARMOR_FROM_LEVEL.
+function ClassFilter.ClassCanEquipItem(className, itemID, level)
+	if not ClassCanEquip(className, itemID, level) then return false end
+	return SetAllowsClass(className, itemID)
+end
+
+-- can the class use the item? With a level (what the character can wear at that level) the armor type follows
+-- ARMOR_FROM_LEVEL instead of the loot filter's own type of the class; the rest is the same.
+function ClassFilter.ClassCanUseItem(className, itemID, level)
+	local equip, noStats = ClassCanEquip(className, itemID, level)
+	if not equip then return false end
+	if noStats then return true end
 
 	-- check stats
 	local stats = GetItemStats(type(itemID) == "string" and itemID or "item:"..itemID)

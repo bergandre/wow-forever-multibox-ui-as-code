@@ -1,0 +1,20 @@
+## Interface: 16001
+
+## Title: HandyNotes: Class Trainers
+## Version: 1.2.1
+## Notes: Shows every class trainer in WoW Forever on your world map and minimap.
+## Author: Frost Forever | EU Normal Ruleset
+## X-Curse-Project-ID: 1762709
+## IconTexture: Interface\ICONS\INV_Misc_Book_09
+## Category: Map
+
+## AllowLoadGameType: camelot
+## DefaultState: enabled
+## RequiredDeps: HandyNotes
+## OptionalDeps: TomTom
+## SavedVariables: HandyNotes_ClassTrainersDB
+
+Data.lua
+Core.lua
+Pins.lua
+Setup.lua

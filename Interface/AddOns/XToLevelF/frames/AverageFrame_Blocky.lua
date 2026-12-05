@@ -1,3 +1,23 @@
+local addonName, addonTable = ...
+local ns = addonTable or (XToLevel and XToLevel._ns) or {}
+
+local L = setmetatable({}, {
+    __index = function(_, k)
+        if ns and ns.L and ns.L[k] ~= nil then return ns.L[k] end
+        if XToLevel and XToLevel.L and XToLevel.L[k] ~= nil then return XToLevel.L[k] end
+        if _G and _G.L and _G.L[k] ~= nil then return _G.L[k] end
+        return k
+    end
+})
+
+local console = (ns and ns.console) or (XToLevel and XToLevel.console) or {
+    log = function(_, message)
+        if XToLevel and XToLevel.Messages and XToLevel.Messages.Debug then
+            XToLevel.Messages:Debug(message)
+        end
+    end
+}
+
 if XToLevel.AverageFrameAPI == nil then
     XToLevel.AverageFrameAPI = { }
 end
@@ -293,7 +313,7 @@ XToLevel.AverageFrameAPI["Blocky"] =
 	        end
 	        
 	        
-	        if (XToLevel.Pet.isActive or XToLevel.Pet.hasBeenActive) and XToLevel.db.profile.averageDisplay.showPetFrame then
+	        if XToLevel.Pet and (XToLevel.Pet.isActive or XToLevel.Pet.hasBeenActive) and XToLevel.db.profile.averageDisplay.showPetFrame then
                 XToLevel_AverageFrame_Blocky_PetFrame:Show()
                 self:StackPet()
             else
@@ -375,7 +395,7 @@ XToLevel.AverageFrameAPI["Blocky"] =
             if foodBtn.SetScript then
                 foodBtn:SetScript("OnEnter", function(btnSelf)
                     if not GameTooltip then return end
-                    local locL = (XToLevel and XToLevel.L) or _G.L or {}
+                    local locL = (ns and ns.L) or (XToLevel and XToLevel.L) or L
                     GameTooltip:SetOwner(btnSelf, "ANCHOR_TOPRIGHT")
                     GameTooltip:ClearLines()
                     GameTooltip:AddLine(locL["Missing Food Buff"] or "Missing Food Buff", 1.0, 0.82, 0.0)
@@ -424,7 +444,7 @@ XToLevel.AverageFrameAPI["Blocky"] =
             if bagBtn.SetScript then
                 bagBtn:SetScript("OnEnter", function(btnSelf)
                     if not GameTooltip then return end
-                    local locL = (XToLevel and XToLevel.L) or _G.L or {}
+                    local locL = (ns and ns.L) or (XToLevel and XToLevel.L) or L
                     local BR = XToLevel.BuffReminder
                     local bag = (BR and BR.GetSleepingBagStatus and BR:GetSleepingBagStatus()) or {}
                     local now = (GetTime and GetTime()) or 0
@@ -1141,7 +1161,7 @@ XToLevel.AverageFrameAPI["Blocky"] =
         self.playerBoxes[4]["visible"] = XToLevel.db.profile.averageDisplay.playerBGs and XToLevel.Player.level >= 10
         self.playerBoxes[5]["visible"] = XToLevel.db.profile.averageDisplay.playerBGOs and XToLevel.Player.level >= 10
         self.playerBoxes[6]["visible"] = XToLevel.db.profile.averageDisplay.playerProgress
-		self.playerBoxes[7]["visible"] = XToLevel.db.profile.averageDisplay.playerTimer and XToLevel.db.profile.averageDisplay.playerTimer
+		self.playerBoxes[7]["visible"] = XToLevel.db.profile.averageDisplay.playerTimer and XToLevel.db.profile.timer.enabled
     
         local p = XToLevel.db and XToLevel.db.profile and XToLevel.db.profile.buffReminder
         local buffEnabled = p and p.enabled and p.showBadges
@@ -1402,7 +1422,7 @@ XToLevel.AverageFrameAPI["Blocky"] =
             end
             
             local hex, rgb = XToLevel.Lib:GetProgressColor(percent)
-            rgb = { r= (rgb.r / 256), g= (rgb.g) / 256, b= (rgb.b / 256) }
+            rgb = { r= (rgb.r / 255), g= (rgb.g / 255), b= (rgb.b / 255) }
             
             progressBar:SetWidth(barWidth)
             if XToLevel.db.profile.averageDisplay.progressAsBars then
@@ -1442,7 +1462,7 @@ XToLevel.AverageFrameAPI["Blocky"] =
             end
             
             local hex, rgb = XToLevel.Lib:GetProgressColor(percent)
-            rgb = { r= (rgb.r / 256), g= (rgb.g) / 256, b= (rgb.b / 256) }
+            rgb = { r= (rgb.r / 255), g= (rgb.g / 255), b= (rgb.b / 255) }
             
             progressBar:SetWidth(barWidth)
             if XToLevel.db.profile.averageDisplay.progressAsBars then

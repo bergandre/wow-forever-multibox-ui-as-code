@@ -33,6 +33,7 @@ local PROFESSION_NAME = {
 	[13] = ALIL["Poisons"],     -- Poisons
 	[14] = ALIL["Jewelcrafting"], -- Jewelcrafting
 	[15] = ALIL["Inscription"], -- Inscription
+	[16] = ALIL["Study"],       -- Mage: Study (World of Warcraft: Forever)
 }
 
 local PROFESSION_TEXT_MAX_LENGTH = 15
@@ -70,6 +71,7 @@ local PROFESSION_ICON = {
 	[13] = Compat.GetSpellTexture(2842), -- Rogue: Poisons
 	[14] = 134071,                     -- Jewelcrafting
 	[15] = 237171,                     -- Inscription
+	[16] = Compat.GetSpellTexture(1302508), -- Mage: Study (World of Warcraft: Forever)
 }
 
 local PROFESSION, PROFESSION_DATA = AtlasLoot:GetGameVersionDataTable()
@@ -5471,6 +5473,14 @@ if AtlasLoot:GameVersion_EQ(AtlasLoot.FOREVER_VERSION_NUM) then
 		[1244433] = { 929, 1, 110, 0, 0, { 3372, 2692, 2453 }, { 1, 1, 1 } }, -- Healing Potion
 	}
 end
+-- The Forever Mage studies a scroll (Scroll: KWYJIBO, ...) with this spell and gets a bundle of scrolls: one Light Feather, a
+-- suitable library, a one hour cooldown (the spell tooltip and the page of the Bundle of Scrolls on Wowhead Forever). It takes
+-- no skill, so there are no difficulty levels.
+if AtlasLoot:GameVersion_EQ(AtlasLoot.FOREVER_VERSION_NUM) then
+	PROFESSION_DATA.FOREVER_MAGE_STUDY = {
+		[1302508] = { 277651, 16, 0, 0, 0, { 17056 }, { 1 } }, -- Study: Bundle of Scrolls
+	}
+end
 local PROFESSION_ITEM_SKILL, PROFESSION_ITEM_SKILL_DATA = AtlasLoot:GetGameVersionDataTable()
 PROFESSION_ITEM_SKILL_DATA.CLASSIC = {
 	-- Herb
@@ -5532,10 +5542,10 @@ if AtlasLoot:GameVersion_GE(AtlasLoot.WRATH_VERSION_NUM) then
 	}
 end
 
--- maybe weak table?
-local ProfessionCache = {}
-local ContentPhaseCache = {}
-local CraftedToSpellID
+local ProfessionCache = AtlasLoot.Caches:New("Profession.extraFrame")
+local ContentPhaseCache = AtlasLoot.Caches:New("Profession.contentPhase")
+local CraftedToSpellID -- made the first time it is asked (see Profession.GetCraftSpellForCreatedItem), cleared with the others
+AtlasLoot.Caches:Register("Profession.craftedToSpell", function() CraftedToSpellID = nil end)
 
 local function OnInit()
 	Recipe = AtlasLoot.Data.Recipe
@@ -5583,6 +5593,11 @@ function Profession.GetDataForExtraFrame(spellID)
 	return ProfessionCache[spellID]
 end
 
+-- for spellID, data in Profession.IterateSpells(): every spell of the client (Sources.lua reads the crafted items of it)
+function Profession.IterateSpells()
+	return next, PROFESSION
+end
+
 function Profession.GetCreatedItemID(spellID)
 	return PROFESSION[spellID or 0] and PROFESSION[spellID or 0][1] or nil
 end
@@ -5606,6 +5621,7 @@ end
 function Profession.GetColorSkillRank(spellID)
 	local spell = Profession.GetProfessionData(spellID)
 	if not spell then return end
+	if spell[3] <= 0 and spell[4] <= 0 and spell[5] <= 0 then return end -- no skill to show (a class spell such as Study)
 	return Profession.GetColorSkillRankNoSpell(spell[3], spell[4], spell[5]) --format(FORMAT_STRING_SKILL, spell[3], spell[4], ((spell[5] - spell[4]) * 0.5)+spell[4], spell[5])
 end
 

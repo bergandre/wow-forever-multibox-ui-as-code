@@ -301,6 +301,19 @@ local blockedFunctions = {
   GetEditBoxMetatable = true,
   GetFontStringMetatable = true,
   GetFrameMetatable = true,
+  -- ForeverAuras (1.4.7-dev.10, reported by Jazminite on Discord): three functions custom code in a
+  -- pasted aura string could still reach, each of which throws something of the player's away for good.
+  DeleteMacro = true,   -- deletes one of the player's macros
+  AbandonSkill = true,  -- unlearns a profession, with its progress
+  PetAbandon = true,    -- releases a hunter's current pet
+  -- The same kind of thing, found while looking at those three: no aura has a use for them.
+  PetRename = true,        -- a pet can be renamed once; this spends it
+  -- SetAbandonQuest is not blocked: it prepares the pending quest-abandonment target but does not
+  -- perform the abandonment, and stays available for compatibility. AbandonQuest is blocked, here
+  -- and under C_QuestLog.
+  AbandonQuest = true,     -- abandons the selected quest, with its progress
+  DeleteInboxItem = true,  -- deletes a mail from the inbox
+  ReturnInboxItem = true,  -- sends a mail back
 }
 
 local blockedTables = {
@@ -357,7 +370,13 @@ function Private.IsEnvironmentInitialized(id)
   return environment_initialized[id] == 2
 end
 
+-- Preview initialization and gameplay share an aura_env. Keep its requested
+-- watches until a real load, even if the editor closes before that happens.
+local previewCooldownWatches = setmetatable({}, {__mode = "k"})
+local previewInitEnvironment
+
 function Private.DeleteAuraEnvironment(id)
+  if aura_environments[id] then previewCooldownWatches[aura_environments[id]] = nil end
   aura_environments[id] = nil
   environment_initialized[id] = nil
   getDataCallCounts[id] = nil
@@ -456,6 +475,7 @@ function Private.ClearAuraEnvironment(id)
   if environment_initialized[id] == 2 then
     Private.DeactivateAuraEnvironmentLifecycle(id)
     Private.SaveAuraEnvironment(id)
+    previewCooldownWatches[aura_environments[id]] = nil
     environment_initialized[id] = nil
     aura_environments[id] = nil
     getDataCallCounts[id] = nil
@@ -541,7 +561,14 @@ function Private.ActivateAuraEnvironment(id, cloneId, state, states, onlyConfig)
       if(actions and actions.do_custom and actions.custom) then
         local func = Private.customActionsFunctions[id]["init"]
         if func then
+          local previous = previewInitEnvironment
+          if WeakAuras.IsOptionsOpen() and not WeakAuras.IsAuraRuntimeActive(id) then
+            previewInitEnvironment = current_aura_env
+          else
+            previewInitEnvironment = nil
+          end
           xpcall(func, Private.GetErrorHandlerId(id, "init"))
+          previewInitEnvironment = previous
         end
       end
       Private.ActivateAuraEnvironmentLifecycle(id)
@@ -610,6 +637,32 @@ local function MakeReadOnly(input, options)
   })
 end
 
+local blockedNamespaces = {
+  C_PetInfo = {PetAbandon = true, PetRename = true},
+  C_QuestLog = {AbandonQuest = true}, -- not SetAbandonQuest: see blockedFunctions
+}
+
+local sanitizedNamespaces = {}
+local function GetSanitizedNamespace(name)
+  local input = _G[name]
+  if type(input) ~= "table" then return input end
+  local entry = sanitizedNamespaces[name]
+  if not entry or entry.input ~= input then
+    entry = {
+      input = input,
+      proxy = MakeReadOnly(input, {
+        blockedFunctions = blockedNamespaces[name],
+        blockedTables = {},
+        override = {},
+        blocked = function(key) blocked(name .. "." .. key) end,
+        setBlocked = function() blocked(name) end,
+      }),
+    }
+    sanitizedNamespaces[name] = entry
+  end
+  return entry.proxy
+end
+
 --- Wraps a table, so that accessing any key in it creates a deprecated warning
 ---@param input table
 ---@param name string
@@ -624,6 +677,42 @@ local function MakeDeprecated(input, name, warningMsg)
     end,
     __metatable = false
   })
+end
+
+local function WatchCustomSpellCooldown(spell, ignoreRunes, useExact, followOverride)
+  if current_aura_env and current_aura_env == previewInitEnvironment
+      and not WeakAuras.IsAuraRuntimeActive(current_aura_env.id) then
+    local watches = previewCooldownWatches[current_aura_env]
+    if not watches then
+      watches = {}
+      previewCooldownWatches[current_aura_env] = watches
+    end
+    watches[#watches + 1] = {spell, ignoreRunes, useExact, followOverride}
+    return
+  end
+  return WeakAuras.WatchSpellCooldown(spell, ignoreRunes, useExact, followOverride)
+end
+
+function Private.ActivatePreviewCooldownWatches(id)
+  local env = aura_environments[id]
+  local watches = previewCooldownWatches[env]
+  if not watches then return end
+  previewCooldownWatches[env] = nil
+  local onError = Private.GetErrorHandlerId(id, "init")
+  for _, args in ipairs(watches) do
+    xpcall(WeakAuras.WatchSpellCooldown, onError, args[1], args[2], args[3], args[4])
+  end
+end
+
+-- A custom initializer can watch a spell and immediately cache its cooldown
+-- or rune state. Those getters need the live tracker, even in a preview.
+local function ReadWatchedCooldown(getter)
+  return function(...)
+    if current_aura_env and previewCooldownWatches[current_aura_env] then
+      Private.ActivatePreviewCooldownWatches(current_aura_env.id)
+    end
+    return WeakAuras[getter](...)
+  end
 end
 
 local FakeWeakAurasMixin = {
@@ -676,6 +765,10 @@ local FakeWeakAurasMixin = {
     loaded = true
   },
   override = {
+    WatchSpellCooldown = WatchCustomSpellCooldown,
+    GetSpellCooldown = ReadWatchedCooldown("GetSpellCooldown"),
+    GetSpellCharges = ReadWatchedCooldown("GetSpellCharges"),
+    GetRuneCooldown = ReadWatchedCooldown("GetRuneCooldown"),
     me = GetUnitName("player", true),
     myGUID = UnitGUID("player"),
     GetData = function(id)
@@ -770,6 +863,8 @@ local exec_env_custom = setmetatable(CopyTable(mixins),
       return {}
     elseif overridden[k] then
       return overridden[k]
+    elseif blockedNamespaces[k] then
+      return GetSanitizedNamespace(k)
     elseif _G[k] then
       return _G[k]
     elseif k:find(".", 1, true) then
@@ -837,6 +932,8 @@ local exec_env_builtin = setmetatable(CopyTable(mixins),
       return {}
     elseif overridden[k] then
       return overridden[k]
+    elseif blockedNamespaces[k] then
+      return GetSanitizedNamespace(k)
     else
       return _G[k]
     end
