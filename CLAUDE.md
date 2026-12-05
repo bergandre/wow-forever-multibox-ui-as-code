@@ -40,6 +40,12 @@ com.usebottles.bottles --filesystem=~/repositories/wow-forever-addon-settings
 closed). It writes `TradeSkillMaster_AppHelper/AppData.lua` (Forever-EU prices). Autostart entry is
 created by the app itself (`runAtStartup`). The Wine/legacy installer in the bottle never worked.
 
+**CurseForge app** = native AppImage: `~/Applications/CurseForge-<ver>.AppImage`, symlink `CurseForge.AppImage`,
+command `curseforge` (`~/.local/bin`), launcher `curseforge.desktop`. Its self-update downloads the new versioned
+file and deletes the old one, leaving the symlink dangling (2026-12-02, 1.327 → 1.328: app "gone") — repoint it:
+`ln -sfn CurseForge-<new>.AppImage ~/Applications/CurseForge.AppImage`. TSM's update instead replaced the symlink
+with the real file `TradeSkillMaster.AppImage`, so `tsm` kept working.
+
 Edits here hit the game directly. Client: WoW Forever, `## Interface: 16001` (game ver 1.60.x);
 many addons ship one TOC for 11509 / 16001 / 20506. Install addons via the CurseForge app with
 the **Forever** flavor selected; not every Classic addon exists for Forever (e.g. Cell does not).
@@ -136,10 +142,11 @@ fixed in `dotfiles/hypr/hyprland.lua` with window rule `render_unfocused = true`
 - **Edit Mode exists on Forever** (layouts in `edit-mode-cache-account.txt`, system 6 = AuraFrame):
   buffs/debuffs are moved in Esc → Edit Mode (Buff Frame / Debuff Frame), no Raven-like addon
   needed. No installed addon repositions `BuffFrame` (checked 2026-11-22).
-- **LayerSwap** (1.14.45) is patched locally (2026-11-22, lines marked `-- local edit`, lost on addon
-  update): no hourly-limit hold (`Who.capLeft` → 0, moves still counted), no combat/after-combat/dead/flight
+- **LayerSwap** (1.14.69) is patched locally (2026-11-22, reapplied 2026-12-03 after the update from 1.14.45; lines
+  marked `-- local edit`, 12 of them, lost on addon update — the patched file is in git, reapply from `git diff`): no hourly-limit hold (`Who.capLeft` → 0, moves still counted), no combat/after-combat/dead/flight
   block (`Who.fightLeft`, `Who.dead`, `Who.fightStart`, `grounded`), `SWAP_COOLDOWN` 10 → 1 s. Hosting permanently off (`setHosting` forces `false`, login no longer
-  turns Host on, `LayerSwapDB.hosting = false` at load). Group and
+  turns Host on, `LayerSwapDB.hosting = false` at load; since 1.14.69 also `Host.onAfterSwap` (1.14.62: a swap turned Host on
+  for 4 min) and `Who.fightInvite` (1.14.59: an open invite was declined when a fight started / on death) return at once). Group and
   instance checks kept (the game can't swap there). Syntax-check with `luac5.1` (Lua 5.5 `luac` rejects
   the stock file).
 - Raid marks (Skull/Cross): built-in Keybindings → Raid Target, no macro needed (party sees them).
