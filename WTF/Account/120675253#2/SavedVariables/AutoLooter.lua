@@ -93,13 +93,13 @@ AutoLooterDB = {
 ["Miscellaneous"] = {
 ["Other"] = true,
 ["Reagent"] = true,
-["Holiday"] = true,
-["Mount"] = true,
 ["(Legacy Types)"] = true,
-["Pet"] = true,
+["Mount"] = true,
+["Holiday"] = true,
 ["Junk"] = true,
+["Pet"] = true,
 },
-["Item Enhancement"] = {
+["Gem"] = {
 ["(Legacy Types)"] = true,
 },
 ["Consumable"] = {
@@ -116,7 +116,7 @@ AutoLooterDB = {
 ["Bandages"] = true,
 ["Permanent"] = true,
 },
-["Gem"] = {
+["Item Enhancement"] = {
 ["(Legacy Types)"] = true,
 },
 ["Trade Goods"] = {

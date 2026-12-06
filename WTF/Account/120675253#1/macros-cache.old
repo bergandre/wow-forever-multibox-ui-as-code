@@ -28,10 +28,10 @@ VER 3 0000000000000004 "RXP ITEM" "3615911"
 /click RXPItemFrameButton1 LeftButton
 END
 VER 3 0000000000000010 "RXPFollow" "Inv_boots_02"
-//Party Leader
+//You are not in a party.
 END
 VER 3 0000000000000001 "RXPTargeting" "Ability_eyeoftheowl"
-/targetexact Incendosaur
+/targetexact Black Broodling
 /tm !7
 /targetlasttarget [dead]
 END

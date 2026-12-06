@@ -11,9 +11,9 @@ Grid2DB = {
 },
 ["Opikol Forever"] = {
 ["iconSize"] = 18,
-["frameWidth"] = 62,
 ["frameHeight"] = 62,
 ["displayZoomedIcons"] = true,
+["frameWidth"] = 62,
 },
 },
 },
@@ -208,17 +208,17 @@ Grid2DB = {
 ["buffs-icons"] = {
 ["tooltipAnchor"] = "ANCHOR_TOPRIGHT",
 ["fontSize"] = 9,
-["borderOpacity"] = 1,
 ["enableCooldownText"] = true,
+["borderOpacity"] = 1,
 ["tooltipEnabled"] = true,
-["reverseCooldown"] = true,
+["fontJustifyH"] = "RIGHT",
+["fontJustifyV"] = "TOP",
 ["color1"] = {
 ["a"] = 1,
 ["b"] = 0,
 ["g"] = 0,
 ["r"] = 0,
 },
-["fontJustifyV"] = "TOP",
 ["maxIcons"] = 3,
 ["borderSize"] = 1,
 ["ctFontSize"] = 10,
@@ -231,7 +231,7 @@ Grid2DB = {
 },
 ["level"] = 8,
 ["type"] = "icons",
-["fontJustifyH"] = "RIGHT",
+["reverseCooldown"] = true,
 },
 ["health-bar-color"] = {
 ["type"] = "multibar-color",
@@ -269,6 +269,22 @@ Grid2DB = {
 ["b"] = 1,
 },
 },
+["text-up-color"] = {
+["type"] = "text-color",
+},
+["text-up"] = {
+["type"] = "text",
+["percent"] = true,
+["location"] = {
+["y"] = -8,
+["relPoint"] = "TOP",
+["point"] = "TOP",
+["x"] = 0,
+},
+["level"] = 7,
+["textlength"] = 6,
+["fontSize"] = 9,
+},
 ["power-bar"] = {
 ["type"] = "bar",
 ["backColor"] = {
@@ -284,33 +300,17 @@ Grid2DB = {
 ["b"] = 0,
 },
 ["hideWhenInactive"] = true,
-["height"] = 4,
 ["orientation"] = "HORIZONTAL",
+["height"] = 4,
+["backTexture"] = "Grid2 Flat",
+["level"] = 5,
 ["location"] = {
 ["y"] = -1,
 ["relPoint"] = "BOTTOM",
 ["point"] = "BOTTOM",
 ["x"] = 0,
 },
-["level"] = 5,
-["backTexture"] = "Grid2 Flat",
 ["texture"] = "Gradient",
-},
-["text-up"] = {
-["type"] = "text",
-["textlength"] = 6,
-["location"] = {
-["y"] = -8,
-["relPoint"] = "TOP",
-["point"] = "TOP",
-["x"] = 0,
-},
-["level"] = 7,
-["percent"] = true,
-["fontSize"] = 9,
-},
-["text-up-color"] = {
-["type"] = "text-color",
 },
 ["tooltip"] = {
 ["showDefault"] = true,
@@ -355,8 +355,8 @@ Grid2DB = {
 ["heal-absorbs"] = 2,
 ["shields"] = 4,
 ["shields-overflow"] = 5,
-["health-current"] = 1,
 ["heals-incoming"] = 3,
+["health-current"] = 1,
 },
 ["debuffs-icons"] = {
 ["debuffs-Relevant"] = 50,
@@ -713,22 +713,6 @@ Grid2DB = {
 ["b"] = 1,
 },
 },
-["text-up-color"] = {
-["type"] = "text-color",
-},
-["text-up"] = {
-["type"] = "text",
-["percent"] = true,
-["location"] = {
-["y"] = -8,
-["relPoint"] = "TOP",
-["point"] = "TOP",
-["x"] = 0,
-},
-["level"] = 7,
-["textlength"] = 6,
-["fontSize"] = 9,
-},
 ["power-bar"] = {
 ["type"] = "bar",
 ["backColor"] = {
@@ -744,17 +728,33 @@ Grid2DB = {
 ["b"] = 0,
 },
 ["hideWhenInactive"] = true,
-["orientation"] = "HORIZONTAL",
 ["height"] = 4,
-["backTexture"] = "Grid2 Flat",
-["level"] = 5,
+["orientation"] = "HORIZONTAL",
 ["location"] = {
 ["y"] = -1,
 ["relPoint"] = "BOTTOM",
 ["point"] = "BOTTOM",
 ["x"] = 0,
 },
+["level"] = 5,
+["backTexture"] = "Grid2 Flat",
 ["texture"] = "Gradient",
+},
+["text-up"] = {
+["type"] = "text",
+["textlength"] = 6,
+["location"] = {
+["y"] = -8,
+["relPoint"] = "TOP",
+["point"] = "TOP",
+["x"] = 0,
+},
+["level"] = 7,
+["percent"] = true,
+["fontSize"] = 9,
+},
+["text-up-color"] = {
+["type"] = "text-color",
 },
 ["tooltip"] = {
 ["showDefault"] = true,
@@ -768,8 +768,8 @@ Grid2DB = {
 ["icon-right"] = {
 ["dungeon-role"] = 150,
 },
-["debuffs-icons"] = {
-["debuffs-Relevant"] = 50,
+["icon-left"] = {
+["raid-icon-player"] = 155,
 },
 ["power-bar-color"] = {
 ["power"] = 51,
@@ -781,11 +781,11 @@ Grid2DB = {
 ["heal-absorbs"] = 2,
 ["shields"] = 4,
 ["shields-overflow"] = 5,
-["heals-incoming"] = 3,
 ["health-current"] = 1,
+["heals-incoming"] = 3,
 },
-["icon-left"] = {
-["raid-icon-player"] = 155,
+["debuffs-icons"] = {
+["debuffs-Relevant"] = 50,
 },
 ["health-bar-color"] = {
 ["classcolor"] = 50,
@@ -814,6 +814,9 @@ Grid2DB = {
 ["health-current"] = 65,
 ["offline"] = 95,
 },
+["power-bar"] = {
+["power"] = 50,
+},
 ["text-up-color"] = {
 ["charmed"] = 93,
 ["feign-death"] = 96,
@@ -821,9 +824,6 @@ Grid2DB = {
 ["classcolor"] = 65,
 ["offline"] = 97,
 ["vehicle"] = 95,
-},
-["power-bar"] = {
-["power"] = 50,
 },
 ["icon-center"] = {
 ["phased"] = 50,
@@ -851,9 +851,6 @@ Grid2DB = {
 ["sortRule"] = 3,
 },
 },
-["heals-incoming"] = {
-["includePlayerHeals"] = true,
-},
 ["buffs-Relevant"] = {
 ["type"] = "mbuffs",
 ["aura_filter"] = {
@@ -866,6 +863,9 @@ Grid2DB = {
 ["g"] = 1,
 ["b"] = 0,
 },
+},
+["heals-incoming"] = {
+["includePlayerHeals"] = true,
 },
 },
 },

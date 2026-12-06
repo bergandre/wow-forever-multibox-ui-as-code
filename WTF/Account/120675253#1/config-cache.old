@@ -1,7 +1,6 @@
 SET enableLootToasts "0"
 SET playerIdentityDefaultChoices "v21###$##%h##%h##%h##%h"
 SET nameplateShowEnemies "1"
-SET nameplateShowFriendlyPlayers "1"
 SET enableCollectionToasts "0"
 SET SoftTargetInteractArc "2"
 SET UnitNameInteractiveNPC "0"

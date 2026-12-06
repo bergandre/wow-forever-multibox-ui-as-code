@@ -9,13 +9,17 @@ LootiSession = {
 ["count"] = 3,
 ["value"] = 375,
 },
+[19935] = {
+["count"] = 1,
+["value"] = 830,
+},
 [3858] = {
-["count"] = 18,
-["value"] = 4500,
+["count"] = 28,
+["value"] = 7000,
 },
 [11370] = {
-["count"] = 7,
-["value"] = 3500,
+["count"] = 10,
+["value"] = 5000,
 },
 [4130] = {
 ["count"] = 1,
@@ -29,9 +33,13 @@ LootiSession = {
 ["count"] = 1,
 ["value"] = 5481,
 },
+[3385] = {
+["count"] = 11,
+["value"] = 330,
+},
 [10620] = {
-["count"] = 1,
-["value"] = 250,
+["count"] = 3,
+["value"] = 750,
 },
 [3989] = {
 ["count"] = 1,
@@ -53,9 +61,17 @@ LootiSession = {
 ["count"] = 2,
 ["value"] = 500,
 },
+[4460] = {
+["count"] = 1,
+["value"] = 175,
+},
 [20642] = {
 ["count"] = 1,
 ["value"] = 7539,
+},
+[12037] = {
+["count"] = 1,
+["value"] = 87,
 },
 [4337] = {
 ["count"] = 3,
@@ -72,6 +88,10 @@ LootiSession = {
 [13820] = {
 ["count"] = 1,
 ["value"] = 12042,
+},
+[249425] = {
+["count"] = 1,
+["value"] = 250,
 },
 [21547] = {
 ["count"] = 2,
@@ -98,8 +118,8 @@ LootiSession = {
 ["value"] = 4749,
 },
 [249426] = {
-["count"] = 1,
-["value"] = 375,
+["count"] = 2,
+["value"] = 750,
 },
 [11417] = {
 ["count"] = 1,
@@ -117,9 +137,17 @@ LootiSession = {
 ["count"] = 1,
 ["value"] = 6791,
 },
+[9901] = {
+["count"] = 1,
+["value"] = 3294,
+},
 [4000] = {
 ["count"] = 1,
 ["value"] = 1797,
+},
+[19934] = {
+["count"] = 1,
+["value"] = 1400,
 },
 [7971] = {
 ["count"] = 2,
@@ -150,12 +178,12 @@ LootiSession = {
 ["value"] = 825,
 },
 [12203] = {
-["count"] = 1,
-["value"] = 87,
+["count"] = 2,
+["value"] = 174,
 },
 [7912] = {
-["count"] = 22,
-["value"] = 2200,
+["count"] = 31,
+["value"] = 3100,
 },
 [12205] = {
 ["count"] = 8,
@@ -166,6 +194,10 @@ LootiSession = {
 ["value"] = 200,
 },
 [12207] = {
+["count"] = 1,
+["value"] = 150,
+},
+[12208] = {
 ["count"] = 1,
 ["value"] = 150,
 },
@@ -182,8 +214,8 @@ LootiSession = {
 ["value"] = 1750,
 },
 [4234] = {
-["count"] = 2,
-["value"] = 300,
+["count"] = 4,
+["value"] = 600,
 },
 [4552] = {
 ["count"] = 4,
@@ -197,9 +229,17 @@ LootiSession = {
 ["count"] = 3,
 ["value"] = 2124,
 },
+[9262] = {
+["count"] = 1,
+["value"] = 1000,
+},
 [5128] = {
 ["count"] = 1,
 ["value"] = 202,
+},
+[4557] = {
+["count"] = 3,
+["value"] = 675,
 },
 [1711] = {
 ["count"] = 1,
@@ -209,24 +249,20 @@ LootiSession = {
 ["count"] = 1,
 ["value"] = 125,
 },
+[270114] = {
+["count"] = 1,
+["value"] = 12125,
+},
+[4787] = {
+["count"] = 5,
+["value"] = 2885,
+},
 [19125] = {
 ["count"] = 1,
 ["value"] = 6652,
 },
 [4306] = {
 ["count"] = 2,
-["value"] = 300,
-},
-[19126] = {
-["count"] = 1,
-["value"] = 4451,
-},
-[4787] = {
-["count"] = 5,
-["value"] = 2885,
-},
-[5133] = {
-["count"] = 1,
 ["value"] = 300,
 },
 [17048] = {
@@ -237,13 +273,13 @@ LootiSession = {
 ["count"] = 6,
 ["value"] = 15000,
 },
+[5133] = {
+["count"] = 1,
+["value"] = 300,
+},
 [5500] = {
 ["count"] = 1,
 ["value"] = 750,
-},
-[12365] = {
-["count"] = 2,
-["value"] = 500,
 },
 [270226] = {
 ["count"] = 1,
@@ -257,6 +293,10 @@ LootiSession = {
 ["count"] = 1,
 ["value"] = 9347,
 },
+[12365] = {
+["count"] = 2,
+["value"] = 500,
+},
 [8281] = {
 ["count"] = 1,
 ["value"] = 5982,
@@ -269,21 +309,29 @@ LootiSession = {
 ["count"] = 1,
 ["value"] = 13358,
 },
-[15420] = {
+[19126] = {
 ["count"] = 1,
-["value"] = 100,
+["value"] = 4451,
 },
 [19124] = {
 ["count"] = 1,
 ["value"] = 8259,
 },
+[15420] = {
+["count"] = 1,
+["value"] = 100,
 },
-["window"] = {
+[14047] = {
+["count"] = 3,
+["value"] = 1200,
 },
+},
+["sortBy"] = "total",
 ["paused"] = false,
 ["includeMoney"] = false,
-["money"] = 24378,
-["sortBy"] = "total",
+["money"] = 29403,
+["window"] = {
+},
 ["shown"] = false,
 ["minimised"] = false,
 }

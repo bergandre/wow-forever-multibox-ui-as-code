@@ -10,8 +10,12 @@ LootiSession = {
 ["value"] = 125,
 },
 [4304] = {
-["count"] = 22,
-["value"] = 6600,
+["count"] = 24,
+["value"] = 7200,
+},
+[8156] = {
+["count"] = 1,
+["value"] = 2219,
 },
 [19123] = {
 ["count"] = 1,
@@ -37,6 +41,18 @@ LootiSession = {
 ["count"] = 1,
 ["value"] = 2500,
 },
+[4306] = {
+["count"] = 2,
+["value"] = 300,
+},
+[12208] = {
+["count"] = 1,
+["value"] = 150,
+},
+[4583] = {
+["count"] = 1,
+["value"] = 812,
+},
 [7077] = {
 ["count"] = 1,
 ["value"] = 400,
@@ -48,6 +64,10 @@ LootiSession = {
 [8170] = {
 ["count"] = 5,
 ["value"] = 2500,
+},
+[10744] = {
+["count"] = 1,
+["value"] = 24159,
 },
 [5128] = {
 ["count"] = 2,
@@ -62,8 +82,8 @@ LootiSession = {
 ["value"] = 190,
 },
 [4625] = {
-["count"] = 7,
-["value"] = 1750,
+["count"] = 10,
+["value"] = 2500,
 },
 [3928] = {
 ["count"] = 1,
@@ -81,9 +101,9 @@ LootiSession = {
 ["minimised"] = false,
 ["paused"] = false,
 ["includeMoney"] = false,
-["money"] = 21849,
+["money"] = 22526,
+["sortBy"] = "total",
+["shown"] = false,
 ["window"] = {
 },
-["shown"] = false,
-["sortBy"] = "total",
 }

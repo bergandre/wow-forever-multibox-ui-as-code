@@ -9,9 +9,13 @@ LootiSession = {
 ["count"] = 3,
 ["value"] = 375,
 },
+[19935] = {
+["count"] = 1,
+["value"] = 830,
+},
 [3858] = {
-["count"] = 18,
-["value"] = 4500,
+["count"] = 22,
+["value"] = 5500,
 },
 [11370] = {
 ["count"] = 7,
@@ -29,9 +33,13 @@ LootiSession = {
 ["count"] = 1,
 ["value"] = 5481,
 },
+[3385] = {
+["count"] = 11,
+["value"] = 330,
+},
 [10620] = {
-["count"] = 1,
-["value"] = 250,
+["count"] = 3,
+["value"] = 750,
 },
 [3989] = {
 ["count"] = 1,
@@ -53,9 +61,17 @@ LootiSession = {
 ["count"] = 2,
 ["value"] = 500,
 },
+[4460] = {
+["count"] = 1,
+["value"] = 175,
+},
 [20642] = {
 ["count"] = 1,
 ["value"] = 7539,
+},
+[12037] = {
+["count"] = 1,
+["value"] = 87,
 },
 [4337] = {
 ["count"] = 3,
@@ -72,6 +88,10 @@ LootiSession = {
 [13820] = {
 ["count"] = 1,
 ["value"] = 12042,
+},
+[249425] = {
+["count"] = 1,
+["value"] = 250,
 },
 [21547] = {
 ["count"] = 2,
@@ -117,9 +137,17 @@ LootiSession = {
 ["count"] = 1,
 ["value"] = 6791,
 },
+[9901] = {
+["count"] = 1,
+["value"] = 3294,
+},
 [4000] = {
 ["count"] = 1,
 ["value"] = 1797,
+},
+[19934] = {
+["count"] = 1,
+["value"] = 1400,
 },
 [7971] = {
 ["count"] = 2,
@@ -182,8 +210,8 @@ LootiSession = {
 ["value"] = 1750,
 },
 [4234] = {
-["count"] = 2,
-["value"] = 300,
+["count"] = 4,
+["value"] = 600,
 },
 [4552] = {
 ["count"] = 4,
@@ -201,9 +229,21 @@ LootiSession = {
 ["count"] = 1,
 ["value"] = 202,
 },
+[4557] = {
+["count"] = 3,
+["value"] = 675,
+},
 [1711] = {
 ["count"] = 1,
 ["value"] = 75,
+},
+[14047] = {
+["count"] = 3,
+["value"] = 1200,
+},
+[270114] = {
+["count"] = 1,
+["value"] = 12125,
 },
 [19124] = {
 ["count"] = 1,
@@ -237,13 +277,13 @@ LootiSession = {
 ["count"] = 1,
 ["value"] = 5982,
 },
-[12365] = {
-["count"] = 2,
-["value"] = 500,
-},
 [19141] = {
 ["count"] = 1,
 ["value"] = 9347,
+},
+[12365] = {
+["count"] = 2,
+["value"] = 500,
 },
 [3404] = {
 ["count"] = 4,
@@ -281,9 +321,9 @@ LootiSession = {
 ["minimised"] = false,
 ["paused"] = false,
 ["includeMoney"] = false,
-["money"] = 24378,
-["sortBy"] = "total",
-["shown"] = false,
+["money"] = 28590,
 ["window"] = {
 },
+["shown"] = false,
+["sortBy"] = "total",
 }

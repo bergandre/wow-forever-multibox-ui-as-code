@@ -31,7 +31,7 @@ VER 3 0000000000000010 "RXPFollow" "Inv_boots_02"
 //Party Leader
 END
 VER 3 0000000000000001 "RXPTargeting" "Ability_eyeoftheowl"
-/targetexact Squire Maltrake
+/targetexact Doras
 /tm !7
 /targetlasttarget [dead]
 END

@@ -123,7 +123,12 @@ fixed in `dotfiles/hypr/hyprland.lua` with window rule `render_unfocused = true`
     comparing them taints) → disable it in every profile.
   - Global `GetSpellInfo` doesn't exist on Forever (use `C_Spell.GetSpellInfo` in `/run` tests).
   - Inside instances the player position is hidden: `UnitPosition` → nil (only instance ID),
-    `C_Map.GetBestMapForUnit` → nil. No addon can record a dungeon route (tested 2026-11-17).
+    `C_Map.GetBestMapForUnit` → nil, and `GetPlayerFacing` → nil too (tested 2026-12-06 in instance 229,
+Blackrock Spire), so dead reckoning from facing + speed is out as well. No addon can record a dungeon
+route (tested 2026-11-17) — **but the combat log file has positions**: with `/console advancedCombatLogging 1`
+then `/combatlog` (two separate chat lines; typed on one line the CVar became `"1/combatlog"`), each event in
+`_forever_/Logs/WoWCombatLog-<date>.txt` carries the advanced unit's world `x,y,uiMapID(0),facing`
+(e.g. `SWING_DAMAGE_LANDED` on the player = player position; tested 2026-12-06, BRS, log version 22).
   Threat colors (`tank.colors` / `dps.colors`): gray = fine (tank holds it), orange = act,
   yellow = threat switching, teal = (DPS/healer) mob is on someone else / the warrior. `tank_threat_colors` forces tank colors on Classic clients (auto-detect = Defensive
   Stance only): warrior `true` (tanks the duo in Battle Stance), priest `false`. Warrior macro
